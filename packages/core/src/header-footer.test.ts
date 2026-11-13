@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
 import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
+import { scalingRatioAsync } from "./testing/scaling.js";
 
 /** A body page of a book chapter, with an optional running header. PDF y is bottom-up. */
 function bookPage(n: number, header: boolean): TestPdfLine[] {
@@ -137,26 +138,28 @@ describe("running headers", () => {
       } while (n > 0);
       return `w${out}`;
     };
-    const perLine = 2000;
-    const pages = Array.from({ length: 10 }, (_, p): TestPdfLine[] => {
-      const lines: TestPdfLine[] = [
-        { text: `Body text of page ${word(p)} explains one more widget in plain words.`, x: 72, y: 700, size: 10 },
-        { text: String(p + 1), x: 302, y: 30, size: 9 },
-      ];
-      for (let j = 0; j < perLine; j++) {
-        const x = 72 + j * 0.225;
-        // A line of numbers alone, then a line of numbers among words, both in the footer band.
-        lines.push({ text: "12", x, y: 50, size: 4 });
-        lines.push({ text: j % 2 === 0 ? "34" : word(p * perLine + j), x, y: 40, size: 4 });
-      }
-      return lines;
-    });
-    const pdf = makePdf({ pages });
-    const start = performance.now();
-    const result = await convert(pdf);
-    const elapsed = performance.now() - start;
-    expect(result.status).not.toBe("failed");
-    expect(elapsed).toBeLessThan(5000);
-  }, 30_000);
+    const buildPdf = (perLine: number) => {
+      const pages = Array.from({ length: 10 }, (_, p): TestPdfLine[] => {
+        const lines: TestPdfLine[] = [
+          { text: `Body text of page ${word(p)} explains one more widget in plain words.`, x: 72, y: 700, size: 10 },
+          { text: String(p + 1), x: 302, y: 30, size: 9 },
+        ];
+        for (let j = 0; j < perLine; j++) {
+          const x = 72 + j * 0.225 * (2000 / perLine);
+          // A line of numbers alone, then a line of numbers among words, both in the footer band.
+          lines.push({ text: "12", x, y: 50, size: 4 });
+          lines.push({ text: j % 2 === 0 ? "34" : word(p * perLine + j), x, y: 40, size: 4 });
+        }
+        return lines;
+      });
+      return makePdf({ pages });
+    };
+    expect((await convert(buildPdf(500))).status).not.toBe("failed");
+    // Time at 500 and at 2,000 items per line: linear work gives a ratio near 4.
+    const attempt = () => scalingRatioAsync(async (n) => void (await convert(buildPdf(n))), 500);
+    let best = Infinity;
+    for (let i = 0; i < 3 && best >= 6; i++) best = Math.min(best, await attempt());
+    expect(best).toBeLessThan(6);
+  }, 120_000);
 });
 

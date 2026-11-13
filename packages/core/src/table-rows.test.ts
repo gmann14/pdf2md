@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { convert, joinTableRowBlocks } from "./converter.js";
 import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
+import { bestRatio, medianMs } from "./testing/scaling.js";
 
 /** A table row at `y`: one line per cell, at the column x positions. */
 function row(y: number, cells: string[], xs: number[]): TestPdfLine[] {
@@ -87,14 +88,23 @@ describe("joinTableRowBlocks", () => {
     // A crafted page of thousands of two-part lines, each ending in a broken
     // word, fails the table checks. Trying the run again from every line
     // would cost a table detection per line over the whole run.
-    const lines: [number, string][][] = Array.from({ length: 3000 }, (_, r) => [
-      [72, `line ${r} of the left col-`],
-      [320, `line ${r} of the right col-`],
-    ]);
-    const blocks = lineBlocks(lines, 14);
-    const start = performance.now();
+    const build = (rows: number) =>
+      lineBlocks(
+        Array.from({ length: rows }, (_, r): [number, string][] => [
+          [72, `line ${r} of the left col-`],
+          [320, `line ${r} of the right col-`],
+        ]),
+        14,
+      );
+    const blocks = build(3000);
     expect(joinTableRowBlocks(blocks)).toEqual(blocks);
-    expect(performance.now() - start).toBeLessThan(1000);
+    // Build the input once per size so only joinTableRowBlocks is timed: 6,000 rows, then 24,000.
+    const small = build(6000);
+    const large = build(24_000);
+    const time = (input: Blocks) => medianMs(() => void joinTableRowBlocks(input)) as number;
+    time(small); // warm up
+    const ratio = bestRatio(() => time(large) / Math.max(time(small), 0.25));
+    expect(ratio).toBeLessThan(6);
   });
 
   it("leaves two columns of prose lines as paragraphs", () => {

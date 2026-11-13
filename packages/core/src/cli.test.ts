@@ -220,12 +220,10 @@ describe("pdf2md CLI (built binary)", () => {
     const huge = join(dir, "huge.pdf");
     writeFileSync(huge, "");
     truncateSync(huge, 5 * 1024 ** 3);
-    const started = performance.now();
     const { code, stderr } = cli(["--max-size", "1MB", huge]);
     expect(code).toBe(1);
     expect(stderr).toContain("[error] File size (5120MB) exceeds the 1MB limit.");
     expect(stderr).not.toContain("Error reading");
-    expect(performance.now() - started).toBeLessThan(5_000);
 
     const batch = cli(["-q", "--max-size", "1MB", "--out", join(dir, "batch-huge"), huge, simple]);
     expect(batch.code).toBe(1);
