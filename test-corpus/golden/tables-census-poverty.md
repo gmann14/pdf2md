@@ -190,7 +190,7 @@ statistically different from 2022 Hispanic (any race) individuals
 
 viduals; all workers; less than • Social Security continues to be
 
-* The Census Bureau reviewed these data
+- The Census Bureau reviewed these data
 
 the largest antipoverty program,
 
@@ -509,7 +509,7 @@ Asian
 
 #### Percent
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level.
+- An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level.
 
 1 Population limited to individuals 25 years and older. In 2023, the overall poverty rate for this group was 9.5 percent.
 
@@ -581,7 +581,7 @@ Two or More Races *
 
 American Indian and * Alaska Native ‘’“
 
-* An asterisk denotes that the ratio is different from 1.0 at the 90 percent confidence level. Note: Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
+- An asterisk denotes that the ratio is different from 1.0 at the 90 percent confidence level. Note: Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 | (12.2 percent) and those 65 years  | was 5.7 percent, while the rate for |
 | ---------------------------------- | ----------------------------------- |
@@ -1016,31 +1016,29 @@ Figure 10. **Change in Number of People in Supplemental Poverty After Including 
 
 Under 18 years old 18 to 64 years old 65 years and older
 
-- ‘’ Social Security
+–‘’ Social Security
 
-- ’‘” Refundable tax credits
+–’‘” Refundable tax credits
 
-- –‘” SNAP
+| ––‘” | SNAP              |
+| ---- | ----------------- |
+| –‘“  | Housing subsidies |
+| –‘   | SSI               |
+| –‘”  | Child Tax Credit  |
 
-- ‘“ Housing subsidies
-
-- ‘ SSI
-
-- ‘” Child Tax Credit
-
-- ‘
+–‘
 
 3
 
 #### Other noncash benefits
 
-- ‘–
+–‘–
 
 4
 
 #### Other cash benefits
 
-- —‘– Unemployment insurance
+–—‘– Unemployment insurance
 
 #### Child support paid —‘
 
@@ -1481,7 +1479,7 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 | Some college                  | 56,730  | 5,286  | 256 | 9.3  | 0.4 | 57,230  | 4,846  | 217 | 8.5  | 0.4 | *–440 | *–0.9 |
 | Bachelor’s degree or higher   | 87,310  | 3,742  | 186 | 4.3  | 0.2 | 88,890  | 3,598  | 197 | 4.0  | 0.2 | –144  | –0.2  |
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-orin-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
+- An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-orin-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
 
 Poverty in the United States: 2023 separately due to sample size. ³ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>. ⁴ The sum of those with and without a disability does not equal the total because disability status is not defined for individuals in the U.S. armed forces. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -1521,7 +1519,7 @@ Poverty in the United States: 2023 separately due to sample size. ³ Information
 - 31,440 5,693 270 18.1 0.8 31,780 5,677 275 17.9 0.8 –16 –0.2 Female
 - 32,180 7,092 266 22.0 0.8 32,610 6,689 248 20.5 0.7 *–404 *–1.5
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
+- An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
@@ -3970,7 +3968,7 @@ Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of e
 | With a disability         | 16,540  | 3,681  | 190 | 22.3 | 1.0 | 3,763  | 206 | 22.8 | 1.1 | 82     | 0.5  |
 | With no disability        | 182,900 | 16,270 | 472 | 8.9  | 0.3 | 20,660 | 582 | 11.3 | 0.3 | *4,393 | *2.4 |
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Unrelated individuals are people of any age who are not living with any other family members. ³ Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ⁴ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/ glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>.
+- An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Unrelated individuals are people of any age who are not living with any other family members. ³ Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ⁴ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/ glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>.
 
 5 The sum of those with and without a disability does not equal the total because disability status is not defined for individuals in the U.S. armed forces.
 

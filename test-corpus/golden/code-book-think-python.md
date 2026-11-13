@@ -196,7 +196,7 @@ ix
 
 - Florin Oprina sent in an improvement in makeTime, a correction in printTime, and a nice typo.
 
-- J. Webre suggested a clarification in Chapter 3.
+- D. J. Webre suggested a clarification in Chapter 3.
 
 - Ken found a fistful of errors in Chapters 8, 9 and 11.
 
@@ -230,7 +230,7 @@ ix
 
 - Andrew Cheung pointed out two instances of “use before def”.
 
-- Corey Capel spotted the missing word in the Third Theorem of Debugging and a typo in Chapter 4.
+- C. Corey Capel spotted the missing word in the Third Theorem of Debugging and a typo in Chapter 4.
 
 - Alessandra helped clear up some Turtle confusion.
 
@@ -4057,7 +4057,7 @@ In general, testing can help you find bugs, but it is not easy to generate a goo
 
 Program testing can be used to show the presence of bugs, but never to show their absence!
 
-- Edsger W. Dijkstra
+— Edsger W. Dijkstra
 
 ## 9.6 Glossary
 

@@ -157,15 +157,15 @@ The Framework remains effective and supports technical innovation because it is 
 
 Building from those standards, guidelines, and practices, the Framework provides a common taxonomy and mechanism for organizations to:
 
-1. Describe their current cybersecurity posture;
+1) Describe their current cybersecurity posture;
 
-2. Describe their target state for cybersecurity;
+2) Describe their target state for cybersecurity;
 
-3. Identify and prioritize opportunities for improvement within the context of a continuous and repeatable process;
+3) Identify and prioritize opportunities for improvement within the context of a continuous and repeatable process;
 
-4. Assess progress toward the target state;
+4) Assess progress toward the target state;
 
-5. Communicate among internal and external stakeholders about cybersecurity risk.
+5) Communicate among internal and external stakeholders about cybersecurity risk.
 
 The Framework is not a one-size-fits-all approach to managing cybersecurity risk for critical infrastructure. Organizations will continue to have unique risks – different threats, different vulnerabilities, different risk tolerances. They also will vary in how they customize practices described in the Framework. Organizations can determine activities that are important to critical service delivery and can prioritize investments to maximize the impact of each dollar spent. Ultimately, the Framework is aimed at reducing and better managing cybersecurity risks.
 

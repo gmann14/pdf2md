@@ -248,9 +248,9 @@ equity valuations, lower volatility, and already compressed -0.5 -1.0
 
 corporate bond spreads (Figure 1.1).
 
-- 1.5 Easing
+-1.5 Easing
 
-- 2.0
+-2.0
 
 ### Global bond yields have fallen significantly on net
 

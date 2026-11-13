@@ -88,7 +88,7 @@
     "validity": {}
   },
   "government-irs-w9.pdf": {
-    "wordRecall": 0.9934,
+    "wordRecall": 0.9937,
     "numericRecall": 0.9526,
     "spaceBeforePunctPer10k": 4.8,
     "wordPrecision": 0.9997,
@@ -243,7 +243,7 @@
     "validity": {}
   },
   "scientific-rl-survey.pdf": {
-    "wordRecall": 0.9722,
+    "wordRecall": 0.9723,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 0.9824,

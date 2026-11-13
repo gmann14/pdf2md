@@ -93,6 +93,8 @@ interface Block {
    */
   headingSource?: "number" | "size" | "style";
   listMarker?: string;
+  /** What the marker of a list item was: a glyph, a number, or a label kept as text. */
+  listKind?: "bullet" | "number" | "label";
   tableRows?: string[][];
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
@@ -820,11 +822,12 @@ function blocksFromStructNode(
     if (items.length === 0) return [];
 
     const text = items.map((item) => item.str).join(" ").trimStart();
-    const numberedMatch = text.match(NUMBERED_PATTERN);
+    const marker = matchListMarker(text);
     return [{
       items,
       type: "list-item",
-      listMarker: numberedMatch ? `${numberedMatch[1]}.` : "-",
+      ...(marker ? { listKind: marker.kind } : {}),
+      listMarker: marker?.kind === "number" ? marker.marker : "-",
     }];
   }
 
@@ -894,10 +897,49 @@ function buildTaggedBlocks(
 // Block classification
 // ---------------------------------------------------------------------------
 
-const BULLET_PATTERN = /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1\u2013\u2014\u2010•·–—►▸▶◆◇■□-]\s*/;
-const NUMBERED_PATTERN = /^(\d{1,3})[.)]\s+/;
-const LETTER_LIST_PATTERN = /^[a-zA-Z][.)]\s+/;
+/** Glyphs that are only ever bullets. A space after them is optional. */
+const TRUE_BULLET_PATTERN =
+  /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1·►▸▶◆◇■□]\s*/;
+/** Characters that are bullets only when white space follows: hyphen, U+2010, en dash, star. */
+// The lookahead rejects "- - comment" and "* * *". A star followed by a non-space is
+// kept: the rendered text of a bullet can open with emphasis ("- *Term* text").
+const DASH_BULLET_PATTERN = /^[-\u2010\u2013*]\s+(?!\s*(?:[-\u2010\u2013]|\*(?:\s|$)))/;
 const BRACKET_NUM_PATTERN = /^\[(\d{1,3})\]\s+/;
+/** A dash or star on its own: a bullet drawn as a separate item. */
+const DASH_GLYPH_ONLY = /^[-\u2010\u2013*]$/;
+/** A line that starts with a dash, minus sign or star. */
+const DASH_START = /^[-\u2010-\u2015\u2212*]/;
+/** A negative figure on a line of its own: "- 3", "-3.5%", "\u2013 12". */
+const NEGATIVE_NUMBER_ONLY = /^[-\u2010\u2013\u2212]\s?[\d.,]+\s?%?$/;
+
+export interface ListMarker {
+  /** "bullet": a glyph, replaced by "-". "number": kept as the Markdown marker. "label": kept as text after "- ". */
+  kind: "bullet" | "number" | "label";
+  /** The marker as printed, without the space after it: "\u2022", "12)", "a)", "[3]". */
+  marker: string;
+  /** Number of characters to remove from the start of the text, including the spaces after the marker. */
+  length: number;
+}
+
+/**
+ * Reads the list marker at the start of a text. The classifier and the
+ * renderer both call this, so they cannot disagree about what a marker is.
+ */
+export function matchListMarker(text: string): ListMarker | null {
+  const bullet = text.match(TRUE_BULLET_PATTERN) ?? text.match(DASH_BULLET_PATTERN);
+  if (bullet && !/^[,;.:)]/.test(text.slice(bullet[0].length))) {
+    return { kind: "bullet", marker: bullet[0].trim(), length: bullet[0].length };
+  }
+  const number = text.match(/^(\d{1,3}[.)])\s+/);
+  if (number) return { kind: "number", marker: number[1] as string, length: number[0].length };
+  // A lower-case letter with "." or ")", or an upper-case letter with ")".
+  // An upper-case letter with a full stop is an initial far more often than a list letter.
+  const letter = text.match(/^([a-z][.)]|[A-Z]\))\s+/);
+  if (letter) return { kind: "label", marker: letter[1] as string, length: 0 };
+  const bracketed = text.match(BRACKET_NUM_PATTERN);
+  if (bracketed) return { kind: "label", marker: `[${bracketed[1]}]`, length: 0 };
+  return null;
+}
 
 /**
  * The font size of most of a block's characters (the first item's on a tie),
@@ -1000,7 +1042,17 @@ function classifyBlock(
   // Check 3: Bold text on a short standalone line → heading
   const allBold = items.every((i) => isBold(i.fontName));
   const text = firstItem.str.trimStart();
-  const looksLikeListItem = BULLET_PATTERN.test(text) || NUMBERED_PATTERN.test(text);
+  let firstMarker = matchListMarker(text);
+  // A dash or star drawn as an item of its own, with the text in the next item.
+  // Only when a gap follows it: a minus sign that touches the next item ("-e") is text.
+  if (!firstMarker && items.length > 1 && DASH_GLYPH_ONLY.test(text) && separatorBetween(items[0], items[1]) === " ") {
+    firstMarker = matchListMarker(allText);
+  }
+  // A dash or star with nothing after it is not a list item.
+  if (firstMarker?.kind === "bullet" && DASH_GLYPH_ONLY.test(text.trim()) && items.length === 1) firstMarker = null;
+  // A line that opens with a dash or star is not a heading, whether or not it is a list item.
+  const looksLikeListItem =
+    (firstMarker !== null && firstMarker.kind !== "label") || DASH_START.test(text);
 
   if (
     allBold && isShortLine && hasNoTrailingPunctuation &&
@@ -1050,29 +1102,20 @@ function classifyBlock(
     return { items, type: "heading", headingLevel: 2, headingSource: "style" };
   }
 
-  // Check for list item
-  const bulletMatch = text.match(BULLET_PATTERN);
-  if (bulletMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-  const numberedMatch = text.match(NUMBERED_PATTERN);
-  if (numberedMatch) {
+  // A negative figure on a line of its own is a number, not a list item.
+  if (NEGATIVE_NUMBER_ONLY.test(allText)) return { items, type: "paragraph" };
+
+  // Check for list item. A bracketed number may be an item of its own, so it
+  // is also looked for in the text of the whole block.
+  const marker =
+    firstMarker ?? (BRACKET_NUM_PATTERN.test(allText) ? matchListMarker(allText) : null);
+  if (marker) {
     return {
       items,
       type: "list-item",
-      listMarker: `${numberedMatch[1]}.`,
+      listKind: marker.kind,
+      listMarker: marker.kind === "number" ? marker.marker : "-",
     };
-  }
-  const letterMatch = text.match(LETTER_LIST_PATTERN);
-  if (letterMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-
-  // Bracketed-number reference: "[1] Author..." — common in bibliographies
-  // Check both first item text and full block text (bracket may be separate item)
-  const bracketNumMatch = text.match(BRACKET_NUM_PATTERN) ?? allText.match(BRACKET_NUM_PATTERN);
-  if (bracketNumMatch) {
-    return { items, type: "list-item", listMarker: `-` };
   }
 
   return { items, type: "paragraph" };
@@ -2783,14 +2826,15 @@ function blockToMarkdown(
 /** A list item's Markdown; a TOC block becomes one item per entry. */
 function listItemToMarkdown(block: Block, text: string): string {
   if (block.toc) return tocToMarkdown(text);
-  // A bracketed label ("[12] Author…") stays in the text: in-text citations
-  // point at it, and a Markdown list cannot carry it as a marker.
-  const cleaned = collapseLeaders(text)
-    .replace(BULLET_PATTERN, "")
-    .replace(NUMBERED_PATTERN, "")
-    .replace(LETTER_LIST_PATTERN, "")
-    .trim();
-  return `${block.listMarker} ${cleaned}`;
+  // At most one marker is removed. A label ("a)", "[12]") stays in the text:
+  // in-text references point at it, and a Markdown list cannot carry it as a marker.
+  const collapsed = collapseLeaders(text);
+  const marker = matchListMarker(collapsed);
+  let rest = marker ? collapsed.slice(marker.length).trim() : collapsed.trim();
+  // After a removed bullet the text may itself start like an ordered-list marker ("1. First").
+  // "- 1. First" is a list inside a list in CommonMark, so escape the delimiter.
+  if (marker?.kind === "bullet") rest = rest.replace(/^(\d{1,9})([.)])(?=\s)/, "$1\\$2");
+  return `${block.listMarker} ${rest}`;
 }
 
 function pageRangeForBlocks(blocks: Block[]): { pageStart: number; pageEnd: number } {

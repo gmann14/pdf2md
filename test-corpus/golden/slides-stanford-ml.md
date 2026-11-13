@@ -457,13 +457,13 @@ Armed with the tools of matrix derivatives, let us now proceed to find in closed
 
 (1) T
 
-- (x ) —  (2) T
+— (x ) —  (2) T
 
  — (x ) —   X =  . .  .  . 
 
 (n) T
 
-- (x ) —
+— (x ) —
 
 Also, let ~ y be the n-dimensional vector containing all the target values from the training set:  
 
@@ -3813,13 +3813,13 @@ wj
 
 —   [1]  [1] >
 
-- w —  W =  2  m×d
+— w —  W =  2  m×d
 
  .  ∈ R (7.12)  . . 
 
 - [1]>
 
-- wm —
+— wm —
 
 Now by the definition of matrix vector multiplication, we can write z =
 
@@ -3835,7 +3835,7 @@ Now by the definition of matrix vector multiplication, we can write z =
 
  z1 — w1
 
-- x1
+— x1
 
 b1
 
@@ -7244,9 +7244,9 @@ the i-th row of W , so that  
 
 T
 
-- w1
+— w1
 
--  W = .   . .  .
+—  W = .   . .  .
 
 T — wd —
 
@@ -8137,13 +8137,13 @@ lem set 4), we had a number of trials in the MDP, that proceeded as follows:
 
 (1) a
 
-### −→
+−→
 
 0 (1) a
 
 1 (1) a
 
-### −→
+−→
 
 2 (1) a
 
@@ -8349,7 +8349,7 @@ s1
 
 (n) a a ( ) a
 
-### −→
+−→
 
 0 (n) 1 n 2
 

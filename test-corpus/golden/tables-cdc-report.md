@@ -62,7 +62,7 @@ Prescription volume (i.e., number of prescriptions), total costs, and average co
 
 were assessed. Prescription rates per 1,000 beneficiaries were calculated by drug and region and to calculate prescription rates per 1,000 beneficiaries by drug and region. Prescription rates per prescriber were calculated by tabulating number of providers overall and by provider type (primary care physician [internal medicine or family medicine physician], nurse
 
-* Medicare, the federal health insurance program, is available to most persons aged ≥65 years, certain persons aged <65 years who are receiving disability benefits, and persons with end stage renal disease. Medicare Part D is the part of Medicare that helps cover the cost of prescription drugs. [https://www. medicare.gov/what-medicare-covers/your-medicare-coverage-choices/ whats-medicare](https://www.medicare.gov/what-medicare-covers/your-medicare-coverage-choices/whats-medicare)
+- Medicare, the federal health insurance program, is available to most persons aged ≥65 years, certain persons aged <65 years who are receiving disability benefits, and persons with end stage renal disease. Medicare Part D is the part of Medicare that helps cover the cost of prescription drugs. [https://www. medicare.gov/what-medicare-covers/your-medicare-coverage-choices/ whats-medicare](https://www.medicare.gov/what-medicare-covers/your-medicare-coverage-choices/whats-medicare)
 
 †
 
@@ -164,7 +164,7 @@ No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per C
 | West                      | 1,089,999 (17)  | 103.5 | 44,213,910.67  | 40.56  |
 | Total                     | 6,455,140 (100) | 134.0 | 231,208,754.11 | 35.82  |
 
-* All costs are in U.S. dollars.
+- All costs are in U.S. dollars.
 
 †
 

@@ -50,6 +50,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Output change:** code blocks keep indentation and column spacing. Each line
   is indented by its x position relative to the block's left edge, and wide
   gaps inside a line of monospace text are kept (ASCII boxes, trailing comments).
+- **Output change:** list labels such as `a)` and `[3]` are kept; `12)` keeps
+  its bracket; initials (`J. K. Rowling`) and text after a bullet (`A. Smith`,
+  `1. First`) are no longer removed as a second marker.
+- **Output change:** a leading minus sign or dash without a space after it
+  (`-5.2%`, `--` comments) is no longer a bullet, and `* item` is a bullet.
+  An em dash never starts a list item.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.

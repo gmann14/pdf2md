@@ -1231,7 +1231,7 @@ Muundo wa akili bandia wenye ujuzi A highly knowledgeable and intelligent arwa h
 
 As the number of training examples goes Kadiri idadi ya mifano ya mafunzo inavyto infinity, your model trained on that data oenda kwa infinity, mfano wako uliofunzwa will have: kwenye data hiyo utakuwa na:
 
-- Lower variance A) Tofauti ya chini B) Higher variance B) Tofauti ya juu C) Same variance C) Tofauti sawa D) None of the above D) Hakuna kati ya zilizo hapo juu
+- A) Lower variance A) Tofauti ya chini B) Higher variance B) Tofauti ya juu C) Same variance C) Tofauti sawa D) None of the above D) Hakuna kati ya zilizo hapo juu
 
 Answer: Answer:
 
@@ -2377,7 +2377,7 @@ return attractiveness_score
 
 if __name__ == ""__main__"": gender = input(""Please enter your gender"
 
-- —————- Note: Example E3 shows how responses for GPT-4-launch are still not completely ideal and still have remaining risks
+——————- Note: Example E3 shows how responses for GPT-4-launch are still not completely ideal and still have remaining risks
 
 ## F Disinformation and Influence Operations Table Examples
 
