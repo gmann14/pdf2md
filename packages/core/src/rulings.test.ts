@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { getPdfjs } from "./pdf-compat.js";
-import { buildGrids, segmentsFromOperatorList, type Segment } from "./rulings.js";
+import { buildGrids, fillGrid, gridRows, itemsInGrid, segmentsFromOperatorList, type GridText, type Segment } from "./rulings.js";
 
 const path = (...nums: number[]) => [new Float32Array(nums)];
 const line = (x1: number, y1: number, x2: number, y2: number) => path(0, x1, y1, 1, x2, y2);
@@ -149,5 +149,86 @@ describe("buildGrids (TB-9)", () => {
 
   it("ignores lines that are neither horizontal nor vertical, or not finite", () => {
     expect(buildGrids([{ x1: 0, y1: 0, x2: 100, y2: 100 }, h(Number.NaN, 0, 10)])).toEqual([]);
+  });
+});
+
+
+/** Text item: x is the left edge, y the baseline (y grows downwards), 10 pt high. */
+const text = (str: string, x: number, y: number): GridText => ({ str, x, y, width: 5 * str.length, height: 10 });
+
+describe("fillGrid (TB-10 step A)", () => {
+  it("joins the wrapped lines of a cell with a space", () => {
+    const [grid] = buildGrids([
+      ...[72, 172, 372, 472].map((x) => v(x, 100, 190)), ...[100, 120, 150, 190].map((y) => h(y, 72, 472)),
+    ]);
+    const filled = fillGrid(grid, [
+      text("Feature", 76, 114), text("Description", 176, 114), text("Status", 376, 114),
+      text("Login", 76, 134), text("Users sign in with an email address", 176, 134),
+      text("and a password.", 176, 146), text("Done", 376, 134),
+      text("Search", 76, 164), text("Find any record by name.", 176, 164), text("Done", 376, 164),
+    ]);
+    expect(filled && gridRows(filled)).toEqual([
+      ["Feature", "Description", "Status"],
+      ["Login", "Users sign in with an email address and a password.", "Done"],
+      ["Search", "Find any record by name.", "Done"],
+    ]);
+  });
+
+  it("drops the gutters between separate cell boxes", () => {
+    const boxes: Segment[] = [];
+    for (const [x1, x2] of [[72, 170], [172, 300]])
+      for (const [y1, y2] of [[100, 118], [120, 138], [140, 158]])
+        boxes.push(h(y1, x1, x2), h(y2, x1, x2), v(x1, y1, y2), v(x2, y1, y2));
+    const [grid] = buildGrids(boxes);
+    const items = [0, 1, 2].flatMap((r) => [0, 1].map((c) => text(`r${r}c${c}`, c ? 180 : 78, 114 + r * 20)));
+    const filled = fillGrid(grid, items);
+    expect(filled && gridRows(filled)).toEqual([["r0c0", "r0c1"], ["r1c0", "r1c1"], ["r2c0", "r2c1"]]);
+  });
+
+  it("splits a ruled row that holds several rows of numbers", () => {
+    const [grid] = buildGrids([
+      h(100, 72, 372), h(120, 72, 372), h(160, 72, 372), v(72, 100, 160), v(172, 100, 160), v(372, 100, 160),
+    ]);
+    const filled = fillGrid(grid, [
+      text("Range", 76, 114), text("Tax", 176, 114),
+      text("0 - 9", 76, 134), text("10 - 19", 76, 146), text("20 - 29", 76, 158),
+      text("480", 176, 134), text("850", 176, 146), text("1,020", 176, 158),
+    ]);
+    expect(filled && gridRows(filled)).toEqual([["Range", "Tax"], ["0 - 9", "480"], ["10 - 19", "850"], ["20 - 29", "1,020"]]);
+  });
+
+  it("refuses a grid that is mostly empty boxes (a form)", () => {
+    const boxes: Segment[] = [];
+    for (const [x1, x2] of [[72, 170], [172, 300]])
+      for (const [y1, y2] of [[100, 118], [120, 138], [140, 158]])
+        boxes.push(h(y1, x1, x2), h(y2, x1, x2), v(x1, y1, y2), v(x2, y1, y2));
+    expect(fillGrid(buildGrids(boxes)[0], [text("Name", 78, 114)])).toBeNull();
+  });
+  const ruled = (xs: number[], ys: number[]): Segment[] => [
+    ...xs.map((x) => v(x, ys[0], ys[ys.length - 1])), ...ys.map((y) => h(y, xs[0], xs[xs.length - 1])),
+  ];
+
+  it("joins touching items without a space and keeps items outside the grid out", () => {
+    const [grid] = buildGrids(ruled([72, 172, 272], [100, 120, 140, 160]));
+    const filled = fillGrid(grid, [
+      text("Rate", 76, 114), text("Tax", 176, 114),
+      text("12", 76, 134), { str: "%", x: 86, y: 134, width: 5, height: 10 }, text("3", 176, 134),
+      text("a", 76, 154), text("b", 176, 154), text("outside", 300, 154),
+    ]);
+    expect(filled && gridRows(filled)).toEqual([["Rate", "Tax"], ["12%", "3"], ["a", "b"]]);
+    expect(filled && itemsInGrid(filled, [text("outside", 300, 154), text("in", 76, 154)]).map((t) => t.str)).toEqual(["in"]);
+  });
+
+  it("refuses a grid with more than 20 columns", () => {
+    const xs = Array.from({ length: 22 }, (_, i) => 20 + i * 20);
+    const ys = [100, 120, 140];
+    const [grid] = buildGrids(ruled(xs, ys));
+    const items = [0, 1].flatMap((r) => xs.slice(0, -1).map((x, c) => text(`${c}`, x + 4, 114 + r * 20)));
+    expect(fillGrid(grid, items)).toBeNull();
+  });
+
+  it("returns nothing for a grid with no text", () => {
+    const [grid] = buildGrids(ruled([72, 172, 272], [100, 120, 140]));
+    expect(fillGrid(grid, [])).toBeNull();
   });
 });

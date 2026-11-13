@@ -548,3 +548,293 @@ export function buildGrids(segments: Segment[]): Grid[] {
   }
   return grids.sort((a, b) => a.top - b.top || a.left - b.left);
 }
+
+// ---------------------------------------------------------------------------
+// Text in cells (TB-10 step A): fill a grid, and decide whether it is a table.
+// ---------------------------------------------------------------------------
+
+/** A word or run of text. `x` is the left edge, `y` the baseline (y grows downwards). */
+export interface GridText {
+  str: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** At least this share of the text in the grid's box must sit in closed cells. */
+export const MIN_CLOSED_TEXT_SHARE = 0.75;
+/** At least this share of the roomy closed cells must hold text. */
+export const MIN_FILLED_CELL_SHARE = 0.5;
+/** At most this share of the roomy cells may be open. */
+export const MAX_OPEN_CELL_SHARE = 0.34;
+/** Cells with text must cover at least this share of the row x column slots. */
+export const MIN_SLOT_FILL = 0.5;
+export const MAX_GRID_COLUMNS = 20;
+
+const BASELINE_TOL = 3; // pt; items this close vertically share a baseline
+const STACK_TOL = 2; // pt; slack when matching baselines across cells
+const TOUCH_GAP = 0.15; // share of text height; closer than this, items touch
+const TOUCH_OVERLAP = 0.25; // share of text height; kerning and overprint
+const NUMBER_LINE = /^[(\[$£€+\-]*\d[\d,.]*[)\]%]*$/;
+
+interface WorkCell extends Cell {
+  items: GridText[];
+}
+
+interface Track {
+  start: number;
+  end: number;
+}
+
+const hasText = (t: GridText): boolean => t.str.trim() !== "";
+const centreX = (t: GridText): number => t.x + t.width / 2;
+const centreY = (t: GridText): number => t.y - t.height / 2;
+const isRoomy = (c: Cell): boolean => c.right - c.left >= MIN_TRACK && c.bottom - c.top >= MIN_TRACK;
+
+function insideBox(grid: Grid, t: GridText): boolean {
+  const x = centreX(t);
+  const y = centreY(t);
+  return x >= grid.left && x <= grid.right && y >= grid.top && y <= grid.bottom;
+}
+
+/** The items whose centre lies inside the grid's box (the ones a table takes over). */
+export function itemsInGrid<T extends GridText>(grid: Grid, items: T[]): T[] {
+  return items.filter((t) => hasText(t) && insideBox(grid, t));
+}
+
+/** Index of the track holding `value`, for sorted boundaries. */
+function trackOf(bounds: number[], value: number): number {
+  let lo = 0;
+  let hi = bounds.length - 2;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (bounds[mid] <= value) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+/** Items grouped into baselines (y within BASELINE_TOL), each sorted left to right. */
+function baselines(items: GridText[]): { y: number; items: GridText[] }[] {
+  const sorted = [...items].sort((a, b) => a.y - b.y || a.x - b.x);
+  const lines: { y: number; items: GridText[] }[] = [];
+  for (const item of sorted) {
+    const last = lines[lines.length - 1];
+    if (last && item.y - last.y <= BASELINE_TOL) last.items.push(item);
+    else lines.push({ y: item.y, items: [item] });
+  }
+  for (const line of lines) {
+    line.y = line.items.reduce((sum, t) => sum + t.y, 0) / line.items.length;
+    line.items.sort((a, b) => a.x - b.x);
+  }
+  return lines;
+}
+
+/** Joins items on one baseline: nothing between items that touch, one space otherwise. */
+function joinLine(items: GridText[]): string {
+  let out = "";
+  let prev: GridText | null = null;
+  for (const item of items) {
+    if (prev) {
+      const gap = item.x - (prev.x + prev.width);
+      const size = Math.max(Math.min(prev.height, item.height), 1);
+      const touching = gap > -size * TOUCH_OVERLAP && gap < size * TOUCH_GAP;
+      if (!touching && !/\s$/.test(out) && !/^\s/.test(item.str)) out += " ";
+    }
+    out += item.str;
+    prev = item;
+  }
+  return out;
+}
+
+function cellText(items: GridText[]): string {
+  return baselines(items).map((line) => joinLine(line.items)).join(" ").replace(/\s+/g, " ").trim();
+}
+
+/** Step 4: drop tracks that are gutters or hold no text; renumber and recount the spans. */
+function pruneTracks(
+  cells: WorkCell[],
+  xs: number[],
+  ys: number[],
+): { cells: WorkCell[]; cols: Track[]; rows: Track[] } {
+  const nc = xs.length - 1;
+  const nr = ys.length - 1;
+  const keepCol = new Array<boolean>(nc).fill(false);
+  const keepRow = new Array<boolean>(nr).fill(false);
+  for (const cell of cells) {
+    if (cell.items.length === 0) continue;
+    for (let c = cell.col; c < cell.col + cell.colSpan; c++) keepCol[c] = true;
+    for (let r = cell.row; r < cell.row + cell.rowSpan; r++) keepRow[r] = true;
+  }
+  const remap = (keep: boolean[], bounds: number[]) => {
+    const index: number[] = [];
+    const tracks: Track[] = [];
+    keep.forEach((k, i) => {
+      index.push(k ? tracks.length : -1);
+      if (k) tracks.push({ start: bounds[i], end: bounds[i + 1] });
+    });
+    return { index, tracks };
+  };
+  const cols = remap(keepCol, xs);
+  const rows = remap(keepRow, ys);
+  const out: WorkCell[] = [];
+  for (const cell of cells) {
+    const cs = cols.index.slice(cell.col, cell.col + cell.colSpan).filter((i) => i >= 0);
+    const rs = rows.index.slice(cell.row, cell.row + cell.rowSpan).filter((i) => i >= 0);
+    if (cs.length === 0 || rs.length === 0) continue;
+    out.push({ ...cell, col: cs[0], colSpan: cs.length, row: rs[0], rowSpan: rs.length });
+  }
+  return { cells: out, cols: cols.tracks, rows: rows.tracks };
+}
+
+/**
+ * Step 6: a ruled row that holds several rows of numbers is several rows. A
+ * number does not wrap, so two numbers under each other are two rows.
+ */
+function splitStackedRows(cells: WorkCell[], rows: Track[]): { cells: WorkCell[]; rows: Track[] } {
+  const split = new Map<number, number[]>();
+  rows.forEach((_, r) => {
+    const single = cells.filter((c) => c.row === r && c.rowSpan === 1 && c.items.length > 0);
+    let best: number[] | null = null;
+    let bestCell: WorkCell | null = null;
+    for (const cell of single) {
+      const lines = baselines(cell.items);
+      const numeric = lines.length >= 2 && lines.every((l) => NUMBER_LINE.test(joinLine(l.items).replace(/\s+/g, "")));
+      if (numeric && (!best || lines.length > best.length)) {
+        best = lines.map((l) => l.y);
+        bestCell = cell;
+      }
+    }
+    if (!best || !bestCell) return;
+    const base = best;
+    const fits = single.every((c) =>
+      c === bestCell || baselines(c.items).every((l) => base.some((y) => Math.abs(y - l.y) <= STACK_TOL)));
+    if (fits) split.set(r, base);
+  });
+  if (split.size === 0) return { cells, rows };
+
+  const start: number[] = [];
+  const count: number[] = [];
+  const newRows: Track[] = [];
+  rows.forEach((track, r) => {
+    start.push(newRows.length);
+    const base = split.get(r);
+    if (!base) {
+      count.push(1);
+      newRows.push(track);
+      return;
+    }
+    count.push(base.length);
+    base.forEach((y, j) => {
+      newRows.push({
+        start: j === 0 ? track.start : (base[j - 1] + y) / 2,
+        end: j === base.length - 1 ? track.end : (y + base[j + 1]) / 2,
+      });
+    });
+  });
+
+  const out: WorkCell[] = [];
+  for (const cell of cells) {
+    const base = cell.rowSpan === 1 ? split.get(cell.row) : undefined;
+    if (base) {
+      const bands = base.map(() => [] as GridText[]);
+      for (const item of cell.items) {
+        let nearest = 0;
+        base.forEach((y, j) => {
+          if (Math.abs(y - item.y) < Math.abs(base[nearest] - item.y)) nearest = j;
+        });
+        bands[nearest].push(item);
+      }
+      bands.forEach((items, j) => out.push({ ...cell, row: start[cell.row] + j, rowSpan: 1, items }));
+    } else {
+      const last = cell.row + cell.rowSpan - 1;
+      const row = start[cell.row];
+      out.push({ ...cell, row, rowSpan: start[last] + count[last] - row });
+    }
+  }
+  return { cells: out, rows: newRows };
+}
+
+/**
+ * Puts text into the cells of a grid and decides whether it is a table.
+ * Returns a new grid (the input is not changed) with `text` filled in, gutters
+ * and empty tracks removed and stacked number rows split; or null when the
+ * grid does not look like a table (a diagram, a frame, a form of empty boxes).
+ */
+export function fillGrid(grid: Grid, items: GridText[]): Grid | null {
+  const nc = grid.xs.length - 1;
+  const nr = grid.ys.length - 1;
+  if (nc < 1 || nr < 1) return null;
+
+  // Which cell holds each elementary slot.
+  const cellAt = new Int32Array(nr * nc).fill(-1);
+  const work: WorkCell[] = grid.cells.map((cell, i) => {
+    for (let r = cell.row; r < cell.row + cell.rowSpan; r++)
+      for (let c = cell.col; c < cell.col + cell.colSpan; c++) cellAt[r * nc + c] = i;
+    return { ...cell, items: [] };
+  });
+
+  // Assign each item to the cell holding its centre.
+  const inside = itemsInGrid(grid, items);
+  let inClosed = 0;
+  for (const item of inside) {
+    const c = trackOf(grid.xs, centreX(item));
+    const r = trackOf(grid.ys, centreY(item));
+    const cell = work[cellAt[r * nc + c]];
+    if (!cell) continue;
+    cell.items.push(item);
+    if (cell.closed) inClosed++;
+  }
+
+  // Accept or refuse, part 1: the share checks.
+  if (inside.length === 0 || inClosed / inside.length < MIN_CLOSED_TEXT_SHARE) return null;
+  const roomy = work.filter(isRoomy);
+  const roomyClosed = roomy.filter((c) => c.closed);
+  if (roomyClosed.length === 0) return null;
+  if (roomyClosed.filter((c) => c.items.length > 0).length / roomyClosed.length < MIN_FILLED_CELL_SHARE) return null;
+  if (roomy.filter((c) => !c.closed).length / roomy.length > MAX_OPEN_CELL_SHARE) return null;
+
+  const pruned = pruneTracks(work, grid.xs, grid.ys);
+  const stacked = splitStackedRows(pruned.cells, pruned.rows);
+  const cols = pruned.cols;
+  const rows = stacked.rows;
+  const cells = stacked.cells;
+
+  // Accept or refuse, part 2: the shape of the result.
+  if (rows.length < 2 || cols.length < 2 || cols.length > MAX_GRID_COLUMNS) return null;
+  const withText = cells.filter((c) => c.items.length > 0);
+  if (withText.filter((c) => c.closed).length < 4) return null;
+  if (new Set(withText.map((c) => c.col)).size < 2 || new Set(withText.map((c) => c.row)).size < 2) return null;
+  const covered = new Set<number>();
+  for (const cell of withText)
+    for (let r = cell.row; r < cell.row + cell.rowSpan; r++)
+      for (let c = cell.col; c < cell.col + cell.colSpan; c++) covered.add(r * cols.length + c);
+  if (covered.size / (rows.length * cols.length) < MIN_SLOT_FILL) return null;
+
+  const xs = [cols[0].start, ...cols.map((t) => t.end)];
+  const ys = [rows[0].start, ...rows.map((t) => t.end)];
+  const out: Cell[] = cells
+    .map(({ items: cellItems, ...cell }) => ({
+      ...cell,
+      text: cellText(cellItems),
+      left: xs[cell.col],
+      top: ys[cell.row],
+      right: xs[cell.col + cell.colSpan],
+      bottom: ys[cell.row + cell.rowSpan],
+    }))
+    .sort((a, b) => a.row - b.row || a.col - b.col);
+  return { xs, ys, cells: out, left: grid.left, top: grid.top, right: grid.right, bottom: grid.bottom };
+}
+
+/**
+ * The grid as rows of strings, one per row and column. A spanning cell's text
+ * goes in its first row and first column; the other slots are "".
+ */
+export function gridRows(grid: Grid): string[][] {
+  const nr = Math.max(0, ...grid.cells.map((c) => c.row + c.rowSpan));
+  const nc = Math.max(0, ...grid.cells.map((c) => c.col + c.colSpan));
+  const rows = Array.from({ length: nr }, () => new Array<string>(nc).fill(""));
+  for (const cell of grid.cells) rows[cell.row][cell.col] = cell.text;
+  return rows;
+}
