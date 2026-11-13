@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { computeFidelity, ratchetFailures, type FidelityRow, type TextLayer } from "../../../test-corpus/fidelity";
 
-const layer = (text: string): TextLayer => ({ pages: [{ text, bandNumbers: [], annotationUrls: [] }] });
+const layer = (text: string): TextLayer => ({ pages: [{ text, bandNumbers: [], annotationUrls: [], links: [], internalLinkAnnotations: 0 }] });
 const SOURCE = "one two three four five six seven eight nine ten";
 
 describe("word precision", () => {

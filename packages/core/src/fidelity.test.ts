@@ -25,7 +25,7 @@ import {
 
 function layer(pages: Array<Partial<TextLayer["pages"][number]>>): TextLayer {
   return {
-    pages: pages.map((p) => ({ text: "", bandNumbers: [], annotationUrls: [], ...p })),
+    pages: pages.map((p) => ({ text: "", bandNumbers: [], annotationUrls: [], links: [], internalLinkAnnotations: 0, ...p })),
   };
 }
 
@@ -74,7 +74,7 @@ describe("fidelity markdown handling", () => {
 describe("computeFidelity", () => {
   it("measures recall, link precision and stray spaces", () => {
     const source = layer([
-      { text: "Revenue rose in 2022 to 46,752 dollars\n3", bandNumbers: ["3"], annotationUrls: ["https://a.example"] },
+      { text: "Revenue rose in 2022 to 46,752 dollars\n3", bandNumbers: ["3"], annotationUrls: ["https://a.example"], links: [{ url: "https://a.example", anchor: "2022" }] },
       { text: "See https://b.example for more" },
     ]);
     const md = "Revenue rose in [2022](https://a.example) to dollars .\n\nSee [https://b.example](https://b.example) for more [x](https://a.example)";
@@ -88,6 +88,8 @@ describe("computeFidelity", () => {
     expect(m.linkAnnotations).toBe(1);
     expect(m.bareUrls).toBe(1);
     expect(m.linkPrecision).toBeCloseTo(2 / 3);
+    expect(m.linkRecall).toBe(1);
+    expect(m.linkTargetAccuracy).toBe(1);
     expect(m.spaceBeforePunct).toBe(1);
     expect(m.wordRecall).toBeLessThan(1);
   });
@@ -101,8 +103,10 @@ describe("computeFidelity", () => {
     expect(m.wordRecall).toBe(1);
   });
 
-  it("reports full link precision when there are no links", () => {
-    expect(computeFidelity(layer([{ text: "plain" }]), "plain").linkPrecision).toBe(1);
+  it("reports no link precision or recall when there are no links", () => {
+    const m = computeFidelity(layer([{ text: "plain" }]), "plain");
+    expect(m.linkPrecision).toBeUndefined();
+    expect(m.linkRecall).toBeUndefined();
   });
 });
 
@@ -179,6 +183,10 @@ describe("fidelity ratchet", () => {
     boldSpans: 0,
     italicSpans: 0,
     codeFences: 0,
+    linkRecall: undefined,
+    linkTargetAccuracy: undefined,
+    internalLinkAnnotations: 0,
+    sourceLinks: 0,
     wordPrecision: 1,
     extraWords: 0,
     fragmentRatePer10k: 0,

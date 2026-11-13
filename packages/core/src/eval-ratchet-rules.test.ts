@@ -17,7 +17,8 @@ const row = (over: Partial<FidelityRow>): FidelityRow => ({
   file: "x.pdf", status: "success", sourceWords: 10_000, wordRecall: 0.995, sourceNumbers: 10, numericRecall: 1,
   linkAnnotations: 0, bareUrls: 0, outputLinks: 0, linkPrecision: 1, outputWords: 10_000, spaceBeforePunct: 0,
   spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
-  wordPrecision: 0.999, extraWords: 10, fragmentRatePer10k: 0, ...over,
+  wordPrecision: 0.999, extraWords: 10, fragmentRatePer10k: 0, linkRecall: undefined, linkTargetAccuracy: undefined,
+  internalLinkAnnotations: 0, sourceLinks: 0, ...over,
 } as FidelityRow);
 const base = { wordRecall: 0.995, numericRecall: 1, linkPrecision: 1, spaceBeforePunctPer10k: 0, wordPrecision: 0.999 };
 

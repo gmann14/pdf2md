@@ -45,6 +45,10 @@ export interface TextLayerPage {
   bandNumbers: string[];
   /** URLs of Link annotations on this page. */
   annotationUrls: string[];
+  /** http(s) link annotations with the text under them; wrapped links on consecutive lines are merged. */
+  links: SourceLink[];
+  /** Link annotations that go to a place in the document (no URL). */
+  internalLinkAnnotations: number;
 }
 
 export interface TextLayer {
@@ -66,8 +70,16 @@ export interface FidelityMetrics {
   bareUrls: number;
   /** `](http…)` links in the output. */
   outputLinks: number;
-  /** Fraction (0–1) of output links matched by an annotation or bare URL. 1 when there are no links. */
-  linkPrecision: number;
+  /** Fraction (0–1) of output links paired with a PDF link or a URL printed in the text. `undefined` when the output has no links. */
+  linkPrecision: number | undefined;
+  /** Fraction (0–1) of PDF link annotations (wrapped links merged) found in the output. `undefined` when the PDF has none. */
+  linkRecall: number | undefined;
+  /** Fraction (0–1) of found links whose URL equals the PDF link's URL. `undefined` when none were found. */
+  linkTargetAccuracy: number | undefined;
+  /** Link annotations that point inside the document (no URL). */
+  internalLinkAnnotations: number;
+  /** http(s) link annotations in the PDF after wrapped links are merged. */
+  sourceLinks: number;
   /** Output words (whitespace-separated). */
   outputWords: number;
   /** Occurrences of `[a-z] [.,;:)]` in the output. */
@@ -142,6 +154,130 @@ export function unpairedTokens(source: string[], output: string[]): string[] {
     else extra.push(token);
   }
   return extra;
+}
+
+// ---------------------------------------------------------------------------
+// Links
+// ---------------------------------------------------------------------------
+
+export interface SourceLink {
+  url: string;
+  /** Text under the link annotation in the PDF; empty for an image link. */
+  anchor: string;
+}
+
+export interface LinkScore {
+  sourceLinks: number;
+  outputLinks: number;
+  found: number;
+  linkRecall: number | undefined;
+  linkTargetAccuracy: number | undefined;
+  linkPrecision: number | undefined;
+}
+
+/** Token F1 of two link texts: harmonic mean of the share of each side's words found in the other. */
+function anchorSimilarity(sourceAnchor: string, outputText: string): number {
+  const a = wordTokens(stripMarkdown(sourceAnchor));
+  const b = wordTokens(stripMarkdown(outputText));
+  if (a.length === 0 || b.length === 0) return 0;
+  const left = counts(a);
+  let shared = 0;
+  for (const token of b) {
+    const n = left.get(token) ?? 0;
+    if (n > 0) {
+      left.set(token, n - 1);
+      shared++;
+    }
+  }
+  if (shared === 0) return 0;
+  const precision = shared / b.length;
+  const recall = shared / a.length;
+  return (2 * precision * recall) / (precision + recall);
+}
+
+const ANCHOR_MATCH = 0.6;
+
+/**
+ * Score the output's links against the PDF's link annotations.
+ * Each source link is paired with at most one output link and vice versa: first an unused output link with
+ * similar text and the same URL, then the unused output link with the most similar text. A link with no
+ * anchor text (an image link) pairs by equal URL only.
+ */
+export function scoreLinks(
+  source: readonly SourceLink[],
+  output: ReadonlyArray<{ text: string; url: string }>,
+  sourceText: string,
+): LinkScore {
+  const used = new Set<number>();
+  let found = 0;
+  let sameTarget = 0;
+  for (const link of source) {
+    const key = normalizeUrl(link.url);
+    let best = -1;
+    let bestScore = -1;
+    output.forEach((out, i) => {
+      if (used.has(i)) return;
+      const sameUrl = normalizeUrl(out.url) === key;
+      let score: number;
+      if (link.anchor.trim() === "") score = sameUrl ? 1 : 0;
+      else score = anchorSimilarity(link.anchor, out.text);
+      if (score < ANCHOR_MATCH) return;
+      const rank = score + (sameUrl ? 10 : 0);
+      if (rank > bestScore) {
+        bestScore = rank;
+        best = i;
+      }
+    });
+    if (best === -1) continue;
+    used.add(best);
+    found++;
+    if (normalizeUrl(output[best]?.url ?? "") === key) sameTarget++;
+  }
+  const printed = new Set((sourceText.match(URL_RE) ?? []).map(normalizeUrl));
+  let acceptable = used.size;
+  output.forEach((out, i) => {
+    if (!used.has(i) && printed.has(normalizeUrl(out.url))) acceptable++;
+  });
+  return {
+    sourceLinks: source.length,
+    outputLinks: output.length,
+    found,
+    linkRecall: source.length === 0 ? undefined : found / source.length,
+    linkTargetAccuracy: found === 0 ? undefined : sameTarget / found,
+    linkPrecision: output.length === 0 ? undefined : acceptable / output.length,
+  };
+}
+
+/** A link annotation rectangle in viewport space (origin top-left, y down), with the text under it. */
+export interface RawLinkAnnotation {
+  url: string;
+  anchor: string;
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+/**
+ * Merge annotations with the same URL that sit on consecutive lines (vertical gap under 1.5 line heights):
+ * a link that wraps over two lines is two annotations in the PDF and one link in the output.
+ */
+export function mergeWrappedLinks(annotations: readonly RawLinkAnnotation[]): SourceLink[] {
+  const sorted = [...annotations].sort((a, b) => a.minY - b.minY || a.minX - b.minX);
+  const merged: RawLinkAnnotation[] = [];
+  for (const ann of sorted) {
+    const previous = [...merged].reverse().find((m) => normalizeUrl(m.url) === normalizeUrl(ann.url));
+    const height = Math.max(ann.maxY - ann.minY, 1);
+    if (previous && ann.minY >= previous.minY && ann.minY - previous.maxY < 1.5 * Math.max(height, previous.maxY - previous.minY)) {
+      previous.anchor = `${previous.anchor} ${ann.anchor}`.trim();
+      previous.maxY = Math.max(previous.maxY, ann.maxY);
+      previous.minX = Math.min(previous.minX, ann.minX);
+      previous.maxX = Math.max(previous.maxX, ann.maxX);
+    } else {
+      merged.push({ ...ann });
+    }
+  }
+  return merged.map((m) => ({ url: m.url, anchor: m.anchor }));
 }
 
 // ---------------------------------------------------------------------------
@@ -313,29 +449,19 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   }
   const outputNumbers = numericTokens(bodyText);
 
-  // Links: every annotation URL or bare text-layer URL pays for one output link.
-  const budget = new Map<string, number>();
+  // Links: annotations (wrapped links merged) and bare URLs in the text layer against the output's links.
   let linkAnnotations = 0;
   let bareUrls = 0;
+  let internalLinkAnnotations = 0;
   for (const page of layer.pages) {
-    for (const url of page.annotationUrls) {
-      linkAnnotations++;
-      const key = normalizeUrl(url);
-      budget.set(key, (budget.get(key) ?? 0) + 1);
-    }
-    for (const url of page.text.match(URL_RE) ?? []) {
-      bareUrls++;
-      const key = normalizeUrl(url);
-      budget.set(key, (budget.get(key) ?? 0) + 1);
-    }
+    linkAnnotations += page.annotationUrls.length;
+    bareUrls += (page.text.match(URL_RE) ?? []).length;
+    internalLinkAnnotations += page.internalLinkAnnotations;
   }
-  const outputLinkUrls = extractMarkdownLinks(markdown.replace(/^---\n[\s\S]*?\n---\n?/, ""))
-    .map((l) => l.url)
-    .filter((url) => /^https?:\/\//i.test(url));
-  let matched = 0;
-  for (const [url, n] of counts(outputLinkUrls.map(normalizeUrl))) {
-    matched += Math.min(n, budget.get(url) ?? 0);
-  }
+  const outputLinks = extractMarkdownLinks(markdown.replace(/^---\n[\s\S]*?\n---\n?/, "")).filter((l) =>
+    /^https?:\/\//i.test(l.url),
+  );
+  const linkScore = scoreLinks(layer.pages.flatMap((p) => p.links), outputLinks, sourceText);
 
   const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
   const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
@@ -352,8 +478,12 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     numericRecall: multisetRecall(sourceNumbers, outputNumbers),
     linkAnnotations,
     bareUrls,
-    outputLinks: outputLinkUrls.length,
-    linkPrecision: outputLinkUrls.length === 0 ? 1 : matched / outputLinkUrls.length,
+    outputLinks: outputLinks.length,
+    linkPrecision: linkScore.linkPrecision,
+    linkRecall: linkScore.linkRecall,
+    linkTargetAccuracy: linkScore.linkTargetAccuracy,
+    internalLinkAnnotations,
+    sourceLinks: linkScore.sourceLinks,
     outputWords,
     spaceBeforePunct,
     spaceBeforePunctPer10k: outputWords === 0 ? 0 : (spaceBeforePunct / outputWords) * 10_000,
@@ -442,13 +572,40 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
       }
 
       const annotationUrls: string[] = [];
-      for (const ann of annotations as Array<{ subtype?: string; url?: string }>) {
-        if (ann.subtype === "Link" && typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
+      const rawLinks: RawLinkAnnotation[] = [];
+      let internalLinkAnnotations = 0;
+      for (const ann of annotations as Array<{ subtype?: string; url?: string; dest?: unknown; rect?: number[] }>) {
+        if (ann.subtype !== "Link") continue;
+        if (typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
           annotationUrls.push(ann.url);
+          if (!ann.rect || ann.rect.length < 4) continue;
+          // Rectangle in viewport space (rotation applied, origin top-left), like the items above.
+          const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(ann.rect) as number[];
+          const minX = Math.min(x1 ?? 0, x2 ?? 0);
+          const maxX = Math.max(x1 ?? 0, x2 ?? 0);
+          const minY = Math.min(y1 ?? 0, y2 ?? 0);
+          const maxY = Math.max(y1 ?? 0, y2 ?? 0);
+          const anchor = items
+            .filter((item) => {
+              const cx = item.x + item.width / 2;
+              const cy = item.y - item.fontSize * 0.3;
+              return item.str.trim() !== "" && cx >= minX && cx <= maxX && cy >= minY && cy <= maxY;
+            })
+            .map((item) => item.str.trim())
+            .join(" ");
+          rawLinks.push({ url: ann.url, anchor, minX, maxX, minY, maxY });
+        } else if (ann.dest !== undefined && ann.dest !== null) {
+          internalLinkAnnotations++;
         }
       }
 
-      pages.push({ text: joinRawItems(items), bandNumbers, annotationUrls });
+      pages.push({
+        text: joinRawItems(items),
+        bandNumbers,
+        annotationUrls,
+        links: mergeWrappedLinks(rawLinks),
+        internalLinkAnnotations,
+      });
       page.cleanup();
     }
   } finally {
@@ -482,16 +639,17 @@ export async function fidelityForFile(
 }
 
 const pct = (v: number) => (v * 100).toFixed(1);
+const pctOrDash = (v: number | undefined) => (v === undefined ? "–" : pct(v));
 
 /** Markdown table for the evaluate reports (separate from the 9-dimension score). */
 export function formatFidelityTable(rows: FidelityRow[]): string {
   const lines = [
-    "| PDF | Word recall % | Word precision % | Fragments /10k | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| PDF | Word recall % | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences | Word precision % | Fragments /10k | Link recall % | Link target accuracy % |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ];
   for (const r of rows) {
     lines.push(
-      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.wordPrecision)} | ${r.fragmentRatePer10k.toFixed(1)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pct(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} |`,
+      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pctOrDash(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} | ${pct(r.wordPrecision)} | ${r.fragmentRatePer10k.toFixed(1)} | ${pctOrDash(r.linkRecall)} | ${pctOrDash(r.linkTargetAccuracy)} |`,
     );
   }
   return lines.join("\n");
@@ -522,11 +680,18 @@ export interface FidelityTotals {
   linkAnnotations: number;
   bareUrls: number;
   meanLinkPrecision: number;
+  /** Pooled over all PDFs: found links / PDF link annotations (wrapped links merged). `undefined` when no PDF has links. */
+  pooledLinkRecall: number | undefined;
   spaceBeforePunct: number;
   boldSpans: number;
   italicSpans: number;
   codeFences: number;
 }
+
+const meanDefined = (xs: Array<number | undefined>): number | undefined => {
+  const defined = xs.filter((x): x is number => x !== undefined);
+  return defined.length === 0 ? undefined : defined.reduce((a, b) => a + b, 0) / defined.length;
+};
 
 export function totals(rows: FidelityRow[]): FidelityTotals {
   const n = rows.length || 1;
@@ -540,7 +705,9 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
     outputLinks: sum((r) => r.outputLinks),
     linkAnnotations: sum((r) => r.linkAnnotations),
     bareUrls: sum((r) => r.bareUrls),
-    meanLinkPrecision: sum((r) => r.linkPrecision) / n,
+    meanLinkPrecision: meanDefined(rows.map((r) => r.linkPrecision)) ?? 1,
+    pooledLinkRecall:
+      sum((r) => r.sourceLinks) === 0 ? undefined : sum((r) => (r.linkRecall ?? 0) * r.sourceLinks) / sum((r) => r.sourceLinks),
     spaceBeforePunct: sum((r) => r.spaceBeforePunct),
     boldSpans: sum((r) => r.boldSpans),
     italicSpans: sum((r) => r.italicSpans),
@@ -549,7 +716,7 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
 }
 
 export function formatTotals(label: string, t: FidelityTotals): string {
-  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | word precision ${pct(t.meanWordPrecision)}% (${t.extraWords} extra words) | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
+  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | word precision ${pct(t.meanWordPrecision)}% (${t.extraWords} extra words) | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% recall ${pctOrDash(t.pooledLinkRecall)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -558,8 +725,8 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 
 export type FidelityBaseline = Record<
   string,
-  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "linkPrecision" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k">>
+  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -573,11 +740,14 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
     baseline[r.file] = {
       wordRecall: round4(r.wordRecall),
       numericRecall: round4(r.numericRecall),
-      linkPrecision: round4(r.linkPrecision),
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
       wordPrecision: round4(r.wordPrecision),
       fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
     };
+    // JSON has no undefined: omit a link metric that has nothing to measure.
+    if (r.linkPrecision !== undefined) baseline[r.file].linkPrecision = round4(r.linkPrecision);
+    if (r.linkRecall !== undefined) baseline[r.file].linkRecall = round4(r.linkRecall);
+    if (r.linkTargetAccuracy !== undefined) baseline[r.file].linkTargetAccuracy = round4(r.linkTargetAccuracy);
   }
   return baseline;
 }
@@ -586,6 +756,8 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
 export const RATCHET_TOLERANCE = {
   numericRecall: 0.0005,
   linkPrecision: 0.0005,
+  linkRecall: 0.0005,
+  linkTargetAccuracy: 0.0005,
   spaceBeforePunctPer10k: 0.5,
   fragmentRatePer10k: 0.5,
 } as const;
@@ -628,7 +800,7 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
   return failures;
 }
 
-const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "wordPrecision"] as const;
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision"] as const;
 const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k"] as const;
 
 /**
@@ -691,8 +863,16 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
   if (row.numericRecall < base.numericRecall - RATCHET_TOLERANCE.numericRecall) {
     failures.push(`numeric recall ${pct(row.numericRecall)}% < baseline ${pct(base.numericRecall)}%`);
   }
-  if (row.linkPrecision < base.linkPrecision - RATCHET_TOLERANCE.linkPrecision) {
-    failures.push(`link precision ${pct(row.linkPrecision)}% < baseline ${pct(base.linkPrecision)}%`);
+  for (const [metric, label, none] of [
+    ["linkRecall", "link recall", "no links found"],
+    ["linkTargetAccuracy", "link target accuracy", "no links found"],
+    ["linkPrecision", "link precision", "no links output"],
+  ] as const) {
+    const was = base[metric];
+    const now = row[metric];
+    if (was === undefined) continue;
+    if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
+    else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
   }
   if (row.spaceBeforePunctPer10k > base.spaceBeforePunctPer10k + RATCHET_TOLERANCE.spaceBeforePunctPer10k) {
     failures.push(
