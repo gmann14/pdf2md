@@ -390,7 +390,7 @@ async function resolveFonts(
   doc: PDFDocumentProxy,
   items: ExtractedItem[],
   signal?: AbortSignal,
-): Promise<{ styles: Map<string, ResolvedFont>; errors: string[] }> {
+): Promise<{ styles: Map<string, ResolvedFont>; errors: string[]; bodyMonospace?: boolean }> {
   const styles = new Map<string, ResolvedFont>();
   const candidates = items.filter(hasLetter);
   const chars = new Map<string, number>();
@@ -398,8 +398,10 @@ async function resolveFonts(
     chars.set(item.fontName, (chars.get(item.fontName) ?? 0) + item.str.length);
   }
   const bodyFont = [...chars].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const needed = new Set([...chars.keys()].filter((id) => id !== bodyFont));
-  if (needed.size === 0) return { styles, errors: [] };
+  // The body font is resolved too, for one fact: whether it is monospace.
+  // It is then dropped from `styles`, so it is still taken as regular.
+  const needed = new Set(chars.keys());
+  if (needed.size <= 1) return { styles, errors: [] };
 
   const fontsByPage = new Map<number, Set<string>>();
   for (const item of items) {
@@ -443,11 +445,13 @@ async function resolveFonts(
     for (const id of fonts) needed.delete(id);
   }
 
+  const bodyMonospace = bodyFont !== undefined ? styles.get(bodyFont)?.monospace : undefined;
+  if (bodyFont !== undefined) styles.delete(bodyFont);
   for (const item of items) {
     const style = styles.get(item.fontName);
     if (style) item.monospace = style.monospace;
   }
-  return { styles, errors };
+  return { styles, errors, bodyMonospace };
 }
 
 /**
@@ -2221,6 +2225,7 @@ function detectTablesAndCode(
   blocks: Block[],
   codeFonts: Set<string>,
   linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  bodyMonospace?: boolean,
 ): Block[] {
   const detected = joinTableRowBlocks(blocks, linkMap).map((block) => {
     if (block.type !== "paragraph") return block;
@@ -2232,7 +2237,7 @@ function detectTablesAndCode(
     }
 
     // Check for code block
-    if (isCodeBlock(block.items, codeFonts)) {
+    if (isCodeBlock(block.items, codeFonts, { bodyMonospace })) {
       return { ...block, type: "code-block" as const };
     }
 
@@ -3723,7 +3728,7 @@ async function convertDocument(
   const linkMap = matchLinksToText(reordered, allLinks);
 
   // Post-process: detect tables and code blocks
-  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);
+  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap, fonts.bodyMonospace);
 
   options?.onProgress?.({
     stage: "assembling",

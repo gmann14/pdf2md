@@ -914,7 +914,12 @@ There are two versions of Python, called Python 2 and Python 3. They are very si
 
 The Python **interpreter** is a program that reads and executes Python code. Depending on your environment, you might start the interpreter by clicking on an icon, or by typing python on a command line. When it starts, you should see output like this:
 
-Python 3.4.0 (default, Jun 19 2015, 14:20:21) [GCC 4.8.2] on linux Type "help", "copyright", "credits" or "license" for more information. >>>
+```
+Python 3.4.0 (default, Jun 19 2015, 14:20:21)
+[GCC 4.8.2] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
 
 The first three lines contain information about the interpreter and the operating system it’s running on, so it might be different for you. But you should check that the version number, which is 3.4.0 in this example, begins with 3, which indicates that you are running Python 3. If it begins with 2, you are running (you guessed it) Python 2.
 
@@ -1247,7 +1252,11 @@ Because Python provides both modes, you can test bits of code in interactive mod
 
 For example, if you are using Python as a calculator, you might type
 
->>> miles = 26.2 >>> miles * 1.61 42.182
+```
+>>> miles = 26.2
+>>> miles * 1.61
+42.182
+```
 
 The first line assigns a value to miles, but it has no visible effect. The second line is an expression, so the interpreter evaluates it and displays the result. It turns out that a marathon is about 42 kilometers.
 
@@ -1260,7 +1269,11 @@ print(miles * 1.61)
 
 This behavior can be confusing at first. To check your understanding, type the following statements in the Python interpreter and see what they do:
 
-5 x = 5 x + 1
+```
+5
+x = 5
+x + 1
+```
 
 Now put the same statements in a script and run it. What is the output? Modify the script by transforming each expression into a print statement and then run it again.
 
@@ -1442,7 +1455,12 @@ int can convert floating-point values to integers, but it doesn’t round off; i
 
 float converts integers and strings to floating-point numbers:
 
->>> float(32) 32.0 >>> float('3.14159') 3.14159
+```
+>>> float(32)
+32.0
+>>> float('3.14159')
+3.14159
+```
 
 Chapter 3. Functions
 
@@ -1486,13 +1504,21 @@ The first example uses math.log10 to compute a signal-to-noise ratio in decibels
 
 The second example finds the sine of radians. The variable name radians is a hint that sin and the other trigonometric functions (cos, tan, etc.) take arguments in radians. To convert from degrees to radians, divide by 180 and multiply by π:
 
->>> degrees = 45 >>> radians = degrees / 180.0 * math.pi >>> math.sin(radians) 0.707106781187
+```
+>>> degrees = 45
+>>> radians = degrees / 180.0 * math.pi
+>>> math.sin(radians)
+0.707106781187
+```
 
 The expression math.pi gets the variable pi from the math module. Its value is a floatingpoint approximation of π, accurate to about 15 digits.
 
 If you know trigonometry, you can check the previous result by comparing it to the square root of two, divided by two:
 
->>> math.sqrt(2) / 2.0 0.707106781187
+```
+>>> math.sqrt(2) / 2.0
+0.707106781187
+```
 
 ### 3.3. Composition
 
@@ -1521,7 +1547,11 @@ So far, we have only been using the functions that come with Python, but it is a
 
 Here is an example:
 
-def print_lyrics(): print("I'm a lumberjack, and I'm okay.") print("I sleep all night and I work all day.")
+```
+def print_lyrics():
+    print("I'm a lumberjack, and I'm okay.")
+    print("I sleep all night and I work all day.")
+```
 
 def is a keyword that indicates that this is a function definition. The name of the function is print_lyrics. The rules for function names are the same as for variable names: letters, numbers and underscore are legal, but the first character can’t be a number. You can’t use a keyword as the name of a function, and you should avoid having a variable and a function with the same name.
 
@@ -1537,7 +1567,12 @@ If you type a function definition in interactive mode, the interpreter prints do
 
 Chapter 3. Functions
 
->>> def print_lyrics(): ... print("I'm a lumberjack, and I'm okay.") ... print("I sleep all night and I work all day.") ...
+```
+>>> def print_lyrics():
+...     print("I'm a lumberjack, and I'm okay.")
+...     print("I sleep all night and I work all day.")
+...
+```
 
 To end the function, you have to enter an empty line.
 
@@ -1572,7 +1607,11 @@ But that’s not really how the song goes.
 
 Pulling together the code fragments from the previous section, the whole program looks like this:
 
-def print_lyrics(): print("I'm a lumberjack, and I'm okay.") print("I sleep all night and I work all day.")
+```
+def print_lyrics():
+    print("I'm a lumberjack, and I'm okay.")
+    print("I sleep all night and I work all day.")
+```
 
 ```
 def repeat_lyrics():
@@ -1626,17 +1665,39 @@ This function works with any value that can be printed.
 
 Chapter 3. Functions
 
->>> print_twice('Spam') Spam Spam >>> print_twice(42) 42 42 >>> print_twice(math.pi) 3.14159265359 3.14159265359
+```
+>>> print_twice('Spam')
+Spam
+Spam
+>>> print_twice(42)
+42
+42
+>>> print_twice(math.pi)
+3.14159265359
+3.14159265359
+```
 
 The same rules of composition that apply to built-in functions also apply to programmerdefined functions, so we can use any kind of expression as an argument for print_twice:
 
->>> print_twice('Spam '*4) Spam Spam Spam Spam Spam Spam Spam Spam >>> print_twice(math.cos(math.pi)) -1.0 -1.0
+```
+>>> print_twice('Spam '*4)
+Spam Spam Spam Spam
+Spam Spam Spam Spam
+>>> print_twice(math.cos(math.pi))
+-1.0
+-1.0
+```
 
 The argument is evaluated before the function is called, so in the examples the expressions 'Spam '*4 and math.cos(math.pi) are only evaluated once.
 
 You can also use a variable as an argument:
 
->>> michael = 'Eric, the half a bee.' >>> print_twice(michael) Eric, the half a bee. Eric, the half a bee.
+```
+>>> michael = 'Eric, the half a bee.'
+>>> print_twice(michael)
+Eric, the half a bee.
+Eric, the half a bee.
+```
 
 The name of the variable we pass as an argument (michael) has nothing to do with the name of the parameter (bruce). It doesn’t matter what the value was called back home (in the caller); here in print_twice, we call everybody bruce.
 
@@ -1652,7 +1713,13 @@ def cat_twice(part1, part2):
 
 This function takes two arguments, concatenates them, and prints the result twice. Here is an example that uses it:
 
->>> line1 = 'Bing tiddle ' >>> line2 = 'tiddle bang.' >>> cat_twice(line1, line2) Bing tiddle tiddle bang. Bing tiddle tiddle bang.
+```
+>>> line1 = 'Bing tiddle '
+>>> line2 = 'tiddle bang.'
+>>> cat_twice(line1, line2)
+Bing tiddle tiddle bang.
+Bing tiddle tiddle bang.
+```
 
 When cat_twice terminates, the variable cat is destroyed. If we try to print it, we get an exception:
 
@@ -1668,7 +1735,10 @@ line1 ’Bing tiddle ’ __main__ line2 ’tiddle bang.’
 
 Figure 3.1: Stack diagram.
 
->>> print(cat) NameError: name 'cat' is not defined
+```
+>>> print(cat)
+NameError: name 'cat' is not defined
+```
 
 Parameters are also local. For example, outside print_twice, there is no such thing as bruce.
 
@@ -1686,7 +1756,16 @@ If an error occurs during a function call, Python prints the name of the functio
 
 For example, if you try to access cat from within print_twice, you get a NameError:
 
-Traceback (innermost last): File "test.py", line 13, in __main__ cat_twice(line1, line2) File "test.py", line 5, in cat_twice print_twice(cat) File "test.py", line 9, in print_twice print(cat) NameError: name 'cat' is not defined
+```
+Traceback (innermost last):
+  File "test.py", line 13, in __main__
+    cat_twice(line1, line2)
+  File "test.py", line 5, in cat_twice
+    print_twice(cat)
+  File "test.py", line 9, in print_twice
+    print(cat)
+NameError: name 'cat' is not defined
+```
 
 Chapter 3. Functions
 
@@ -1700,7 +1779,10 @@ Some of the functions we have used, such as the math functions, return results; 
 
 When you call a fruitful function, you almost always want to do something with the result; for example, you might assign it to a variable or use it as part of an expression:
 
-x = math.cos(radians) golden = (math.sqrt(5) + 1) / 2
+```
+x = math.cos(radians)
+golden = (math.sqrt(5) + 1) / 2
+```
 
 When you call a function in interactive mode, Python displays the result:
 
@@ -1942,7 +2024,11 @@ Also, each Turtle is holding a pen, which is either down or up; if the pen is do
 
 To draw a right angle, add these lines to the program (after creating bob and before calling mainloop):
 
-bob.fd(100) bob.lt(90) bob.fd(100)
+```
+bob.fd(100)
+bob.lt(90)
+bob.fd(100)
+```
 
 When you run this program, you should see bob move east and then north, leaving two line segments behind.
 
@@ -1952,17 +2038,29 @@ Now modify the program to draw a square. Don’t go on until you’ve got it wor
 
 Chances are you wrote something like this:
 
-bob.fd(100) bob.lt(90)
+```
+bob.fd(100)
+bob.lt(90)
+```
 
-bob.fd(100) bob.lt(90)
+```
+bob.fd(100)
+bob.lt(90)
+```
 
-bob.fd(100) bob.lt(90)
+```
+bob.fd(100)
+bob.lt(90)
+```
 
 bob.fd(100)
 
 We can do the same thing more concisely with a for statement. Add this example to mypolygon.py and run it again:
 
-for i in range(4): print('Hello!')
+```
+for i in range(4):
+    print('Hello!')
+```
 
 You should see something like this:
 
@@ -2002,7 +2100,12 @@ Chapter 4. Case study: interface design
 
 The first exercise asks you to put your square-drawing code into a function definition and then call the function, passing the turtle as a parameter. Here is a solution:
 
-def square(t): for i in range(4): t.fd(100) t.lt(90)
+```
+def square(t):
+    for i in range(4):
+        t.fd(100)
+        t.lt(90)
+```
 
 square(bob)
 
@@ -2010,7 +2113,10 @@ The innermost statements, fd and lt are indented twice to show that they are ins
 
 Inside the function, t refers to the same turtle bob, so t.lt(90) has the same effect as bob.lt(90). In that case, why not call the parameter bob? The idea is that t can be any turtle, not just bob, so you could create a second turtle and pass it as an argument to square:
 
-alice = turtle.Turtle() square(alice)
+```
+alice = turtle.Turtle()
+square(alice)
+```
 
 Wrapping a piece of code up in a function is called **encapsulation**. One of the benefits of encapsulation is that it attaches a name to the code, which serves as a kind of documentation. Another advantage is that if you re-use the code, it is more concise to call a function twice than to copy and paste the body!
 
@@ -2018,7 +2124,12 @@ Wrapping a piece of code up in a function is called **encapsulation**. One of th
 
 The next step is to add a length parameter to square. Here is a solution:
 
-def square(t, length): for i in range(4): t.fd(length) t.lt(90)
+```
+def square(t, length):
+    for i in range(4):
+        t.fd(length)
+        t.lt(90)
+```
 
 square(bob, 100)
 
@@ -2104,11 +2215,20 @@ def arc(t, r, angle):
     step_angle = angle / n
 ```
 
-for i in range(n): t.fd(step_length) t.lt(step_angle)
+```
+for i in range(n):
+    t.fd(step_length)
+    t.lt(step_angle)
+```
 
 The second half of this function looks like polygon, but we can’t re-use polygon without changing the interface. We could generalize polygon to take an angle as a third argument, but then polygon would no longer be an appropriate name! Instead, let’s call the more general function polyline:
 
-def polyline(t, n, length, angle): for i in range(n): t.fd(length) t.lt(angle)
+```
+def polyline(t, n, length, angle):
+    for i in range(n):
+        t.fd(length)
+        t.lt(angle)
+```
 
 Now we can rewrite polygon and arc to use polyline:
 
@@ -2160,7 +2280,15 @@ This process has some drawbacks—we will see alternatives later—but it can be
 
 A **docstring** is a string at the beginning of a function that explains the interface (“doc” is short for “documentation”). Here is an example:
 
-def polyline(t, n, length, angle): """Draws n line segments with the given length and angle (in degrees) between them. t is a turtle. """ for i in range(n): t.fd(length) t.lt(angle)
+```
+def polyline(t, n, length, angle):
+    """Draws n line segments with the given length and
+    angle (in degrees) between them.  t is a turtle.
+    """
+    for i in range(n):
+        t.fd(length)
+        t.lt(angle)
+```
 
 By convention, all docstrings are triple-quoted strings, also known as multiline strings because the triple quotes allow the string to span more than one line.
 
@@ -2365,7 +2493,14 @@ Sometimes there are more than two possibilities and we need more than two branch
 
 Chapter 5. Conditionals and recursion
 
-if x < y: print('x is less than y') elif x > y: print('x is greater than y') else: print('x and y are equal')
+```
+if x < y:
+    print('x is less than y')
+elif x > y:
+    print('x is greater than y')
+else:
+    print('x and y are equal')
+```
 
 elif is an abbreviation of “else if”. Again, exactly one branch will run. There is no limit on the number of elif statements. If there is an else clause, it has to be at the end, but there doesn’t have to be one.
 
@@ -2384,7 +2519,15 @@ Each condition is checked in order. If the first is false, the next is checked, 
 
 One conditional can also be nested within another. We could have written the example in the previous section like this:
 
-if x == y: print('x and y are equal') else: if x < y: print('x is less than y') else: print('x is greater than y')
+```
+if x == y:
+    print('x and y are equal')
+else:
+    if x < y:
+        print('x is less than y')
+    else:
+        print('x is greater than y')
+```
 
 The outer conditional contains two branches. The first branch contains a simple statement. The second branch contains another if statement, which has two branches of its own. Those two branches are both simple statements, although they could have been conditional statements as well.
 
@@ -2400,7 +2543,10 @@ if 0 < x:
 
 The print statement runs only if we make it past both conditionals, so we can get the same effect with the and operator:
 
-if 0 < x and x < 10: print('x is a positive single-digit number.')
+```
+if 0 < x and x < 10:
+    print('x is a positive single-digit number.')
+```
 
 ### 5.8. Recursion
 
@@ -2448,7 +2594,12 @@ The countdown that got n=3 returns.
 
 And then you’re back in __main__. So, the total output looks like this:
 
-3 2 1 Blastoff!
+```
+3
+2
+1
+Blastoff!
+```
 
 A function that calls itself is **recursive**; the process of executing it is called **recursion**.
 
@@ -2679,7 +2830,11 @@ The functions we have written so far are void. Speaking casually, they have no r
 
 In this chapter, we are (finally) going to write fruitful functions. The first example is area, which returns the area of a circle with the given radius:
 
-def area(radius): a = math.pi * radius**2 return a
+```
+def area(radius):
+    a = math.pi * radius**2
+    return a
+```
 
 We have seen the return statement before, but in a fruitful function the return statement includes an expression. This statement means: “Return immediately from this function and use the following expression as a return value.” The expression can be arbitrarily complicated, so we could have written this function more concisely:
 
@@ -2969,11 +3124,30 @@ We have two choices. We can try to generalize the factorial function to work wit
 
 We can use the built-in function isinstance to verify the type of the argument. While we’re at it, we can also make sure the argument is positive:
 
-def factorial(n): if not isinstance(n, int): print('Factorial is only defined for integers.') return None elif n < 0: print('Factorial is not defined for negative integers.') return None elif n == 0: return 1 else: return n * factorial(n-1)
+```
+def factorial(n):
+    if not isinstance(n, int):
+        print('Factorial is only defined for integers.')
+        return None
+    elif n < 0:
+        print('Factorial is not defined for negative integers.')
+        return None
+    elif n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+```
 
 The first base case handles nonintegers; the second handles negative integers. In both cases, the program prints an error message and returns None to indicate that something went wrong:
 
->>> print(factorial('fred')) Factorial is only defined for integers. None >>> print(factorial(-2)) Factorial is not defined for negative integers. None
+```
+>>> print(factorial('fred'))
+Factorial is only defined for integers.
+None
+>>> print(factorial(-2))
+Factorial is not defined for negative integers.
+None
+```
 
 ### 6.9. Debugging
 
@@ -3019,7 +3193,18 @@ space is a string of space characters that controls the indentation of the outpu
 
 Chapter 6. Fruitful functions
 
-factorial 4 factorial 3 factorial 2 factorial 1 factorial 0 returning 1 returning 1 returning 2 returning 6 returning 24
+```
+                factorial 4
+            factorial 3
+        factorial 2
+    factorial 1
+factorial 0
+returning 1
+    returning 1
+        returning 2
+            returning 6
+                returning 24
+```
 
 If you are confused about the flow of execution, this kind of output can be helpful. It takes some time to develop effective scaffolding, but a little bit of scaffolding can save a lot of debugging.
 
@@ -3135,7 +3320,13 @@ x
 
 Figure 7.1: State diagram.
 
->>> a = 5 >>> b = a # a and b are now equal >>> a = 3 # a and b are no longer equal >>> b 5
+```
+>>> a = 5
+>>> b = a    # a and b are now equal
+>>> a = 3    # a and b are no longer equal
+>>> b
+5
+```
 
 The third line changes the value of a but does not change the value of b, so they are no longer equal.
 
@@ -3358,11 +3549,31 @@ In practice it is not always clear what the “middle of the program” is and n
 
 *To test it, write a function named* test_square_root *that prints a table like this*:
 
-a mysqrt(a) math.sqrt(a) diff - --------- ------------ ---- 1.0 1.0 1.0 0.0 2.0 1.41421356237 1.41421356237 2.22044604925e-16 3.0 1.73205080757 1.73205080757 0.0 4.0 2.0 2.0 0.0 5.0 2.2360679775 2.2360679775 0.0 6.0 2.44948974278 2.44948974278 0.0 7.0 2.64575131106 2.64575131106 0.0 8.0 2.82842712475 2.82842712475 4.4408920985e-16 9.0 3.0 3.0 0.0
+```
+a   mysqrt(a)     math.sqrt(a)  diff
+-   ---------     ------------  ----
+1.0 1.0           1.0           0.0
+2.0 1.41421356237 1.41421356237 2.22044604925e-16
+3.0 1.73205080757 1.73205080757 0.0
+4.0 2.0           2.0           0.0
+5.0 2.2360679775  2.2360679775  0.0
+6.0 2.44948974278 2.44948974278 0.0
+7.0 2.64575131106 2.64575131106 0.0
+8.0 2.82842712475 2.82842712475 4.4408920985e-16
+9.0 3.0           3.0           0.0
+```
 
 *The first column is a number, a; the second column is the square root of a computed with* mysqrt; *the third column is the square root computed by* math.sqrt; *the fourth column is the absolute value of the difference between the two estimates*. **Exercise 7.2**. *The built-in function* eval *takes a string and evaluates it using the Python interpreter. For example*:
 
->>> eval('1 + 2 * 3') 7 >>> import math >>> eval('math.sqrt(5)') 2.2360679774997898 >>> eval('type(math.pi)') <class 'float'>
+```
+>>> eval('1 + 2 * 3')
+7
+>>> import math
+>>> eval('math.sqrt(5)')
+2.2360679774997898
+>>> eval('type(math.pi)')
+<class 'float'>
+```
 
 *Write a function called* eval_loop *that iteratively prompts the user, takes the resulting input and evaluates it using* eval, *and prints the result*.
 
@@ -3488,7 +3699,10 @@ As an exercise, write a function that takes a string as an argument and displays
 
 Another way to write a traversal is with a for loop:
 
-for letter in fruit: print(letter)
+```
+for letter in fruit:
+    print(letter)
+```
 
 ### 8.4. String slices
 
@@ -3504,13 +3718,28 @@ Each time through the loop, the next character in the string is assigned to the 
 
 The following example shows how to use concatenation (string addition) and a for loop to generate an abecedarian series (that is, in alphabetical order). In Robert McCloskey’s book *Make Way for Ducklings*, the names of the ducklings are Jack, Kack, Lack, Mack, Nack, Ouack, Pack, and Quack. This loop outputs these names in order:
 
-prefixes = 'JKLMNOPQ' suffix = 'ack'
+```
+prefixes = 'JKLMNOPQ'
+suffix = 'ack'
+```
 
-for letter in prefixes: print(letter + suffix)
+```
+for letter in prefixes:
+    print(letter + suffix)
+```
 
 The output is:
 
-Jack Kack Lack Mack Nack Oack Pack Qack
+```
+Jack
+Kack
+Lack
+Mack
+Nack
+Oack
+Pack
+Qack
+```
 
 Of course, that’s not quite right because “Ouack” and “Quack” are misspelled. As an exercise, modify the program to fix this error.
 
@@ -3681,11 +3910,21 @@ This search fails because b does not appear in the index range from 1 to 2, not 
 
 The word in is a boolean operator that takes two strings and returns True if the first appears as a substring in the second:
 
->>> 'a' in 'banana' True >>> 'seed' in 'banana' False
+```
+>>> 'a' in 'banana'
+True
+>>> 'seed' in 'banana'
+False
+```
 
 For example, the following function prints all the letters from word1 that also appear in word2:
 
-def in_both(word1, word2): for letter in word1: if letter in word2: print(letter)
+```
+def in_both(word1, word2):
+    for letter in word1:
+        if letter in word2:
+            print(letter)
+```
 
 ### 8.10. String comparison
 
@@ -3711,7 +3950,14 @@ if word == 'banana':
 
 Other relational operations are useful for putting words in alphabetical order:
 
-if word < 'banana': print('Your word, ' + word + ', comes before banana.') elif word > 'banana': print('Your word, ' + word + ', comes after banana.') else: print('All right, bananas.')
+```
+if word < 'banana':
+    print('Your word, ' + word + ', comes before banana.')
+elif word > 'banana':
+    print('Your word, ' + word + ', comes after banana.')
+else:
+    print('All right, bananas.')
+```
 
 Python does not handle uppercase and lowercase letters the same way people do. All the uppercase letters come before all the lowercase letters, so:
 
@@ -3729,7 +3975,10 @@ def is_reverse(word1, word2):
         return False
 ```
 
-i = 0 j = len(word2)
+```
+i = 0
+j = len(word2)
+```
 
 ```
 while j > 0:
@@ -3813,7 +4062,14 @@ Chapter 8. Strings
 
 *Use this idiom to write a one-line version of* is_palindrome *from Exercise 6.3*. **Exercise 8.4**. *The following functions are all* intended *to check whether a string contains any lowercase letters, but at least some of them are wrong. For each function, describe what the function actually does (assuming that the parameter is a string*).
 
-def any_lowercase1(s): for c in s: if c.islower(): return True else: return False
+```
+def any_lowercase1(s):
+    for c in s:
+        if c.islower():
+            return True
+        else:
+            return False
+```
 
 ```
 def any_lowercase2(s):
@@ -3824,9 +4080,20 @@ def any_lowercase2(s):
             return 'False'
 ```
 
-def any_lowercase3(s): for c in s: flag = c.islower() return flag
+```
+def any_lowercase3(s):
+    for c in s:
+        flag = c.islower()
+    return flag
+```
 
-def any_lowercase4(s): flag = False for c in s: flag = flag or c.islower() return flag
+```
+def any_lowercase4(s):
+    flag = False
+    for c in s:
+        flag = flag or c.islower()
+    return flag
+```
 
 def any_lowercase5(s): for c in s: if not c.islower(): return False return True **Exercise 8.5**. *A Caesar cypher is a weak form of encryption that involves “rotating” each letter by a fixed number of places. To rotate a letter means to shift it through the alphabet, wrapping around to the beginning if necessary, so ’A’ rotated by 3 is ’D’ and ’Z’ rotated by 1 is ’A*’.
 
@@ -3937,7 +4204,13 @@ You could write this function more concisely using the in operator, but I starte
 
 avoids is a more general version of has_no_e but it has the same structure:
 
-def avoids(word, forbidden): for letter in word: if letter in forbidden: return False return True
+```
+def avoids(word, forbidden):
+    for letter in word:
+        if letter in forbidden:
+            return False
+    return True
+```
 
 | We can return | False | as soon as we find a forbidden letter; if we get to the end of the loop, |
 | ------------- | ----- | ------------------------------------------------------------------------ |
@@ -3945,13 +4218,25 @@ def avoids(word, forbidden): for letter in word: if letter in forbidden: return 
 
 uses_only is similar except that the sense of the condition is reversed:
 
-def uses_only(word, available): for letter in word: if letter not in available: return False return True
+```
+def uses_only(word, available):
+    for letter in word:
+        if letter not in available:
+            return False
+    return True
+```
 
 Instead of a list of forbidden letters, we have a list of available letters. If we find a letter in word that is not in available, we can return False.
 
 uses_all is similar except that we reverse the role of the word and the string of letters:
 
-def uses_all(word, required): for letter in required: if letter not in word: return False return True
+```
+def uses_all(word, required):
+    for letter in required:
+        if letter not in word:
+            return False
+    return True
+```
 
 Instead of traversing the letters in word, the loop traverses the required letters. If any of the required letters do not appear in the word, we can return False.
 
@@ -4107,7 +4392,10 @@ Like a string, a **list** is a sequence of values. In a string, the values are c
 
 There are several ways to create a new list; the simplest is to enclose the elements in square brackets ([ and ]):
 
-[10, 20, 30, 40] ['crunchy frog', 'ram bladder', 'lark vomit']
+```
+[10, 20, 30, 40]
+['crunchy frog', 'ram bladder', 'lark vomit']
+```
 
 The first example is a list of four integers. The second is a list of three strings. The elements of a list don’t have to be the same type. The following list contains a string, a float, an integer, and (lo!) another list:
 
@@ -4169,17 +4457,26 @@ The in operator also works on lists. >>> cheeses = ['Cheddar', 'Edam', 'Gouda'] 
 
 The most common way to traverse the elements of a list is with a for loop. The syntax is the same as for strings:
 
-for cheese in cheeses: print(cheese)
+```
+for cheese in cheeses:
+    print(cheese)
+```
 
 This works well if you only need to read the elements of the list. But if you want to write or update the elements, you need the indices. A common way to do that is to combine the built-in functions range and len:
 
-for i in range(len(numbers)): numbers[i] = numbers[i] * 2
+```
+for i in range(len(numbers)):
+    numbers[i] = numbers[i] * 2
+```
 
 This loop traverses the list and updates each element. len returns the number of elements in the list. range returns a list of indices from 0 to n − 1, where n is the length of the list. Each time through the loop i gets the index of the next element. The assignment statement in the body uses i to read the old value of the element and to assign the new value.
 
 A for loop over an empty list never runs the body:
 
-for x in []: print('This never happens.')
+```
+for x in []:
+    print('This never happens.')
+```
 
 Although a list can contain another list, the nested list still counts as a single element. The length of this list is four:
 
@@ -4316,7 +4613,13 @@ An operation like this that combines a sequence of elements into a single value 
 
 Sometimes you want to traverse one list while building another. For example, the following function takes a list of strings and returns a new list that contains capitalized strings:
 
-def capitalize_all(t): res = [] for s in t: res.append(s.capitalize()) return res
+```
+def capitalize_all(t):
+    res = []
+    for s in t:
+        res.append(s.capitalize())
+    return res
+```
 
 res is initialized with an empty list; each time through the loop, we append the next element. So res is another kind of accumulator.
 
@@ -4425,11 +4728,21 @@ a [ 1, 2, 3 ] b
 
 Figure 10.4: State diagram.
 
->>> a = 'banana' >>> b = 'banana' >>> a is b True
+```
+>>> a = 'banana'
+>>> b = 'banana'
+>>> a is b
+True
+```
 
 In this example, Python only created one string object, and both a and b refer to it. But when you create two lists, you get two objects:
 
->>> a = [1, 2, 3] >>> b = [1, 2, 3] >>> a is b False
+```
+>>> a = [1, 2, 3]
+>>> b = [1, 2, 3]
+>>> a is b
+False
+```
 
 So the state diagram looks like Figure 10.3.
 
@@ -4441,7 +4754,12 @@ Until now, we have been using “object” and “value” interchangeably, but 
 
 If a refers to an object and you assign b = a, then both variables refer to the same object:
 
->>> a = [1, 2, 3] >>> b = a >>> b is a True
+```
+>>> a = [1, 2, 3]
+>>> b = a
+>>> b is a
+True
+```
 
 The state diagram looks like Figure 10.4.
 
@@ -4815,7 +5133,16 @@ An **implementation** is a way of performing a computation; some implementations
 
 Here is what the code might look like:
 
-def histogram(s): d = dict() for c in s: if c not in d: d[c] = 1 else: d[c] += 1 return d
+```
+def histogram(s):
+    d = dict()
+    for c in s:
+        if c not in d:
+            d[c] = 1
+        else:
+            d[c] += 1
+    return d
+```
 
 The name of the function is histogram, which is a statistical term for a collection of counters (or frequencies).
 
@@ -4853,7 +5180,11 @@ As an exercise, use get to write histogram more concisely. You should be able to
 
 If you use a dictionary in a for statement, it traverses the keys of the dictionary. For example, print_hist prints each key and the corresponding value:
 
-def print_hist(h): for c in h: print(c, h[c])
+```
+def print_hist(h):
+    for c in h:
+        print(c, h[c])
+```
 
 Here’s what the output looks like:
 
@@ -4869,7 +5200,15 @@ o 1
 
 Again, the keys are in no particular order. To traverse the keys in sorted order, you can use the built-in function sorted:
 
->>> for key in sorted(h): ... print(key, h[key]) a 1 o 1 p 1 r 2 t 1
+```
+>>> for key in sorted(h):
+...     print(key, h[key])
+a 1
+o 1
+p 1
+r 2
+t 1
+```
 
 ## 11.4 Reverse lookup
 
@@ -4916,7 +5255,12 @@ The effect when you raise an exception is the same as when Python raises one: it
 
 When you raise an exception, you can provide a detailed error message as an optional argument. For example:
 
->>> raise LookupError('value does not appear in the dictionary') Traceback (most recent call last): File "<stdin>", line 1, in ? LookupError: value does not appear in the dictionary
+```
+>>> raise LookupError('value does not appear in the dictionary')
+Traceback (most recent call last):
+  File "<stdin>", line 1, in ?
+LookupError: value does not appear in the dictionary
+```
 
 A reverse lookup is much slower than a forward lookup; if you have to do it often, or if the dictionary gets big, the performance of your program will suffer.
 
@@ -4926,7 +5270,17 @@ Lists can appear as values in a dictionary. For example, if you are given a dict
 
 Here is a function that inverts a dictionary:
 
-def invert_dict(d): inverse = dict() for key in d: val = d[key] if val not in inverse: inverse[val] = [key] else: inverse[val].append(key) return inverse
+```
+def invert_dict(d):
+    inverse = dict()
+    for key in d:
+        val = d[key]
+        if val not in inverse:
+            inverse[val] = [key]
+        else:
+            inverse[val].append(key)
+    return inverse
+```
 
 Chapter 11. Dictionaries
 
@@ -5303,11 +5657,17 @@ True
 
 It is often useful to swap the values of two variables. With conventional assignments, you have to use a temporary variable. For example, to swap a and b:
 
->>> temp = a >>> a = b >>> b = temp
+```
+>>> temp = a
+>>> a = b
+>>> b = temp
+```
 
 This solution is cumbersome; **tuple assignment** is more elegant:
 
+```
 >>> a, b = b, a
+```
 
 ### 12.3. Tuples as return values
 
@@ -5424,7 +5784,14 @@ The result is a **zip object** that knows how to iterate through the pairs. The 
 
 ### 12.5. Lists and tuples
 
->>> for pair in zip(s, t): ... print(pair) ... ('a', 0) ('b', 1) ('c', 2)
+```
+>>> for pair in zip(s, t):
+...     print(pair)
+...
+('a', 0)
+('b', 1)
+('c', 2)
+```
 
 A zip object is a kind of **iterator**, which is any object that iterates through a sequence. Iterators are similar to lists in some ways, but unlike lists, you can’t use an index to select an element from an iterator.
 
@@ -5454,7 +5821,11 @@ for letter, number in t:
 
 Each time through the loop, Python selects the next tuple in the list and assigns the elements to letter and number. The output of this loop is:
 
-0 a 1 b 2 c
+```
+0 a
+1 b
+2 c
+```
 
 If you combine zip, for and tuple assignment, you get a useful idiom for traversing two (or more) sequences at the same time. For example, has_match takes two sequences, t1 and t2, and returns True if there is an index i such that t1[i] == t2[i]:
 
@@ -5468,11 +5839,18 @@ def has_match(t1, t2):
 
 If you need to traverse the elements of a sequence and their indices, you can use the built-in function enumerate:
 
-for index, element in enumerate('abc'): print(index, element)
+```
+for index, element in enumerate('abc'):
+    print(index, element)
+```
 
 The result from enumerate is an enumerate object, which iterates a sequence of pairs; each pair contains an index (starting from 0) and an element from the given sequence. In this example, the output is
 
-0 a 1 b 2 c
+```
+0 a
+1 b
+2 c
+```
 
 Again.
 
@@ -5491,7 +5869,14 @@ dict_items([('c', 2), ('a', 0), ('b', 1)])
 
 The result is a dict_items object, which is an iterator that iterates the key-value pairs. You can use it in a for loop like this:
 
->>> for key, value in d.items(): ... print(key, value) ... c 2 a 0 b 1
+```
+>>> for key, value in d.items():
+...     print(key, value)
+...
+c 2
+a 0
+b 1
+```
 
 As you should expect from a dictionary, the items are in no particular order.
 
@@ -5522,7 +5907,10 @@ directory[last, first] = number
 
 The expression in brackets is a tuple. We could use tuple assignment to traverse this dictionary.
 
-for last, first in directory: print(first, last, directory[last,first])
+```
+for last, first in directory:
+    print(first, last, directory[last,first])
+```
 
 This loop traverses the keys in directory, which are tuples. It assigns the elements of each tuple to last and first, then prints the name and corresponding telephone number.
 
@@ -5654,7 +6042,12 @@ If you are having trouble keeping track of your data structures, structshape can
 
 *Here is an example of what the output might look like*:
 
-['deltas', 'desalt', 'lasted', 'salted', 'slated', 'staled'] ['retainers', 'ternaries'] ['generating', 'greatening'] ['resmelts', 'smelters', 'termless']
+```
+['deltas', 'desalt', 'lasted', 'salted', 'slated', 'staled']
+['retainers', 'ternaries']
+['generating', 'greatening']
+['resmelts', 'smelters', 'termless']
+```
 
 *Hint: you might want to build a dictionary that maps from a collection of letters to a list of words that can be spelled with those letters. The question is, how can you represent the collection of letters in a way that can be used as a key*?
 
@@ -5704,7 +6097,11 @@ As usual, you should at least attempt the exercises before you read my solutions
 
 *Hint: The* string *module provides a string named* whitespace, *which contains space, tab, newline, etc., and* punctuation *which contains the punctuation characters. Let’s see if we can make Python swear*:
 
->>> import string >>> string.punctuation '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+```
+>>> import string
+>>> string.punctuation
+'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+```
 
 *Also, you might consider using the string methods* strip, replace *and* translate. **Exercise 13.2**. *Go to Project Gutenberg* ([http: // gutenberg. org](http://gutenberg.org/) ) *and download your favorite out-of-copyright book in plain text format*.
 
@@ -5733,7 +6130,11 @@ The random module provides functions that generate pseudorandom numbers (which I
 
 ### import random
 
-for i in range(10): x = random.random() print(x)
+```
+for i in range(10):
+    x = random.random()
+    print(x)
+```
 
 The function randint takes parameters low and high and returns an integer between low and high (including both).
 
@@ -5789,7 +6190,12 @@ def process_line(line, hist):
     line = line.replace('-', ' ')
 ```
 
-for word in line.split(): word = word.strip(string.punctuation + string.whitespace) word = word.lower() hist[word] = hist.get(word, 0) + 1
+```
+for word in line.split():
+    word = word.strip(string.punctuation + string.whitespace)
+    word = word.lower()
+    hist[word] = hist.get(word, 0) + 1
+```
 
 hist = process_file('emma.txt')
 
@@ -5833,7 +6239,12 @@ To find the most common words, we can make a list of tuples, where each tuple co
 
 The following function takes a histogram and returns a list of word-frequency tuples:
 
-def most_common(hist): t = [] for key, value in hist.items(): t.append((value, key))
+```
+def most_common(hist):
+    t = []
+    for key, value in hist.items():
+        t.append((value, key))
+```
 
 ```
 t.sort(reverse=True)
@@ -5842,11 +6253,28 @@ return t
 
 In each tuple, the frequency appears first, so the resulting list is sorted by frequency. Here is a loop that prints the ten most common words:
 
-t = most_common(hist) print('The most common words are:') for freq, word in t[:10]: print(word, freq, sep='\t')
+```
+t = most_common(hist)
+print('The most common words are:')
+for freq, word in t[:10]:
+    print(word, freq, sep='\t')
+```
 
 I use the keyword argument sep to tell print to use a tab character as a “separator”, rather than a space, so the second column is lined up. Here are the results from *Emma*:
 
-The most common words are: to 5242 the 5205 and 4897 of 4295 i 3191 a 3130 it 2529 her 2483 was 2400 she 2364
+```
+The most common words are:
+to      5242
+the     5205
+and     4897
+of      4295
+i       3191
+a       3130
+it      2529
+her     2483
+was     2400
+she     2364
+```
 
 This code can be simplified using the key parameter of the sort function. If you are curious, you can read about it at [https://wiki.python.org/moin/HowTo/Sorting](https://wiki.python.org/moin/HowTo/Sorting).
 
@@ -5856,7 +6284,13 @@ This code can be simplified using the key parameter of the sort function. If you
 
 We have seen built-in functions and methods that take optional arguments. It is possible to write programmer-defined functions with optional arguments, too. For example, here is a function that prints the most common words in a histogram
 
-def print_most_common(hist, num=10): t = most_common(hist) print('The most common words are:') for freq, word in t[:num]: print(word, freq, sep='\t')
+```
+def print_most_common(hist, num=10):
+    t = most_common(hist)
+    print('The most common words are:')
+    for freq, word in t[:num]:
+        print(word, freq, sep='\t')
+```
 
 The first parameter is required; the second is optional. The **default value** of num is 10.
 
@@ -5878,13 +6312,27 @@ Finding the words from the book that are not in the word list from words.txt is 
 
 subtract takes dictionaries d1 and d2 and returns a new dictionary that contains all the keys from d1 that are not in d2. Since we don’t really care about the values, we set them all to None.
 
-def subtract(d1, d2): res = dict() for key in d1: if key not in d2: res[key] = None return res
+```
+def subtract(d1, d2):
+    res = dict()
+    for key in d1:
+        if key not in d2:
+            res[key] = None
+    return res
+```
 
 To find the words in the book that are not in words.txt, we can use process_file to build a histogram for words.txt, and then subtract:
 
-words = process_file('words.txt') diff = subtract(hist, words)
+```
+words = process_file('words.txt')
+diff = subtract(hist, words)
+```
 
-print("Words in the book that aren't in the word list:") for word in diff: print(word, end=' ')
+```
+print("Words in the book that aren't in the word list:")
+for word in diff:
+    print(word, end=' ')
+```
 
 Here are some of the results from *Emma*:
 
@@ -5900,7 +6348,12 @@ Some of these words are names and possessives. Others, like “rencontre”, are
 
 To choose a random word from the histogram, the simplest algorithm is to build a list with multiple copies of each word, according to the observed frequency, and then choose from the list:
 
-def random_word(h): t = [] for word, freq in h.items(): t.extend([word] * freq)
+```
+def random_word(h):
+    t = []
+    for word, freq in h.items():
+        t.extend([word] * freq)
+```
 
 ```
 return random.choice(t)
@@ -6111,11 +6564,19 @@ If the file already exists, opening it in write mode clears out the old data and
 
 open returns a file object that provides methods for working with the file. The write method puts data into the file.
 
->>> line1 = "This here's the wattle,\n" >>> fout.write(line1) 24
+```
+>>> line1 = "This here's the wattle,\n"
+>>> fout.write(line1)
+24
+```
 
 The return value is the number of characters that were written. The file object keeps track of where it is, so if you call write again, it adds the new data to the end of the file.
 
->>> line2 = "the emblem of our land.\n" >>> fout.write(line2) 24
+```
+>>> line2 = "the emblem of our land.\n"
+>>> fout.write(line2)
+24
+```
 
 When you are done writing, you should close the file.
 
@@ -6156,7 +6617,10 @@ If there is more than one format sequence in the string, the second argument has
 
 The following example uses '%d' to format an integer, '%g' to format a floating-point number, and '%s' to format a string:
 
->>> 'In %d years I have spotted %g %s.' % (3, 0.1, 'camels') 'In 3 years I have spotted 0.1 camels.'
+```
+>>> 'In %d years I have spotted %g %s.' % (3, 0.1, 'camels')
+'In 3 years I have spotted 0.1 camels.'
+```
 
 ### 14.4. Filenames and paths
 
@@ -6189,15 +6653,26 @@ A simple filename, like memo.txt is also considered a path, but it is a **relati
 
 A path that begins with / does not depend on the current directory; it is called an **absolute path**. To find the absolute path to a file, you can use os.path.abspath:
 
->>> os.path.abspath('memo.txt') '/home/dinsdale/memo.txt'
+```
+>>> os.path.abspath('memo.txt')
+'/home/dinsdale/memo.txt'
+```
 
 os.path provides other functions for working with filenames and paths. For example, os.path.exists checks whether a file or directory exists:
 
->>> os.path.exists('memo.txt') True
+```
+>>> os.path.exists('memo.txt')
+True
+```
 
 If it exists, os.path.isdir checks whether it’s a directory:
 
->>> os.path.isdir('memo.txt') False >>> os.path.isdir('/home/dinsdale') True
+```
+>>> os.path.isdir('memo.txt')
+False
+>>> os.path.isdir('/home/dinsdale')
+True
+```
 
 Chapter 14. Files
 
@@ -6212,7 +6687,11 @@ os.listdir returns a list of the files (and other directories) in the given dire
 
 To demonstrate these functions, the following example “walks” through a directory, prints the names of all the files, and calls itself recursively on all the directories.
 
-def walk(dirname): for name in os.listdir(dirname): path = os.path.join(dirname, name)
+```
+def walk(dirname):
+    for name in os.listdir(dirname):
+        path = os.path.join(dirname, name)
+```
 
 ```
 if os.path.isfile(path):
@@ -6297,11 +6776,18 @@ The result is a **bytes object**, which is why it begins with b. A bytes object 
 
 If you make another assignment to an existing key, dbm replaces the old value:
 
->>> db['cleese.png'] = 'Photo of John Cleese doing a silly walk.' >>> db['cleese.png'] b'Photo of John Cleese doing a silly walk.'
+```
+>>> db['cleese.png'] = 'Photo of John Cleese doing a silly walk.'
+>>> db['cleese.png']
+b'Photo of John Cleese doing a silly walk.'
+```
 
 Some dictionary methods, like keys and items, don’t work with database objects. But iteration with a for loop works:
 
-for key in db.keys(): print(key, db[key])
+```
+for key in db.keys():
+    print(key, db[key])
+```
 
 As with other files, you should close the database when you are done:
 
@@ -6390,7 +6876,17 @@ For example, most Unix systems provide a command called md5sum that reads the co
 
 You can use a pipe to run md5sum from Python and get the result:
 
->>> filename = 'book.tex' >>> cmd = 'md5sum ' + filename >>> fp = os.popen(cmd) >>> res = fp.read() >>> stat = fp.close() >>> print(res) 1e0033f0ed0656636de0d75144ba32e0 book.tex >>> print(stat) None
+```
+>>> filename = 'book.tex'
+>>> cmd = 'md5sum ' + filename
+>>> fp = os.popen(cmd)
+>>> res = fp.read()
+>>> stat = fp.close()
+>>> print(res)
+1e0033f0ed0656636de0d75144ba32e0  book.tex
+>>> print(stat)
+None
+```
 
 ## 14.9 Writing modules
 
@@ -6586,7 +7082,10 @@ Every object is an instance of some class, so “object” and “instance” ar
 
 You can assign values to an instance using dot notation:
 
->>> blank.x = 3.0 >>> blank.y = 4.0
+```
+>>> blank.x = 3.0
+>>> blank.y = 4.0
+```
 
 This syntax is similar to the syntax for selecting a variable from a module, such as math.pi or string.whitespace. In this case, though, we are assigning values to named elements of an object. These elements are called **attributes**.
 
@@ -6600,13 +7099,25 @@ You can read the value of an attribute using the same syntax:
 
 ### 15.3. Rectangles
 
->>> blank.y 4.0 >>> x = blank.x >>> x 3.0
+```
+>>> blank.y
+4.0
+>>> x = blank.x
+>>> x
+3.0
+```
 
 The expression blank.x means, “Go to the object blank refers to and get the value of x.” In the example, we assign that value to a variable named x. There is no conflict between the variable x and the attribute x.
 
 You can use dot notation as part of any expression. For example:
 
->>> '(%g, %g)' % (blank.x, blank.y) '(3.0, 4.0)' >>> distance = math.sqrt(blank.x**2 + blank.y**2) >>> distance 5.0
+```
+>>> '(%g, %g)' % (blank.x, blank.y)
+'(3.0, 4.0)'
+>>> distance = math.sqrt(blank.x**2 + blank.y**2)
+>>> distance
+5.0
+```
 
 You can pass an instance as an argument in the usual way. For example:
 
@@ -6648,7 +7159,10 @@ box width 100.0 Point height 200.0 x 0.0 corner y 0.0
 
 Figure 15.2: Object diagram.
 
-class Rectangle: """Represents a rectangle.
+```
+class Rectangle:
+    """Represents a rectangle.
+```
 
 ### attributes: width, height, corner. """
 
@@ -6656,7 +7170,14 @@ The docstring lists the attributes: width and height are numbers; corner is a Po
 
 To represent a rectangle, you have to instantiate a Rectangle object and assign values to the attributes:
 
-box = Rectangle() box.width = 100.0 box.height = 200.0 box.corner = Point() box.corner.x = 0.0 box.corner.y = 0.0
+```
+box = Rectangle()
+box.width = 100.0
+box.height = 200.0
+box.corner = Point()
+box.corner.x = 0.0
+box.corner.y = 0.0
+```
 
 The expression box.corner.x means, “Go to the object box refers to and select the attribute named corner; then go to that object and select the attribute named x.”
 
@@ -6666,7 +7187,13 @@ Figure 15.2 shows the state of this object. An object that is an attribute of an
 
 Functions can return instances. For example, find_center takes a Rectangle as an argument and returns a Point that contains the coordinates of the center of the Rectangle:
 
-def find_center(rect): p = Point() p.x = rect.corner.x + rect.width/2 p.y = rect.corner.y + rect.height/2 return p
+```
+def find_center(rect):
+    p = Point()
+    p.x = rect.corner.x + rect.width/2
+    p.y = rect.corner.y + rect.height/2
+    return p
+```
 
 Here is an example that passes box as an argument and assigns the resulting Point to center:
 
@@ -6682,7 +7209,10 @@ Here is an example that passes box as an argument and assigns the resulting Poin
 
 You can change the state of an object by making an assignment to one of its attributes. For example, to change the size of a rectangle without changing its position, you can modify the values of width and height:
 
-box.width = box.width + 50 box.height = box.height + 100
+```
+box.width = box.width + 50
+box.height = box.height + 100
+```
 
 You can also write functions that modify objects. For example, grow_rectangle takes a Rectangle object and two numbers, dwidth and dheight, and adds the numbers to the width and height of the rectangle:
 
@@ -6694,7 +7224,13 @@ def grow_rectangle(rect, dwidth, dheight):
 
 Here is an example that demonstrates the effect:
 
->>> box.width, box.height (150.0, 300.0) >>> grow_rectangle(box, 50, 100) >>> box.width, box.height (200.0, 400.0)
+```
+>>> box.width, box.height
+(150.0, 300.0)
+>>> grow_rectangle(box, 50, 100)
+>>> box.width, box.height
+(200.0, 400.0)
+```
 
 Inside the function, rect is an alias for box, so when the function modifies rect, box changes.
 
@@ -6706,7 +7242,11 @@ Aliasing can make a program difficult to read because changes in one place might
 
 Copying an object is often an alternative to aliasing. The copy module contains a function called copy that can duplicate any object:
 
->>> p1 = Point() >>> p1.x = 3.0 >>> p1.y = 4.0
+```
+>>> p1 = Point()
+>>> p1.x = 3.0
+>>> p1.y = 4.0
+```
 
 ```
 >>> import copy
@@ -6743,7 +7283,13 @@ The is operator indicates that p1 and p2 are not the same object, which is what 
 
 If you use copy.copy to duplicate a Rectangle, you will find that it copies the Rectangle object but not the embedded Point.
 
->>> box2 = copy.copy(box) >>> box2 is box False >>> box2.corner is box.corner True
+```
+>>> box2 = copy.copy(box)
+>>> box2 is box
+False
+>>> box2.corner is box.corner
+True
+```
 
 Figure 15.3 shows what the object diagram looks like. This operation is called a **shallow copy** because it copies the object and any references it contains, but not the embedded objects.
 
@@ -6754,7 +7300,13 @@ For most applications, this is not what you want. In this example, invoking grow
 | object but also the objects it refers to, and the objects | they                           | refer to, and so on. You will not |
 | be surprised to learn that this operation is called a     | deep copy                      | .                                 |
 
->>> box3 = copy.deepcopy(box) >>> box3 is box False >>> box3.corner is box.corner False
+```
+>>> box3 = copy.deepcopy(box)
+>>> box3 is box
+False
+>>> box3.corner is box.corner
+False
+```
 
 box3 and box are completely separate objects.
 
@@ -6825,13 +7377,21 @@ Code examples from this chapter are available from [https://thinkpython.com/code
 
 As another example of a programmer-defined type, we’ll define a class called Time that records the time of day. The class definition looks like this:
 
-class Time: """Represents the time of day.
+```
+class Time:
+    """Represents the time of day.
+```
 
 ### attributes: hour, minute, second """
 
 We can create a new Time object and assign attributes for hours, minutes, and seconds:
 
-time = Time() time.hour = 11 time.minute = 59 time.second = 30
+```
+time = Time()
+time.hour = 11
+time.minute = 59
+time.second = 30
+```
 
 The state diagram for the Time object looks like Figure 16.1.
 
@@ -6865,9 +7425,19 @@ To test this function, I’ll create two Time objects: start contains the start 
 
 add_time figures out when the movie will be done.
 
->>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 0
+```
+>>> start = Time()
+>>> start.hour = 9
+>>> start.minute = 45
+>>> start.second =  0
+```
 
->>> duration = Time() >>> duration.hour = 1 >>> duration.minute = 35 >>> duration.second = 0
+```
+>>> duration = Time()
+>>> duration.hour = 1
+>>> duration.minute = 35
+>>> duration.second = 0
+```
 
 ```
 >>> done = add_time(start, duration)
@@ -6902,9 +7472,17 @@ def increment(time, seconds):
     time.second += seconds
 ```
 
-if time.second >= 60: time.second -= 60 time.minute += 1
+```
+if time.second >= 60:
+    time.second -= 60
+    time.minute += 1
+```
 
-if time.minute >= 60: time.minute -= 60 time.hour += 1
+```
+if time.minute >= 60:
+    time.minute -= 60
+    time.hour += 1
+```
 
 The first line performs the basic operation; the remainder deals with the special cases we saw before.
 
@@ -6934,11 +7512,22 @@ This observation suggests another approach to the whole problem—we can convert
 
 Here is a function that converts Times to integers:
 
-def time_to_int(time): minutes = time.hour * 60 + time.minute seconds = minutes * 60 + time.second return seconds
+```
+def time_to_int(time):
+    minutes = time.hour * 60 + time.minute
+    seconds = minutes * 60 + time.second
+    return seconds
+```
 
 And here is a function that converts an integer to a Time (recall that divmod divides the first argument by the second and returns the quotient and remainder as a tuple).
 
-def int_to_time(seconds): time = Time() minutes, time.second = divmod(seconds, 60) time.hour, time.minute = divmod(minutes, 60) return time
+```
+def int_to_time(seconds):
+    time = Time()
+    minutes, time.second = divmod(seconds, 60)
+    time.hour, time.minute = divmod(minutes, 60)
+    return time
+```
 
 You might have to think a bit, and run some tests, to convince yourself that these functions are correct. One way to test them is to check that time_to_int(int_to_time(x)) == x for many values of x. This is an example of a consistency check.
 
@@ -6970,11 +7559,24 @@ Requirements like these are called **invariants** because they should always be 
 
 Writing code to check invariants can help detect errors and find their causes. For example, you might have a function like valid_time that takes a Time object and returns False if it violates an invariant:
 
-def valid_time(time): if time.hour < 0 or time.minute < 0 or time.second < 0: return False if time.minute >= 60 or time.second >= 60: return False return True
+```
+def valid_time(time):
+    if time.hour < 0 or time.minute < 0 or time.second < 0:
+        return False
+    if time.minute >= 60 or time.second >= 60:
+        return False
+    return True
+```
 
 At the beginning of each function you could check the arguments to make sure they are valid:
 
-def add_time(t1, t2): if not valid_time(t1) or not valid_time(t2): raise ValueError('invalid Time object in add_time') seconds = time_to_int(t1) + time_to_int(t2) return int_to_time(seconds)
+```
+def add_time(t1, t2):
+    if not valid_time(t1) or not valid_time(t2):
+        raise ValueError('invalid Time object in add_time')
+    seconds = time_to_int(t1) + time_to_int(t2)
+    return int_to_time(seconds)
+```
 
 Or you could use an **assert statement**, which checks a given invariant and raises an exception if it fails:
 
@@ -7068,15 +7670,29 @@ In Chapter 16, we defined a class named Time and in Section 16.1, you wrote a fu
 
 ### class Time: """Represents the time of day."""
 
-def print_time(time): print('%.2d:%.2d:%.2d' % (time.hour, time.minute, time.second))
+```
+def print_time(time):
+    print('%.2d:%.2d:%.2d' % (time.hour, time.minute, time.second))
+```
 
 To call this function, you have to pass a Time object as an argument:
 
->>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 00 >>> print_time(start) 09:45:00
+```
+>>> start = Time()
+>>> start.hour = 9
+>>> start.minute = 45
+>>> start.second = 00
+>>> print_time(start)
+09:45:00
+```
 
 To make print_time a method, all we have to do is move the function definition inside the class definition. Notice the change in indentation.
 
-class Time: def print_time(time): print('%.2d:%.2d:%.2d' % (time.hour, time.minute, time.second))
+```
+class Time:
+    def print_time(time):
+        print('%.2d:%.2d:%.2d' % (time.hour, time.minute, time.second))
+```
 
 Now there are two ways to call print_time. The first (and less common) way is to use function syntax:
 
@@ -7102,7 +7718,11 @@ Inside the method, the subject is assigned to the first parameter, so in this ca
 
 By convention, the first parameter of a method is called self, so it would be more common to write print_time like this:
 
-class Time: def print_time(self): print('%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second))
+```
+class Time:
+    def print_time(self):
+        print('%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second))
+```
 
 The reason for this convention is an implicit metaphor:
 
@@ -7132,7 +7752,13 @@ This version assumes that time_to_int is written as a method. Also, note that it
 
 Here’s how you would invoke increment:
 
->>> start.print_time() 09:45:00 >>> end = start.increment(1337) >>> end.print_time() 10:07:17
+```
+>>> start.print_time()
+09:45:00
+>>> end = start.increment(1337)
+>>> end.print_time()
+10:07:17
+```
 
 Chapter 17. Classes and methods
 
@@ -7161,7 +7787,10 @@ Rewriting is_after (from Section 16.1) is slightly more complicated because it t
 # inside class Time:
 ```
 
-def is_after(self, other): return self.time_to_int() > other.time_to_int()
+```
+def is_after(self, other):
+    return self.time_to_int() > other.time_to_int()
+```
 
 To use this method, you have to invoke it on one object and pass the other as an argument:
 
@@ -7180,7 +7809,12 @@ The init method (short for “initialization”) is a special method that gets i
 # inside class Time:
 ```
 
-def __init__(self, hour=0, minute=0, second=0): self.hour = hour self.minute = minute self.second = second
+```
+def __init__(self, hour=0, minute=0, second=0):
+    self.hour = hour
+    self.minute = minute
+    self.second = second
+```
 
 It is common for the parameters of __init__ to have the same names as the attributes. The statement
 
@@ -7228,7 +7862,10 @@ For example, here is a str method for Time objects:
 # inside class Time:
 ```
 
-def __str__(self): return '%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second)
+```
+def __str__(self):
+    return '%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second)
+```
 
 When you print an object, Python invokes the str method:
 
@@ -7254,7 +7891,11 @@ Chapter 17. Classes and methods
 # inside class Time:
 ```
 
-def __add__(self, other): seconds = self.time_to_int() + other.time_to_int() return int_to_time(seconds)
+```
+def __add__(self, other):
+    seconds = self.time_to_int() + other.time_to_int()
+    return int_to_time(seconds)
+```
 
 And here is how you could use it:
 
@@ -7279,9 +7920,19 @@ In the previous section we added two Time objects, but you also might want to ad
 # inside class Time:
 ```
 
-def __add__(self, other): if isinstance(other, Time): return self.add_time(other) else: return self.increment(other)
+```
+def __add__(self, other):
+    if isinstance(other, Time):
+        return self.add_time(other)
+    else:
+        return self.increment(other)
+```
 
-def add_time(self, other): seconds = self.time_to_int() + other.time_to_int() return int_to_time(seconds)
+```
+def add_time(self, other):
+    seconds = self.time_to_int() + other.time_to_int()
+    return int_to_time(seconds)
+```
 
 ```
 def increment(self, seconds):
@@ -7319,7 +7970,10 @@ The problem is, instead of asking the Time object to add an integer, Python is a
 # inside class Time:
 ```
 
-def __radd__(self, other): return self.__add__(other)
+```
+def __radd__(self, other):
+    return self.__add__(other)
+```
 
 And here’s how it’s used:
 
@@ -7340,7 +7994,13 @@ Type-based dispatch is useful when it is necessary, but (fortunately) it is not 
 
 Many of the functions we wrote for strings also work for other sequence types. For example, in Section 11.2 we used histogram to count the number of times each letter appears in a word.
 
-def histogram(s): d = dict() for c in s: if c not in d: d[c] = 1
+```
+def histogram(s):
+    d = dict()
+    for c in s:
+        if c not in d:
+            d[c] = 1
+```
 
 Chapter 17. Classes and methods
 
@@ -7391,7 +8051,11 @@ Another way to access attributes is the built-in function vars, which takes an o
 
 For purposes of debugging, you might find it useful to keep this function handy:
 
-def print_attributes(obj): for attr in vars(obj): print(attr, getattr(obj, attr))
+```
+def print_attributes(obj):
+    for attr in vars(obj):
+        print(attr, getattr(obj, attr))
+```
 
 print_attributes traverses the dictionary and prints each attribute name and its corresponding value.
 
@@ -7516,7 +8180,11 @@ In order to print Card objects in a way that people can easily read, we need a m
 
 suit_names = ['Clubs', 'Diamonds', 'Hearts', 'Spades'] rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King']
 
-def __str__(self): return '%s of %s' % (Card.rank_names[self.rank], Card.suit_names[self.suit])
+```
+def __str__(self):
+    return '%s of %s' % (Card.rank_names[self.rank],
+                         Card.suit_names[self.suit])
+```
 
 Variables like suit_names and rank_names, which are defined inside a class but outside of any method, are called class attributes because they are associated with the class object Card.
 
@@ -7576,7 +8244,12 @@ With that decided, we can write __lt__:
 # inside class Card:
 ```
 
-def __lt__(self, other): # check the suits if self.suit < other.suit: return True if self.suit > other.suit: return False
+```
+def __lt__(self, other):
+    # check the suits
+    if self.suit < other.suit: return True
+    if self.suit > other.suit: return False
+```
 
 ### # suits are the same... check ranks return self.rank < other.rank
 
@@ -7586,7 +8259,12 @@ You can write this more concisely using tuple comparison:
 # inside class Card:
 ```
 
-def __lt__(self, other): t1 = self.suit, self.rank t2 = other.suit, other.rank return t1 < t2
+```
+def __lt__(self, other):
+    t1 = self.suit, self.rank
+    t2 = other.suit, other.rank
+    return t1 < t2
+```
 
 As an exercise, write an __lt__ method for Time objects. You can use tuple comparison, but you also might consider comparing integers.
 
@@ -7600,7 +8278,14 @@ The following is a class definition for Deck. The init method creates the attrib
 class Deck:
 ```
 
-def __init__(self): self.cards = [] for suit in range(4): for rank in range(1, 14): card = Card(suit, rank) self.cards.append(card)
+```
+def __init__(self):
+    self.cards = []
+    for suit in range(4):
+        for rank in range(1, 14):
+            card = Card(suit, rank)
+            self.cards.append(card)
+```
 
 The easiest way to populate the deck is with a nested loop. The outer loop enumerates the suits from 0 to 3. The inner loop enumerates the ranks from 1 to 13. Each iteration creates a new Card with the current suit and rank, and appends it to self.cards.
 
@@ -7619,13 +8304,28 @@ def __str__(self):
 
 ### 18.6. Add, remove, shuffle and sort
 
-for card in self.cards: res.append(str(card)) return '\n'.join(res)
+```
+for card in self.cards:
+    res.append(str(card))
+return '\n'.join(res)
+```
 
 This method demonstrates an efficient way to accumulate a large string: building a list of strings and then using the string method join. The built-in function str invokes the __str__ method on each card and returns the string representation.
 
 Since we invoke join on a newline character, the cards are separated by newlines. Here’s what the result looks like:
 
->>> deck = Deck() >>> print(deck) Ace of Clubs 2 of Clubs 3 of Clubs ... 10 of Spades Jack of Spades Queen of Spades King of Spades
+```
+>>> deck = Deck()
+>>> print(deck)
+Ace of Clubs
+2 of Clubs
+3 of Clubs
+...
+10 of Spades
+Jack of Spades
+Queen of Spades
+King of Spades
+```
 
 Even though the result appears on 52 lines, it is one long string that contains newlines.
 
@@ -7684,7 +8384,10 @@ A hand is also different from a deck; there are operations we want for hands tha
 
 This relationship between classes—similar, but different—lends itself to inheritance. To define a new class that inherits from an existing class, you put the name of the existing class in parentheses:
 
-class Hand(Deck): """Represents a hand of playing cards."""
+```
+class Hand(Deck):
+    """Represents a hand of playing cards."""
+```
 
 This definition indicates that Hand inherits from Deck; that means we can use methods like pop_card and add_card for Hands as well as Decks.
 
@@ -7732,7 +8435,11 @@ A natural next step is to encapsulate this code in a method called move_cards:
 # inside class Deck:
 ```
 
-def move_cards(self, hand, num): for i in range(num): hand.add_card(self.pop_card())
+```
+def move_cards(self, hand, num):
+    for i in range(num):
+        hand.add_card(self.pop_card())
+```
 
 move_cards takes two arguments, a Hand object and the number of cards to deal. It modifies both self and hand, and returns None.
 
@@ -7784,7 +8491,12 @@ Any time you are unsure about the flow of execution through your program, the si
 
 As an alternative, you could use this function, which takes an object and a method name (as a string) and returns the class that provides the definition of the method:
 
-def find_defining_class(obj, meth_name): for ty in type(obj).mro(): if meth_name in ty.__dict__: return ty
+```
+def find_defining_class(obj, meth_name):
+    for ty in type(obj).mro():
+        if meth_name in ty.__dict__:
+            return ty
+```
 
 Here’s an example:
 
@@ -7842,7 +8554,13 @@ def process_word(self, word, order=2):
 
 Chapter 18. Inheritance
 
-try: self.suffix_map[self.prefix].append(word) except KeyError: # if there is no entry for this prefix, make one self.suffix_map[self.prefix] = [word]
+```
+try:
+    self.suffix_map[self.prefix].append(word)
+except KeyError:
+    # if there is no entry for this prefix, make one
+    self.suffix_map[self.prefix] = [word]
+```
 
 self.prefix = shift(self.prefix, word)
 
@@ -8028,11 +8746,20 @@ In general, you can replace a conditional statement with a conditional expressio
 
 In Section 10.7 we saw the map and filter patterns. For example, this function takes a list of strings, maps the string method capitalize to the elements, and returns a new list of strings:
 
-def capitalize_all(t): res = [] for s in t: res.append(s.capitalize()) return res
+```
+def capitalize_all(t):
+    res = []
+    for s in t:
+        res.append(s.capitalize())
+    return res
+```
 
 We can write this more concisely using a **list comprehension**:
 
-def capitalize_all(t): return [s.capitalize() for s in t]
+```
+def capitalize_all(t):
+    return [s.capitalize() for s in t]
+```
 
 The bracket operators indicate that we are constructing a new list. The expression inside the brackets specifies the elements of the list, and the for clause indicates what sequence we are traversing.
 
@@ -8053,7 +8780,10 @@ def only_upper(t):
 
 We can rewrite it using a list comprehension
 
-def only_upper(t): return [s for s in t if s.isupper()]
+```
+def only_upper(t):
+    return [s for s in t if s.isupper()]
+```
 
 List comprehensions are concise and easy to read, at least for simple expressions. And they are usually faster than the equivalent for loops, sometimes much faster. So if you are mad at me for not mentioning them earlier, I understand.
 
@@ -8063,7 +8793,11 @@ But, in my defense, list comprehensions are harder to debug because you can’t 
 
 **Generator expressions** are similar to list comprehensions, but with parentheses instead of square brackets:
 
->>> g = (x**2 for x in range(5)) >>> g <generator object <genexpr> at 0x7f4c45a786c0>
+```
+>>> g = (x**2 for x in range(5))
+>>> g
+<generator object <genexpr> at 0x7f4c45a786c0>
+```
 
 The result is a generator object that knows how to iterate through a sequence of values. But unlike a list comprehension, it does not compute the values all at once; it waits to be asked. The built-in function next gets the next value from the generator:
 
@@ -8076,7 +8810,13 @@ The result is a generator object that knows how to iterate through a sequence of
 
 When you get to the end of the sequence, next raises a StopIteration exception. You can also use a for loop to iterate through the values:
 
->>> for val in g: ... print(val) 4 9 16
+```
+>>> for val in g:
+...     print(val)
+4
+9
+16
+```
 
 The generator object keeps track of where it is in the sequence, so the for loop picks up where next left off. Once the generator is exhausted, it continues to raise StopIteration:
 
@@ -8087,7 +8827,10 @@ StopIteration
 
 Generator expressions are often used with functions like sum, max, and min:
 
->>> sum(x**2 for x in range(5)) 30
+```
+>>> sum(x**2 for x in range(5))
+30
+```
 
 ### 19.4 any and all
 
@@ -8095,15 +8838,24 @@ Python provides a built-in function, any, that takes a sequence of boolean value
 
 Chapter 19. The Goodies
 
->>> any([False, False, True]) True
+```
+>>> any([False, False, True])
+True
+```
 
 But it is often used with generator expressions:
 
->>> any(letter == 't' for letter in 'monty') True
+```
+>>> any(letter == 't' for letter in 'monty')
+True
+```
 
 That example isn’t very useful because it does the same thing as the in operator. But we could use any to rewrite some of the search functions we wrote in Section 9.3. For example, we could write avoids like this:
 
-def avoids(word, forbidden): return not any(letter in forbidden for letter in word)
+```
+def avoids(word, forbidden):
+    return not any(letter in forbidden for letter in word)
+```
 
 The function almost reads like English, “word avoids forbidden if there are not any forbidden letters in word.”
 
@@ -8115,7 +8867,14 @@ Python provides another built-in function, all, that returns True if every eleme
 
 In Section 13.6 I use dictionaries to find the words that appear in a document but not in a word list. The function I wrote takes d1, which contains the words from the document as keys, and d2, which contains the list of words. It returns a dictionary that contains the keys from d1 that are not in d2.
 
-def subtract(d1, d2): res = dict() for key in d1: if key not in d2: res[key] = None return res
+```
+def subtract(d1, d2):
+    res = dict()
+    for key in d1:
+        if key not in d2:
+            res[key] = None
+    return res
+```
 
 In all of these dictionaries, the values are None because we never use them. As a result, we waste some storage space.
 
@@ -8157,7 +8916,13 @@ An element can only appear in a set once, so if an element in t appears more tha
 
 We can also use sets to do some of the exercises in Chapter 9. For example, here’s a version of uses_only with a loop:
 
-def uses_only(word, available): for letter in word: if letter not in available: return False return True
+```
+def uses_only(word, available):
+    for letter in word:
+        if letter not in available:
+            return False
+    return True
+```
 
 uses_only checks whether all letters in word are in available. We can rewrite it like this:
 
@@ -8202,7 +8967,14 @@ If two words are anagrams, they contain the same letters with the same counts, s
 
 Counters provide methods and operators to perform set-like operations, including addition, subtraction, union and intersection. And they provide an often-useful method, most_common, which returns a list of value-frequency pairs, sorted from most common to least:
 
->>> count = Counter('parrot') >>> for val, freq in count.most_common(3): ... print(val, freq) r 2 p 1 a 1
+```
+>>> count = Counter('parrot')
+>>> for val, freq in count.most_common(3):
+...     print(val, freq)
+r 2
+p 1
+a 1
+```
 
 ### 19.7 defaultdict
 
@@ -8237,17 +9009,44 @@ Here’s the original code:
 
 ### 19.8. Named tuples
 
-def all_anagrams(filename): d = {} for line in open(filename): word = line.strip().lower() t = signature(word) if t not in d: d[t] = [word] else: d[t].append(word) return d
+```
+def all_anagrams(filename):
+    d = {}
+    for line in open(filename):
+        word = line.strip().lower()
+        t = signature(word)
+        if t not in d:
+            d[t] = [word]
+        else:
+            d[t].append(word)
+    return d
+```
 
 This can be simplified using setdefault, which you might have used in Exercise 11.2:
 
-def all_anagrams(filename): d = {} for line in open(filename): word = line.strip().lower() t = signature(word) d.setdefault(t, []).append(word) return d
+```
+def all_anagrams(filename):
+    d = {}
+    for line in open(filename):
+        word = line.strip().lower()
+        t = signature(word)
+        d.setdefault(t, []).append(word)
+    return d
+```
 
 This solution has the drawback that it makes a new list every time, regardless of whether it is needed. For lists, that’s no big deal, but if the factory function is complicated, it might be.
 
 We can avoid this problem and simplify the code using a defaultdict:
 
-def all_anagrams(filename): d = defaultdict(list) for line in open(filename): word = line.strip().lower() t = signature(word) d[t].append(word) return d
+```
+def all_anagrams(filename):
+    d = defaultdict(list)
+    for line in open(filename):
+        word = line.strip().lower()
+        t = signature(word)
+        d[t].append(word)
+    return d
+```
 
 My solution to Exercise 18.3, which you can download from [https://thinkpython.com/ code/PokerHandSoln.py](https://thinkpython.com/code/PokerHandSoln.py), uses setdefault in the function has_straightflush. This solution has the drawback of creating a Hand object every time through the loop, whether it is needed or not. As an exercise, rewrite it using a defaultdict.
 
@@ -8528,7 +9327,11 @@ If you think you have an infinite loop and you think you know what loop is causi
 
 For example:
 
-while x > 0 and y < 0 : # do something to x # do something to y
+```
+while x > 0 and y < 0 :
+    # do something to x
+    # do something to y
+```
 
 ```
 print('x: ', x)
@@ -8638,7 +9441,11 @@ self.hands[i].addCard(self.hands[self.findNeighbor(i)].popCard())
 
 This can be rewritten as:
 
-neighbor = self.findNeighbor(i) pickedCard = self.hands[neighbor].popCard() self.hands[i].addCard(pickedCard)
+```
+neighbor = self.findNeighbor(i)
+pickedCard = self.hands[neighbor].popCard()
+self.hands[i].addCard(pickedCard)
+```
 
 The explicit version is easier to read because the variable names provide additional documentation, and it is easier to debug because you can check the types of the intermediate variables and display their values.
 
@@ -8873,7 +9680,11 @@ Indexing operations—reading or writing elements in a sequence or dictionary—
 
 A for loop that traverses a sequence or dictionary is usually linear, as long as all of the operations in the body of the loop are constant time. For example, adding up the elements of a list is linear:
 
-total = 0 for x in t: total += x
+```
+total = 0
+for x in t:
+    total += x
+```
 
 The built-in function sum is also linear because it does the same thing, but it tends to be faster because it is a more efficient implementation; in the language of algorithmic analysis, it has a smaller leading coefficient.
 
@@ -9003,7 +9814,12 @@ One way to improve LinearMap is to break the list of key-value pairs into smalle
 class BetterMap:
 ```
 
-def __init__(self, n=100): self.maps = [] for i in range(n): self.maps.append(LinearMap())
+```
+def __init__(self, n=100):
+    self.maps = []
+    for i in range(n):
+        self.maps.append(LinearMap())
+```
 
 #### B.4. Hashtables
 
@@ -9056,20 +9872,30 @@ def get(self, k):
     return self.maps.get(k)
 ```
 
-def add(self, k, v): if self.num == len(self.maps.maps):
+```
+def add(self, k, v):
+    if self.num == len(self.maps.maps):
+```
 
 Appendix B. Analysis of Algorithms
 
 self.resize()
 
-self.maps.add(k, v) self.num += 1
+```
+self.maps.add(k, v)
+self.num += 1
+```
 
 ```
 def resize(self):
     new_maps = BetterMap(self.num * 2)
 ```
 
-for m in self.maps.maps: for k, v in m.items: new_maps.add(k, v)
+```
+for m in self.maps.maps:
+    for k, v in m.items:
+        new_maps.add(k, v)
+```
 
 self.maps = new_maps
 

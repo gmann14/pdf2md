@@ -702,6 +702,25 @@ export function detectCodeFont(
   return codeFonts;
 }
 
+/** Marks that sentences do not contain: brackets and operators, comment openers, a line that ends in a semicolon. */
+const CODE_PUNCTUATION = /[{}[\]=<>|\\`$#@_]|\/\/|\/\*|--|;\s*$/;
+/** A word of letters, or a number, with optional closing punctuation. */
+const PLAIN_WORD = /^(?:\p{L}[\p{L}'’-]*|\d+)[.,;:!?]?$/u;
+
+/** A line that reads as a sentence: six or more words, no code punctuation, at least 80% plain words. */
+function isSentenceLine(line: string): boolean {
+  if (CODE_PUNCTUATION.test(line)) return false;
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length < 6) return false;
+  return words.filter((word) => PLAIN_WORD.test(word)).length / words.length >= 0.8;
+}
+
+/** True when at least half of the non-empty lines read as sentences. */
+export function mostlySentences(lines: string[]): boolean {
+  const content = lines.filter((line) => line.trim().length > 0);
+  return content.length > 0 && content.filter(isSentenceLine).length / content.length >= 0.5;
+}
+
 /**
  * Check if text looks like natural prose rather than code.
  * Checks for sentence-ending punctuation and common English words.
@@ -813,7 +832,11 @@ function looksLikeCode(items: DetectionItem[]): boolean {
  * Uses multiple signals: known monospace fonts, detected code fonts, and syntax patterns.
  * Includes a prose guard to prevent wrapping natural language text in code fences.
  */
-export function isCodeBlock(items: DetectionItem[], codeFonts?: Set<string>): boolean {
+export function isCodeBlock(
+  items: DetectionItem[],
+  codeFonts?: Set<string>,
+  options: { bodyMonospace?: boolean } = {},
+): boolean {
   if (items.length === 0) return false;
 
   let monoChars = 0;
@@ -841,6 +864,16 @@ export function isCodeBlock(items: DetectionItem[], codeFonts?: Set<string>): bo
   const lines = textLines(items);
   const lineCount = lines.length;
   if (looksLikeNonCode(items, lines)) return false;
+
+  // Signal 0: text in a resolved monospace font, in a document whose body font is not monospace.
+  // The font is the evidence. Sentences and maths are the only things that veto it.
+  let resolvedMono = 0;
+  for (const item of items) if (item.monospace === true) resolvedMono += item.str.length;
+  if (options.bodyMonospace !== true && resolvedMono / totalChars >= 0.8) {
+    if (lineCount >= 2 && !mostlySentences(lines) && !looksLikeMath(items)) return true;
+    // One line needs more: a shell or interpreter prompt.
+    if (lineCount === 1 && /^(?:\$|>>>|\.\.\.) \S/.test(lines[0] ?? "")) return true;
+  }
 
   // Signal 1: Known monospace font names
   // Require positive evidence of code — monospace fonts are also used for
@@ -894,6 +927,15 @@ function textLines(items: DetectionItem[]): string[] {
 const URL_LINE =
   /^(?:\d{1,3}\s+)?(?:[\p{L} ]{1,20}:\s*)?(?:https?:\/\/\S+|www\.\S+|[\w-]+(?:\.[\w-]+)+\/\S*)$/iu;
 const FOOTNOTE_NUMBER = /^\d{1,3}$/;
+const URL_TOKEN = /\S*(?:https?:\/\/|www\.)\S*/gi;
+
+/** Lines that hold URLs and nothing else but a few joining words: "1 http://a.org and http://b.org". */
+function onlyUrlsAndConnectors(lines: string[]): boolean {
+  const text = lines.join(" ");
+  if (!/(?:https?:\/\/|www\.)/i.test(text)) return false;
+  const rest = text.replace(URL_TOKEN, " ").replace(/\b(?:and|or|see|at)\b/gi, " ");
+  return rest.replace(/[\s\d.,;:()]/g, "").length === 0;
+}
 const DATE_FORMAT = /\b(?:DD|MM|YY|YYYY|HH)(?:[\s/.-]+(?:DD|MM|YY|YYYY|HH|SS))+\b/;
 
 /**
@@ -904,6 +946,7 @@ function looksLikeNonCode(items: DetectionItem[], lines: string[]): boolean {
   // A raised footnote number can sit on a line of its own above its URL.
   const content = lines.filter((line) => !FOOTNOTE_NUMBER.test(line));
   if (content.length > 0 && content.every((line) => URL_LINE.test(line))) return true;
+  if (onlyUrlsAndConnectors(content)) return true;
   return lines.length === 1 && (DATE_FORMAT.test(lines[0]) || looksLikeMath(items));
 }
 

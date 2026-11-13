@@ -56,6 +56,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Output change:** a leading minus sign or dash without a space after it
   (`-5.2%`, `--` comments) is no longer a bullet, and `* item` is a bullet.
   An em dash never starts a list item.
+- **Output change:** blocks of two or more lines in a monospace font are fenced
+  as code unless they read as sentences, in a document whose body font is not
+  monospace. A single line is fenced when it starts with a shell prompt.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
