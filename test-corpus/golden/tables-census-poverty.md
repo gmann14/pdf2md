@@ -222,81 +222,45 @@ significant at the 90 percent confidence level erty measure with a consistent
 
 unless otherwise noted.
 
-universe (5.2 percent) than when using the SPM (4.4 percent) (Figure 9 and Table B-5).
+universe (5.2 percent) than poverty measure can be used to Additionally, it accounts for when using the SPM (4.4 perevaluate economic well-being back housing tenure by using different
 
 7
 
-- In 2023, most of the groups discussed in this report had higher SPM rates than official poverty rates with a consistent universe (Figure 7 and Table B-4).
+cent) (Figure 9 and Table B-5). to 1959. Appendix A provides more thresholds for renters, owners
 
-#### Background
+- In 2023, most of the groups disinformation on the official poverty with a mortgage, and those who
 
-The Census Bureau has produced poverty estimates since the 1960s. Following the Office of Management and Budget’s (OMB) Statistical Policy Directive 14, the official poverty measure classifies families and individuals as in poverty if their pretax money income falls below a threshold adjusted by family composition. Poverty thresholds are adjusted annually for inflation using the Consumer Price Index for All Urban Consumers (CPI-U). The official
+cussed in this report had higher measure. have substantially lower housing
 
-Official Poverty Measure
+| SPM rates than official poverty  | The SPM was developed after           | costs, either because they do not |
+| -------------------------------- | ------------------------------------- | --------------------------------- |
+| rates with a consistent universe | years of research and analysis. It is | pay rent or are owners without a  |
+| (Figure 7 and Table B-4).        | based on the recommendations of       | mortgage.                         |
 
-Measurement units Families (individuals related by birth, marriage, or adoption) or unrelated individuals.
+**Background** the Interagency Technical Working In addition to the differences in Group (ITWG) on Developing a resources and thresholds, the offi- The Census Bureau has pro- Supplemental Poverty Measure cial poverty measure and the SPM duced poverty estimates since and the 1995 report of the National use different measurement units the 1960s. Following the Office of Academy of Sciences Panel on and universes. The official poverty Management and Budget’s (OMB) Poverty and Family Assistance. measure assumes that only indi- Statistical Policy Directive 14, the The SPM complements the official viduals related by birth, marriage, official poverty measure classipoverty measure by expanding and adoption (i.e., census-defined fies families and individuals as the definition of resources to families) share resources. This in poverty if their pretax money include noncash benefits while resource-sharing unit is used to income falls below a threshold deducting key expenses. The SPM sum resources and determine the adjusted by family composition. also uses poverty thresholds that appropriate poverty threshold. Poverty thresholds are adjusted account for a wider set of needs In comparison, the SPM expands annually for inflation using the and geographic variation than the resource-sharing unit to also Consumer Price Index for All Urban 8
 
-Poverty threshold Three times the cost of a minimum food diet in 1963.
-
-| Threshold   | Vary by family size, composition, and |
-| ----------- | ------------------------------------- |
-| adjustments | age of householder.                   |
-
-Updating thresholds Consumer Price Index for All Urban Consumers: all items.
-
-Resource measure Gross pretax cash income.
-
-Universe Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined.
-
-Time series 1959–present.
-
-| poverty measure can be used to                                    | Additionally, it accounts for       |
-| ----------------------------------------------------------------- | ----------------------------------- |
-| evaluate economic well-being back                                 | housing tenure by using different   |
-| to 1959. Appendix A provides more                                 | thresholds for renters, owners      |
-| information on the official poverty                               | with a mortgage, and those who      |
-| measure.                                                          | have substantially lower housing    |
-|                                                                   | costs, either because they do not   |
-| The SPM was developed after years of research and analysis. It is | pay rent or are owners without a    |
-|                                                                   | mortgage.                           |
-| based on the recommendations of                                   |                                     |
-| the Interagency Technical Working                                 | In addition to the differences in   |
-| Group (ITWG) on Developing a                                      | resources and thresholds, the offi- |
-| Supplemental Poverty Measure                                      | cial poverty measure and the SPM    |
-| and the 1995 report of the National                               | use different measurement units     |
-| Academy of Sciences Panel on                                      | and universes. The official poverty |
-| Poverty and Family Assistance.                                    | measure assumes that only indi-     |
-| The SPM complements the official                                  | viduals related by birth, marriage, |
-| poverty measure by expanding                                      | and adoption (i.e., census-defined  |
-| the definition of resources to                                    | families) share resources. This     |
-| include noncash benefits while                                    | resource-sharing unit is used to    |
-| deducting key expenses. The SPM                                   | sum resources and determine the     |
-| also uses poverty thresholds that                                 | appropriate poverty threshold.      |
-| account for a wider set of needs                                  | In comparison, the SPM expands      |
-| and geographic variation than                                     | the resource-sharing unit to also   |
-| the official poverty thresholds.                                  |                                     |
-
-8
-
-include family members, unmarried
+the official poverty thresholds. include family members, unmarried Consumers (CPI-U). The official
 
 #### DIFFERENCES IN POVERTY MEASURES
 
-Supplemental Poverty Measure
+Official Poverty Measure Supplemental Poverty Measure
 
-Resource units (official family definition plus any coresident unrelated children, foster children, and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition).
+Measurement units Families (individuals related by birth, Resource units (official family definition plus any marriage, or adoption) or unrelated coresident unrelated children, foster children, individuals. and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition).
 
-Based on recent expenditures for food, clothing, shelter, utilities, telephone, and internet (FCSUti).
+Poverty threshold Three times the cost of a minimum Based on recent expenditures for food, clothing, food diet in 1963. shelter, utilities, telephone, and internet (FCSUti).
 
-Vary by family size, composition, and housing tenure with geographic adjustments for differences in housing costs.
+| Threshold   | Vary by family size, composition, and | Vary by family size, composition, and housing |
+| ----------- | ------------------------------------- | --------------------------------------------- |
+| adjustments | age of householder.                   | tenure with geographic adjustments for        |
+|             |                                       | differences in housing costs.                 |
 
-Most recent 5-year moving average of expenditures on FCSUti, lagged 1 year.
+Updating thresholds Consumer Price Index for All Urban Most recent 5-year moving average of Consumers: all items. expenditures on FCSUti, lagged 1 year.
 
-Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.
+Resource measure Gross pretax cash income. Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.
 
-Official poverty measure universe, plus unrelated individuals under the age of 15.
+Universe Civilian noninstitutionalized population, Official poverty measure universe, plus unrelated excluding unrelated individuals under individuals under the age of 15. the age of 15 for whom poverty status cannot be determined.
 
-2009–present.
+Time series 1959–present. 2009–present.
 
 partners and their relatives, coresiunder the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
 
@@ -661,9 +625,9 @@ Less than full-time year-round   –
 
 Did not work   *
 
-Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
-
 #### Percent
+
+Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
 
 1 Population limited to individuals 25 years and older. In 2023, the overall Supplemental Poverty Measure (SPM) rate for this group was 12.1 percent.
 
@@ -928,71 +892,55 @@ Official 18–64
 
 Note: Official includes unrelated individuals under age 15. Population as of March of the following year. The Supplemental Poverty Measure (SPM) estimates for 2019 and beyond reflect the implementation of revised SPM methodology. More information is available in the SPM technical documenation at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table B-2 for historical footnotes. The data points are placed at the midpoints of the respective years. More information on recessions is available in Appendix C. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
-### DISTRIBUTION OF PEOPLE BY INCOME-TO-POVERTY RATIOS: 2023
-
-The methodological differences between the official poverty measure and the SPM not only result in different poverty rates, but also affect the entire distribution of income-to-poverty ratios. These ratios indicate how close someone’s income or resources are to the poverty line by dividing their resources by their poverty
-
-Figure 9.
-
-threshold. If the resulting ratio is A smaller share of the total popubelow 0.5, for example, it indilation had incomes below half of cates that income or resources fall their poverty threshold using the below 50 percent of the poverty SPM (4.4 percent) than the official
+**DISTRIBUTION OF PEOPLE** threshold. If the resulting ratio is A smaller share of the total popu- **BY INCOME-TO-POVERTY** below 0.5, for example, it indilation had incomes below half of **RATIOS: 2023** cates that income or resources fall their poverty threshold using the
 
 +
 
-| threshold; if it were more than 2.0, | methodology (5.2 percent). In the   |
-| ------------------------------------ | ----------------------------------- |
-| it would indicate that income or     | middle of the distribution, more    |
-| resources were more than twice       | individuals had income-to-poverty   |
-| the poverty threshold. Figure        | ratios in the 0.50 to 0.99, 1.00 to |
-| 9 compares the distribution of       | 1.99, and 2.00 to 3.99 ratio cat-   |
-| the SPM and official                 |                                     |
+below 50 percent of the poverty SPM (4.4 percent) than the official The methodological differences threshold; if it were more than 2.0, methodology (5.2 percent). In the between the official poverty it would indicate that income or middle of the distribution, more measure and the SPM not only resources were more than twice individuals had income-to-poverty result in different poverty rates, the poverty threshold. Figure ratios in the 0.50 to 0.99, 1.00 to but also affect the entire distribu- 9 compares the distribution of 1.99, and 2.00 to 3.99 ratio cattion of income-to-poverty ratios.
 
 +
 
-measure’s egories when using the SPM than income-to-poverty ratio categories when using the official
+the SPM and official measure’s egories when using the SPM than These ratios indicate how close
 
 +
 
-measure. for the total population and major At the top of the distribution, age categories (Table B-5).
+income-to-poverty ratio categories when using the official measure. someone’s income or resources for the total population and major At the top of the distribution, are to the poverty line by dividing
 
 32
 
-about twice as many people had incomes 4.00 or more times the
+age categories (Table B-5). about twice as many people had their resources by their poverty incomes 4.00 or more times the
 
-#### Distribution of People by Income-to-Poverty Ratios and Age: 2023
+Figure 9. **Distribution of People by Income-to-Poverty Ratios and Age: 2023**
 
-(In percent) Official TOTAL POPULATION Less than
+#### (In percent)
 
-#### to
+Official Poverty Measure Supplemental Poverty Measure TOTAL POPULATION Less than
 
-Poverty Measure Supplemental Poverty Measure
-
-to     to
+to   to     to
 
 or more
 
-#### Under Years Less than
+Under Years Less than
 
-to     to    to
-
-or more
-
-#### to Years Less than
-
-to  to  to
-
-#### or more
-
-#### Years and Older Less than
-
-to                 to     to
+to   to    to
 
 or more
 
-#### Note: Official
+to Years Less than
+
+to   to    to
+
+or more
+
+Years and Older Less than
+
+to   to     to
+
+or more
 
 +
 
-includes unrelated individuals under the age of 15. Population as of March of the following year. Details may not sum to totals due to rounding. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
+Note: Official includes unrelated individuals under the age of 15. Population as of March of the following year. Details may not sum to totals due to rounding. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 poverty threshold using the offi- Considering age, the share of was the lowest of the three age
 
@@ -1048,7 +996,7 @@ Federal income tax ‘
 
 Work expenses ”‘—
 
-#### FICA ”‘’
+### FICA ”‘’
 
 Medical expenses ‘”
 

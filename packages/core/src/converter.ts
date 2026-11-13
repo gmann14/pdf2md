@@ -29,6 +29,7 @@ import {
   metadataToYaml,
   tableToMarkdown,
   detectColumnLayout,
+  isProseColumnPage,
   reorderColumnarItems,
   rejoinHyphenatedWords,
   parseTocEntries,
@@ -542,6 +543,9 @@ function getHeadingLevel(
 // Multi-column reordering
 // ---------------------------------------------------------------------------
 
+/** A document of fewer pages keeps every two-column page the detector finds. */
+const SHORT_DOCUMENT_PAGES = 5;
+
 /**
  * Detect and fix multi-column reading order per page.
  *
@@ -552,11 +556,14 @@ function getHeadingLevel(
  * This function:
  * 1. Groups items by page.
  * 2. For each page, runs detectColumnLayout() to find the column gutter.
+ * 2b. In a document of five or more pages, a two-column page whose columns
+ *    are not mostly full lines of prose (a table, a code listing) is read as
+ *    one column. Each page is judged alone, never by a vote over the document.
  * 3. If two-column, reorders items: [pre-column header] → [left col] → [right col].
  * 4. Assigns sequential `columnOrder` indices so groupIntoBlocks() preserves
  *    the corrected reading order instead of re-sorting by Y.
  */
-function applyColumnReordering(items: ExtractedItem[]): ExtractedItem[] {
+function applyColumnReordering(items: ExtractedItem[], documentPages: number): ExtractedItem[] {
   // Group items by page number (preserving insertion order is fine)
   const pageMap = new Map<number, ExtractedItem[]>();
   for (const item of items) {
@@ -571,20 +578,15 @@ function applyColumnReordering(items: ExtractedItem[]): ExtractedItem[] {
     pageLayouts.set(pageNum, detectColumnLayout(pageItems));
   }
 
-  // Phase 2: Cross-page consistency check
-  // If fewer than 30% of pages are two-column in a long document, likely false positives
-  const totalPages = pageMap.size;
-  if (totalPages >= 5) {
-    let twoColPages = 0;
-    for (const layout of pageLayouts.values()) {
-      if (layout.type === "two-column") twoColPages++;
-    }
-    if (twoColPages / totalPages < 0.3) {
-      for (const [pageNum, layout] of pageLayouts) {
-        // A sidebar page (a summary box beside the main text) is kept.
-        if (!layout.sidebar) pageLayouts.set(pageNum, { type: "single" });
-      }
-    }
+  // Phase 2: each page is judged on its own, so a page reads the same
+  // whichever pages were selected. `documentPages` is the page count of the
+  // whole PDF, never the number of pages parsed for this call.
+  for (const [pageNum, layout] of pageLayouts) {
+    if (layout.type !== "two-column" || layout.sidebar) continue;
+    if (isProseColumnPage(pageMap.get(pageNum) ?? [], layout)) continue;
+    // Weak evidence. Short documents (a two-page cheat sheet) keep the
+    // detector's answer, as they always have; long ones do not.
+    if (documentPages >= SHORT_DOCUMENT_PAGES) pageLayouts.set(pageNum, { type: "single" });
   }
 
   // Phase 3: Apply reordering using final layouts
@@ -3588,7 +3590,7 @@ async function convertDocument(
 
   // Fix multi-column reading order (academic papers, IEEE, etc.)
   // Must happen BEFORE groupIntoBlocks so items are pre-sorted in reading order.
-  const contextItems = applyColumnReordering(filtered);
+  const contextItems = applyColumnReordering(filtered, totalPages);
 
   // Build font profile for heading detection
   const profile = buildFontProfile(contextItems);

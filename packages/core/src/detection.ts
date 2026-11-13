@@ -1347,6 +1347,65 @@ function isSidebarLayout(lines: DetectionItem[][], gapCenter: number, bodySize: 
   });
 }
 
+/** Share of a column's lines that must be nearly full width for the page to count as prose columns. */
+const PROSE_FILL_SHARE = 0.3;
+/** One column this full is enough when the other is a figure or table. */
+const PROSE_FILL_SHARE_ONE_SIDE = 0.55;
+/** A line is "nearly full" at this share of its column's width. */
+const FULL_LINE_SHARE = 0.85;
+/** Fewest lines in each column, and the least balance between the two line counts. */
+const PROSE_COLUMN_MIN_LINES = 12;
+const PROSE_COLUMN_BALANCE = 0.5;
+
+/** Line extents ([left, right]) of the items on one side of the gutter, one per line. */
+function columnLineExtents(items: DetectionItem[]): Array<[number, number]> {
+  return groupIntoLines(items).map((line): [number, number] => [
+    Math.min(...line.map((it) => it.x)),
+    Math.max(...line.map((it) => it.x + Math.max(it.width, 1))),
+  ]);
+}
+
+/** Share of lines at least FULL_LINE_SHARE as wide as the widest extent of the column. */
+export function columnFill(extents: Array<[number, number]>): number {
+  if (extents.length === 0) return 0;
+  const left = Math.min(...extents.map(([l]) => l));
+  const right = Math.max(...extents.map(([, r]) => r));
+  const width = right - left;
+  if (width <= 0) return 0;
+  const full = extents.filter(([l, r]) => r - l >= width * FULL_LINE_SHARE).length;
+  return full / extents.length;
+}
+
+/**
+ * True when both columns of a detected two-column page are mostly full
+ * lines of text, which tables, code listings and contents pages are not.
+ */
+export function isProseColumnPage(items: DetectionItem[], layout: ColumnLayout): boolean {
+  if (layout.type !== "two-column" || layout.gapCenter === undefined) return false;
+  const gap = layout.gapCenter;
+  const below = items.filter(
+    (it) => isUpright(it) && (layout.splitY === undefined || it.y >= layout.splitY - 2),
+  );
+  const rightItems = below.filter((it) => it.x >= gap);
+  const leftItems = below.filter((it) => it.x < gap);
+  const right = columnLineExtents(rightItems);
+  // A left-hand line that runs into the right column is a full-width element
+  // (a heading, a table row), not a line of the column. It would stretch the
+  // column and make every real line of it look short. The right column's
+  // usual left edge is the limit; `gap` itself can sit well inside the left column.
+  const rightEdges = right.map(([l]) => l).sort((a, b) => a - b);
+  const rightEdge = rightEdges[Math.floor(rightEdges.length / 2)] ?? gap;
+  const leftAll = columnLineExtents(leftItems);
+  const left = leftAll.filter(([, r]) => r <= rightEdge);
+  const fewer = Math.min(left.length, right.length);
+  const more = Math.max(left.length, right.length);
+  if (fewer < PROSE_COLUMN_MIN_LINES || fewer / more < PROSE_COLUMN_BALANCE) return false;
+  const fills = [columnFill(left), columnFill(right)];
+  // Either both columns are prose, or one clearly is and the other holds a
+  // figure or a table (a prose column beside a chart still reads down).
+  return Math.min(...fills) >= PROSE_FILL_SHARE || Math.max(...fills) >= PROSE_FILL_SHARE_ONE_SIDE;
+}
+
 /**
  * Find the Y coordinate where two-column layout begins.
  * Scans lines from the top; returns the Y of the first line that has items

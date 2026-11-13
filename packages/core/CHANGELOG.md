@@ -50,6 +50,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
+- **Output change:** Column layout is decided per page; a page's output no
+  longer depends on which pages are selected. A page counts as two columns when
+  both columns are mostly full lines of prose (or one is and the other holds a
+  figure or table). Pages that fail this are read as one column in documents of
+  five or more pages. A page of a long paper or report that the old
+  whole-document vote read straight across is now read down each column.
 - `--help` prints to stdout.
 
 ### Fixed

@@ -1,16 +1,24 @@
 # BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
 
-## Jacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova
+## Jacob Devlin Ming-Wei Chang
 
-## Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com
+## Google AI Language Kenton Lee Kristina Toutanova
 
-**Abstract** There are two existing strategies for applying pre-trained language representations to down- We introduce a new language representation model called **BERT**, which stands for stream tasks: *feature-based* and *fine-tuning*. The
+## {jacobdevlin,mingweichang,kentonl,kristout}@google.com
 
-Bidirectional Encoder Representations from feature-based approach, such as ELMo (Peters Transformers. Unlike recent language repreet al., 2018a), uses task-specific architectures that sentation models (Peters et al., 2018a; Radinclude the pre-trained representations as addiford et al., 2018), BERT is designed to pretional features. The fine-tuning approach, such as train deep bidirectional representations from the Generative Pre-trained Transformer (OpenAI unlabeled text by jointly conditioning on both GPT) (Radford et al., 2018), introduces minimal left and right context in all layers. As a retask-specific parameters, and is trained on the sult, the pre-trained BERT model can be finetuned with just one additional output layer downstream tasks by simply fine-tuning *all* preto create state-of-the-art models for a wide trained parameters. The two approaches share the range of tasks, such as question answering and same objective function during pre-training, where language inference, without substantial taskthey use unidirectional language models to learn specific architecture modifications. general language representations. BERT is conceptually simple and empirically We argue that current techniques restrict the powerful. It obtains new state-of-the-art repower of the pre-trained representations, espesults on eleven natural language processing cially for the fine-tuning approaches. The matasks, including pushing the GLUE score to jor limitation is that standard language models are 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute unidirectional, and this limits the choice of archi-
+## Abstract
 
-improvement), SQuAD v1.1 question answertectures that can be used during pre-training. For ing Test F1 to 93.2 (1.5 point absolute imexample, in OpenAI GPT, the authors use a left-toprovement) and SQuAD v2.0 Test F1 to 83.1 right architecture, where every token can only at- (5.1 point absolute improvement). tend to previous tokens in the self-attention layers of the Transformer (Vaswani et al., 2017). Such re- **1 Introduction** strictions are sub-optimal for sentence-level tasks, Language model pre-training has been shown to and could be very harmful when applying finebe effective for improving many natural language tuning based approaches to token-level tasks such
+We introduce a new language representation model called **BERT**, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications.
 
-arXiv:1810.04805v2 [cs.CL] 24 May 2019 processing tasks (Dai and Le, 2015; Peters et al., as question answering, where it is crucial to incor- 2018a; Radford et al., 2018; Howard and Ruder, porate context from both directions. 2018). These include sentence-level tasks such as In this paper, we improve the fine-tuning based natural language inference (Bowman et al., 2015; approaches by proposing BERT: Bidirectional Williams et al., 2018) and paraphrasing (Dolan Encoder Representations from Transformers. and Brockett, 2005), which aim to predict the re- BERT alleviates the previously mentioned unidilationships between sentences by analyzing them rectionality constraint by using a “masked lanholistically, as well as token-level tasks such as guage model” (MLM) pre-training objective, innamed entity recognition and question answering, spired by the Cloze task (Taylor, 1953). The where models are required to produce fine-grained masked language model randomly masks some of output at the token level (Tjong Kim Sang and the tokens from the input, and the objective is to De Meulder, 2003; Rajpurkar et al., 2016). predict the original vocabulary id of the masked
+BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).
+
+## 1 Introduction
+
+Language model pre-training has been shown to be effective for improving many natural language
+
+arXiv:1810.04805v2 [cs.CL] 24 May 2019 processing tasks (Dai and Le, 2015; Peters et al., 2018a; Radford et al., 2018; Howard and Ruder, 2018). These include sentence-level tasks such as natural language inference (Bowman et al., 2015; Williams et al., 2018) and paraphrasing (Dolan and Brockett, 2005), which aim to predict the relationships between sentences by analyzing them holistically, as well as token-level tasks such as named entity recognition and question answering, where models are required to produce fine-grained output at the token level (Tjong Kim Sang and De Meulder, 2003; Rajpurkar et al., 2016).
+
+There are two existing strategies for applying pre-trained language representations to downstream tasks: *feature-based* and *fine-tuning*. The feature-based approach, such as ELMo (Peters et al., 2018a), uses task-specific architectures that include the pre-trained representations as additional features. The fine-tuning approach, such as the Generative Pre-trained Transformer (OpenAI GPT) (Radford et al., 2018), introduces minimal task-specific parameters, and is trained on the downstream tasks by simply fine-tuning *all* pretrained parameters. The two approaches share the same objective function during pre-training, where they use unidirectional language models to learn general language representations. We argue that current techniques restrict the power of the pre-trained representations, especially for the fine-tuning approaches. The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training. For example, in OpenAI GPT, the authors use a left-toright architecture, where every token can only attend to previous tokens in the self-attention layers of the Transformer (Vaswani et al., 2017). Such restrictions are sub-optimal for sentence-level tasks, and could be very harmful when applying finetuning based approaches to token-level tasks such as question answering, where it is crucial to incorporate context from both directions. In this paper, we improve the fine-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidirectionality constraint by using a “masked language model” (MLM) pre-training objective, inspired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked
 
 word based only on its context. Unlike left-to- These approaches have been generalized to right language model pre-training, the MLM obcoarser granularities, such as sentence embedjective enables the representation to fuse the left dings (Kiros et al., 2015; Logeswaran and Lee, and the right context, which allows us to pre- 2018) or paragraph embeddings (Le and Mikolov, train a deep bidirectional Transformer. In addi- 2014). To train sentence representations, prior tion to the masked language model, we also use work has used objectives to rank candidate next a “next sentence prediction” task that jointly presentences (Jernite et al., 2017; Logeswaran and trains text-pair representations. The contributions Lee, 2018), left-to-right generation of next senof our paper are as follows: tence words given a representation of the previous sentence (Kiros et al., 2015), or denoising auto- • We demonstrate the importance of bidirectional encoder derived objectives (Hill et al., 2016). pre-training for language representations. Unlike Radford et al. (2018), which uses unidirec- ELMo and its predecessor (Peters et al., 2017,
 
@@ -415,71 +423,157 @@ ablation studies can be found in Appendix C. In this section, we explore the eff
 
 hurts performance significantly on QNLI, MNLI, contains 110M parameters and BERTLARGE conand SQuAD 1.1. Next, we evaluate the impact tains 340M parameters. of training bidirectional representations by com- It has long been known that increasing the paring “No NSP” to “LTR & No NSP”. The LTR model size will lead to continual improvements model performs worse than the MLM model on all on large-scale tasks such as machine translation tasks, with large drops on MRPC and SQuAD. and language modeling, which is demonstrated For SQuAD it is intuitively clear that a LTR by the LM perplexity of held-out training data model will perform poorly at token predictions, shown in Table 6. However, we believe that since the token-level hidden states have no rightthis is the first work to demonstrate convincside context. In order to make a good faith atingly that scaling to extreme model sizes also tempt at strengthening the LTR system, we added leads to large improvements on very small scale a randomly initialized BiLSTM on top. This does tasks, provided that the model has been suffisignificantly improve results on SQuAD, but the ciently pre-trained. Peters et al. (2018b) presented
 
-mixed results on the downstream task impact of System Dev F1 Test F1
+mixed results on the downstream task impact of increasing the pre-trained bi-LM size from two to four layers and Melamud et al. (2016) mentioned in passing that increasing hidden dimension size from 200 to 600 helped, but increasing further to 1,000 did not bring further improvements. Both of these prior works used a featurebased approach — we hypothesize that when the model is fine-tuned directly on the downstream tasks and uses only a very small number of randomly initialized additional parameters, the taskspecific models can benefit from the larger, more expressive pre-trained representations even when downstream task data is very small.
 
-increasing the pre-trained bi-LM size from two ELMo (Peters et al., 2018a) 95.7 92.2
+## 5.3 Feature-based Approach with BERT
 
-to four layers and Melamud et al. (2016) men- CVT (Clark et al., 2018) - 92.6 CSE (Akbik et al., 2018) - 93.1
-
-tioned in passing that increasing hidden dimension size from 200 to 600 helped, but increasing
-
-Fine-tuning approach BERTLARGE 96.6 92.8
-
-further to 1,000 did not bring further improve- BERTBASE 96.4 92.4
-
-ments. Both of these prior works used a feature-
-
-Feature-based approach (BERTBASE )
-
-based approach — we hypothesize that when the Embeddings 91.0 -
-
-model is fine-tuned directly on the downstream Second-to-Last Hidden 95.6 - Last Hidden 94.9 -
-
-tasks and uses only a very small number of ran-
-
-Weighted Sum Last Four Hidden 95.9 -
-
-domly initialized additional parameters, the task- Concat Last Four Hidden 96.1 -
-
-specific models can benefit from the larger, more Weighted Sum All 12 Layers 95.5 -
-
-expressive pre-trained representations even when Table 7: CoNLL-2003 Named Entity Recognition redownstream task data is very small. sults. Hyperparameters were selected using the Dev set. The reported Dev and Test scores are averaged over **5.3 Feature-based Approach with BERT** 5 random restarts using those hyperparameters. All of the BERT results presented so far have used the fine-tuning approach, where a simple classification layer is added to the pre-trained model, and layer in the output. We use the representation of all parameters are jointly fine-tuned on a downthe first sub-token as the input to the token-level stream task. However, the feature-based approach, classifier over the NER label set. where fixed features are extracted from the pre- To ablate the fine-tuning approach, we apply the trained model, has certain advantages. First, not feature-based approach by extracting the activaall tasks can be easily represented by a Transtions from one or more layers *without* fine-tuning former encoder architecture, and therefore require any parameters of BERT. These contextual ema task-specific model architecture to be added. beddings are used as input to a randomly initial- Second, there are major computational benefits ized two-layer 768-dimensional BiLSTM before to pre-compute an expensive representation of the the classification layer. training data once and then run many experiments with cheaper models on top of this representation. Results are presented in Table 7. BERTLARGE
-
-performs competitively with state-of-the-art meth- In this section, we compare the two approaches ods. The best performing method concatenates the by applying BERT to the CoNLL-2003 Named token representations from the top four hidden lay- Entity Recognition (NER) task (Tjong Kim Sang ers of the pre-trained Transformer, which is only and De Meulder, 2003). In the input to BERT, we 0.3 F1 behind fine-tuning the entire model. This use a case-preserving WordPiece model, and we demonstrates that BERT is effective for both fineinclude the maximal document context provided tuning and feature-based approaches. by the data. Following standard practice, we formulate this as a tagging task but do not use a CRF
-
-## 6 Conclusion
+All of the BERT results presented so far have used the fine-tuning approach, where a simple classification layer is added to the pre-trained model, and all parameters are jointly fine-tuned on a downstream task. However, the feature-based approach, where fixed features are extracted from the pretrained model, has certain advantages. First, not all tasks can be easily represented by a Transformer encoder architecture, and therefore require a task-specific model architecture to be added. Second, there are major computational benefits to pre-compute an expensive representation of the training data once and then run many experiments with cheaper models on top of this representation. In this section, we compare the two approaches by applying BERT to the CoNLL-2003 Named Entity Recognition (NER) task (Tjong Kim Sang and De Meulder, 2003). In the input to BERT, we use a case-preserving WordPiece model, and we include the maximal document context provided by the data. Following standard practice, we formulate this as a tagging task but do not use a CRF
 
 Hyperparams Dev Set Accuracy
 
-#L #H #A LM (ppl) MNLI-m MRPC SST-2 Recent empirical improvements due to transfer
+#L #H #A LM (ppl) MNLI-m MRPC SST-2
 
-3 768 12 5.84 77.9 79.8 88.4
-
-learning with language models have demonstrated
-
-6 768 3 5.24 80.6 82.2 90.7 that rich, unsupervised pre-training is an integral
-
-6 768 12 4.68 81.9 84.8 91.3
-
-part of many language understanding systems. In
-
-| 12  | 768  | 12  | 3.99 | 84.4 | 86.7 | 92.9 |
+| 3   | 768  | 12  | 5.84 | 77.9 | 79.8 | 88.4 |
 | --- | ---- | --- | ---- | ---- | ---- | ---- |
+| 6   | 768  | 3   | 5.24 | 80.6 | 82.2 | 90.7 |
+| 6   | 768  | 12  | 4.68 | 81.9 | 84.8 | 91.3 |
+| 12  | 768  | 12  | 3.99 | 84.4 | 86.7 | 92.9 |
 | 12  | 1024 | 16  | 3.54 | 85.7 | 86.9 | 93.3 |
+| 24  | 1024 | 16  | 3.23 | 86.6 | 87.8 | 93.7 |
 
-particular, these results enable even low-resource
+Table 6: Ablation over BERT model size. #L = the number of layers; #H = hidden size; #A = number of attention heads. “LM (ppl)” is the masked LM perplexity of held-out training data.
 
-24 1024 16 3.23 86.6 87.8 93.7 tasks to benefit from deep unidirectional architectures. Our major contribution is further general- Table 6: Ablation over BERT model size. #L = the izing these findings to deep *bidirectional* architecnumber of layers; #H = hidden size; #A = number of attures, allowing the same pre-trained model to suctention heads. “LM (ppl)” is the masked LM perplexity cessfully tackle a broad set of NLP tasks. of held-out training data.
+System Dev F1 Test F1
 
-**References** Kevin Clark, Minh-Thang Luong, Christopher D Manning, and Quoc Le. 2018. Semi-supervised se- Alan Akbik, Duncan Blythe, and Roland Vollgraf. quence modeling with cross-view training. In *Pro*- 2018. Contextual string embeddings for sequence *ceedings of the 2018 Conference on Empirical Meth*- labeling. In *Proceedings of the 27th International ods in Natural Language Processing*, pages 1914– *Conference on Computational Linguistics*, pages 1925. 1638–1649. Ronan Collobert and Jason Weston. 2008. A unified Rami Al-Rfou, Dokook Choe, Noah Constant, Mandy architecture for natural language processing: Deep Guo, and Llion Jones. 2018. Character-level lanneural networks with multitask learning. In *Pro*- guage modeling with deeper self-attention. *arXiv ceedings of the 25th international conference on preprint arXiv:1808.04444. Machine learning*, pages 160–167. ACM.
+| ELMo (Peters et al., 2018a) | 95.7 | 92.2 |
+| --------------------------- | ---- | ---- |
+| CVT (Clark et al., 2018)    | -    | 92.6 |
+| CSE (Akbik et al., 2018)    | -    | 93.1 |
 
-Rie Kubota Ando and Tong Zhang. 2005. A framework Alexis Conneau, Douwe Kiela, Holger Schwenk, Lo¨ ıc for learning predictive structures from multiple tasks Barrault, and Antoine Bordes. 2017. [Supervised](https://www.aclweb.org/anthology/D17-1070) and unlabeled data. *Journal of Machine Learning* [learning of universal sentence representations from](https://www.aclweb.org/anthology/D17-1070) *Research*, 6(Nov):1817–1853. [natural language inference data.](https://www.aclweb.org/anthology/D17-1070) In *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing*, pages 670–680, Copen- Luisa Bentivogli, Bernardo Magnini, Ido Dagan, hagen, Denmark. Association for Computational Hoa Trang Dang, and Danilo Giampiccolo. 2009. Linguistics. The fifth PASCAL recognizing textual entailment challenge. In *TAC*. NIST. Andrew M Dai and Quoc V Le. 2015. Semi-supervised sequence learning. In *Advances in neural informa*- John Blitzer, Ryan McDonald, and Fernando Pereira. *tion processing systems*, pages 3079–3087. 2006. Domain adaptation with structural correspondence learning. In *Proceedings of the 2006 confer*- J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei- *ence on empirical methods in natural language pro*- Fei. 2009. ImageNet: A Large-Scale Hierarchical *cessing*, pages 120–128. Association for Computa- Image Database. In *CVPR09*. tional Linguistics. William B Dolan and Chris Brockett. 2005. Automati- Samuel R. Bowman, Gabor Angeli, Christopher Potts, cally constructing a corpus of sentential paraphrases. and Christopher D. Manning. 2015. A large anno- In *Proceedings of the Third International Workshop* tated corpus for learning natural language inference. *on Paraphrasing (IWP2005*). In *EMNLP*. Association for Computational Linguistics. William Fedus, Ian Goodfellow, and Andrew M Dai. 2018. Maskgan: Better text generation via filling in Peter F Brown, Peter V Desouza, Robert L Mercer, the . *arXiv preprint arXiv:1801.07736*. Vincent J Della Pietra, and Jenifer C Lai. 1992. Class-based n-gram models of natural language. Dan Hendrycks and Kevin Gimpel. 2016. [Bridging](http://arxiv.org/abs/1606.08415) *Computational linguistics*, 18(4):467–479. [nonlinearities and stochastic regularizers with gaussian error linear units.](http://arxiv.org/abs/1606.08415) *CoRR*, abs/1606.08415. Daniel Cer, Mona Diab, Eneko Agirre, Inigo Lopez- Gazpio, and Lucia Specia. 2017. [Semeval-2017](https://doi.org/10.18653/v1/S17-2001) Felix Hill, Kyunghyun Cho, and Anna Korhonen. 2016. [task 1: Semantic textual similarity multilingual and](https://doi.org/10.18653/v1/S17-2001) Learning distributed representations of sentences [crosslingual focused evaluation.](https://doi.org/10.18653/v1/S17-2001) In *Proceedings* from unlabelled data. In *Proceedings of the 2016 of the 11th International Workshop on Semantic Conference of the North American Chapter of the Evaluation (SemEval-2017*), pages 1–14, Vancou- *Association for Computational Linguistics: Human* ver, Canada. Association for Computational Lin- *Language Technologies*. Association for Computaguistics. tional Linguistics.
+| Fine-tuning approach |       |      |      |
+| -------------------- | ----- | ---- | ---- |
+| BERT                 | LARGE | 96.6 | 92.8 |
+| BERT                 | BASE  | 96.4 | 92.4 |
 
-Jeremy Howard and Sebastian Ruder. 2018. Universal Ciprian Chelba, Tomas Mikolov, Mike Schuster, Qi Ge, [language model fine-tuning for text classification. In](http://arxiv.org/abs/1801.06146) Thorsten Brants, Phillipp Koehn, and Tony Robin- *ACL*. Association for Computational Linguistics. son. 2013. One billion word benchmark for measuring progress in statistical language modeling. *arXiv* Minghao Hu, Yuxing Peng, Zhen Huang, Xipeng Qiu, *preprint arXiv:1312.3005*. Furu Wei, and Ming Zhou. 2018. Reinforced mnemonic reader for machine reading comprehen- Z. Chen, H. Zhang, X. Zhang, and L. Zhao. 2018. sion. In *IJCAI*. [Quora question pairs.](https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs) Yacine Jernite, Samuel R. Bowman, and David Son- Christopher Clark and Matt Gardner. 2018. Simple tag. 2017. [Discourse-based objectives for fast un-](http://arxiv.org/abs/1705.00557) and effective multi-paragraph reading comprehen- [supervised sentence representation learning.](http://arxiv.org/abs/1705.00557) *CoRR*, sion. In *ACL*. abs/1705.00557.
+Feature-based approach (BERTBASE ) Embeddings 91.0 - Second-to-Last Hidden 95.6 - Last Hidden 94.9 - Weighted Sum Last Four Hidden 95.9 - Concat Last Four Hidden 96.1 - Weighted Sum All 12 Layers 95.5 -
 
-Mandar Joshi, Eunsol Choi, Daniel S Weld, and Luke Matthew Peters, Mark Neumann, Luke Zettlemoyer, Zettlemoyer. 2017. Triviaqa: A large scale distantly and Wen-tau Yih. 2018b. Dissecting contextual supervised challenge dataset for reading comprehenword embeddings: Architecture and representation. sion. In *ACL*. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages Ryan Kiros, Yukun Zhu, Ruslan R Salakhutdinov, 1499–1509. Richard Zemel, Raquel Urtasun, Antonio Torralba, and Sanja Fidler. 2015. Skip-thought vectors. In Alec Radford, Karthik Narasimhan, Tim Salimans, and *Advances in neural information processing systems*, Ilya Sutskever. 2018. Improving language underpages 3294–3302. standing with unsupervised learning. Technical report, OpenAI. Quoc Le and Tomas Mikolov. 2014. Distributed representations of sentences and documents. In *Inter*- Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and *national Conference on Machine Learning*, pages Percy Liang. 2016. Squad: 100,000+ questions for 1188–1196. machine comprehension of text. In *Proceedings of the 2016 Conference on Empirical Methods in Nat*- Hector J Levesque, Ernest Davis, and Leora Morgen- *ural Language Processing*, pages 2383–2392. stern. 2011. The winograd schema challenge. In *Aaai spring symposium: Logical formalizations of* Minjoon Seo, Aniruddha Kembhavi, Ali Farhadi, and *commonsense reasoning*, volume 46, page 47. Hannaneh Hajishirzi. 2017. Bidirectional attention flow for machine comprehension. In *ICLR*. Lajanugen Logeswaran and Honglak Lee. 2018. [An efficient framework for learning sentence represen-](https://openreview.net/forum?id=rJvJXZb0W) Richard Socher, Alex Perelygin, Jean Wu, Jason [tations.](https://openreview.net/forum?id=rJvJXZb0W) In *International Conference on Learning* Chuang, Christopher D Manning, Andrew Ng, and *Representations*. Christopher Potts. 2013. Recursive deep models for semantic compositionality over a sentiment tree- Bryan McCann, James Bradbury, Caiming Xiong, and bank. In *Proceedings of the 2013 conference on* Richard Socher. 2017. Learned in translation: Con- *empirical methods in natural language processing*, textualized word vectors. In *NIPS*. pages 1631–1642. Oren Melamud, Jacob Goldberger, and Ido Dagan. 2016. context2vec: Learning generic context em- Fu Sun, Linyang Li, Xipeng Qiu, and Yang Liu.
+Table 7: CoNLL-2003 Named Entity Recognition results. Hyperparameters were selected using the Dev set. The reported Dev and Test scores are averaged over 5 random restarts using those hyperparameters.
 
-bedding with bidirectional LSTM. In *CoNLL*. 2018. U-net: Machine reading comprehension with unanswerable questions. *arXiv preprint* Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg S Cor- *arXiv:1810.06638*. rado, and Jeff Dean. 2013. Distributed representations of words and phrases and their compositional- Wilson L Taylor. 1953. Cloze procedure: A new ity. In *Advances in Neural Information Processing* tool for measuring readability. *Journalism Bulletin, Systems 26*, pages 3111–3119. Curran Associates, 30(4):415–433. Inc. Erik F Tjong Kim Sang and Fien De Meulder. Andriy Mnih and Geoffrey E Hinton. 2009. [A scal-](http://papers.nips.cc/paper/3583-a-scalable-hierarchical-distributed-language-model.pdf) 2003. Introduction to the conll-2003 shared task: [able hierarchical distributed language model.](http://papers.nips.cc/paper/3583-a-scalable-hierarchical-distributed-language-model.pdf) In Language-independent named entity recognition. In D. Koller, D. Schuurmans, Y. Bengio, and L. Bot- *CoNLL*. tou, editors, *Advances in Neural Information Pro*- Joseph Turian, Lev Ratinov, and Yoshua Bengio. 2010. *cessing Systems 21*, pages 1081–1088. Curran As- Word representations: A simple and general method sociates, Inc. for semi-supervised learning. In *Proceedings of the* Ankur P Parikh, Oscar T¨ ackstr¨ om, Dipanjan Das, and *48th Annual Meeting of the Association for Compu*- Jakob Uszkoreit. 2016. A decomposable attention *tational Linguistics*, ACL ’10, pages 384–394. model for natural language inference. In *EMNLP*. Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Jeffrey Pennington, Richard Socher, and Christo- Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz [pher D. Manning. 2014. Glove: Global vectors for](http://www.aclweb.org/anthology/D14-1162) Kaiser, and Illia Polosukhin. 2017. Attention is all [word representation. In](http://www.aclweb.org/anthology/D14-1162) *Empirical Methods in Nat*- you need. In *Advances in Neural Information Proural Language Processing (EMNLP*), pages 1532– *cessing Systems*, pages 6000–6010. 1543. Pascal Vincent, Hugo Larochelle, Yoshua Bengio, and Matthew Peters, Waleed Ammar, Chandra Bhagavat- Pierre-Antoine Manzagol. 2008. Extracting and ula, and Russell Power. 2017. Semi-supervised secomposing robust features with denoising autoenquence tagging with bidirectional language models. coders. In *Proceedings of the 25th international* In *ACL. conference on Machine learning*, pages 1096–1103. ACM. Matthew Peters, Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark, Kenton Lee, and Luke Alex Wang, Amanpreet Singh, Julian Michael, Fe- Zettlemoyer. 2018a. Deep contextualized word replix Hill, Omer Levy, and Samuel Bowman. 2018a. resentations. In *NAACL*. Glue: A multi-task benchmark and analysis platform
+layer in the output. We use the representation of the first sub-token as the input to the token-level classifier over the NER label set.
+
+To ablate the fine-tuning approach, we apply the feature-based approach by extracting the activations from one or more layers *without* fine-tuning any parameters of BERT. These contextual embeddings are used as input to a randomly initialized two-layer 768-dimensional BiLSTM before the classification layer.
+
+Results are presented in Table 7. BERTLARGE
+
+performs competitively with state-of-the-art methods. The best performing method concatenates the token representations from the top four hidden layers of the pre-trained Transformer, which is only 0.3 F1 behind fine-tuning the entire model. This demonstrates that BERT is effective for both finetuning and feature-based approaches.
+
+## 6 Conclusion
+
+Recent empirical improvements due to transfer learning with language models have demonstrated that rich, unsupervised pre-training is an integral part of many language understanding systems. In particular, these results enable even low-resource tasks to benefit from deep unidirectional architectures. Our major contribution is further generalizing these findings to deep *bidirectional* architectures, allowing the same pre-trained model to successfully tackle a broad set of NLP tasks.
+
+## References
+
+Alan Akbik, Duncan Blythe, and Roland Vollgraf. 2018. Contextual string embeddings for sequence labeling. In *Proceedings of the 27th International Conference on Computational Linguistics*, pages 1638–1649.
+
+Rami Al-Rfou, Dokook Choe, Noah Constant, Mandy Guo, and Llion Jones. 2018. Character-level language modeling with deeper self-attention. *arXiv preprint arXiv:1808.04444*.
+
+Rie Kubota Ando and Tong Zhang. 2005. A framework for learning predictive structures from multiple tasks and unlabeled data. *Journal of Machine Learning Research*, 6(Nov):1817–1853.
+
+Luisa Bentivogli, Bernardo Magnini, Ido Dagan, Hoa Trang Dang, and Danilo Giampiccolo. 2009. The fifth PASCAL recognizing textual entailment challenge. In *TAC*. NIST.
+
+John Blitzer, Ryan McDonald, and Fernando Pereira. 2006. Domain adaptation with structural correspondence learning. In *Proceedings of the 2006 conference on empirical methods in natural language processing*, pages 120–128. Association for Computational Linguistics.
+
+Samuel R. Bowman, Gabor Angeli, Christopher Potts, and Christopher D. Manning. 2015. A large annotated corpus for learning natural language inference. In *EMNLP*. Association for Computational Linguistics.
+
+Peter F Brown, Peter V Desouza, Robert L Mercer, Vincent J Della Pietra, and Jenifer C Lai. 1992. Class-based n-gram models of natural language. *Computational linguistics*, 18(4):467–479.
+
+Daniel Cer, Mona Diab, Eneko Agirre, Inigo Lopez- Gazpio, and Lucia Specia. 2017. [Semeval-2017 task 1: Semantic textual similarity multilingual and crosslingual focused evaluation.](https://doi.org/10.18653/v1/S17-2001) In *Proceedings of the 11th International Workshop on Semantic Evaluation (SemEval-2017*), pages 1–14, Vancouver, Canada. Association for Computational Linguistics.
+
+Ciprian Chelba, Tomas Mikolov, Mike Schuster, Qi Ge, Thorsten Brants, Phillipp Koehn, and Tony Robinson. 2013. One billion word benchmark for measuring progress in statistical language modeling. *arXiv preprint arXiv:1312.3005*.
+
+- Chen, H. Zhang, X. Zhang, and L. Zhao. 2018. [Quora question pairs.](https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs)
+
+Christopher Clark and Matt Gardner. 2018. Simple and effective multi-paragraph reading comprehension. In *ACL*.
+
+Kevin Clark, Minh-Thang Luong, Christopher D Manning, and Quoc Le. 2018. Semi-supervised sequence modeling with cross-view training. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 1914– 1925.
+
+Ronan Collobert and Jason Weston. 2008. A unified architecture for natural language processing: Deep neural networks with multitask learning. In *Proceedings of the 25th international conference on Machine learning*, pages 160–167. ACM.
+
+Alexis Conneau, Douwe Kiela, Holger Schwenk, Lo¨ ıc Barrault, and Antoine Bordes. 2017. [Supervised learning of universal sentence representations from natural language inference data.](https://www.aclweb.org/anthology/D17-1070) In *Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing*, pages 670–680, Copenhagen, Denmark. Association for Computational Linguistics.
+
+| Andrew M Dai and Quoc V Le. 2015. Semi-supervised |                             |
+| ------------------------------------------------- | --------------------------- |
+| sequence learning. In                             | Advances in neural informa- |
+| tion processing systems                           | , pages 3079–3087.          |
+
+- Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei- Fei. 2009. ImageNet: A Large-Scale Hierarchical Image Database. In *CVPR09*.
+
+William B Dolan and Chris Brockett. 2005. Automatically constructing a corpus of sentential paraphrases. In *Proceedings of the Third International Workshop on Paraphrasing (IWP2005*).
+
+William Fedus, Ian Goodfellow, and Andrew M Dai. 2018. Maskgan: Better text generation via filling in the . *arXiv preprint arXiv:1801.07736*.
+
+Dan Hendrycks and Kevin Gimpel. 2016. [Bridging nonlinearities and stochastic regularizers with gaussian error linear units.](http://arxiv.org/abs/1606.08415) *CoRR*, abs/1606.08415.
+
+Felix Hill, Kyunghyun Cho, and Anna Korhonen. 2016. Learning distributed representations of sentences from unlabelled data. In *Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies*. Association for Computational Linguistics.
+
+Jeremy Howard and Sebastian Ruder. 2018. Universal [language model fine-tuning for text classification. In](http://arxiv.org/abs/1801.06146) *ACL*. Association for Computational Linguistics.
+
+Minghao Hu, Yuxing Peng, Zhen Huang, Xipeng Qiu, Furu Wei, and Ming Zhou. 2018. Reinforced mnemonic reader for machine reading comprehension. In *IJCAI*.
+
+Yacine Jernite, Samuel R. Bowman, and David Sontag. 2017. [Discourse-based objectives for fast unsupervised sentence representation learning.](http://arxiv.org/abs/1705.00557) *CoRR*, abs/1705.00557.
+
+Mandar Joshi, Eunsol Choi, Daniel S Weld, and Luke Zettlemoyer. 2017. Triviaqa: A large scale distantly supervised challenge dataset for reading comprehension. In *ACL*.
+
+Ryan Kiros, Yukun Zhu, Ruslan R Salakhutdinov, Richard Zemel, Raquel Urtasun, Antonio Torralba, and Sanja Fidler. 2015. Skip-thought vectors. In *Advances in neural information processing systems*, pages 3294–3302.
+
+Quoc Le and Tomas Mikolov. 2014. Distributed representations of sentences and documents. In *International Conference on Machine Learning*, pages 1188–1196.
+
+Hector J Levesque, Ernest Davis, and Leora Morgenstern. 2011. The winograd schema challenge. In *Aaai spring symposium: Logical formalizations of commonsense reasoning*, volume 46, page 47.
+
+Lajanugen Logeswaran and Honglak Lee. 2018. [An efficient framework for learning sentence representations.](https://openreview.net/forum?id=rJvJXZb0W) In *International Conference on Learning Representations*.
+
+Bryan McCann, James Bradbury, Caiming Xiong, and Richard Socher. 2017. Learned in translation: Contextualized word vectors. In *NIPS*.
+
+Oren Melamud, Jacob Goldberger, and Ido Dagan. 2016. context2vec: Learning generic context embedding with bidirectional LSTM. In *CoNLL*.
+
+Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg S Corrado, and Jeff Dean. 2013. Distributed representations of words and phrases and their compositionality. In *Advances in Neural Information Processing Systems 26*, pages 3111–3119. Curran Associates, Inc.
+
+Andriy Mnih and Geoffrey E Hinton. 2009. [A scalable hierarchical distributed language model.](http://papers.nips.cc/paper/3583-a-scalable-hierarchical-distributed-language-model.pdf) In D. Koller, D. Schuurmans, Y. Bengio, and L. Bottou, editors, *Advances in Neural Information Processing Systems 21*, pages 1081–1088. Curran Associates, Inc.
+
+Ankur P Parikh, Oscar T¨ ackstr¨ om, Dipanjan Das, and Jakob Uszkoreit. 2016. A decomposable attention model for natural language inference. In *EMNLP*.
+
+Jeffrey Pennington, Richard Socher, and Christo- [pher D. Manning. 2014. Glove: Global vectors for word representation. In](http://www.aclweb.org/anthology/D14-1162) *Empirical Methods in Natural Language Processing (EMNLP*), pages 1532– 1543.
+
+Matthew Peters, Waleed Ammar, Chandra Bhagavatula, and Russell Power. 2017. Semi-supervised sequence tagging with bidirectional language models. In *ACL*.
+
+Matthew Peters, Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark, Kenton Lee, and Luke Zettlemoyer. 2018a. Deep contextualized word representations. In *NAACL*.
+
+Matthew Peters, Mark Neumann, Luke Zettlemoyer, and Wen-tau Yih. 2018b. Dissecting contextual word embeddings: Architecture and representation. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*, pages 1499–1509.
+
+Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. 2018. Improving language understanding with unsupervised learning. Technical report, OpenAI.
+
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. 2016. Squad: 100,000+ questions for machine comprehension of text. In *Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing*, pages 2383–2392.
+
+Minjoon Seo, Aniruddha Kembhavi, Ali Farhadi, and Hannaneh Hajishirzi. 2017. Bidirectional attention flow for machine comprehension. In *ICLR*.
+
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D Manning, Andrew Ng, and Christopher Potts. 2013. Recursive deep models for semantic compositionality over a sentiment treebank. In *Proceedings of the 2013 conference on empirical methods in natural language processing*, pages 1631–1642.
+
+Fu Sun, Linyang Li, Xipeng Qiu, and Yang Liu. 2018. U-net: Machine reading comprehension with unanswerable questions. *arXiv preprint arXiv:1810.06638*.
+
+| Wilson L Taylor. 1953.          | Cloze procedure:    | A new |
+| ------------------------------- | ------------------- | ----- |
+| tool for measuring readability. | Journalism Bulletin | ,     |
+| 30(4):415–433.                  |                     |       |
+
+Erik F Tjong Kim Sang and Fien De Meulder. 2003. Introduction to the conll-2003 shared task: Language-independent named entity recognition. In *CoNLL*.
+
+Joseph Turian, Lev Ratinov, and Yoshua Bengio. 2010. Word representations: A simple and general method for semi-supervised learning. In *Proceedings of the 48th Annual Meeting of the Association for Computational Linguistics*, ACL ’10, pages 384–394.
+
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In *Advances in Neural Information Processing Systems*, pages 6000–6010.
+
+Pascal Vincent, Hugo Larochelle, Yoshua Bengio, and Pierre-Antoine Manzagol. 2008. Extracting and composing robust features with denoising autoencoders. In *Proceedings of the 25th international conference on Machine learning*, pages 1096–1103. ACM.
+
+Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel Bowman. 2018a. Glue: A multi-task benchmark and analysis platform
 
 for natural language understanding. In *Proceedings*
 

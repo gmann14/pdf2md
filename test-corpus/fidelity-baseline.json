@@ -174,11 +174,11 @@
     "validity": {}
   },
   "multicolumn-ieee-paper.pdf": {
-    "wordRecall": 0.9954,
+    "wordRecall": 0.9955,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
-    "wordPrecision": 0.9953,
-    "fragmentRatePer10k": 18,
+    "wordPrecision": 0.9955,
+    "fragmentRatePer10k": 17.5,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -219,12 +219,12 @@
     "validity": {}
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.9576,
+    "wordRecall": 0.9668,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.9381,
-    "fragmentRatePer10k": 172.8,
-    "linkPrecision": 0.6452,
+    "wordPrecision": 0.9516,
+    "fragmentRatePer10k": 168.9,
+    "linkPrecision": 0.9091,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
@@ -243,11 +243,11 @@
     "validity": {}
   },
   "scientific-rl-survey.pdf": {
-    "wordRecall": 0.9722,
+    "wordRecall": 0.9749,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9824,
-    "fragmentRatePer10k": 47.4,
+    "wordPrecision": 0.987,
+    "fragmentRatePer10k": 43.2,
     "validity": {}
   },
   "slides-stanford-ml.pdf": {
