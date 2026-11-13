@@ -125,6 +125,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Ruling lines (internal).** `rulings.ts` reads the horizontal and vertical lines a page
   draws (stroked lines, rectangle edges and thin filled rectangles) from the PDF.js
   operator list. First step of ruled tables; the Markdown output does not change yet.
+- **Table grids (internal).** `buildGrids` turns ruling lines into grids of cells: it snaps and
+  joins lines, adds missing outer sides, merges cells where a line is missing, and rejects
+  boxes and underlines. No Markdown output change yet.
 - **Text-fidelity eval.** `pnpm test:fidelity` compares the output with the
   PDF.js text layer of each corpus PDF (word and number recall, link precision,
   spacing before punctuation, malformed or unrendered emphasis) and fails if

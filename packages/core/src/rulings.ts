@@ -264,3 +264,287 @@ export function segmentsFromOperatorList(
   }
   return { segments, pathOps, skipped: false };
 }
+
+// ---------------------------------------------------------------------------
+// Grids (TB-9): which lines form a table, and where its cells are.
+// ---------------------------------------------------------------------------
+
+export interface Cell {
+  row: number;
+  col: number;
+  rowSpan: number;
+  colSpan: number;
+  text: string;
+  /** True when every side of the cell is drawn (or is an added outer side). */
+  closed: boolean;
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface Grid {
+  /** Column boundaries, left to right. */
+  xs: number[];
+  /** Row boundaries, top to bottom. */
+  ys: number[];
+  /** Row-major order; `text` is "" until TB-10 fills it. */
+  cells: Cell[];
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+const SNAP = 1.5; // pt; lines this close are the same line
+const JOIN_GAP = 3; // pt; pieces of one line with a gap this small are joined
+const LINK_GAP = 6; // pt; lines this close belong to the same table
+const EDGE_TOL = 2; // pt; slack when asking "is this cell side drawn?"
+const MIN_TRACK = 3; // pt; a row or column narrower than this is a gutter
+const OPEN_SIDE_MIN = 8; // pt; see addOpenSides
+/** A page with more lines than this is a drawing; no grid is looked for. */
+const MAX_LINES = 8000;
+/** A group that would need more elementary cells than this is not a table. */
+const MAX_ELEMENTARY_CELLS = 50_000;
+
+/** A line on one axis: `pos` is its fixed coordinate, `from`..`to` its extent. */
+interface Line {
+  pos: number;
+  from: number;
+  to: number;
+}
+
+/** Snaps lines with nearly equal `pos` together, then joins pieces on each. */
+function normaliseLines(lines: Line[]): Line[] {
+  const sorted = [...lines].sort((a, b) => a.pos - b.pos || a.from - b.from);
+  const out: Line[] = [];
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i + 1;
+    while (j < sorted.length && sorted[j].pos - sorted[i].pos <= SNAP) j++;
+    const cluster = sorted.slice(i, j);
+    const pos = cluster.reduce((sum, l) => sum + l.pos, 0) / cluster.length;
+    cluster.sort((a, b) => a.from - b.from);
+    let cur: Line = { pos, from: cluster[0].from, to: cluster[0].to };
+    for (let k = 1; k < cluster.length; k++) {
+      const next = cluster[k];
+      if (next.from <= cur.to + JOIN_GAP) cur.to = Math.max(cur.to, next.to);
+      else {
+        out.push(cur);
+        cur = { pos, from: next.from, to: next.to };
+      }
+    }
+    out.push(cur);
+    i = j;
+  }
+  return out;
+}
+
+interface Item {
+  horizontal: boolean;
+  line: Line;
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+function toItem(line: Line, horizontal: boolean): Item {
+  return horizontal
+    ? { horizontal, line, minX: line.from, maxX: line.to, minY: line.pos, maxY: line.pos }
+    : { horizontal, line, minX: line.pos, maxX: line.pos, minY: line.from, maxY: line.to };
+}
+
+/** Groups items whose boxes are at most LINK_GAP apart (union-find over a sweep). */
+function groupItems(items: Item[]): Item[][] {
+  const order = items.map((_, i) => i).sort((a, b) => items[a].minX - items[b].minX);
+  const parent = items.map((_, i) => i);
+  const find = (i: number): number => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  for (let a = 0; a < order.length; a++) {
+    const p = items[order[a]];
+    for (let b = a + 1; b < order.length; b++) {
+      const q = items[order[b]];
+      if (q.minX > p.maxX + LINK_GAP) break;
+      if (q.minY > p.maxY + LINK_GAP || p.minY > q.maxY + LINK_GAP) continue;
+      parent[find(order[b])] = find(order[a]);
+    }
+  }
+  const groups = new Map<number, Item[]>();
+  items.forEach((item, i) => {
+    const root = find(i);
+    const list = groups.get(root);
+    if (list) list.push(item);
+    else groups.set(root, [item]);
+  });
+  return [...groups.values()];
+}
+
+/** Step 4: add the outer sides a table does not draw. */
+function addOpenSides(h: Line[], v: Line[]): void {
+  const hMinX = Math.min(...h.map((l) => l.from));
+  const hMaxX = Math.max(...h.map((l) => l.to));
+  const hMinY = Math.min(...h.map((l) => l.pos));
+  const hMaxY = Math.max(...h.map((l) => l.pos));
+  const vMinX = Math.min(...v.map((l) => l.pos));
+  const vMaxX = Math.max(...v.map((l) => l.pos));
+  const vMinY = Math.min(...v.map((l) => l.from));
+  const vMaxY = Math.max(...v.map((l) => l.to));
+  const top = Math.min(hMinY, vMinY);
+  const bottom = Math.max(hMaxY, vMaxY);
+  if (vMinX - hMinX > OPEN_SIDE_MIN) v.push({ pos: hMinX, from: top, to: bottom });
+  if (hMaxX - vMaxX > OPEN_SIDE_MIN) v.push({ pos: hMaxX, from: top, to: bottom });
+  const left = Math.min(hMinX, vMinX);
+  const right = Math.max(hMaxX, vMaxX);
+  if (hMinY - vMinY > OPEN_SIDE_MIN) h.push({ pos: vMinY, from: left, to: right });
+  if (vMaxY - hMaxY > OPEN_SIDE_MIN) h.push({ pos: vMaxY, from: left, to: right });
+}
+
+function distinctSorted(values: number[]): number[] {
+  return [...new Set(values)].sort((a, b) => a - b);
+}
+
+function linesByPos(lines: Line[]): Map<number, Line[]> {
+  const map = new Map<number, Line[]>();
+  for (const l of lines) {
+    const list = map.get(l.pos);
+    if (list) list.push(l);
+    else map.set(l.pos, [l]);
+  }
+  return map;
+}
+
+/** True when one line on `pos` covers from..to, give or take EDGE_TOL at each end. */
+function covered(byPos: Map<number, Line[]>, pos: number, from: number, to: number): boolean {
+  const list = byPos.get(pos);
+  if (!list) return false;
+  return list.some((l) => l.from <= from + EDGE_TOL && l.to >= to - EDGE_TOL);
+}
+
+function buildGrid(h: Line[], v: Line[]): Grid | null {
+  addOpenSides(h, v);
+  const xs = distinctSorted(v.map((l) => l.pos));
+  const ys = distinctSorted(h.map((l) => l.pos));
+  const nc = xs.length - 1;
+  const nr = ys.length - 1;
+  if (nc < 1 || nr < 1 || nc * nr > MAX_ELEMENTARY_CELLS) return null;
+
+  // Which sides are drawn. drawnV[r * (nc + 1) + c]: the side at xs[c], row r.
+  // drawnH[r * nc + c]: the side at ys[r], column c.
+  const vBy = linesByPos(v);
+  const hBy = linesByPos(h);
+  const drawnV = new Uint8Array((nc + 1) * nr);
+  const drawnH = new Uint8Array(nc * (nr + 1));
+  for (let r = 0; r < nr; r++)
+    for (let c = 0; c <= nc; c++) drawnV[r * (nc + 1) + c] = covered(vBy, xs[c], ys[r], ys[r + 1]) ? 1 : 0;
+  for (let r = 0; r <= nr; r++)
+    for (let c = 0; c < nc; c++) drawnH[r * nc + c] = covered(hBy, ys[r], xs[c], xs[c + 1]) ? 1 : 0;
+  const sideV = (r: number, c: number) => drawnV[r * (nc + 1) + c] === 1;
+  const sideH = (r: number, c: number) => drawnH[r * nc + c] === 1;
+
+  // Merge neighbours whose shared side is not drawn.
+  const parent = Array.from({ length: nr * nc }, (_, i) => i);
+  const find = (i: number): number => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  for (let r = 0; r < nr; r++)
+    for (let c = 0; c < nc; c++) {
+      if (c + 1 < nc && !sideV(r, c + 1)) parent[find(r * nc + c + 1)] = find(r * nc + c);
+      if (r + 1 < nr && !sideH(r + 1, c)) parent[find((r + 1) * nc + c)] = find(r * nc + c);
+    }
+  const sets = new Map<number, number[]>();
+  for (let i = 0; i < nr * nc; i++) {
+    const root = find(i);
+    const list = sets.get(root);
+    if (list) list.push(i);
+    else sets.set(root, [i]);
+  }
+
+  const makeCell = (row: number, col: number, rowSpan: number, colSpan: number, closed: boolean): Cell => ({
+    row, col, rowSpan, colSpan, closed, text: "",
+    left: xs[col], top: ys[row], right: xs[col + colSpan], bottom: ys[row + rowSpan],
+  });
+
+  const cells: Cell[] = [];
+  for (const members of sets.values()) {
+    const rowsOf = members.map((i) => Math.floor(i / nc));
+    const colsOf = members.map((i) => i % nc);
+    const r0 = Math.min(...rowsOf);
+    const r1 = Math.max(...rowsOf);
+    const c0 = Math.min(...colsOf);
+    const c1 = Math.max(...colsOf);
+    let outline = members.length === (r1 - r0 + 1) * (c1 - c0 + 1);
+    for (let c = c0; outline && c <= c1; c++) outline = sideH(r0, c) && sideH(r1 + 1, c);
+    for (let r = r0; outline && r <= r1; r++) outline = sideV(r, c0) && sideV(r, c1 + 1);
+    if (outline) {
+      cells.push(makeCell(r0, c0, r1 - r0 + 1, c1 - c0 + 1, true));
+      continue;
+    }
+    // L shape or a gap in the outline: open cells, one run per column.
+    const inSet = new Set(members);
+    for (let c = c0; c <= c1; c++) {
+      let start = -1;
+      for (let r = r0; r <= r1 + 1; r++) {
+        const here = r <= r1 && inSet.has(r * nc + c);
+        const continues = here && start >= 0 && !sideH(r, c);
+        if (start >= 0 && !continues) {
+          cells.push(makeCell(start, c, r - start, 1, false));
+          start = -1;
+        }
+        if (here && start < 0) start = r;
+      }
+    }
+  }
+
+  // A table has closed cells on at least two rows and two columns of real width.
+  const rowsSeen = new Set<number>();
+  const colsSeen = new Set<number>();
+  for (const cell of cells) {
+    if (!cell.closed) continue;
+    for (let r = cell.row; r < cell.row + cell.rowSpan; r++) if (ys[r + 1] - ys[r] >= MIN_TRACK) rowsSeen.add(r);
+    for (let c = cell.col; c < cell.col + cell.colSpan; c++) if (xs[c + 1] - xs[c] >= MIN_TRACK) colsSeen.add(c);
+  }
+  if (rowsSeen.size < 2 || colsSeen.size < 2) return null;
+
+  cells.sort((a, b) => a.row - b.row || a.col - b.col);
+  return { xs, ys, cells, left: xs[0], top: ys[0], right: xs[nc], bottom: ys[nr] };
+}
+
+/**
+ * Finds the tables a set of ruling lines draws. Lines are horizontal or
+ * vertical; y may grow in either direction, but `top` means the smaller y.
+ * Pure: no text is involved. Cell `text` stays "" (TB-10 fills it).
+ */
+export function buildGrids(segments: Segment[]): Grid[] {
+  const hRaw: Line[] = [];
+  const vRaw: Line[] = [];
+  for (const s of segments) {
+    if (![s.x1, s.y1, s.x2, s.y2].every(Number.isFinite)) continue;
+    if (s.y1 === s.y2) hRaw.push({ pos: s.y1, from: Math.min(s.x1, s.x2), to: Math.max(s.x1, s.x2) });
+    else if (s.x1 === s.x2) vRaw.push({ pos: s.x1, from: Math.min(s.y1, s.y2), to: Math.max(s.y1, s.y2) });
+  }
+  if (hRaw.length + vRaw.length > MAX_LINES) return [];
+  const items = [
+    ...normaliseLines(hRaw).map((l) => toItem(l, true)),
+    ...normaliseLines(vRaw).map((l) => toItem(l, false)),
+  ];
+
+  const grids: Grid[] = [];
+  for (const group of groupItems(items)) {
+    const h = group.filter((i) => i.horizontal).map((i) => ({ ...i.line }));
+    const v = group.filter((i) => !i.horizontal).map((i) => ({ ...i.line }));
+    if (h.length < 2 || v.length < 2) continue;
+    const grid = buildGrid(h, v);
+    if (grid) grids.push(grid);
+  }
+  return grids.sort((a, b) => a.top - b.top || a.left - b.left);
+}
