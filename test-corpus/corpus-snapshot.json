@@ -1,7 +1,7 @@
 {
   "academic-attention-paper.pdf": {
-    "markdown": "bfeebd2351b96c3d0a1cc0f926170979e7677331c780e9b0c427cc28c652f8ee",
-    "structured": "4e7e21ef71c026a6c4031b618fd5a5f9fb09e016968170e62ebc7708bd2faccc"
+    "markdown": "6b795de1ca0dbdd077df2e4f5666de2d6efd307528a9de60a8c889d2552dc10e",
+    "structured": "61379a55d1955422ae601cedc594fb58d55d58603224a0e548e64c82e047c4b3"
   },
   "academic-footnotes-philosophy.pdf": {
     "markdown": "f6a98d23fea1ff04d10c533feec52fa81839cfbed70667994ba72f02309a9fb0",
@@ -16,16 +16,16 @@
     "structured": "255d2b8dac536e4e9fdc1490c536af596ce397e5f6a27a789a8ee1f9cc9a6eb0"
   },
   "code-haskell-report.pdf": {
-    "markdown": "0ce17455b0a15b969a5de132772719ec9b7e8cabcda481439b51af2e64825335",
-    "structured": "c7c94106cad472bc76ab1d325dddb98de81a3d2ff781b957f5e3cd1676b64755"
+    "markdown": "ab202e7b915bf5dc7ab523aa39609d74191124af2b82b436866ed8d665f9c04c",
+    "structured": "033264608be686576d5a747fab15e39ed59620221e676938f984da404c29b7e6"
   },
   "financial-berkshire-letter.pdf": {
     "markdown": "0bb7b5ec52684c2f6a84204fe0a8543f94b046a142732c2e85e4ed4eb7caecc7",
     "structured": "4533501c38ab65e491e7f449426c8a736a47f295f7725772ef87f1b1ed2a1080"
   },
   "form-filled-1040.pdf": {
-    "markdown": "1e5c57601982897b87b1499c41ce5418fea35d0dbb6c80afa31ff892f3265fb4",
-    "structured": "9d4bf9996d67577eb6a3e9e60cb73a09c995a0a63edabf4b3402439959823e16"
+    "markdown": "c098f3964ba3597b3c589042203e1aee3b0a8f19b2ec6feec600acd88d28eb29",
+    "structured": "0235f3eabd14fbcd54b0b0402014ca724f14e07cb3eaf624cc94b7712c783664"
   },
   "government-irs-w4.pdf": {
     "markdown": "9943f600425ce641e9645aa7e73b39d4e9dbee0cc911a2471c34aa3c6a456d28",
@@ -64,8 +64,8 @@
     "structured": "67f4f51f3d4adad76adb8c6817bd67ff60614a1264a7852e633641a3e028c4a5"
   },
   "multicolumn-ieee-paper.pdf": {
-    "markdown": "13f5382f820d7fc0c74473630366edc30469276fde9c561cf920d2fd8f3d737d",
-    "structured": "5de7b3c049d3875aa9d1eb5aef5ef1e7b9a801a6d97c82475cc40b2948eefedb"
+    "markdown": "a739fa2436a0268058044e6048f3c957b1614f40c3f000751d7efc15ec539e34",
+    "structured": "958424f22448f99158cd36d273cc7e17d623318e7781e21ef368457ac70ab644"
   },
   "multilingual-udhr-chinese.pdf": {
     "markdown": "8454605119bf741224ab358826098cccab9e7a38654d4af167f4bd24a59870a8",
@@ -88,24 +88,24 @@
     "structured": "b1e40b7b438f64b1eb5d3006a9840c38f7ee89690214c575e8eb85932ac08d9a"
   },
   "scientific-resnet.pdf": {
-    "markdown": "7a39005a8772d1286e39a181881ed84849ee0829213cc9fc5a1c3aa992fc74e6",
-    "structured": "111382df7f869de43fcd034867027ee3e0ddce3d8907f618717bc897acd455b7"
+    "markdown": "ae130c25b297324eb18a75b175866d8aa1ba399998f2aaad66236211c9b60fc6",
+    "structured": "2a6b07e138d39c18e40c055fbf254e5018dcf7ce7b1b73220d43668cc2f8a139"
   },
   "scientific-rl-survey.pdf": {
-    "markdown": "497808efc43d834166e0c946a47b66f04efc93556857c10f4b02cd6c9a58708c",
-    "structured": "c884cdf1409ab021ceba8cfe31038e3a9378e3ea8b96ecb301a328679747fc8a"
+    "markdown": "c9e463689a8f79770ad6ed9ee7f02caf1b29fd750652eca32f9b9365e1dc215d",
+    "structured": "f7dbe75487b23e5be981571b13efdf420f5084a7b1ce00864aa17a6d320f38de"
   },
   "slides-stanford-ml.pdf": {
-    "markdown": "0fcbe695d83368e2fb729ff16ed71de51b9e7023bac2ea0b41485c3123c92f31",
-    "structured": "820030873f6e944ba459f46773357a663089808bb43ef64676dd80e7e6f87e72"
+    "markdown": "11c5f77ceea3ef4b1aa5cd4dcc2efcd8c0dc442f6cfc158b515e48c9e9a97dba",
+    "structured": "71bf33ca265cabe6851b53d6684a8d52295b3e2af38cf58d37d0d4217e8d4044"
   },
   "tables-cdc-report.pdf": {
     "markdown": "b5fd7d2d92af2ac0e5926b2936503d65c4954b820a65f1a9b9d7ca04c5ec3da0",
     "structured": "0f9a3616eb661566d99df9e1d04679c9aa8956b528f37dc745f0ee2524fbcd87"
   },
   "tables-census-poverty.pdf": {
-    "markdown": "56943f557f9bd6786590f5fe912bf316dc120ecc4e90cbd2d291320ad2c16e91",
-    "structured": "5576ba5440d0f84c1d059ac0ccee0c7345fb679b50f251d4422606947756e24d"
+    "markdown": "844b7b2b67f7e134965c7e6bed55fab2d3c1a69f6a309c84b6045b225d3855b6",
+    "structured": "5fa16c459f355abd39243f6373ceea81a2953eee7d38a8c792ad39b833ba0a4b"
   },
   "whitepaper-bitcoin.pdf": {
     "markdown": "4ebe73211e615f52b511f1222014b83e6eec0eb72f63ae6f270d4a2a41d1c2ef",

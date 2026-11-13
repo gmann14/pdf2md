@@ -911,6 +911,56 @@ function looksLikeNonCode(items: DetectionItem[], lines: string[]): boolean {
 // Text cleaning (ligatures, control chars, encoding artifacts)
 // ---------------------------------------------------------------------------
 
+/** The characters `cleanText` deletes: unmapped glyphs that PDF.js returned as control codes. */
+const UNMAPPED_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\x80-\x84\x86-\x90\x95\x98-\x9F]/g;
+
+/** Replace each unmapped glyph with U+FFFD and say how many there were. Run it before `cleanText`. */
+export function markUnmappedGlyphs(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(UNMAPPED_GLYPH, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/** Names of the glyphs in the Adobe Glyph List that are plain printable text. */
+const GLYPH_NAME_TEXT: Record<string, string> = {
+  space: " ", exclam: "!", quotedbl: '"', numbersign: "#", dollar: "$", percent: "%", ampersand: "&",
+  quotesingle: "'", parenleft: "(", parenright: ")", asterisk: "*", plus: "+", comma: ",", hyphen: "-",
+  period: ".", slash: "/", zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6",
+  seven: "7", eight: "8", nine: "9", colon: ":", semicolon: ";", less: "<", equal: "=", greater: ">",
+  question: "?", at: "@", bracketleft: "[", backslash: "\\", bracketright: "]", asciicircum: "^",
+  underscore: "_", grave: "`", braceleft: "{", bar: "|", braceright: "}", asciitilde: "~",
+  bullet: "\u2022", endash: "\u2013", emdash: "\u2014", quoteleft: "\u2018", quoteright: "\u2019",
+  quotedblleft: "\u201C", quotedblright: "\u201D", minus: "\u2212", multiply: "\u00D7", degree: "\u00B0",
+};
+
+/** The text for a glyph name, or undefined. Ignores everything after the first dot ("one.tab" is "one"). */
+export function glyphNameToText(name: string): string | undefined {
+  const base = name.split(".")[0];
+  if (/^[A-Za-z]$/.test(base)) return base;
+  const uni = /^uni([0-9A-F]{4})$/.exec(base);
+  if (uni) return String.fromCodePoint(parseInt(uni[1], 16));
+  return Object.prototype.hasOwnProperty.call(GLYPH_NAME_TEXT, base) ? GLYPH_NAME_TEXT[base] : undefined;
+}
+
+/** Control characters that may be unmapped glyphs (as in `UNMAPPED_GLYPH`, plus the C1 range `cleanText` maps). */
+export const NEEDS_GLYPH_NAMES = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/;
+
+/**
+ * Read control characters as the glyph names a font's `differences` list gives
+ * their codes ("one.tab" is "1"). Characters whose code has no readable name
+ * are left alone.
+ */
+export function replaceByGlyphNames(s: string, differences: readonly unknown[]): string {
+  return s.replace(new RegExp(NEEDS_GLYPH_NAMES.source, "g"), (c) => {
+    const name = differences[c.charCodeAt(0)];
+    return (typeof name === "string" && glyphNameToText(name)) || c;
+  });
+}
+
+
 /**
  * Clean PDF-extracted text: replace ligatures, strip control characters,
  * normalize special spaces, and collapse whitespace.

@@ -44,6 +44,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Changed
 
+- **Output change:** Characters with no Unicode mapping are written as U+FFFD and
+  reported with a `garbled_text` warning; digits in fonts with suffixed glyph
+  names are read.
 - **No file-size limit in Node.** It was 15 MB everywhere. Browsers still
   default to 15 MB, and the web app passes it explicitly.
 - **`convert()` no longer rejects** on errors after the PDF is loaded; it

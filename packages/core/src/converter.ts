@@ -23,6 +23,7 @@ import { resolvePageSelection, withContextPages } from "./pages.js";
 import {
   classifyPage,
   countCharacters,
+  describePages,
   garbledPagesMessage,
   type PageFacts,
   type PageStatus,
@@ -42,6 +43,9 @@ import {
   parseTrailingPageEntry,
   tocToMarkdown,
   collapseLeaders,
+  markUnmappedGlyphs,
+  NEEDS_GLYPH_NAMES,
+  replaceByGlyphNames,
 } from "./detection.js";
 
 // ---------------------------------------------------------------------------
@@ -113,6 +117,10 @@ interface ExtractedPage {
   charCount: number;
   /** Of those, the unreadable ones (U+FFFD, private use, control codes). */
   badCharCount: number;
+  /** Glyphs with no Unicode mapping, shown as U+FFFD. */
+  lostGlyphs: number;
+  /** Where they were lost, by real font name (only fonts whose name could be read). */
+  lostByFont: Map<string, number>;
 }
 
 // ---------------------------------------------------------------------------
@@ -307,6 +315,43 @@ function readingFrame(turn: 0 | 1 | 2 | 3, width: number, height: number): (x: n
   }
 }
 
+/** A font as far as glyph recovery needs it: its real name and its code-to-glyph-name list. */
+interface PageFont {
+  name: string;
+  differences: readonly unknown[];
+}
+
+/**
+ * Read the real names and glyph-name lists of the given fonts of a page. The
+ * font objects are only on `commonObjs` once the page's operator list is
+ * built, so this costs one operator list; callers ask only for pages that have
+ * suspect characters. Returns an empty map when there is nothing to ask or the
+ * operator list fails (the characters are then reported without names).
+ */
+async function readPageFonts(
+  page: PDFPageProxy,
+  fontIds: ReadonlySet<string>,
+): Promise<Map<string, PageFont>> {
+  const fonts = new Map<string, PageFont>();
+  if (fontIds.size === 0) return fonts;
+  try {
+    await page.getOperatorList();
+  } catch {
+    return fonts;
+  }
+  for (const id of fontIds) {
+    if (!page.commonObjs.has(id)) continue;
+    const font: unknown = page.commonObjs.get(id);
+    if (typeof font !== "object" || font === null) continue;
+    const { name, differences } = font as { name?: unknown; differences?: unknown };
+    fonts.set(id, {
+      name: typeof name === "string" ? name.replace(/^[A-Z]{6}\+/, "") : "",
+      differences: Array.isArray(differences) ? differences : [],
+    });
+  }
+  return fonts;
+}
+
 async function extractPageItems(
   page: PDFPageProxy,
   pageNum: number,
@@ -321,10 +366,19 @@ async function extractPageItems(
   const turn = pageTextTurn(textContent.items.filter(isTextItem));
   const frame = readingFrame(turn, viewport.width, viewport.height);
 
+  // Fonts are looked up only on pages with control characters (unmapped glyphs).
+  const suspectFonts = new Set<string>();
+  for (const item of textContent.items) {
+    if (isTextItem(item) && NEEDS_GLYPH_NAMES.test(item.str)) suspectFonts.add(item.fontName);
+  }
+  const pageFonts = await readPageFonts(page, suspectFonts);
+
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
   let charCount = 0;
   let badCharCount = 0;
+  let lostGlyphs = 0;
+  const lostByFont = new Map<string, number>();
   for (const item of textContent.items) {
     if (!isTextItem(item)) {
       if (item.type === "beginMarkedContentProps" && item.id) {
@@ -337,7 +391,15 @@ async function extractPageItems(
       continue;
     }
 
-    const counts = countCharacters(item.str);
+    // Read glyph names first, then show what is still unmapped as U+FFFD.
+    const font = pageFonts.get(item.fontName);
+    const named = font ? replaceByGlyphNames(item.str, font.differences) : item.str;
+    const { text: marked, lost } = markUnmappedGlyphs(named);
+    if (lost > 0) {
+      lostGlyphs += lost;
+      if (font?.name) lostByFont.set(font.name, (lostByFont.get(font.name) ?? 0) + lost);
+    }
+    const counts = countCharacters(marked);
     charCount += counts.charCount;
     badCharCount += counts.badCharCount;
 
@@ -358,7 +420,7 @@ async function extractPageItems(
     const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
 
     items.push({
-      str: cleanText(item.str),
+      str: cleanText(marked),
       x,
       y,
       width: item.width,
@@ -386,7 +448,7 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree, charCount, badCharCount };
+  return { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont };
 }
 
 /**
@@ -3540,6 +3602,9 @@ async function convertDocument(
   const structTrees: Array<StructTreeNode | null | undefined> = [];
   // Facts for the page status of each selected page that was read.
   const pageFacts = new Map<number, PageFacts>();
+  // Glyphs with no Unicode mapping, per selected page that lost any.
+  const lostOnPage = new Map<number, number>();
+  const lostByFont = new Map<string, number>();
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3552,10 +3617,11 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree, charCount, badCharCount } = await abortable(
-        extractPageItems(page, i),
-        signal,
-      );
+      const { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont: pageLost } =
+        await abortable(
+          extractPageItems(page, i),
+          signal,
+        );
       allItems.push(...items);
       // Context pages only feed document statistics; their links and
       // structure are never output.
@@ -3563,6 +3629,10 @@ async function convertDocument(
         allLinks.push(...links);
         structTrees.push(structTree);
         pageFacts.set(i, { charCount, badShare: charCount > 0 ? badCharCount / charCount : 0 });
+        if (lostGlyphs > 0) {
+          lostOnPage.set(i, lostGlyphs);
+          for (const [name, n] of pageLost) lostByFont.set(name, (lostByFont.get(name) ?? 0) + n);
+        }
       }
     } catch (err) {
       // A page that failed because of a cancel is not a parse warning.
@@ -3613,6 +3683,22 @@ async function convertDocument(
       code: "garbled_text",
       severity: "warning",
       message: garbledPagesMessage(garbledPages),
+    });
+  }
+
+
+  // Glyphs with no Unicode mapping (TX-2). A page already called garbled has
+  // its own message.
+  const garbledSet = new Set(garbledPages);
+  const lostPages = [...lostOnPage.keys()].filter((p) => !garbledSet.has(p));
+  if (lostPages.length > 0) {
+    const n = lostPages.reduce((sum, p) => sum + (lostOnPage.get(p) ?? 0), 0);
+    const fonts = [...lostByFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} on ${describePages(lostPages)} ${n === 1 ? "has" : "have"} no Unicode mapping in the PDF's font${fontNote} and ${n === 1 ? "is" : "are"} shown as U+FFFD (\uFFFD). The PDF does not say what they are; only OCR (reading the page as an image) can recover them.`,
     });
   }
 

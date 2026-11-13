@@ -55,6 +55,11 @@ export function countCharacters(text: string): { charCount: number; badCharCount
   };
 }
 
+/** `[11, 12, 13, 15]` gives `"pages 11-13, 15"`; one page gives `"page 11"`. */
+export function describePages(pages: readonly number[]): string {
+  return `${new Set(pages).size === 1 ? "page" : "pages"} ${formatPageRanges(pages)}`;
+}
+
 /** The `garbled_text` warning text for the pages that came out as unreadable symbols. */
 export function garbledPagesMessage(pages: readonly number[]): string {
   const one = new Set(pages).size === 1;
