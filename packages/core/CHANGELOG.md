@@ -47,6 +47,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   hyphen are joined back together.
 - **Code blocks come from real monospace fonts.** URLs, date-format labels and
   captions or formulas in ordinary fonts are no longer fenced.
+- **Output change:** code blocks keep indentation and column spacing. Each line
+  is indented by its x position relative to the block's left edge, and wide
+  gaps inside a line of monospace text are kept (ASCII boxes, trailing comments).
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.

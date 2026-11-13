@@ -51,7 +51,7 @@
   "code-haskell-report.pdf": {
     "wordRecall": 0.9964,
     "numericRecall": 0.9562,
-    "spaceBeforePunctPer10k": 114.8,
+    "spaceBeforePunctPer10k": 108.2,
     "wordPrecision": 0.9992,
     "fragmentRatePer10k": 5,
     "linkPrecision": 1,

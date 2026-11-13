@@ -1120,7 +1120,7 @@ The answer is therefore [C]
 Problem 6. <PROBLEM TEXT AND ANSWER CHOICES GO HERE>
 
 ```
-Explanation for Problem 4: <MODEL EXPLANATION (t=0.3, n=1, max_tokens=512,
+Explanation for Problem 4:  <MODEL EXPLANATION (t=0.3, n=1, max_tokens=512,
 stop=’\nThe answer is therefore’) SAMPLED HERE>
 ```
 
@@ -1129,7 +1129,7 @@ The answer is therefore [<MODEL ANSWER CHOICE (t=0.0, n=1, stop=’]’) SAMPLED
 **Example prompt for a free-response question** In the example prompt below, the task prompt would be replaced by a prompt like an official sample GRE essay task, and the essay response with an example of a high-scoring essay [83].
 
 ```
-<|endofreply|>Analytical Writing: Issue Essay
+<|endofreply|>Analytical Writing:  Issue Essay
 ```
 
 ##### <TEXT OF SAMPLE ISSUE TASK PROMPT>

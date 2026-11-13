@@ -794,8 +794,8 @@ Examples of Haskell program fragments in running text are given in typewriter fo
 
 ```
 let x = 1
-z = x+y
-in z+1
+    z = x+y
+in  z+1
 ```
 
 “Holes” in program fragments representing arbitrary pieces of Haskell code are written in italics, as in if e1 then e2 else e3 . Generally the italicized names are mnemonic, such as e for expressions, d for declarations, t for types, etc.
@@ -998,7 +998,7 @@ There are two distinct kinds of numeric literals: integer and floating. Integer 
 ```
 
 ```
-) ’
+                                                    ) ’
 string → " {graphic〈" | \〉
 ```
 
@@ -1038,8 +1038,8 @@ Given these rules, a single newline may actually terminate several layout lists.
 
 ```
 f x = let a = 1; b = 2
-g y = exp2
-in exp1
+          g y = exp2
+       in exp1
 ```
 
 making a, b and g all part of the same layout list.
@@ -1054,9 +1054,9 @@ push :: a -> Stack a -> Stack a push x s = MkStack x s
 
 ```
 size :: Stack a -> Int
-size s = length (stkToLst s) where
-stkToLst Empty = []
-stkToLst (MkStack x s) = x:xs where xs = stkToLst s
+size s = length (stkToLst s)  where
+           stkToLst  Empty         = []
+           stkToLst (MkStack x s)  = x:xs where xs = stkToLst s
 ```
 
 pop :: Stack a -> (a, Stack a) pop (MkStack x s) = (x, case s of r -> i r where i x = x) -- (pop Empty) is an error
@@ -1071,9 +1071,9 @@ module AStack( Stack, push, pop, top, size ) where {data Stack a = Empty | MkSta
 
 ```
 ;size :: Stack a -> Int
-;size s = length (stkToLst s) where
-{stkToLst Empty = []
-;stkToLst (MkStack x s) = x:xs where {xs = stkToLst s
+;size s = length (stkToLst s)  where
+           {stkToLst  Empty         = []
+           ;stkToLst (MkStack x s)  = x:xs where {xs = stkToLst s
 ```
 
 }};pop :: Stack a -> (a, Stack a) ;pop (MkStack x s) = (x, case s of {r -> i r where {i x = x}}) -- (pop Empty) is an error
@@ -1146,9 +1146,9 @@ Translations of Haskell expressions use error and undefined to explicitly indica
 
 ```
 gcon → ()
-| []
-| (,{,})
-| qcon
+          | []
+          | (,{,})
+          | qcon
 ```
 
 *var → varid | ( varsym* ) (variable) *qvar → qvarid | ( qvarsym* ) (qualified variable) *con → conid | ( consym* ) (constructor) *qcon → qconid | ( gconsym* ) (qualified constructor) *varop → varsym | `varid `* (variable operator) *qvarop → qvarsym | `qvarid `* (qualified variable operator) *conop → consym | `conid `* (constructor operator) *qconop → gconsym | `qconid `* (qualified constructor operator) *op → varop | conop* (operator) *qop → qvarop | qconop* (qualified operator) *gconsym → : | qconsym*
@@ -1335,14 +1335,14 @@ A *list comprehension* has the form [ *e | q1 , . . . , qn ], n ≥ 1* , where t
 Such a list comprehension returns the list of elements produced by evaluating e in the successive environments created by the nested, depth-first evaluation of the generators in the qualifier list. Binding of variables occurs according to the normal pattern matching rules (see Section 3.17), and if a match fails then that element of the list is simply skipped over. Thus:
 
 ```
-[ x | xs <- [ [(1,2),(3,4)], [(5,4),(3,2)] ],
-(3,x) <- xs ]
+[ x |  xs   <- [ [(1,2),(3,4)], [(5,4),(3,2)] ],
+      (3,x) <- xs ]
 ```
 
 yields the list [4,2]. If a qualifier is a boolean guard, it must evaluate to True for the previous pattern match to succeed. As usual, bindings in list comprehensions can shadow those in outer scopes; for example:
 
 ```
-[ x | x <- x, x <- x ] = [ z | y <- x, z <- y]
+[ x | x <- x, x <- x ]  =  [ z | y <- x, z <- y]
 ```
 
 **Translation**: List comprehensions satisfy these identities, which may be used as a translation into the kernel:
@@ -1352,8 +1352,8 @@ yields the list [4,2]. If a qualifier is a boolean guard, it must evaluate to Tr
 [ e | q ] = [ e | q, True ]
 [ e | b, Q ] = if b then [ e | Q ] else []
 [ e | p <- l , Q ] = let ok p = [ e | Q ]
-ok _ = []
-in concatMap ok l
+                           ok _ = []
+                       in concatMap ok l
 [ e | let decls, Q ] = let decls in [ e | Q ]
 ```
 
@@ -1458,8 +1458,8 @@ However, the phrase Bool -> a is syntactically valid as a type, and parsers with
 A *do expression* provides a more conventional syntax for monadic programming. It allows an expression such as
 
 ```
-putStr "x: " >>
-getLine >>= \l ->
+putStr "x: "    >>
+getLine         >>= \l ->
 return (words l)
 ```
 
@@ -1596,7 +1596,7 @@ k1
 *bs vkj*
 
 ```
-)
+                                      )
 _ -> error "Update error"
 ```
 
@@ -1605,17 +1605,17 @@ where {*C1 , . . . , Cj }* is the set of constructors containing all labels in *
 Here are some examples using labeled fields:
 
 ```
-data T = C1 {f1,f2 :: Int}
-| C2 {f1 :: Int,
-f3,f4 :: Char}
+data T    = C1 {f1,f2 :: Int}
+          | C2 {f1 :: Int,
+                f3,f4 :: Char}
 ```
 
 ```
-Expression Translation
-C1 {f1 = 3} C1 3 undefined
-C2 {f1 = 1, f4 = ’A’, f3 = ’B’} C2 1 ’B’ ’A’
-x {f1 = 1} case x of C1 _ f2 -> C1 1 f2
-C2 _ f3 f4 -> C2 1 f3 f4
+Expression                       Translation
+C1 {f1 = 3}                      C1 3 undefined
+C2 {f1 = 1, f4 = ’A’, f3 = ’B’}  C2 1 ’B’ ’A’
+x {f1 = 1}                       case x of C1 _ f2    -> C1 1 f2
+                                           C2 _ f3 f4 -> C2 1 f3 f4
 ```
 
 The field f1 is common to both constructors in T. This example translates expressions using constructors in field-label notation into equivalent expressions using the same constructors without field labels. A compile-time error will result if no single constructor defines the set of field labels used in an update, such as x {f2 = 1, f3 = ’x’}.
@@ -1666,7 +1666,7 @@ is equivalent to:
 
 ```
 let { xs = e } in
-case xs of { (x:rest) -> if x==0 then rest else xs }
+  case xs of { (x:rest) -> if x==0 then rest else xs }
 ```
 
 Patterns of the form _ are *wildcards* and are useful when some part of a pattern is not referenced on the right-hand-side. It is as if an identifier not used elsewhere were put in its place. For example,
@@ -1881,7 +1881,7 @@ _ -> e } at least one of p1, . . . , pn is not a variable; x1, . . . , xn are ne
 
 ```
 (n) case v of { K { f = p } -> e ; _ -> e }
-= case v of {
+    = case v of {
 ```
 
 ′
@@ -1892,7 +1892,7 @@ K p1 . . . pn -> e ; _ -> e } where pi is p if f labels the ith component of K, 
 
 ```
 (o) case v of { K {} -> e ; _ -> e }
-= case v of {
+    = case v of {
 ```
 
 ′
@@ -1949,7 +1949,7 @@ _ -> e } where y is a new variable
 
 ```
 (u) case () of { () | let decls -> e; _ -> e }
-= let decls in e
+    = let decls in e
 ```
 
 ′
@@ -2538,8 +2538,8 @@ module Bar( op ) where infixr 7 ‘op‘ op = ...
 
 ```
 module Foo where
-import qualified Bar
-infix 3 ‘op‘
+  import qualified Bar
+  infix 3 ‘op‘
 ```
 
 a ‘op‘ b = (a ‘Bar.op‘ b) + 1
@@ -2554,7 +2554,7 @@ Here, ‘Bar.op‘ is infixr 7, ‘Foo.op‘ is infix 3, and the nested definiti
 
 ```
 funlhs → var apat { apat }
-| pat varop pat
+             | pat varop pat
 ```
 
 CHAPTER 4. DECLARATIONS AND BINDINGS
@@ -2638,8 +2638,8 @@ The *general* form of a pattern binding is *p match*, where a *match* is the sam
 
 ```
 p = let decls in
-case () of
-() | gs1 -> e1
+     case () of
+       () | gs1 -> e1
 ```
 
 ```
@@ -2705,7 +2705,7 @@ If the programmer supplies explicit type signatures for more than one variable i
 As mentioned in Section 4.1.4, the context of a type may constrain only a type variable, or the application of a type variable to one or more types. Hence, types produced by generalization must be expressed in a form in which all context constraints have be reduced to this “head normal form”. Consider, for example, the definition:
 
 ```
-f xs y = xs == [y]
+f xs y  =  xs == [y]
 ```
 
 Its type is given by
@@ -2811,14 +2811,14 @@ CHAPTER 4. DECLARATIONS AND BINDINGS
 
 ```
 module M1(len1) where
-default( Int, Double )
-len1 = genericLength "Hello"
+  default( Int, Double )
+  len1 = genericLength "Hello"
 ```
 
 ```
 module M2 where
-import M1(len1)
-len2 = (2*len1) :: Rational
+  import M1(len1)
+  len2 = (2*len1) :: Rational
 ```
 
 When type inference on module M1 is complete, len1 has the monomorphic type Num a => a (by Rule 1). Rule 2 now states that the monomorphic type variable a is ambiguous, and must be resolved using the defaulting rules of Section 4.3.4. Hence, len1 gets type Int, and its use in len2 is type-incorrect. (If the above code is actually what is wanted, a type signature on len1 would solve the problem.)
@@ -2843,8 +2843,8 @@ Rule 1 applies to both top-level and nested definitions. Consider
 
 ```
 module M where
-len1 = genericLength "Hello"
-len2 = (2*len1) :: Rational
+  len1 = genericLength "Hello"
+  len2 = (2*len1) :: Rational
 ```
 
 Here, type inference finds that len1 has the monomorphic type (Num a => a); and the type variable a is resolved to Rational when performing type inference on len2.
@@ -2870,7 +2870,7 @@ This would give kinds (κ → ∗) → κ → ∗ and κ → ∗ for App and Tre
 Defaults are applied to each dependency group without consideration of the ways in which particular type constructor constants or classes are used in later dependency groups or elsewhere in the program. For example, adding the following definition to those above does not influence the kind inferred for Tree (by changing it to (∗ → ∗) → ∗, for instance), and instead generates a static error because the kind of [], ∗ → ∗, does not match the kind ∗ that is expected for an argument of Tree:
 
 ```
-type FunnyTree = Tree [] -- invalid
+type FunnyTree = Tree []     -- invalid
 ```
 
 This is important because it ensures that each constructor and class are used consistently with the same kind whenever they are in scope.
@@ -2905,7 +2905,7 @@ It is equivalent to the following single-module program:
 
 ```
 module Main where
-main = af >> bf
+  main = af >> bf
 ```
 
 1There are two minor exceptions to this statement. First, default declarations scope over a single module (Section 4.3.4). Second, Rule 2 of the monomorphism restriction (Section 4.5.5) is affected by module boundaries.
@@ -3142,8 +3142,8 @@ Every module in a Haskell program must be *closed*. That is, every name explicit
 
 ```
 module M1(x) where
-data T = T
-x = T
+  data T = T
+  x = T
 ```
 
 | module | M2  | where |
@@ -3157,9 +3157,9 @@ The type of an exported entity is unaffected by non-exported type synonyms. For 
 
 ```
 module M(x) where
-type T = Int
-x :: T
-x = 1
+  type T = Int
+  x :: T
+  x = 1
 ```
 
 the type of x is both T and Int; these are interchangeable even when T is not in scope. That is, the definition of T is available to any module that encounters it whether or not the name T is in scope. The only reason to export T is to allow other modules to refer it by name; the type checker finds the definition of T if needed whether or not it is exported.
@@ -3186,10 +3186,10 @@ The rules about the Prelude have been cast so that it is possible to use Prelude
 
 ```
 module A( null, nonNull ) where
-import Prelude hiding( null )
-null, nonNull :: Int -> Bool
-null x = x == 0
-nonNull x = not (null x)
+  import Prelude hiding( null )
+  null, nonNull :: Int -> Bool
+  null    x = x == 0
+  nonNull x = not (null x)
 ```
 
 Module A redefines null, and contains an unqualified reference to null on the right hand side of nonNull. The latter would be ambiguous without the hiding(null) on the import Prelude statement. Every module that imports A unqualified, and then makes an unqualified reference to null must also resolve the ambiguous use of null just as A does. Thus there is little danger of accidentally shadowing Prelude names.
@@ -3200,11 +3200,11 @@ It is possible to construct and use a different module to serve in place of the 
 
 ```
 module B where
-import Prelude()
-import MyPrelude
-f x = (x,x)
-g x = (,) x x
-h x = [x] ++ []
+  import Prelude()
+  import MyPrelude
+  f x = (x,x)
+  g x = (,) x x
+  h x = [x] ++ []
 ```
 
 the explicit import Prelude() declaration prevents the automatic import of Prelude, while the declaration import MyPrelude brings the non-standard prelude into scope. The special syntax for tuples (such as (x,x) and (,)) and lists (such as [x] and []) continues to refer to the tuples and lists defined by the standard Prelude; there is no way to redefine the meaning of [x], for example, in terms of a different implementation of lists. On the other hand, the use of ++ is not special syntax, so it refers to ++ imported from MyPrelude.
@@ -3221,10 +3221,10 @@ The ability to export a datatype without its constructors allows the constructio
 
 ```
 module Stack( StkType, push, pop, empty ) where
-data StkType a = EmptyStk | Stk a (StkType a)
-push x s = Stk x s
-pop (Stk _ s) = s
-empty = EmptyStk
+  data StkType a = EmptyStk | Stk a (StkType a)
+  push x s = Stk x s
+  pop (Stk _ s) = s
+  empty = EmptyStk
 ```
 
 Modules importing Stack cannot construct values of type StkType because they do not have access to the constructors of the type. Instead, they must use push, pop, and empty to construct such values.
@@ -3233,10 +3233,10 @@ It is also possible to build an ADT on top of an existing type by using a newtyp
 
 ```
 module Stack( StkType, push, pop, empty ) where
-newtype StkType a = Stk [a]
-push x (Stk s) = Stk (x:s)
-pop (Stk (_:s)) = Stk s
-empty = Stk []
+  newtype StkType a = Stk [a]
+  push x (Stk s) = Stk (x:s)
+  pop (Stk (_:s)) = Stk s
+  empty = Stk []
 ```
 
 ## 72 CHAPTER 5. MODULES
@@ -3368,7 +3368,7 @@ IO, [], Maybe IO, [], Maybe
 Figure 6.1: Standard Haskell Classes
 
 ```
-f $ g $ h x = f (g (h x))
+f $ g $ h x  =  f (g (h x))
 ```
 
 It is also useful in higher-order situations, such as map ($ 0) xs, or zipWith ($) fs xs.
@@ -3398,9 +3398,9 @@ This declaration gives default method declarations for both /= and ==, each bein
 class (Eq a) => Ord a where compare :: a -> a -> Ordering (<), (<=), (>=), (>) :: a -> a -> Bool max, min :: a -> a -> a
 
 ```
-compare x y | x == y = EQ
-| x <= y = LT
-| otherwise = GT
+compare x y | x == y    = EQ
+            | x <= y    = LT
+            | otherwise = GT
 ```
 
 | x   | <=  | y   | =   | compare | x   | y   | /=  | GT  |
@@ -3422,7 +3422,7 @@ type ReadS a = String -> [(a,String)]
 CHAPTER 6. PREDEFINED TYPES AND CLASSES
 
 ```
-type ShowS = String -> String
+type  ShowS   = String -> String
 ```
 
 class Read a where readsPrec :: Int -> ReadS a readList :: ReadS [a] -- ... default decl for readList given in Prelude
@@ -3446,11 +3446,11 @@ reads :: (Read a) => ReadS a reads = readsPrec 0
 shows :: (Show a) => a -> ShowS shows = showsPrec 0
 
 ```
-read :: (Read a) => String -> a
-read s = case [x | (x,t) <- reads s, ("","") <- lex t] of
-[x] -> x
-[] -> error "PreludeText.read: no parse"
-_ -> error "PreludeText.read: ambiguous parse"
+read    :: (Read a) => String -> a
+read s  =  case [x | (x,t) <- reads s, ("","") <- lex t] of
+              [x] -> x
+              []  -> error "PreludeText.read: no parse"
+              _   -> error "PreludeText.read: ambiguous parse"
 ```
 
 shows and reads use a default precedence of 0. The read function reads input from a string, which must be completely consumed by the input process.
@@ -3520,8 +3520,8 @@ All instances of Functor defined in the Prelude satisfy these laws.
 class Monad m where (>>=) :: m a -> (a -> m b) -> m b (>>) :: m a -> m b -> m b return :: a -> m a fail :: String -> m a
 
 ```
-m >> k = m >>= \_ -> k
-fail s = error s
+m >> k  =  m >>= \_ -> k
+fail s  = error s
 ```
 
 The Monad class defines the basic operations over a *monad*. See Chapter 7 for more information about monads.
@@ -3542,7 +3542,7 @@ Instances of Monad should satisfy the following laws:
 Instances of both Monad and Functor should additionally satisfy the law:
 
 ```
-fmap f xs = xs >>= return . f
+fmap f xs  =  xs >>= return . f
 ```
 
 All instances of Monad defined in the Prelude satisfy these laws.
@@ -3550,11 +3550,11 @@ All instances of Monad defined in the Prelude satisfy these laws.
 The Prelude provides the following auxiliary functions:
 
 ```
-sequence :: Monad m => [m a] -> m [a]
+sequence  :: Monad m => [m a] -> m [a]
 sequence_ :: Monad m => [m a] -> m ()
-mapM :: Monad m => (a -> m b) -> [a] -> m [b]
-mapM_ :: Monad m => (a -> m b) -> [a] -> m ()
-(=<<) :: Monad m => (a -> m b) -> m a -> m b
+mapM      :: Monad m => (a -> m b) -> [a] -> m [b]
+mapM_     :: Monad m => (a -> m b) -> [a] -> m ()
+(=<<)     :: Monad m => (a -> m b) -> m a -> m b
 ```
 
 ### 6.3.7 The Bounded Class
@@ -3635,8 +3635,8 @@ Figure 6.2: Standard Numeric Classes and Related Operations, Part 1
 Also available on integral numbers are the even and odd predicates:
 
 ```
-even x = x ‘rem‘ 2 == 0
-odd = not . even
+even x =  x ‘rem‘ 2 == 0
+odd    =  not . even
 ```
 
 Finally, there are the greatest common divisor and least common multiple functions. gcd *x y* is the greatest (positive) integer that divides both x and y; for example gcd (-3) 6 = 3, gcd (-3) (-6) = 3, gcd 0 4 = 4. gcd 0 0 raises a runtime error.
@@ -3672,8 +3672,8 @@ abs x * signum x == x
 For real numbers, these functions are defined by:
 
 ```
-abs x | x >= 0 = x
-| x < 0 = -x
+abs x    | x >= 0  = x
+         | x <  0  = -x
 ```
 
 signum x | x > 0 = 1
@@ -3753,10 +3753,10 @@ In the following, recall that String is a synonym for [Char] (Section 6.1.2).
 ### CHAPTER 7. BASIC INPUT/OUTPUT
 
 ```
-putChar :: Char -> IO ()
-putStr :: String -> IO ()
-putStrLn :: String -> IO () -- adds a newline
-print :: Show a => a -> IO ()
+putChar  :: Char -> IO ()
+putStr   :: String -> IO ()
+putStrLn :: String -> IO ()  -- adds a newline
+print    :: Show a => a -> IO ()
 ```
 
 The print function outputs a value of any printable type to the standard output device. Printable types are those that are instances of class Show; print converts values to strings for output using the show operation and adds a newline.
@@ -3770,12 +3770,12 @@ main = print ([(n, 2ˆn) | n <- [0..19]])
 **Input Functions** These functions read input from the standard input device (normally the user’s terminal).
 
 ```
-getChar :: IO Char
-getLine :: IO String
+getChar     :: IO Char
+getLine     :: IO String
 getContents :: IO String
-interact :: (String -> String) -> IO ()
-readIO :: Read a => String -> IO a
-readLn :: Read a => IO a
+interact    :: (String -> String) -> IO ()
+readIO      :: Read a => String -> IO a
+readLn      :: Read a => IO a
 ```
 
 The getChar operation raises an exception (Section 7.3) on end-of-file; a predicate isEOFError that identifies this exception is defined in the IO library. The getLine operation raises an exception under the same circumstances as hGetLine, defined the IO library.
@@ -3811,15 +3811,15 @@ The type constructor IO is an instance of the Monad class. The two monadic bindi
 
 ```
 (>>=) :: IO a -> (a -> IO b) -> IO b
-(>>) :: IO a -> IO b -> IO b
+(>>)  :: IO a -> IO b        -> IO b
 ```
 
 For example,
 
 ```
-main = readFile "input-file" >>= \ s ->
-writeFile "output-file" (filter isAscii s) >>
-putStr "Filtering successful\n"
+main = readFile "input-file"                       >>= \ s ->
+       writeFile "output-file" (filter isAscii s)  >>
+       putStr "Filtering successful\n"
 ```
 
 is similar to the previous example using interact, but takes its input from "input-file" and writes its output to "output-file". A message is printed on the standard output before the program completes.
@@ -3833,9 +3833,9 @@ The return function is used to define the result of an I/O operation. For exampl
 ```
 getLine :: IO String
 getLine = do c <- getChar
-if c == ’\n’ then return ""
-else do s <- getLine
-return (c:s)
+             if c == ’\n’ then return ""
+                          else do s <- getLine
+                                  return (c:s)
 ```
 
 ### CHAPTER 7. BASIC INPUT/OUTPUT
@@ -4054,7 +4054,7 @@ which declares the variable v of type t to be defined externally. Moreover, it s
 
 ```
 foreign import ccall "string.h strlen"
-cstrlen :: Ptr CChar -> IO CSize
+   cstrlen :: Ptr CChar -> IO CSize
 ```
 
 CHAPTER 8. FOREIGN FUNCTION INTERFACE
@@ -4264,7 +4264,7 @@ void hs_perform_gc (void);
 
 ```
 void hs_free_stable_ptr (HsStablePtr sp);
-void hs_free_fun_ptr (HsFunPtr fp);
+void hs_free_fun_ptr    (HsFunPtr fp);
 ```
 
 These routines are useful for mixed language programs, where the main application is implemented in a foreign language that accesses routines implemented in Haskell. The function hs_init() initialises the Haskell system and provides it with the available command line arguments. Upon return, the arguments solely intended for the Haskell runtime system are removed (i.e., the values that argc and argv point to may have changed). This function must be called during program startup before any Haskell function is invoked; otherwise, the system behaviour is undefined. Conversely, the Haskell system is deinitialised by a call to hs_exit(). Multiple invocations of hs_init() are permitted, provided that they are followed by an equal number of calls to hs_exit() and that the first call to hs_exit() is after the last call to hs_init(). In addition to nested calls to hs_init(), the Haskell system may be de-initialised with hs_exit() and be re-initialised with hs_init() at a later point in time. This ensures that repeated initialisation due to multiple libraries being implemented in Haskell is covered.
@@ -4303,12 +4303,12 @@ CHAPTER 9. STANDARD PRELUDE
 
 ```
 module Prelude (
-module PreludeList, module PreludeText, module PreludeIO,
-Bool(False, True),
-Maybe(Nothing, Just),
-Either(Left, Right),
-Ordering(LT, EQ, GT),
-Char, String, Int, Integer, Float, Double, Rational, IO,
+    module PreludeList, module PreludeText, module PreludeIO,
+    Bool(False, True),
+    Maybe(Nothing, Just),
+    Either(Left, Right),
+    Ordering(LT, EQ, GT),
+    Char, String, Int, Integer, Float, Double, Rational, IO,
 ```
 
 - - These built-in types are defined in the Prelude, but -- are denoted by built-in syntax, and cannot legally -- appear in an export list. -- List type: []((:), []) -- Tuple types: (,)((,)), (,,)((,,)), etc. -- Trivial type: ()(()) -- Functions: (->)
@@ -4322,12 +4322,12 @@ infixr 9 . infixr 8 ˆ, ˆˆ, ** infixl 7 *, /, ‘quot‘, ‘rem‘, ‘div‘
 - - The (:) operator is built-in syntax, and cannot legally be given -- a fixity declaration; but its fixity is given by: -- infixr 5 :
 
 ```
-infix 4 ==, /=, <, <=, >=, >
-infixr 3 &&
-infixr 2 ||
-infixl 1 >>, >>=
-infixr 1 =<<
-infixr 0 $, $!, ‘seq‘
+infix  4  ==, /=, <, <=, >=, >
+infixr 3  &&
+infixr 2  ||
+infixl 1  >>, >>=
+infixr 1  =<<
+infixr 0  $, $!, ‘seq‘
 ```
 
 - - Standard types, classes, instances and related functions
@@ -4403,12 +4403,12 @@ class (Real a, Fractional a) => RealFrac a where properFraction :: (Integral b) 
 - - Minimal complete definition: -- properFraction truncate x = m where (m,_) = properFraction x
 
 ```
-round x = let (n,r) = properFraction x
-m = if r < 0 then n - 1 else n + 1
-in case signum (abs r - 0.5) of
--1 -> n
-0 -> if even n then n else m
-1 -> m
+round x          =  let (n,r) = properFraction x
+                        m     = if r < 0 then n - 1 else n + 1
+                      in case signum (abs r - 0.5) of
+                            -1 -> n
+                            0  -> if even n then n else m
+                            1  -> m
 ```
 
 ceiling x = if r > 0 then n + 1 else n where (n,r) = properFraction x
@@ -4434,24 +4434,24 @@ atan2 y x | x>0 = atan (y/x) | x==0 && y>0 = pi/2 | x<0 && y>0 = pi + atan (y/x)
 subtract :: (Num a) => a -> a -> a subtract = flip (-)
 
 ```
-even, odd :: (Integral a) => a -> Bool
-even n = n ‘rem‘ 2 == 0
-odd = not . even
+even, odd        :: (Integral a) => a -> Bool
+even n           =  n ‘rem‘ 2 == 0
+odd              =  not . even
 ```
 
 ```
-gcd :: (Integral a) => a -> a -> a
-gcd 0 0 = error "Prelude.gcd: gcd 0 0 is undefined"
-gcd x y = gcd’ (abs x) (abs y)
-where gcd’ x 0 = x
-gcd’ x y = gcd’ y (x ‘rem‘ y)
+gcd              :: (Integral a) => a -> a -> a
+gcd 0 0          =  error "Prelude.gcd: gcd 0 0 is undefined"
+gcd x y          =  gcd’ (abs x) (abs y)
+                    where gcd’ x 0  =  x
+                          gcd’ x y  =  gcd’ y (x ‘rem‘ y)
 ```
 
 ```
-lcm :: (Integral a) => a -> a -> a
-lcm _ 0 = 0
-lcm 0 _ = 0
-lcm x y = abs ((x ‘quot‘ (gcd x y)) * y)
+lcm              :: (Integral a) => a -> a -> a
+lcm _ 0          =  0
+lcm 0 _          =  0
+lcm x y          =  abs ((x ‘quot‘ (gcd x y)) * y)
 ```
 
 (ˆ) :: (Num a, Integral b) => a -> b -> a x ˆ 0 = 1 x ˆ n | n > 0 = f x (n-1) x where f _ 0 y = y f x n y = g x n where g x n | even n = g (x*x) (n ‘quot‘ 2) | otherwise = f x (n-1) (x*y) _ ˆ _ = error "Prelude.ˆ: negative exponent"
@@ -4459,13 +4459,13 @@ lcm x y = abs ((x ‘quot‘ (gcd x y)) * y)
 (ˆˆ) :: (Fractional a, Integral b) => a -> b -> a x ˆˆ n = if n >= 0 then xˆn else recip (xˆ(-n))
 
 ```
-fromIntegral :: (Integral a, Num b) => a -> b
-fromIntegral = fromInteger . toInteger
+fromIntegral     :: (Integral a, Num b) => a -> b
+fromIntegral     =  fromInteger . toInteger
 ```
 
 ```
-realToFrac :: (Real a, Fractional b) => a -> b
-realToFrac = fromRational . toRational
+realToFrac     :: (Real a, Fractional b) => a -> b
+realToFrac      =  fromRational . toRational
 ```
 
 - - Monadic classes
@@ -4477,14 +4477,14 @@ class Monad m where (>>=) :: m a -> (a -> m b) -> m b (>>) :: m a -> m b -> m b 
 - - Minimal complete definition: -- (>>=), return m >> k = m >>= \_ -> k fail s = error s
 
 ```
-sequence :: Monad m => [m a] -> m [a]
-sequence = foldr mcons (return [])
-where mcons p q = p >>= \x -> q >>= \y -> return (x:y)
+sequence       :: Monad m => [m a] -> m [a]
+sequence       =  foldr mcons (return [])
+                    where mcons p q = p >>= \x -> q >>= \y -> return (x:y)
 ```
 
 ```
-sequence_ :: Monad m => [m a] -> m ()
-sequence_ = foldr (>>) (return ())
+sequence_      :: Monad m => [m a] -> m ()
+sequence_      =  foldr (>>) (return ())
 ```
 
 - - The xxxM functions take list arguments, but lift the function or -- list element to a monad type mapM :: Monad m => (a -> m b) -> [a] -> m [b] mapM f as = sequence (map f as)
@@ -4492,8 +4492,8 @@ sequence_ = foldr (>>) (return ())
 mapM_ :: Monad m => (a -> m b) -> [a] -> m () mapM_ f as = sequence_ (map f as)
 
 ```
-(=<<) :: Monad m => (a -> m b) -> m a -> m b
-f =<< x = x >>= f
+(=<<)            :: Monad m => (a -> m b) -> m a -> m b
+f =<< x          =  x >>= f
 ```
 
 CHAPTER 9. STANDARD PRELUDE
@@ -4538,13 +4538,13 @@ data Bool = False | True deriving (Eq, Ord, Enum, Read, Show, Bounded)
 data Char = ... ’a’ | ’b’ ... -- Unicode values
 
 ```
-instance Eq Char where
-c == c’ = fromEnum c == fromEnum c’
+instance  Eq Char  where
+    c == c’          =  fromEnum c == fromEnum c’
 ```
 
 ```
-instance Ord Char where
-c <= c’ = fromEnum c <= fromEnum c’
+instance  Ord Char  where
+    c <= c’          =  fromEnum c <= fromEnum c’
 ```
 
 instance Enum Char where toEnum = primIntToChar fromEnum = primCharToInt enumFrom c = map toEnum [fromEnum c .. fromEnum (maxBound::Char)] enumFromThen c c’ = map toEnum [fromEnum c, fromEnum c’ .. fromEnum lastChar] where lastChar :: Char lastChar | c’ < c = minBound | otherwise = maxBound
@@ -4561,19 +4561,19 @@ type String = [Char]
 data Maybe a = Nothing | Just a deriving (Eq, Ord, Read, Show)
 
 ```
-maybe :: b -> (a -> b) -> Maybe a -> b
-maybe n f Nothing = n
-maybe n f (Just x) = f x
+maybe              :: b -> (a -> b) -> Maybe a -> b
+maybe n f Nothing  =  n
+maybe n f (Just x) =  f x
 ```
 
 instance Functor Maybe where fmap f Nothing = Nothing fmap f (Just x) = Just (f x)
 
 ```
-instance Monad Maybe where
-(Just x) >>= k = k x
-Nothing >>= k = Nothing
-return = Just
-fail s = Nothing
+instance  Monad Maybe  where
+    (Just x) >>= k   =  k x
+    Nothing  >>= k   =  Nothing
+    return           =  Just
+    fail s           =  Nothing
 ```
 
 - - Either type
@@ -4581,9 +4581,9 @@ fail s = Nothing
 data Either a b = Left a | Right b deriving (Eq, Ord, Read, Show)
 
 ```
-either :: (a -> c) -> (b -> c) -> Either a b -> c
-either f g (Left x) = f x
-either f g (Right y) = g y
+either               :: (a -> c) -> (b -> c) -> Either a b -> c
+either f g (Left x)  =  f x
+either f g (Right y) =  g y
 ```
 
 CHAPTER 9. STANDARD PRELUDE
@@ -4593,8 +4593,8 @@ CHAPTER 9. STANDARD PRELUDE
 data IO a = ... -- abstract
 
 ```
-instance Functor IO where
-fmap f x = x >>= (return . f)
+instance  Functor IO where
+   fmap f x           =  x >>= (return . f)
 ```
 
 instance Monad IO where (>>=) = ... return = ... fail s = ioError (userError s)
@@ -4650,16 +4650,16 @@ data [a] = [] | a : [a] deriving (Eq, Ord) -- Not legal Haskell; for illustratio
 
 ```
 instance Functor [] where
-fmap = map
+    fmap = map
 ```
 
 CHAPTER 9. STANDARD PRELUDE
 
 ```
-instance Monad [] where
-m >>= k = concat (map k m)
-return x = [x]
-fail s = []
+instance  Monad []  where
+    m >>= k          = concat (map k m)
+    return x         = [x]
+    fail s           = []
 ```
 
 - - Tuples
@@ -4672,15 +4672,15 @@ fail s = []
 - - component projections for pairs: -- (NB: not provided for triples, quadruples, etc.) fst :: (a,b) -> a fst (x,y) = x
 
 ```
-snd :: (a,b) -> b
-snd (x,y) = y
+snd              :: (a,b) -> b
+snd (x,y)        =  y
 ```
 
 - - curry converts an uncurried function to a curried function; -- uncurry converts a curried function to a function on pairs. curry :: ((a, b) -> c) -> a -> b -> c curry f x y = f (x, y)
 
 ```
-uncurry :: (a -> b -> c) -> ((a, b) -> c)
-uncurry f p = f (fst p) (snd p)
+uncurry          :: (a -> b -> c) -> ((a, b) -> c)
+uncurry f p      =  f (fst p) (snd p)
 ```
 
 - - Misc functions
@@ -4692,15 +4692,15 @@ uncurry f p = f (fst p) (snd p)
 - - error stops execution and displays an error message
 
 ```
-error :: String -> a
-error = primError
+error            :: String -> a
+error            =  primError
 ```
 
 - - It is expected that compilers will recognize this and insert error -- messages that are more appropriate to the context in which undefined -- appears.
 
 ```
-undefined :: a
-undefined = error "Prelude.undefined"
+undefined        :: a
+undefined        =  error "Prelude.undefined"
 ```
 
 9.1. PRELUDE PRELUDELIST
@@ -4711,39 +4711,39 @@ undefined = error "Prelude.undefined"
 
 ```
 module PreludeList (
-map, (++), filter, concat, concatMap,
-head, last, tail, init, null, length, (!!),
-foldl, foldl1, scanl, scanl1, foldr, foldr1, scanr, scanr1,
-iterate, repeat, replicate, cycle,
-take, drop, splitAt, takeWhile, dropWhile, span, break,
-lines, words, unlines, unwords, reverse, and, or,
-any, all, elem, notElem, lookup,
-sum, product, maximum, minimum,
-zip, zip3, zipWith, zipWith3, unzip, unzip3)
-where
+    map, (++), filter, concat, concatMap,
+    head, last, tail, init, null, length, (!!),
+    foldl, foldl1, scanl, scanl1, foldr, foldr1, scanr, scanr1,
+    iterate, repeat, replicate, cycle,
+    take, drop, splitAt, takeWhile, dropWhile, span, break,
+    lines, words, unlines, unwords, reverse, and, or,
+    any, all, elem, notElem, lookup,
+    sum, product, maximum, minimum,
+    zip, zip3, zipWith, zipWith3, unzip, unzip3)
+  where
 ```
 
 import qualified Data.Char(isSpace)
 
 ```
-infixl 9 !!
-infixr 5 ++
-infix 4 ‘elem‘, ‘notElem‘
+infixl 9  !!
+infixr 5  ++
+infix  4  ‘elem‘, ‘notElem‘
 ```
 
 - - Map and append map :: (a -> b) -> [a] -> [b] map f [] = [] map f (x:xs) = f x : map f xs
 
 ```
 (++) :: [a] -> [a] -> [a]
-[] ++ ys = ys
+[]     ++ ys = ys
 (x:xs) ++ ys = x : (xs ++ ys)
 ```
 
 ```
 filter :: (a -> Bool) -> [a] -> [a]
-filter p [] = []
-filter p (x:xs) | p x = x : filter p xs
-| otherwise = filter p xs
+filter p []                 = []
+filter p (x:xs) | p x       = x : filter p xs
+                | otherwise = filter p xs
 ```
 
 concat :: [[a]] -> [a] concat xss = foldr (++) [] xss
@@ -4756,31 +4756,31 @@ concatMap f = concat . map f
 - - head and tail extract the first element and remaining elements, -- respectively, of a list, which must be non-empty. last and init -- are the dual functions working from the end of a finite list, -- rather than the beginning.
 
 ```
-head :: [a] -> a
-head (x:_) = x
-head [] = error "Prelude.head: empty list"
+head             :: [a] -> a
+head (x:_)       =  x
+head []          =  error "Prelude.head: empty list"
 ```
 
 CHAPTER 9. STANDARD PRELUDE
 
 ```
-tail :: [a] -> [a]
-tail (_:xs) = xs
-tail [] = error "Prelude.tail: empty list"
+tail             :: [a] -> [a]
+tail (_:xs)      =  xs
+tail []          =  error "Prelude.tail: empty list"
 ```
 
 ```
-last :: [a] -> a
-last [x] = x
-last (_:xs) = last xs
-last [] = error "Prelude.last: empty list"
+last             :: [a] -> a
+last [x]         =  x
+last (_:xs)      =  last xs
+last []          =  error "Prelude.last: empty list"
 ```
 
 ```
-init :: [a] -> [a]
-init [x] = []
-init (x:xs) = x : init xs
-init [] = error "Prelude.init: empty list"
+init             :: [a] -> [a]
+init [x]         =  []
+init (x:xs)      =  x : init xs
+init []          =  error "Prelude.init: empty list"
 ```
 
 | null |       | ::  | [a] -> Bool |
@@ -4795,18 +4795,18 @@ init [] = error "Prelude.init: empty list"
 - - foldl, applied to a binary operator, a starting value (typically the -- left-identity of the operator), and a list, reduces the list using -- the binary operator, from left to right: -- foldl f z [x1, x2, ..., xn] == (...((z ‘f‘ x1) ‘f‘ x2) ‘f‘...) ‘f‘ xn -- foldl1 is a variant that has no starting value argument, and thus must -- be applied to non-empty lists. scanl is similar to foldl, but returns -- a list of successive reduced values from the left: -- scanl f z [x1, x2, ...] == [z, z ‘f‘ x1, (z ‘f‘ x1) ‘f‘ x2, ...] -- Note that last (scanl f z xs) == foldl f z xs. -- scanl1 is similar, again without the starting element: -- scanl1 f [x1, x2, ...] == [x1, x1 ‘f‘ x2, ...]
 
 ```
-foldl :: (a -> b -> a) -> a -> [b] -> a
-foldl f z [] = z
-foldl f z (x:xs) = foldl f (f z x) xs
+foldl            :: (a -> b -> a) -> a -> [b] -> a
+foldl f z []     =  z
+foldl f z (x:xs) =  foldl f (f z x) xs
 ```
 
 foldl1 :: (a -> a -> a) -> [a] -> a foldl1 f (x:xs) = foldl f x xs foldl1 _ [] = error "Prelude.foldl1: empty list"
 
 ```
-scanl :: (a -> b -> a) -> a -> [b] -> [a]
-scanl f q xs = q : (case xs of
-[] -> []
-x:xs -> scanl f (f q x) xs)
+scanl            :: (a -> b -> a) -> a -> [b] -> [a]
+scanl f q xs     =  q : (case xs of
+                            []   -> []
+                            x:xs -> scanl f (f q x) xs)
 ```
 
 9.1. PRELUDE PRELUDELIST
@@ -4816,18 +4816,18 @@ scanl1 :: (a -> a -> a) -> [a] -> [a] scanl1 f (x:xs) = scanl f x xs scanl1 _ []
 - - foldr, foldr1, scanr, and scanr1 are the right-to-left duals of the -- above functions.
 
 ```
-foldr :: (a -> b -> b) -> b -> [a] -> b
-foldr f z [] = z
-foldr f z (x:xs) = f x (foldr f z xs)
+foldr            :: (a -> b -> b) -> b -> [a] -> b
+foldr f z []     =  z
+foldr f z (x:xs) =  f x (foldr f z xs)
 ```
 
 foldr1 :: (a -> a -> a) -> [a] -> a foldr1 f [x] = x foldr1 f (x:xs) = f x (foldr1 f xs) foldr1 _ [] = error "Prelude.foldr1: empty list"
 
 ```
-scanr :: (a -> b -> b) -> b -> [a] -> [b]
-scanr f q0 [] = [q0]
-scanr f q0 (x:xs) = f x q : qs
-where qs@(q:_) = scanr f q0 xs
+scanr             :: (a -> b -> b) -> b -> [a] -> [b]
+scanr f q0 []     =  [q0]
+scanr f q0 (x:xs) =  f x q : qs
+                     where qs@(q:_) = scanr f q0 xs
 ```
 
 scanr1 :: (a -> a -> a) -> [a] -> [a] scanr1 f [] = [] scanr1 f [x] = [x] scanr1 f (x:xs) = f x q : qs where qs@(q:_) = scanr1 f xs
@@ -4841,27 +4841,27 @@ scanr1 :: (a -> a -> a) -> [a] -> [a] scanr1 f [] = [] scanr1 f [x] = [x] scanr1
 - - cycle ties a finite list into a circular one, or equivalently, -- the infinite repetition of the original list. It is the identity -- on infinite lists.
 
 ```
-cycle :: [a] -> [a]
-cycle [] = error "Prelude.cycle: empty list"
-cycle xs = xs’ where xs’ = xs ++ xs’
+cycle            :: [a] -> [a]
+cycle []         =  error "Prelude.cycle: empty list"
+cycle xs         =  xs’ where xs’ = xs ++ xs’
 ```
 
 - - take n, applied to a list xs, returns the prefix of xs of length n, -- or xs itself if n > length xs. drop n xs returns the suffix of xs -- after the first n elements, or [] if n > length xs. splitAt n xs -- is equivalent to (take n xs, drop n xs).
 
 ```
-take :: Int -> [a] -> [a]
-take n _ | n <= 0 = []
-take _ [] = []
-take n (x:xs) = x : take (n-1) xs
+take                   :: Int -> [a] -> [a]
+take n _      | n <= 0 =  []
+take _ []              =  []
+take n (x:xs)          =  x : take (n-1) xs
 ```
 
 CHAPTER 9. STANDARD PRELUDE
 
 ```
-drop :: Int -> [a] -> [a]
-drop n xs | n <= 0 = xs
-drop _ [] = []
-drop n (_:xs) = drop (n-1) xs
+drop                   :: Int -> [a] -> [a]
+drop n xs     | n <= 0 =  xs
+drop _ []              =  []
+drop n (_:xs)          =  drop (n-1) xs
 ```
 
 splitAt :: Int -> [a] -> ([a],[a]) splitAt n xs = (take n xs, drop n xs)
@@ -4869,19 +4869,19 @@ splitAt :: Int -> [a] -> ([a],[a]) splitAt n xs = (take n xs, drop n xs)
 - - takeWhile, applied to a predicate p and a list xs, returns the longest -- prefix (possibly empty) of xs of elements that satisfy p. dropWhile p xs -- returns the remaining suffix. span p xs is equivalent to -- (takeWhile p xs, dropWhile p xs), while break p uses the negation of p.
 
 ```
-takeWhile :: (a -> Bool) -> [a] -> [a]
-takeWhile p [] = []
+takeWhile               :: (a -> Bool) -> [a] -> [a]
+takeWhile p []          =  []
 takeWhile p (x:xs)
-| p x = x : takeWhile p xs
-| otherwise = []
+            | p x       =  x : takeWhile p xs
+            | otherwise =  []
 ```
 
 ```
-dropWhile :: (a -> Bool) -> [a] -> [a]
-dropWhile p [] = []
+dropWhile               :: (a -> Bool) -> [a] -> [a]
+dropWhile p []          =  []
 dropWhile p xs@(x:xs’)
-| p x = dropWhile p xs’
-| otherwise = xs
+            | p x       =  dropWhile p xs’
+            | otherwise =  xs
 ```
 
 span, break :: (a -> Bool) -> [a] -> ([a],[a]) span p [] = ([],[]) span p xs@(x:xs’) | p x = (x:ys,zs) | otherwise = ([],xs) where (ys,zs) = span p xs’
@@ -4891,20 +4891,20 @@ break p = span (not . p)
 - - lines breaks a string up into a list of strings at newline characters. -- The resulting strings do not contain newlines. Similary, words -- breaks a string up into a list of words, which were delimited by -- white space. unlines and unwords are the inverse operations. -- unlines joins lines with terminating newlines, and unwords joins -- words with separating spaces.
 
 ```
-lines :: String -> [String]
-lines "" = []
-lines s = let (l, s’) = break (== ’\n’) s
-in l : case s’ of
-[] -> []
-(_:s’’) -> lines s’’
+lines            :: String -> [String]
+lines ""         =  []
+lines s          =  let (l, s’) = break (== ’\n’) s
+                      in  l : case s’ of
+                                []      -> []
+                                (_:s’’) -> lines s’’
 ```
 
 ```
-words :: String -> [String]
-words s = case dropWhile Char.isSpace s of
-"" -> []
-s’ -> w : words s’’
-where (w, s’’) = break Char.isSpace s’
+words            :: String -> [String]
+words s          =  case dropWhile Char.isSpace s of
+                      "" -> []
+                      s’ -> w : words s’’
+                            where (w, s’’) = break Char.isSpace s’
 ```
 
 9.1. PRELUDE PRELUDELIST
@@ -4914,9 +4914,9 @@ where (w, s’’) = break Char.isSpace s’
 | unlines | =   | concatMap | (++ | "\n")  |
 
 ```
-unwords :: [String] -> String
-unwords [] = ""
-unwords ws = foldr1 (\w s -> w ++ ’ ’:s) ws
+unwords          :: [String] -> String
+unwords []       =  ""
+unwords ws       =  foldr1 (\w s -> w ++ ’ ’:s) ws
 ```
 
 - - reverse xs returns the elements of xs in reverse order. xs must be finite. reverse :: [a] -> [a] reverse = foldl (flip (:)) []
@@ -4961,11 +4961,11 @@ unzip3 :: [(a,b,c)] -> ([a],[b],[c]) unzip3 = foldr (\(a,b,c) ˜(as,bs,cs) -> (a
 
 ```
 module PreludeText (
-ReadS, ShowS,
-Read(readsPrec, readList),
-Show(showsPrec, show, showList),
-reads, shows, read, lex,
-showChar, showString, readParen, showParen ) where
+    ReadS, ShowS,
+    Read(readsPrec, readList),
+    Show(showsPrec, show, showList),
+    reads, shows, read, lex,
+    showChar, showString, readParen, showParen ) where
 ```
 
 - - The instances of Read and Show for -- Bool, Maybe, Either, Ordering -- are done via "deriving" clauses in Prelude.hs
@@ -4995,61 +4995,61 @@ reads :: (Read a) => ReadS a reads = readsPrec 0
 shows :: (Show a) => a -> ShowS shows = showsPrec 0
 
 ```
-read :: (Read a) => String -> a
-read s = case [x | (x,t) <- reads s, ("","") <- lex t] of
-[x] -> x
-[] -> error "Prelude.read: no parse"
-_ -> error "Prelude.read: ambiguous parse"
+read             :: (Read a) => String -> a
+read s           =  case [x | (x,t) <- reads s, ("","") <- lex t] of
+                         [x] -> x
+                         []  -> error "Prelude.read: no parse"
+                         _   -> error "Prelude.read: ambiguous parse"
 ```
 
 ```
-showChar :: Char -> ShowS
-showChar = (:)
+showChar         :: Char -> ShowS
+showChar         =  (:)
 ```
 
 ```
-showString :: String -> ShowS
-showString = (++)
+showString       :: String -> ShowS
+showString       =  (++)
 ```
 
 ```
-showParen :: Bool -> ShowS -> ShowS
-showParen b p = if b then showChar ’(’ . p . showChar ’)’ else p
+showParen        :: Bool -> ShowS -> ShowS
+showParen b p    =  if b then showChar ’(’ . p . showChar ’)’ else p
 ```
 
 ```
-readParen :: Bool -> ReadS a -> ReadS a
-readParen b g = if b then mandatory else optional
-where optional r = g r ++ mandatory r
-mandatory r = [(x,u) | ("(",s) <- lex r,
-(x,t) <- optional s,
-(")",u) <- lex t ]
+readParen        :: Bool -> ReadS a -> ReadS a
+readParen b g    =  if b then mandatory else optional
+                    where optional r  = g r ++ mandatory r
+                          mandatory r = [(x,u) | ("(",s) <- lex r,
+                                                 (x,t)   <- optional s,
+                                                 (")",u) <- lex t    ]
 ```
 
 - - This lexer is not completely faithful to the Haskell lexical syntax. -- Current limitations: -- Qualified names are not handled properly -- Octal and hexidecimal numerics are not recognized as a single token -- Comments are not treated properly
 
 ```
-lex :: ReadS String
-lex "" = [("","")]
+lex              :: ReadS String
+lex ""           =  [("","")]
 lex (c:s)
-| isSpace c = lex (dropWhile isSpace s)
-lex (’\’’:s) = [(’\’’:ch++"’", t) | (ch,’\’’:t) <- lexLitChar s,
-ch /= "’" ]
-lex (’"’:s) = [(’"’:str, t) | (str,t) <- lexString s]
-where
-lexString (’"’:s) = [("\"",s)]
-lexString s = [(ch++str, u)
-| (ch,t) <- lexStrItem s,
-(str,u) <- lexString t ]
+   | isSpace c   =  lex (dropWhile isSpace s)
+lex (’\’’:s)     =  [(’\’’:ch++"’", t) | (ch,’\’’:t)  <- lexLitChar s,
+                                         ch /= "’" ]
+lex (’"’:s)      =  [(’"’:str, t)      | (str,t) <- lexString s]
+                    where
+                    lexString (’"’:s) = [("\"",s)]
+                    lexString s = [(ch++str, u)
+                                         | (ch,t)  <- lexStrItem s,
+                                           (str,u) <- lexString t  ]
 ```
 
 ```
-lexStrItem (’\\’:’&’:s) = [("\\&",s)]
+lexStrItem (’\\’:’&’:s) =  [("\\&",s)]
 lexStrItem (’\\’:c:s) | isSpace c
-= [("\\&",t) |
-’\\’:t <-
-[dropWhile isSpace s]]
-lexStrItem s = lexLitChar s
+                       =  [("\\&",t) |
+                           ’\\’:t <-
+                               [dropWhile isSpace s]]
+lexStrItem s           =  lexLitChar s
 ```
 
 ### 9.2. PRELUDE PRELUDETEXT
@@ -5058,16 +5058,16 @@ lex (c:s) | isSingle c = [([c],s)] | isSym c = [(c:sym,t) | (sym,t) <- [span isS
 
 ```
 lexFracExp (’.’:c:cs) | isDigit c
-= [(’.’:ds++e,u) | (ds,t) <- lexDigits (c:cs),
-(e,u) <- lexExp t]
-lexFracExp s = lexExp s
+              = [(’.’:ds++e,u) | (ds,t) <- lexDigits (c:cs),
+                                 (e,u)  <- lexExp t]
+lexFracExp s  = lexExp s
 ```
 
 ```
 lexExp (e:s) | e ‘elem‘ "eE"
-= [(e:c:ds,u) | (c:t) <- [s], c ‘elem‘ "+-",
-(ds,u) <- lexDigits t] ++
-[(e:ds,t) | (ds,t) <- lexDigits s]
+         = [(e:c:ds,u) | (c:t)  <- [s], c ‘elem‘ "+-",
+                                   (ds,u) <- lexDigits t] ++
+           [(e:ds,t)   | (ds,t) <- lexDigits s]
 lexExp s = [("",s)]
 ```
 
@@ -5093,30 +5093,30 @@ CHAPTER 9. STANDARD PRELUDE
 
 ```
 instance Read () where
-readsPrec p = readParen False
-(\r -> [((),t) | ("(",s) <- lex r,
-(")",t) <- lex s ] )
-instance Show Char where
-showsPrec p ’\’’ = showString "’\\’’"
-showsPrec p c = showChar ’\’’ . showLitChar c . showChar ’\’’
+    readsPrec p    = readParen False
+                            (\r -> [((),t) | ("(",s) <- lex r,
+                                             (")",t) <- lex s ] )
+instance  Show Char  where
+    showsPrec p ’\’’ = showString "’\\’’"
+    showsPrec p c    = showChar ’\’’ . showLitChar c . showChar ’\’’
 ```
 
 showList cs = showChar ’"’ . showl cs where showl "" = showChar ’"’ showl (’"’:cs) = showString "\\\"" . showl cs showl (c:cs) = showLitChar c . showl cs
 
 ```
-instance Read Char where
-readsPrec p = readParen False
-(\r -> [(c,t) | (’\’’:s,t)<- lex r,
-(c,"\’") <- readLitChar s])
+instance  Read Char  where
+    readsPrec p      = readParen False
+                            (\r -> [(c,t) | (’\’’:s,t)<- lex r,
+                                            (c,"\’")  <- readLitChar s])
 ```
 
 ```
 readList = readParen False (\r -> [(l,t) | (’"’:s, t) <- lex r,
-(l,_) <- readl s ])
-where readl (’"’:s) = [("",s)]
-readl (’\\’:’&’:s) = readl s
-readl s = [(c:cs,u) | (c ,t) <- readLitChar s,
-(cs,u) <- readl t ]
+                                           (l,_)      <- readl s ])
+    where readl (’"’:s)      = [("",s)]
+          readl (’\\’:’&’:s) = readl s
+          readl s            = [(c:cs,u) | (c ,t) <- readLitChar s,
+                                           (cs,u) <- readl t       ]
 ```
 
 instance (Show a) => Show [a] where showsPrec p = showList
@@ -5128,13 +5128,13 @@ instance (Read a) => Read [a] where readsPrec p = readList
 instance (Show a, Show b) => Show (a,b) where showsPrec p (x,y) = showChar ’(’ . shows x . showChar ’,’ . shows y . showChar ’)’
 
 ```
-instance (Read a, Read b) => Read (a,b) where
-readsPrec p = readParen False
-(\r -> [((x,y), w) | ("(",s) <- lex r,
-(x,t) <- reads s,
-(",",u) <- lex t,
-(y,v) <- reads u,
-(")",w) <- lex v ] )
+instance  (Read a, Read b) => Read (a,b)  where
+    readsPrec p       = readParen False
+                            (\r -> [((x,y), w) | ("(",s) <- lex r,
+                                                 (x,t)   <- reads s,
+                                                 (",",u) <- lex t,
+                                                 (y,v)   <- reads u,
+                                                 (")",w) <- lex v ] )
 ```
 
 - - Other tuples have similar Read and Show instances
@@ -5145,11 +5145,11 @@ readsPrec p = readParen False
 
 ```
 module PreludeIO (
-FilePath, IOError, ioError, userError, catch,
-putChar, putStr, putStrLn, print,
-getChar, getLine, getContents, interact,
-readFile, writeFile, appendFile, readIO, readLn
-) where
+    FilePath, IOError, ioError, userError, catch,
+    putChar, putStr, putStrLn, print,
+    getChar, getLine, getContents, interact,
+    readFile, writeFile, appendFile, readIO, readLn
+  ) where
 ```
 
 ### import PreludeBuiltin
@@ -5163,80 +5163,80 @@ data IOError -- The internals of this type are system dependent
 | instance | Eq   | IOError | where | ... |
 
 ```
-ioError :: IOError -> IO a
-ioError = primIOError
+ioError    ::  IOError -> IO a
+ioError    =   primIOError
 ```
 
 ```
-userError :: String -> IOError
-userError = primUserError
+userError  ::  String -> IOError
+userError  =   primUserError
 ```
 
 catch :: IO a -> (IOError -> IO a) -> IO a catch = primCatch
 
 ```
-putChar :: Char -> IO ()
-putChar = primPutChar
+putChar    :: Char -> IO ()
+putChar    =  primPutChar
 ```
 
 ```
-putStr :: String -> IO ()
-putStr s = mapM_ putChar s
+putStr     :: String -> IO ()
+putStr s   =  mapM_ putChar s
 ```
 
 ```
-putStrLn :: String -> IO ()
-putStrLn s = do putStr s
-putStr "\n"
+putStrLn   :: String -> IO ()
+putStrLn s =  do putStr s
+                 putStr "\n"
 ```
 
 ```
-print :: Show a => a -> IO ()
-print x = putStrLn (show x)
+print      :: Show a => a -> IO ()
+print x    =  putStrLn (show x)
 ```
 
 ```
-getChar :: IO Char
-getChar = primGetChar
+getChar    :: IO Char
+getChar    =  primGetChar
 ```
 
 ```
-getLine :: IO String
-getLine = do c <- getChar
-if c == ’\n’ then return "" else
-do s <- getLine
-return (c:s)
+getLine    :: IO String
+getLine    =  do c <- getChar
+                 if c == ’\n’ then return "" else
+                    do s <- getLine
+                       return (c:s)
 ```
 
 CHAPTER 9. STANDARD PRELUDE
 
 ```
 getContents :: IO String
-getContents = primGetContents
+getContents =  primGetContents
 ```
 
 ```
-interact :: (String -> String) -> IO ()
+interact    ::  (String -> String) -> IO ()
 -- The hSetBuffering ensures the expected interactive behaviour
-interact f = do hSetBuffering stdin NoBuffering
-hSetBuffering stdout NoBuffering
-s <- getContents
-putStr (f s)
+interact f  =  do hSetBuffering stdin  NoBuffering
+                  hSetBuffering stdout NoBuffering
+                  s <- getContents
+                  putStr (f s)
 ```
 
 ```
-readFile :: FilePath -> IO String
-readFile = primReadFile
+readFile   :: FilePath -> IO String
+readFile   =  primReadFile
 ```
 
 ```
-writeFile :: FilePath -> String -> IO ()
-writeFile = primWriteFile
+writeFile  :: FilePath -> String -> IO ()
+writeFile  =  primWriteFile
 ```
 
 ```
 appendFile :: FilePath -> String -> IO ()
-appendFile = primAppendFile
+appendFile =  primAppendFile
 ```
 
 - - raises an exception instead of an error readIO :: Read a => String -> IO a readIO s = case [x | (x,t) <- reads s, ("","") <- lex t] of [x] -> return x [] -> ioError (userError "Prelude.readIO: no parse") _ -> ioError (userError "Prelude.readIO: ambiguous parse")
@@ -5347,7 +5347,7 @@ reservedop → .. | : | :: | = | \ | | | <- | -> | @ | ˜ | =>
 ```
 
 ```
-) ’
+                                                    ) ’
 string → " {graphic〈" | \〉
 ```
 
@@ -5471,9 +5471,9 @@ This literate program prompts the user for a number and prints the factorial of 
 
 ```
 > main = do putStr "Enter a number: "
-> l <- readLine
-> putStr "n!= "
-> print (fact (read l))
+>           l <- readLine
+>           putStr "n!= "
+>           print (fact (read l))
 ```
 
 This is the factorial function.
@@ -5567,8 +5567,8 @@ CHAPTER 10. SYNTAX REFERENCE
 
 ```
 funlhs → var apat { apat }
-| pat varop pat
-| ( funlhs ) apat { apat }
+             | pat varop pat
+             | ( funlhs ) apat { apat }
 ```
 
 *rhs → = exp* [where *decls] | gdrhs* [where *decls*]
@@ -5609,9 +5609,9 @@ CHAPTER 10. SYNTAX REFERENCE
 
 ```
 gcon → ()
-| []
-| (,{,})
-| qcon
+          | []
+          | (,{,})
+          | qcon
 ```
 
 *var → varid | ( varsym* ) (variable) *qvar → qvarid | ( qvarsym* ) (qualified variable) *con → conid | ( consym* ) (constructor) *qcon → qconid | ( gconsym* ) (qualified constructor)
@@ -5776,8 +5776,8 @@ data Color = Red | Orange | Yellow | Green deriving (Enum)
 we would have:
 
 ```
-[Orange ..] == [Orange, Yellow, Green]
-fromEnum Yellow == 2
+[Orange ..]         ==  [Orange, Yellow, Green]
+fromEnum Yellow     ==  2
 ```
 
 ## 11.3 Derived instances of Bounded
@@ -5790,8 +5790,8 @@ would generate the following Bounded instance:
 
 ```
 instance (Bounded a,Bounded b) => Bounded (Pair a b) where
-minBound = Pair minBound minBound
-maxBound = Pair maxBound maxBound
+  minBound = Pair minBound minBound
+  maxBound = Pair maxBound maxBound
 ```
 
 ## 11.4 Derived instances of Read and Show
@@ -5801,7 +5801,7 @@ The class methods automatically introduced by derived instances of Read and Show
 The function showsPrec d x r accepts a precedence level d (a number from 0 to 11), a value x, and a string r. It returns a string representing x concatenated to r. showsPrec satisfies the law:
 
 ```
-showsPrec d x r ++ s == showsPrec d x (r ++ s)
+showsPrec d x r ++ s  ==  showsPrec d x (r ++ s)
 ```
 
 The representation will be enclosed in parentheses if the precedence of the top-level constructor in x is less than d. Thus, if d is 0 then the result is never surrounded in parentheses; if d is 11 it is always surrounded in parentheses, unless it is an atomic expression (recall that function application has precedence 10). The extra parameter r is essential if tree-like structures are to be printed in linear time rather than time quadratic in the size of the tree.
@@ -5866,17 +5866,17 @@ infixr 5 :ˆ: data Tree a = Leaf a | Tree a :ˆ: Tree a
 
 ```
 instance (Eq a) => Eq (Tree a) where
-Leaf m == Leaf n = m==n
-u:ˆ:v == x:ˆ:y = u==x && v==y
-_ == _ = False
+        Leaf m == Leaf n  =  m==n
+        u:ˆ:v  == x:ˆ:y   =  u==x && v==y
+             _ == _       =  False
 ```
 
 ```
 instance (Ord a) => Ord (Tree a) where
-Leaf m <= Leaf n = m<=n
-Leaf m <= x:ˆ:y = True
-u:ˆ:v <= Leaf n = False
-u:ˆ:v <= x:ˆ:y = u<x || u==x && v<=y
+        Leaf m <= Leaf n  =  m<=n
+        Leaf m <= x:ˆ:y   =  True
+        u:ˆ:v  <= Leaf n  =  False
+        u:ˆ:v  <= x:ˆ:y   =  u<x || u==x && v<=y
 ```
 
 instance (Show a) => Show (Tree a) where
@@ -5888,18 +5888,18 @@ showsPrec d (u :ˆ: v) = showParen (d > up_prec) showStr where showStr = showsPr
 instance (Read a) => Read (Tree a) where
 
 ```
-readsPrec d r = readParen (d > up_prec)
-(\r -> [(u:ˆ:v,w) |
-(u,s) <- readsPrec (up_prec+1) r,
-(":ˆ:",t) <- lex s,
-(v,w) <- readsPrec (up_prec+1) t]) r
+readsPrec d r =  readParen (d > up_prec)
+                 (\r -> [(u:ˆ:v,w) |
+                         (u,s) <- readsPrec (up_prec+1) r,
+                         (":ˆ:",t) <- lex s,
+                         (v,w) <- readsPrec (up_prec+1) t]) r
 ```
 
 ```
 ++ readParen (d > app_prec)
-(\r -> [(Leaf m,t) |
-("Leaf",s) <- lex r,
-(m,t) <- readsPrec (app_prec+1) s]) r
+   (\r -> [(Leaf m,t) |
+           ("Leaf",s) <- lex r,
+           (m,t) <- readsPrec (app_prec+1) s]) r
 ```
 
 up_prec = 5 -- Precedence of :ˆ: app_prec = 10 -- Application has precedence one more than -- the most tightly-binding operator
@@ -5933,7 +5933,7 @@ factorial :: Num a => a -> a
 factorial 0 = 0
 factorial n = n * factorial (n-1)
 {-# SPECIALIZE factorial :: Int -> Int,
-factorial :: Integer -> Integer #-}
+               factorial :: Integer -> Integer #-}
 ```
 
 calls to factorial in which the compiler can detect that the parameter is either Int or Integer will use specialized versions of factorial which do not involve overloaded numeric operations.
@@ -5974,12 +5974,12 @@ These are the named language extensions supported by some pre-Haskell 2010 imple
 
 ```
 module Control.Monad (
-Functor(fmap), Monad((>>=), (>>), return, fail), MonadPlus(mzero, mplus),
-mapM, mapM_, forM, forM_, sequence, sequence_, (=<<), (>=>), (<=<),
-forever, void, join, msum, filterM, mapAndUnzipM, zipWithM,
-zipWithM_, foldM, foldM_, replicateM, replicateM_, guard, when,
-unless, liftM, liftM2, liftM3, liftM4, liftM5, ap
-) where
+    Functor(fmap),  Monad((>>=), (>>), return, fail),  MonadPlus(mzero, mplus),
+    mapM,  mapM_,  forM,  forM_,  sequence,  sequence_,  (=<<),  (>=>),  (<=<),
+    forever,  void,  join,  msum,  filterM,  mapAndUnzipM,  zipWithM,
+    zipWithM_,  foldM,  foldM_,  replicateM,  replicateM_,  guard,  when,
+    unless,  liftM,  liftM2,  liftM3,  liftM4,  liftM5,  ap
+  ) where
 ```
 
 The Control.Monad module provides the Functor, Monad and MonadPlus classes, together with some useful operations on monads.
@@ -5991,8 +5991,8 @@ The Control.Monad module provides the Functor, Monad and MonadPlus classes, toge
 The Functor class is used for types that can be mapped over. Instances of Functor should satisfy the following laws:
 
 ```
-fmap id == id
-fmap (f . g) == fmap f . fmap g
+fmap id  ==  id
+fmap (f . g)  ==  fmap f . fmap g
 ```
 
 The instances of Functor for lists, Data.Maybe.Maybe and System.IO.IO satisfy these laws.
@@ -6021,15 +6021,15 @@ Minimal complete definition: >>= and return.
 Instances of Monad should satisfy the following laws:
 
 ```
-return a >>= k == k a
-m >>= return == m
-m >>= (\x -> k x >>= h) == (m >>= k) >>= h
+return a >>= k  ==  k a
+m >>= return  ==  m
+m >>= (\x -> k x >>= h)  ==  (m >>= k) >>= h
 ```
 
 Instances of both Monad and Functor should additionally satisfy the law:
 
 ```
-fmap f xs == xs >>= return . f
+fmap f xs  ==  xs >>= return . f
 ```
 
 The instances of Monad for lists, Data.Maybe.Maybe and System.IO.IO defined in the Prelude satisfy these laws.
@@ -6280,21 +6280,21 @@ liftM2 (+) (Just 1) Nothing = Nothing
 
 ```
 liftM3 :: Monad m => (a1 -> a2 -> a3 -> r)
--> m a1 -> m a2 -> m a3 -> m r
+                     -> m a1 -> m a2 -> m a3 -> m r
 ```
 
 Promote a function to a monad, scanning the monadic arguments from left to right (cf. liftM2).
 
 ```
 liftM4 :: Monad m => (a1 -> a2 -> a3 -> a4 -> r)
--> m a1 -> m a2 -> m a3 -> m a4 -> m r
+                     -> m a1 -> m a2 -> m a3 -> m a4 -> m r
 ```
 
 Promote a function to a monad, scanning the monadic arguments from left to right (cf. liftM2).
 
 ```
 liftM5 :: Monad m => (a1 -> a2 -> a3 -> a4 -> a5 -> r)
--> m a1 -> m a2 -> m a3 -> m a4 -> m a5 -> m r
+                     -> m a1 -> m a2 -> m a3 -> m a4 -> m a5 -> m r
 ```
 
 Promote a function to a monad, scanning the monadic arguments from left to right (cf. liftM2).
@@ -6429,7 +6429,7 @@ Repeated indices in the association list are handled as for array: the resulting
 
 ```
 accum :: Ix i => (e -> a -> e)
--> Array i e -> [(i, a)] -> Array i e
+                 -> Array i e -> [(i, a)] -> Array i e
 ```
 
 accum f takes an array and an association list and accumulates pairs from the list into the array with the accumulating function f. Thus accumArray can be defined using accum:
@@ -6442,7 +6442,7 @@ accumArray f z b = accum f (array b [(i, z) | i <- range b])
 
 ```
 ixmap :: (Ix i, Ix j) => (i, i)
--> (i -> j) -> Array j e -> Array i e
+                         -> (i -> j) -> Array j e -> Array i e
 ```
 
 ixmap allows for transformations on array indices. It may be thought of as providing function composition on the right with the mapping that the original array embodies.
@@ -6482,9 +6482,9 @@ accum :: (Ix a) => (b -> c -> b) -> Array a b -> [(a,c)] -> Array a b accum f = 
 ### 14.6. SPECIFICATION
 
 ```
-accumArray :: (Ix a) => (b -> c -> b) -> b -> (a,a) -> [(a,c)]
--> Array a b
-accumArray f z b = accum f (array b [(i,z) | i <- range b])
+accumArray            :: (Ix a) => (b -> c -> b) -> b -> (a,a) -> [(a,c)]
+                                   -> Array a b
+accumArray f z b      =  accum f (array b [(i,z) | i <- range b])
 ```
 
 ixmap :: (Ix a, Ix b) => (a,a) -> (a -> b) -> Array b c -> Array a c ixmap b f a = array b [(i, a ! f i) | i <- range b]
@@ -6498,12 +6498,12 @@ instance (Ix a, Ord b) => Ord (Array a b) where a <= a’ = assocs a <= assocs a
 instance (Ix a, Show a, Show b) => Show (Array a b) where showsPrec p a = showParen (p > arrPrec) ( showString "array " . showsPrec (arrPrec+1) (bounds a) . showChar ’ ’ . showsPrec (arrPrec+1) (assocs a) )
 
 ```
-instance (Ix a, Read a, Read b) => Read (Array a b) where
-readsPrec p = readParen (p > arrPrec)
-(\r -> [ (array b as, u)
-| ("array",s) <- lex r,
-(b,t) <- readsPrec (arrPrec+1) s,
-(as,u) <- readsPrec (arrPrec+1) t ])
+instance  (Ix a, Read a, Read b) => Read (Array a b)  where
+    readsPrec p = readParen (p > arrPrec)
+           (\r -> [ (array b as, u)
+                  | ("array",s) <- lex r,
+                    (b,t)       <- readsPrec (arrPrec+1) s,
+                    (as,u)      <- readsPrec (arrPrec+1) t ])
 ```
 
 - - Precedence of the ’array’ function is that of application itself arrPrec = 10
@@ -6644,40 +6644,40 @@ Rotate the argument right by the specified number of bits (which must be non-neg
 
 ```
 module Data.Char (
-Char, String, isControl, isSpace, isLower, isUpper, isAlpha,
-isAlphaNum, isPrint, isDigit, isOctDigit, isHexDigit, isLetter,
-isMark, isNumber, isPunctuation, isSymbol, isSeparator, isAscii,
-isLatin1, isAsciiUpper, isAsciiLower,
-GeneralCategory(UppercaseLetter,
-LowercaseLetter,
-TitlecaseLetter,
-ModifierLetter,
-OtherLetter,
-NonSpacingMark,
-SpacingCombiningMark,
-EnclosingMark,
-DecimalNumber,
-LetterNumber,
-OtherNumber,
-ConnectorPunctuation,
-DashPunctuation,
-OpenPunctuation,
-ClosePunctuation,
-InitialQuote,
-FinalQuote,
-OtherPunctuation,
-MathSymbol,
-CurrencySymbol,
-ModifierSymbol,
-OtherSymbol,
-Space,
-LineSeparator,
-ParagraphSeparator,
-Control,
-Format,
-Surrogate,
-PrivateUse,
-NotAssigned),
+    Char,  String,  isControl,  isSpace,  isLower,  isUpper,  isAlpha,
+    isAlphaNum,  isPrint,  isDigit,  isOctDigit,  isHexDigit,  isLetter,
+    isMark,  isNumber,  isPunctuation,  isSymbol,  isSeparator,  isAscii,
+    isLatin1,  isAsciiUpper,  isAsciiLower,
+    GeneralCategory(UppercaseLetter,
+                    LowercaseLetter,
+                    TitlecaseLetter,
+                    ModifierLetter,
+                    OtherLetter,
+                    NonSpacingMark,
+                    SpacingCombiningMark,
+                    EnclosingMark,
+                    DecimalNumber,
+                    LetterNumber,
+                    OtherNumber,
+                    ConnectorPunctuation,
+                    DashPunctuation,
+                    OpenPunctuation,
+                    ClosePunctuation,
+                    InitialQuote,
+                    FinalQuote,
+                    OtherPunctuation,
+                    MathSymbol,
+                    CurrencySymbol,
+                    ModifierSymbol,
+                    OtherSymbol,
+                    Space,
+                    LineSeparator,
+                    ParagraphSeparator,
+                    Control,
+                    Format,
+                    Surrogate,
+                    PrivateUse,
+                    NotAssigned),
 ```
 
 171
@@ -6946,7 +6946,7 @@ showLitChar :: Char -> ShowS
 Convert a character to a string using only printable characters, using Haskell source-language escape conventions. For example:
 
 ```
-showLitChar ’\n’ s = "\\n" ++ s
+showLitChar ’\n’ s  =  "\\n" ++ s
 ```
 
 ```
@@ -6956,7 +6956,7 @@ lexLitChar :: ReadS String
 Read a string representation of a character, using Haskell source-language escape conventions. For example:
 
 ```
-lexLitChar "\\nHello" = [("\\n", "Hello")]
+lexLitChar  "\\nHello"  =  [("\\n", "Hello")]
 ```
 
 ```
@@ -6966,7 +6966,7 @@ readLitChar :: ReadS Char
 Read a string representation of a character, using Haskell source-language escape conventions, and convert it to the character that it encodes. For example:
 
 ```
-readLitChar "\\nHello" = [(’\n’, "Hello")]
+readLitChar "\\nHello"  =  [(’\n’, "Hello")]
 ```
 
 ## Chapter 17
@@ -6975,9 +6975,9 @@ readLitChar "\\nHello" = [(’\n’, "Hello")]
 
 ```
 module Data.Complex (
-Complex(:+), realPart, imagPart, mkPolar, cis, polar, magnitude,
-phase, conjugate
-) where
+    Complex(:+),  realPart,  imagPart,  mkPolar,  cis,  polar,  magnitude,
+    phase,  conjugate
+  ) where
 ```
 
 ## 17.1 Rectangular form
@@ -7036,7 +7036,7 @@ The conjugate of a complex number.
 
 ```
 module Data.Complex(Complex((:+)), realPart, imagPart, conjugate, mkPolar,
-cis, polar, magnitude, phase) where
+                    cis, polar, magnitude, phase)  where
 ```
 
 ### infix 6 :+
@@ -7057,10 +7057,10 @@ polar :: (RealFloat a) => Complex a -> (a,a) polar z = (magnitude z, phase z)
 
 ```
 magnitude :: (RealFloat a) => Complex a -> a
-magnitude (x:+y) = scaleFloat k
-(sqrt ((scaleFloat mk x)ˆ2 + (scaleFloat mk y)ˆ2))
-where k = max (exponent x) (exponent y)
-mk = - k
+magnitude (x:+y) =  scaleFloat k
+                   (sqrt ((scaleFloat mk x)ˆ2 + (scaleFloat mk y)ˆ2))
+                  where k  = max (exponent x) (exponent y)
+                        mk = - k
 ```
 
 ```
@@ -7070,24 +7070,24 @@ phase (x :+ y) = atan2 y x
 ```
 
 ```
-instance (RealFloat a) => Num (Complex a) where
-(x:+y) + (x’:+y’) = (x+x’) :+ (y+y’)
-(x:+y) - (x’:+y’) = (x-x’) :+ (y-y’)
-(x:+y) * (x’:+y’) = (x*x’-y*y’) :+ (x*y’+y*x’)
-negate (x:+y) = negate x :+ negate y
-abs z = magnitude z :+ 0
-signum 0 = 0
-signum z@(x:+y) = x/r :+ y/r where r = magnitude z
-fromInteger n = fromInteger n :+ 0
+instance  (RealFloat a) => Num (Complex a)  where
+    (x:+y) + (x’:+y’) =  (x+x’) :+ (y+y’)
+    (x:+y) - (x’:+y’) =  (x-x’) :+ (y-y’)
+    (x:+y) * (x’:+y’) =  (x*x’-y*y’) :+ (x*y’+y*x’)
+    negate (x:+y)     =  negate x :+ negate y
+    abs z             =  magnitude z :+ 0
+    signum 0          =  0
+    signum z@(x:+y)   =  x/r :+ y/r  where r = magnitude z
+    fromInteger n     =  fromInteger n :+ 0
 ```
 
 ```
-instance (RealFloat a) => Fractional (Complex a) where
-(x:+y) / (x’:+y’) = (x*x’’+y*y’’) / d :+ (y*x’’-x*y’’) / d
-where x’’ = scaleFloat k x’
-y’’ = scaleFloat k y’
-k = - max (exponent x’) (exponent y’)
-d = x’*x’’ + y’*y’’
+instance  (RealFloat a) => Fractional (Complex a)  where
+    (x:+y) / (x’:+y’) =  (x*x’’+y*y’’) / d :+ (y*x’’-x*y’’) / d
+                         where x’’ = scaleFloat k x’
+                               y’’ = scaleFloat k y’
+                               k   = - max (exponent x’) (exponent y’)
+                               d   = x’*x’’ + y’*y’’
 ```
 
 fromRational a = fromRational a :+ 0
@@ -7095,11 +7095,11 @@ fromRational a = fromRational a :+ 0
 instance (RealFloat a) => Floating (Complex a) where pi = pi :+ 0 exp (x:+y) = expx * cos y :+ expx * sin y where expx = exp x log z = log (magnitude z) :+ phase z
 
 ```
-sqrt 0 = 0
-sqrt z@(x:+y) = u :+ (if y < 0 then -v else v)
-where (u,v) = if x < 0 then (v’,u’) else (u’,v’)
-v’ = abs y / (u’*2)
-u’ = sqrt ((magnitude z + abs x) / 2)
+sqrt 0         =  0
+sqrt z@(x:+y)  =  u :+ (if y < 0 then -v else v)
+                  where (u,v) = if x < 0 then (v’,u’) else (u’,v’)
+                        v’    = abs y / (u’*2)
+                        u’    = sqrt ((magnitude z + abs x) / 2)
 ```
 
 sin (x:+y) = sin x * cosh y :+ cos x * sinh y cos (x:+y) = cos x * cosh y :+ (- sin x * sinh y) tan (x:+y) = (sinx*coshy:+cosx*sinhy)/(cosx*coshy:+(-sinx*sinhy)) where sinx = sin x cosx = cos x sinhy = sinh y
@@ -7123,8 +7123,8 @@ asin z@(x:+y) = y’:+(-x’) where (x’:+y’) = log (((-y):+x) + sqrt (1 - z*
 
 ```
 module Data.Int (
-Int, Int8, Int16, Int32, Int64
-) where
+    Int,  Int8,  Int16,  Int32,  Int64
+  ) where
 ```
 
 ## 18.1 Signed integer types
@@ -7181,8 +7181,8 @@ instance Bounded Int64 instance Enum Int64 instance Eq Int64 instance Integral I
 
 ```
 module Data.Ix (
-Ix(range, index, inRange, rangeSize)
-) where
+    Ix(range, index, inRange, rangeSize)
+  ) where
 ```
 
 ## 19.1 The Ix class
@@ -7274,13 +7274,13 @@ we would have:
 For *single-constructor datatypes*, the derived instance declarations are as shown for tuples:
 
 ```
-instance (Ix a, Ix b) => Ix (a,b) where
-range ((l,l’),(u,u’))
-= [(i,i’) | i <- range (l,u), i’ <- range (l’,u’)]
-index ((l,l’),(u,u’)) (i,i’)
-= index (l,u) i * rangeSize (l’,u’) + index (l’,u’) i’
-inRange ((l,l’),(u,u’)) (i,i’)
-= inRange (l,u) i && inRange (l’,u’) i’
+instance  (Ix a, Ix b)  => Ix (a,b) where
+        range ((l,l’),(u,u’))
+                = [(i,i’) | i <- range (l,u), i’ <- range (l’,u’)]
+        index ((l,l’),(u,u’)) (i,i’)
+                =  index (l,u) i * rangeSize (l’,u’) + index (l’,u’) i’
+        inRange ((l,l’),(u,u’)) (i,i’)
+                = inRange (l,u) i && inRange (l’,u’) i’
 ```
 
 - - Instances for other tuples are obtained from this scheme: -- -- instance (Ix a1, Ix a2, ... , Ix ak) => Ix (a1,a2,...,ak) where -- range ((l1,l2,...,lk),(u1,u2,...,uk)) = -- [(i1,i2,...,ik) | i1 <- range (l1,u1), -- i2 <- range (l2,u2), -- ... -- ik <- range (lk,uk)] -- -- index ((l1,l2,...,lk),(u1,u2,...,uk)) (i1,i2,...,ik) = -- index (lk,uk) ik + rangeSize (lk,uk) * ( -- index (lk-1,uk-1) ik-1 + rangeSize (lk-1,uk-1) * ( -- ... -- index (l1,u1))) -- -- inRange ((l1,l2,...lk),(u1,u2,...,uk)) (i1,i2,...,ik) = -- inRange (l1,u1) i1 && inRange (l2,u2) i2 && -- ... && inRange (lk,uk) ik
@@ -7551,7 +7551,7 @@ A simple use of unfoldr:
 
 ```
 unfoldr (\b -> if b == 0 then Nothing else Just (b, b-1)) 10
-[10,9,8,7,6,5,4,3,2,1]
+ [10,9,8,7,6,5,4,3,2,1]
 ```
 
 ## 20.5 Sublists
@@ -7800,15 +7800,15 @@ The zip5 function takes five lists and returns a list of five-tuples, analogous 
 
 ```
 zip6 :: [a]
--> [b] -> [c] -> [d] -> [e] -> [f] -> [(a, b, c, d, e, f)]
+        -> [b] -> [c] -> [d] -> [e] -> [f] -> [(a, b, c, d, e, f)]
 ```
 
 The zip6 function takes six lists and returns a list of six-tuples, analogous to zip.
 
 ```
 zip7 :: [a]
--> [b]
--> [c] -> [d] -> [e] -> [f] -> [g] -> [(a, b, c, d, e, f, g)]
+        -> [b]
+           -> [c] -> [d] -> [e] -> [f] -> [g] -> [(a, b, c, d, e, f, g)]
 ```
 
 The zip7 function takes seven lists and returns a list of seven-tuples, analogous to zip.
@@ -7825,28 +7825,28 @@ The zipWith3 function takes a function which combines three elements, as well as
 
 ```
 zipWith4 :: (a -> b -> c -> d -> e)
--> [a] -> [b] -> [c] -> [d] -> [e]
+            -> [a] -> [b] -> [c] -> [d] -> [e]
 ```
 
 The zipWith4 function takes a function which combines four elements, as well as four lists and returns a list of their point-wise combination, analogous to zipWith.
 
 ```
 zipWith5 :: (a -> b -> c -> d -> e -> f)
--> [a] -> [b] -> [c] -> [d] -> [e] -> [f]
+            -> [a] -> [b] -> [c] -> [d] -> [e] -> [f]
 ```
 
 The zipWith5 function takes a function which combines five elements, as well as five lists and returns a list of their point-wise combination, analogous to zipWith.
 
 ```
 zipWith6 :: (a -> b -> c -> d -> e -> f -> g)
--> [a] -> [b] -> [c] -> [d] -> [e] -> [f] -> [g]
+            -> [a] -> [b] -> [c] -> [d] -> [e] -> [f] -> [g]
 ```
 
 The zipWith6 function takes a function which combines six elements, as well as six lists and returns a list of their point-wise combination, analogous to zipWith.
 
 ```
 zipWith7 :: (a -> b -> c -> d -> e -> f -> g -> h)
--> [a] -> [b] -> [c] -> [d] -> [e] -> [f] -> [g] -> [h]
+            -> [a] -> [b] -> [c] -> [d] -> [e] -> [f] -> [g] -> [h]
 ```
 
 The zipWith7 function takes a function which combines seven elements, as well as seven lists and returns a list of their point-wise combination, analogous to zipWith.
@@ -7877,7 +7877,7 @@ The unzip6 function takes a list of six-tuples and returns six lists, analogous 
 
 ```
 unzip7 :: [(a, b, c, d, e, f, g)]
--> ([a], [b], [c], [d], [e], [f], [g])
+          -> ([a], [b], [c], [d], [e], [f], [g])
 ```
 
 The unzip7 function takes a list of seven-tuples and returns seven lists, analogous to unzip.
@@ -8070,9 +8070,9 @@ The genericReplicate function is an overloaded version of replicate, which accep
 
 ```
 module Data.Maybe (
-Maybe(Nothing, Just), maybe, isJust, isNothing, fromJust, fromMaybe,
-listToMaybe, maybeToList, catMaybes, mapMaybe
-) where
+    Maybe(Nothing, Just),  maybe,  isJust,  isNothing,  fromJust,  fromMaybe,
+    listToMaybe,  maybeToList,  catMaybes,  mapMaybe
+  ) where
 ```
 
 ## 21.1 The Maybe type and operations
@@ -8131,18 +8131,18 @@ The mapMaybe function is a version of map which can throw out elements. In parti
 
 ```
 module Data.Maybe(
-Maybe(Nothing, Just),
-isJust, isNothing,
-fromJust, fromMaybe, listToMaybe, maybeToList,
-catMaybes, mapMaybe,
-maybe
-) where
+    Maybe(Nothing, Just),
+    isJust, isNothing,
+    fromJust, fromMaybe, listToMaybe, maybeToList,
+    catMaybes, mapMaybe,
+    maybe
+  ) where
 ```
 
 ```
-maybe :: b -> (a -> b) -> Maybe a -> b
-maybe n _ Nothing = n
-maybe _ f (Just x) = f x
+maybe                  :: b -> (a -> b) -> Maybe a -> b
+maybe n _ Nothing      =  n
+maybe _ f (Just x)     =  f x
 ```
 
 ### 21.2. SPECIFICATION
@@ -8162,8 +8162,8 @@ listToMaybe :: [a] -> Maybe a listToMaybe [] = Nothing listToMaybe (a:_) = Just 
 catMaybes :: [Maybe a] -> [a] catMaybes ms = [ m | Just m <- ms ]
 
 ```
-mapMaybe :: (a -> Maybe b) -> [a] -> [b]
-mapMaybe f = catMaybes . map f
+mapMaybe               :: (a -> Maybe b) -> [a] -> [b]
+mapMaybe f             =  catMaybes . map f
 ```
 
 ## 208 CHAPTER 21. DATA.MAYBE
@@ -8174,8 +8174,8 @@ mapMaybe f = catMaybes . map f
 
 ```
 module Data.Ratio (
-Ratio, Rational, (%), numerator, denominator, approxRational
-) where
+    Ratio,  Rational,  (%),  numerator,  denominator,  approxRational
+  ) where
 ```
 
 data Integral a => Ratio a
@@ -8217,8 +8217,8 @@ Any real interval contains a unique simplest rational; in particular, note that 
 ## 22.1 Specification
 
 ```
-module Data.Ratio (
-Ratio, Rational, (%), numerator, denominator, approxRational ) where
+module  Data.Ratio (
+    Ratio, Rational, (%), numerator, denominator, approxRational ) where
 ```
 
 ### infixl 7 %
@@ -8236,15 +8236,15 @@ data (Integral a) => Ratio a = !a :% !a deriving (Eq) type Rational = Ratio Inte
 reduce _ 0 = error "Data.Ratio.% : zero denominator" reduce x y = (x ‘quot‘ d) :% (y ‘quot‘ d) where d = gcd x y
 
 ```
-x % y = reduce (x * signum y) (abs y)
+x % y                   =  reduce (x * signum y) (abs y)
 ```
 
 ```
-numerator (x :% _) = x
+numerator (x :% _)      =  x
 ```
 
 ```
-denominator (_ :% y) = y
+denominator (_ :% y)    =  y
 ```
 
 instance (Integral a) => Ord (Ratio a) where (x:%y) <= (x’:%y’) = x * y’ <= x’ * y
@@ -8252,26 +8252,26 @@ instance (Integral a) => Ord (Ratio a) where (x:%y) <= (x’:%y’) = x * y’ <
 ### 22.1. SPECIFICATION
 
 ```
-(x:%y) < (x’:%y’) = x * y’ < x’ * y
+(x:%y) <  (x’:%y’)  =  x * y’ <  x’ * y
 ```
 
 ```
-instance (Integral a) => Num (Ratio a) where
-(x:%y) + (x’:%y’) = reduce (x*y’ + x’*y) (y*y’)
-(x:%y) * (x’:%y’) = reduce (x * x’) (y * y’)
-negate (x:%y) = (-x) :% y
-abs (x:%y) = abs x :% y
-signum (x:%y) = signum x :% 1
-fromInteger x = fromInteger x :% 1
+instance  (Integral a)  => Num (Ratio a)  where
+    (x:%y) + (x’:%y’)   =  reduce (x*y’ + x’*y) (y*y’)
+    (x:%y) * (x’:%y’)   =  reduce (x * x’) (y * y’)
+    negate (x:%y)       =  (-x) :% y
+    abs (x:%y)          =  abs x :% y
+    signum (x:%y)       =  signum x :% 1
+    fromInteger x       =  fromInteger x :% 1
 ```
 
 instance (Integral a) => Real (Ratio a) where toRational (x:%y) = toInteger x :% toInteger y
 
 ```
-instance (Integral a) => Fractional (Ratio a) where
-(x:%y) / (x’:%y’) = (x*y’) % (y*x’)
-recip (x:%y) = y % x
-fromRational (x:%y) = fromInteger x :% fromInteger y
+instance  (Integral a)  => Fractional (Ratio a)  where
+    (x:%y) / (x’:%y’)   =  (x*y’) % (y*x’)
+    recip (x:%y)        =  y % x
+    fromRational (x:%y) =  fromInteger x :% fromInteger y
 ```
 
 instance (Integral a) => RealFrac (Ratio a) where properFraction (x:%y) = (fromIntegral q, r:%y) where (q,r) = quotRem x y
@@ -8279,42 +8279,42 @@ instance (Integral a) => RealFrac (Ratio a) where properFraction (x:%y) = (fromI
 instance (Integral a) => Enum (Ratio a) where succ x = x+1 pred x = x-1 toEnum = fromIntegral fromEnum = fromInteger . truncate -- May overflow enumFrom = numericEnumFrom -- These numericEnumXXX functions enumFromThen = numericEnumFromThen -- are as defined in Prelude.hs enumFromTo = numericEnumFromTo -- but not exported from it! enumFromThenTo = numericEnumFromThenTo
 
 ```
-instance (Read a, Integral a) => Read (Ratio a) where
-readsPrec p = readParen (p > ratPrec)
-(\r -> [(x%y,u) | (x,s) <- readsPrec (ratPrec+1) r,
-("%",t) <- lex s,
-(y,u) <- readsPrec (ratPrec+1) t ])
+instance  (Read a, Integral a)  => Read (Ratio a)  where
+    readsPrec p  =  readParen (p > ratPrec)
+                              (\r -> [(x%y,u) | (x,s)   <- readsPrec (ratPrec+1) r,
+                                                ("%",t) <- lex s,
+                                                (y,u)   <- readsPrec (ratPrec+1) t ])
 ```
 
 ```
-instance (Integral a) => Show (Ratio a) where
-showsPrec p (x:%y) = showParen (p > ratPrec)
-showsPrec (ratPrec+1) x .
-showString " % " .
-showsPrec (ratPrec+1) y)
+instance  (Integral a)  => Show (Ratio a)  where
+    showsPrec p (x:%y)  =  showParen (p > ratPrec)
+                              showsPrec (ratPrec+1) x .
+                              showString " % " .
+                              showsPrec (ratPrec+1) y)
 ```
 
 ```
-approxRational x eps = simplest (x-eps) (x+eps)
-where simplest x y | y < x = simplest y x
-| x == y = xr
-| x > 0 = simplest’ n d n’ d’
-| y < 0 = - simplest’ (-n’) d’ (-n) d
-| otherwise = 0 :% 1
-where xr@(n:%d) = toRational x
-(n’:%d’) = toRational y
+approxRational x eps    =  simplest (x-eps) (x+eps)
+        where simplest x y | y < x      =  simplest y x
+                           | x == y     =  xr
+                           | x > 0      =  simplest’ n d n’ d’
+                           | y < 0      =  - simplest’ (-n’) d’ (-n) d
+                           | otherwise  =  0 :% 1
+                                        where xr@(n:%d) = toRational x
+                                              (n’:%d’)  = toRational y
 ```
 
 #### CHAPTER 22. DATA.RATIO
 
 ```
-simplest’ n d n’ d’ -- assumes 0 < n%d < n’%d’
-| r == 0 = q :% 1
-| q /= q’ = (q+1) :% 1
-| otherwise = (q*n’’+d’’) :% n’’
-where (q,r) = quotRem n d
-(q’,r’) = quotRem n’ d’
-(n’’:%d’’) = simplest’ d’ r’ d r
+simplest’ n d n’ d’       -- assumes 0 < n%d < n’%d’
+          | r == 0     =  q :% 1
+          | q /= q’    =  (q+1) :% 1
+          | otherwise  =  (q*n’’+d’’) :% n’’
+                       where (q,r)      =  quotRem n d
+                             (q’,r’)    =  quotRem n’ d’
+                             (n’’:%d’’) =  simplest’ d’ r’ d r
 ```
 
 ## Chapter 23
@@ -8323,8 +8323,8 @@ where (q,r) = quotRem n d
 
 ```
 module Data.Word (
-Word, Word8, Word16, Word32, Word64
-) where
+    Word,  Word8,  Word16,  Word32,  Word64
+  ) where
 ```
 
 ## 23.1 Unsigned integral types
@@ -8420,30 +8420,30 @@ The module Foreign.C combines the interfaces of all modules providing C-specific
 
 ```
 module Foreign.C.Error (
-Errno(Errno), eOK, e2BIG, eACCES, eADDRINUSE, eADDRNOTAVAIL, eADV,
-eAFNOSUPPORT, eAGAIN, eALREADY, eBADF, eBADMSG, eBADRPC, eBUSY,
-eCHILD, eCOMM, eCONNABORTED, eCONNREFUSED, eCONNRESET, eDEADLK,
-eDESTADDRREQ, eDIRTY, eDOM, eDQUOT, eEXIST, eFAULT, eFBIG, eFTYPE,
-eHOSTDOWN, eHOSTUNREACH, eIDRM, eILSEQ, eINPROGRESS, eINTR, eINVAL,
-eIO, eISCONN, eISDIR, eLOOP, eMFILE, eMLINK, eMSGSIZE, eMULTIHOP,
-eNAMETOOLONG, eNETDOWN, eNETRESET, eNETUNREACH, eNFILE, eNOBUFS,
-eNODATA, eNODEV, eNOENT, eNOEXEC, eNOLCK, eNOLINK, eNOMEM, eNOMSG,
-eNONET, eNOPROTOOPT, eNOSPC, eNOSR, eNOSTR, eNOSYS, eNOTBLK,
-eNOTCONN, eNOTDIR, eNOTEMPTY, eNOTSOCK, eNOTTY, eNXIO, eOPNOTSUPP,
-ePERM, ePFNOSUPPORT, ePIPE, ePROCLIM, ePROCUNAVAIL, ePROGMISMATCH,
-ePROGUNAVAIL, ePROTO, ePROTONOSUPPORT, ePROTOTYPE, eRANGE, eREMCHG,
-eREMOTE, eROFS, eRPCMISMATCH, eRREMOTE, eSHUTDOWN, eSOCKTNOSUPPORT,
-eSPIPE, eSRCH, eSRMNT, eSTALE, eTIME, eTIMEDOUT, eTOOMANYREFS,
-eTXTBSY, eUSERS, eWOULDBLOCK, eXDEV, isValidErrno, getErrno,
-resetErrno, errnoToIOError, throwErrno, throwErrnoIf, throwErrnoIf_,
-throwErrnoIfRetry, throwErrnoIfRetry_, throwErrnoIfMinus1,
-throwErrnoIfMinus1_, throwErrnoIfMinus1Retry, throwErrnoIfMinus1Retry_,
-throwErrnoIfNull, throwErrnoIfNullRetry, throwErrnoIfRetryMayBlock,
-throwErrnoIfRetryMayBlock_, throwErrnoIfMinus1RetryMayBlock,
-throwErrnoIfMinus1RetryMayBlock_, throwErrnoIfNullRetryMayBlock,
-throwErrnoPath, throwErrnoPathIf, throwErrnoPathIf_,
-throwErrnoPathIfNull, throwErrnoPathIfMinus1, throwErrnoPathIfMinus1_
-) where
+    Errno(Errno),  eOK,  e2BIG,  eACCES,  eADDRINUSE,  eADDRNOTAVAIL,  eADV,
+    eAFNOSUPPORT,  eAGAIN,  eALREADY,  eBADF,  eBADMSG,  eBADRPC,  eBUSY,
+    eCHILD,  eCOMM,  eCONNABORTED,  eCONNREFUSED,  eCONNRESET,  eDEADLK,
+    eDESTADDRREQ,  eDIRTY,  eDOM,  eDQUOT,  eEXIST,  eFAULT,  eFBIG,  eFTYPE,
+    eHOSTDOWN,  eHOSTUNREACH,  eIDRM,  eILSEQ,  eINPROGRESS,  eINTR,  eINVAL,
+    eIO,  eISCONN,  eISDIR,  eLOOP,  eMFILE,  eMLINK,  eMSGSIZE,  eMULTIHOP,
+    eNAMETOOLONG,  eNETDOWN,  eNETRESET,  eNETUNREACH,  eNFILE,  eNOBUFS,
+    eNODATA,  eNODEV,  eNOENT,  eNOEXEC,  eNOLCK,  eNOLINK,  eNOMEM,  eNOMSG,
+    eNONET,  eNOPROTOOPT,  eNOSPC,  eNOSR,  eNOSTR,  eNOSYS,  eNOTBLK,
+    eNOTCONN,  eNOTDIR,  eNOTEMPTY,  eNOTSOCK,  eNOTTY,  eNXIO,  eOPNOTSUPP,
+    ePERM,  ePFNOSUPPORT,  ePIPE,  ePROCLIM,  ePROCUNAVAIL,  ePROGMISMATCH,
+    ePROGUNAVAIL,  ePROTO,  ePROTONOSUPPORT,  ePROTOTYPE,  eRANGE,  eREMCHG,
+    eREMOTE,  eROFS,  eRPCMISMATCH,  eRREMOTE,  eSHUTDOWN,  eSOCKTNOSUPPORT,
+    eSPIPE,  eSRCH,  eSRMNT,  eSTALE,  eTIME,  eTIMEDOUT,  eTOOMANYREFS,
+    eTXTBSY,  eUSERS,  eWOULDBLOCK,  eXDEV,  isValidErrno,  getErrno,
+    resetErrno,  errnoToIOError,  throwErrno,  throwErrnoIf,  throwErrnoIf_,
+    throwErrnoIfRetry,  throwErrnoIfRetry_,  throwErrnoIfMinus1,
+    throwErrnoIfMinus1_,  throwErrnoIfMinus1Retry,  throwErrnoIfMinus1Retry_,
+    throwErrnoIfNull,  throwErrnoIfNullRetry,  throwErrnoIfRetryMayBlock,
+    throwErrnoIfRetryMayBlock_,  throwErrnoIfMinus1RetryMayBlock,
+    throwErrnoIfMinus1RetryMayBlock_,  throwErrnoIfNullRetryMayBlock,
+    throwErrnoPath,  throwErrnoPathIf,  throwErrnoPathIf_,
+    throwErrnoPathIfNull,  throwErrnoPathIfMinus1,  throwErrnoPathIfMinus1_
+  ) where
 ```
 
 The module Foreign.C.Error facilitates C-specific error handling of errno.
@@ -8960,7 +8960,7 @@ as throwErrnoIfRetry, but additionally if the operation yields the error code eA
 
 ```
 throwErrnoIfRetryMayBlock_ :: (a -> Bool)
--> String -> IO a -> IO b -> IO ()
+                              -> String -> IO a -> IO b -> IO ()
 ```
 
 as throwErrnoIfRetryMayBlock, but discards the result.
@@ -8971,14 +8971,14 @@ as throwErrnoIfMinus1Retry, but checks for operations that would block.
 
 ```
 throwErrnoIfMinus1RetryMayBlock_ :: Num a => String
--> IO a -> IO b -> IO ()
+                                             -> IO a -> IO b -> IO ()
 ```
 
 as throwErrnoIfMinus1RetryMayBlock, but discards the result.
 
 ```
 throwErrnoIfNullRetryMayBlock :: String
--> IO (Ptr a) -> IO b -> IO (Ptr a)
+                                 -> IO (Ptr a) -> IO b -> IO (Ptr a)
 ```
 
 as throwErrnoIfNullRetry, but checks for operations that would block.
@@ -8995,7 +8995,7 @@ as throwErrnoIf, but exceptions include the given path when appropriate.
 
 ```
 throwErrnoPathIf_ :: (a -> Bool)
--> String -> FilePath -> IO a -> IO ()
+                     -> String -> FilePath -> IO a -> IO ()
 ```
 
 as throwErrnoIf_, but exceptions include the given path when appropriate.
@@ -9012,7 +9012,7 @@ as throwErrnoIfMinus1, but exceptions include the given path when appropriate.
 
 ```
 throwErrnoPathIfMinus1_ :: Num a => String
--> FilePath -> IO a -> IO ()
+                                    -> FilePath -> IO a -> IO ()
 ```
 
 as throwErrnoIfMinus1_, but exceptions include the given path when appropriate.
@@ -9023,14 +9023,14 @@ as throwErrnoIfMinus1_, but exceptions include the given path when appropriate.
 
 ```
 module Foreign.C.String (
-CString, CStringLen, peekCString, peekCStringLen, newCString,
-newCStringLen, withCString, withCStringLen, charIsRepresentable,
-castCharToCChar, castCCharToChar, castCharToCUChar, castCUCharToChar,
-castCharToCSChar, castCSCharToChar, peekCAString, peekCAStringLen,
-newCAString, newCAStringLen, withCAString, withCAStringLen, CWString,
-CWStringLen, peekCWString, peekCWStringLen, newCWString,
-newCWStringLen, withCWString, withCWStringLen
-) where
+    CString,  CStringLen,  peekCString,  peekCStringLen,  newCString,
+    newCStringLen,  withCString,  withCStringLen,  charIsRepresentable,
+    castCharToCChar,  castCCharToChar,  castCharToCUChar,  castCUCharToChar,
+    castCharToCSChar,  castCSCharToChar,  peekCAString,  peekCAStringLen,
+    newCAString,  newCAStringLen,  withCAString,  withCAStringLen,  CWString,
+    CWStringLen,  peekCWString,  peekCWStringLen,  newCWString,
+    newCWStringLen,  withCWString,  withCWStringLen
+  ) where
 ```
 
 Utilities for primitive marshalling of C strings.
@@ -9267,11 +9267,11 @@ Marshal a Haskell string into a NUL terminated C wide string using temporary sto
 
 ```
 module Foreign.C.Types (
-CChar, CSChar, CUChar, CShort, CUShort, CInt, CUInt, CLong, CULong,
-CPtrdiff, CSize, CWchar, CSigAtomic, CLLong, CULLong, CIntPtr,
-CUIntPtr, CIntMax, CUIntMax, CClock, CTime, CFloat, CDouble, CFile,
-CFpos, CJmpBuf
-) where
+    CChar,  CSChar,  CUChar,  CShort,  CUShort,  CInt,  CUInt,  CLong,  CULong,
+    CPtrdiff,  CSize,  CWchar,  CSigAtomic,  CLLong,  CULLong,  CIntPtr,
+    CUIntPtr,  CIntMax,  CUIntMax,  CClock,  CTime,  CFloat,  CDouble,  CFile,
+    CFpos,  CJmpBuf
+  ) where
 ```
 
 ## 28.1 Representations of C types
@@ -9476,13 +9476,13 @@ Haskell type representing the C jmp_buf type.
 
 ```
 module Foreign.ForeignPtr (
-ForeignPtr, FinalizerPtr, FinalizerEnvPtr, newForeignPtr,
-newForeignPtr_, addForeignPtrFinalizer, newForeignPtrEnv,
-addForeignPtrFinalizerEnv, withForeignPtr, finalizeForeignPtr,
-unsafeForeignPtrToPtr, touchForeignPtr, castForeignPtr,
-mallocForeignPtr, mallocForeignPtrBytes, mallocForeignPtrArray,
-mallocForeignPtrArray0
-) where
+    ForeignPtr,  FinalizerPtr,  FinalizerEnvPtr,  newForeignPtr,
+    newForeignPtr_,  addForeignPtrFinalizer,  newForeignPtrEnv,
+    addForeignPtrFinalizerEnv,  withForeignPtr,  finalizeForeignPtr,
+    unsafeForeignPtrToPtr,  touchForeignPtr,  castForeignPtr,
+    mallocForeignPtr,  mallocForeignPtrBytes,  mallocForeignPtrArray,
+    mallocForeignPtrArray0
+  ) where
 ```
 
 ## 29.1 Finalised data pointers
@@ -9530,7 +9530,7 @@ This variant of newForeignPtr adds a finalizer that expects an environment in ad
 
 ```
 addForeignPtrFinalizerEnv :: FinalizerEnvPtr env a
--> Ptr env -> ForeignPtr a -> IO ()
+                             -> Ptr env -> ForeignPtr a -> IO ()
 ```
 
 Like addForeignPtrFinalizerEnv but allows the finalizer to be passed an additional environment parameter to be passed to the finalizer. The environment passed to the finalizer is fixed by the second argument to addForeignPtrFinalizerEnv
@@ -9637,9 +9637,9 @@ It is expected that this operation will be replaced in a future revision of Hask
 
 ```
 module Foreign.Marshal.Alloc (
-alloca, allocaBytes, malloc, mallocBytes, realloc, reallocBytes,
-free, finalizerFree
-) where
+    alloca,  allocaBytes,  malloc,  mallocBytes,  realloc,  reallocBytes,
+    free,  finalizerFree
+  ) where
 ```
 
 The module Foreign.Marshal.Alloc provides operations to allocate and deallocate blocks of raw memory (i.e., unstructured chunks of memory outside of the area maintained by the Haskell storage manager). These memory blocks are commonly used to pass compound data structures to foreign functions or to provide space in which compound result values are obtained from foreign functions.
@@ -9722,11 +9722,11 @@ A pointer to a foreign function equivalent to free, which may be used as a final
 
 ```
 module Foreign.Marshal.Array (
-mallocArray, mallocArray0, allocaArray, allocaArray0, reallocArray,
-reallocArray0, peekArray, peekArray0, pokeArray, pokeArray0, newArray,
-newArray0, withArray, withArray0, withArrayLen, withArrayLen0,
-copyArray, moveArray, lengthArray0, advancePtr
-) where
+    mallocArray,  mallocArray0,  allocaArray,  allocaArray0,  reallocArray,
+    reallocArray0,  peekArray,  peekArray0,  pokeArray,  pokeArray0,  newArray,
+    newArray0,  withArray,  withArray0,  withArrayLen,  withArrayLen0,
+    copyArray,  moveArray,  lengthArray0,  advancePtr
+  ) where
 ```
 
 The module Foreign.Marshal.Array provides operations for marshalling Haskell lists into monolithic arrays and vice versa. Most functions come in two flavours: one for arrays terminated by a special termination element and one where an explicit length parameter is used to determine the extent of an array. The typical example for the former case are C’s NUL terminated strings. However, please note that C strings should usually be marshalled using the functions provided by Foreign.C.String as the Unicode encoding has to be taken into account. All functions specifically operating on arrays that are terminated by a special termination element have a name ending on 0—e.g., mallocArray allocates space for an array of the given size, whereas mallocArray0 allocates space for one more element to ensure that there is room for the terminator.
@@ -9845,8 +9845,8 @@ Advance a pointer into an array by the given number of elements
 
 ```
 module Foreign.Marshal.Error (
-throwIf, throwIf_, throwIfNeg, throwIfNeg_, throwIfNull, void
-) where
+    throwIf,  throwIf_,  throwIfNeg,  throwIfNeg_,  throwIfNull,  void
+  ) where
 ```
 
 ## throwIf
@@ -9927,7 +9927,7 @@ Allocate storage and marshal a storable value wrapped into a Maybe
 
 ```
 maybeWith :: (a -> (Ptr b -> IO c) -> IO c)
--> Maybe a -> (Ptr b -> IO c) -> IO c
+             -> Maybe a -> (Ptr b -> IO c) -> IO c
 ```
 
 Converts a withXXX combinator into one marshalling a value wrapped into a Maybe, using nullPtr to represent Nothing.
@@ -9964,11 +9964,11 @@ Copies the given number of bytes from the second area (source) into the first (d
 
 ```
 module Foreign.Ptr (
-Ptr, nullPtr, castPtr, plusPtr, alignPtr, minusPtr, FunPtr,
-nullFunPtr, castFunPtr, castFunPtrToPtr, castPtrToFunPtr,
-freeHaskellFunPtr, IntPtr, ptrToIntPtr, intPtrToPtr, WordPtr,
-ptrToWordPtr, wordPtrToPtr
-) where
+    Ptr,  nullPtr,  castPtr,  plusPtr,  alignPtr,  minusPtr,  FunPtr,
+    nullFunPtr,  castFunPtr,  castFunPtrToPtr,  castPtrToFunPtr,
+    freeHaskellFunPtr,  IntPtr,  ptrToIntPtr,  intPtrToPtr,  WordPtr,
+    ptrToWordPtr,  wordPtrToPtr
+  ) where
 ```
 
 The module Foreign.Ptr provides typed pointers to foreign entities. We distinguish two kinds of pointers: pointers to data and pointers to functions. It is understood that these two kinds of pointers may be represented differently as they may be references to data and text segments, respectively.
@@ -10033,7 +10033,7 @@ A value of type FunPtr a may be a pointer to a foreign function, either returned
 
 ```
 foreign import ccall "stdlib.h &free"
-p_free :: FunPtr (Ptr a -> IO ())
+  p_free :: FunPtr (Ptr a -> IO ())
 ```
 
 or a pointer to a Haskell function created using a *wrapper* stub declared to produce a FunPtr of the correct type. For example:
@@ -10041,7 +10041,7 @@ or a pointer to a Haskell function created using a *wrapper* stub declared to pr
 ```
 type Compare = Int -> Int -> Bool
 foreign import ccall "wrapper"
-mkCompare :: Compare -> IO (FunPtr Compare)
+  mkCompare :: Compare -> IO (FunPtr Compare)
 ```
 
 ### 35.3. INTEGRAL TYPES WITH LOSSLESS CONVERSION TO AND FROM POINTERS
@@ -10053,7 +10053,7 @@ To convert FunPtr values to corresponding Haskell functions, one can define a *d
 ```
 type IntFunction = CInt -> IO ()
 foreign import ccall "dynamic"
-mkFun :: FunPtr IntFunction -> IntFunction
+  mkFun :: FunPtr IntFunction -> IntFunction
 ```
 
 instance Eq (FunPtr a) instance Ord (FunPtr a) instance Show (FunPtr a) instance Storable (FunPtr a)
@@ -10130,9 +10130,9 @@ casts a WordPtr to a Ptr
 
 ```
 module Foreign.StablePtr (
-StablePtr, newStablePtr, deRefStablePtr, freeStablePtr,
-castStablePtrToPtr, castPtrToStablePtr
-) where
+    StablePtr,  newStablePtr,  deRefStablePtr,  freeStablePtr,
+    castStablePtrToPtr,  castPtrToStablePtr
+  ) where
 ```
 
 ## 36.1 Stable references to Haskell values
@@ -10197,15 +10197,15 @@ Note that no assumptions may be made about the values representing stable pointe
 
 ```
 module Foreign.Storable (
-Storable(sizeOf,
-alignment,
-peekElemOff,
-pokeElemOff,
-peekByteOff,
-pokeByteOff,
-peek,
-poke)
-) where
+    Storable(sizeOf,
+             alignment,
+             peekElemOff,
+             pokeElemOff,
+             peekByteOff,
+             pokeByteOff,
+             peek,
+             poke)
+  ) where
 ```
 
 ## class Storable a where
@@ -10238,7 +10238,7 @@ Read a value from a memory area regarded as an array of values of the same kind.
 
 ```
 peekElemOff addr idx = IOExts.fixIO $ \result ->
-peek (addr ‘plusPtr‘ (idx * sizeOf result))
+  peek (addr ‘plusPtr‘ (idx * sizeOf result))
 ```
 
 Note that this is only a specification, not necessarily the concrete implementation of the function.
@@ -10325,10 +10325,10 @@ Write the given value to the given memory location. Alignment restrictions might
 
 ```
 module Numeric (
-showSigned, showIntAtBase, showInt, showHex, showOct, showEFloat,
-showFFloat, showGFloat, showFloat, floatToDigits, readSigned, readInt,
-readDec, readOct, readHex, readFloat, lexDigits, fromRat
-) where
+    showSigned,  showIntAtBase,  showInt,  showHex,  showOct,  showEFloat,
+    showFFloat,  showGFloat,  showFloat,  floatToDigits,  readSigned,  readInt,
+    readDec,  readOct,  readHex,  readFloat,  lexDigits,  fromRat
+  ) where
 ```
 
 ## 38.1 Showing
@@ -10447,8 +10447,8 @@ Converts a Rational value into any type in class RealFloat.
 
 ```
 module System.Environment (
-getArgs, getProgName, getEnv
-) where
+    getArgs,  getProgName,  getEnv
+  ) where
 ```
 
 ```
@@ -10485,8 +10485,8 @@ This computation may fail with:
 
 ```
 module System.Exit (
-ExitCode(ExitSuccess, ExitFailure), exitWith, exitFailure, exitSuccess
-) where
+    ExitCode(ExitSuccess, ExitFailure),  exitWith,  exitFailure,  exitSuccess
+  ) where
 ```
 
 ## data ExitCode
@@ -10527,18 +10527,18 @@ The computation exitSuccess is equivalent to exitWith ExitSuccess, It terminates
 
 ```
 module System.IO (
-IO, fixIO, FilePath, Handle, stdin, stdout, stderr, withFile,
-openFile, IOMode(ReadMode, WriteMode, AppendMode, ReadWriteMode), hClose,
-readFile, writeFile, appendFile, hFileSize, hSetFileSize, hIsEOF,
-isEOF, BufferMode(NoBuffering, LineBuffering, BlockBuffering),
-hSetBuffering, hGetBuffering, hFlush, hGetPosn, hSetPosn, HandlePosn,
-hSeek, SeekMode(AbsoluteSeek, RelativeSeek, SeekFromEnd), hTell,
-hIsOpen, hIsClosed, hIsReadable, hIsWritable, hIsSeekable,
-hIsTerminalDevice, hSetEcho, hGetEcho, hShow, hWaitForInput, hReady,
-hGetChar, hGetLine, hLookAhead, hGetContents, hPutChar, hPutStr,
-hPutStrLn, hPrint, interact, putChar, putStr, putStrLn, print,
-getChar, getLine, getContents, readIO, readLn
-) where
+    IO,  fixIO,  FilePath,  Handle,  stdin,  stdout,  stderr,  withFile,
+    openFile,  IOMode(ReadMode, WriteMode, AppendMode, ReadWriteMode),  hClose,
+    readFile,  writeFile,  appendFile,  hFileSize,  hSetFileSize,  hIsEOF,
+    isEOF,  BufferMode(NoBuffering, LineBuffering, BlockBuffering),
+    hSetBuffering,  hGetBuffering,  hFlush,  hGetPosn,  hSetPosn,  HandlePosn,
+    hSeek,  SeekMode(AbsoluteSeek, RelativeSeek, SeekFromEnd),  hTell,
+    hIsOpen,  hIsClosed,  hIsReadable,  hIsWritable,  hIsSeekable,
+    hIsTerminalDevice,  hSetEcho,  hGetEcho,  hShow,  hWaitForInput,  hReady,
+    hGetChar,  hGetLine,  hLookAhead,  hGetContents,  hPutChar,  hPutStr,
+    hPutStrLn,  hPrint,  interact,  putChar,  putStr,  putStrLn,  print,
+    getChar,  getLine,  getContents,  readIO,  readLn
+  ) where
 ```
 
 ## 41.1 The IO monad
@@ -11114,14 +11114,14 @@ The readLn function combines getLine and readIO.
 
 ```
 module System.IO.Error (
-IOError, userError, mkIOError, annotateIOError, isAlreadyExistsError,
-isDoesNotExistError, isAlreadyInUseError, isFullError, isEOFError,
-isIllegalOperation, isPermissionError, isUserError, ioeGetErrorString,
-ioeGetHandle, ioeGetFileName, IOErrorType, alreadyExistsErrorType,
-doesNotExistErrorType, alreadyInUseErrorType, fullErrorType,
-eofErrorType, illegalOperationErrorType, permissionErrorType,
-userErrorType, ioError, catch, try
-) where
+    IOError,  userError,  mkIOError,  annotateIOError,  isAlreadyExistsError,
+    isDoesNotExistError,  isAlreadyInUseError,  isFullError,  isEOFError,
+    isIllegalOperation,  isPermissionError,  isUserError,  ioeGetErrorString,
+    ioeGetHandle,  ioeGetFileName,  IOErrorType,  alreadyExistsErrorType,
+    doesNotExistErrorType,  alreadyInUseErrorType,  fullErrorType,
+    eofErrorType,  illegalOperationErrorType,  permissionErrorType,
+    userErrorType,  ioError,  catch,  try
+  ) where
 ```
 
 ## 42.1 I/O errors
@@ -11140,7 +11140,7 @@ instance Monad IO where ... fail s = ioError (userError s)
 
 ```
 mkIOError :: IOErrorType
--> String -> Maybe Handle -> Maybe FilePath -> IOError
+             -> String -> Maybe Handle -> Maybe FilePath -> IOError
 ```
 
 Construct an IOError of the given type where the second argument describes the error location and the third and fourth argument contain the file handle and file path of the file involved in the error if applicable.
@@ -11151,7 +11151,7 @@ Construct an IOError of the given type where the second argument describes the e
 
 ```
 annotateIOError :: IOError
--> String -> Maybe Handle -> Maybe FilePath -> IOError
+                   -> String -> Maybe Handle -> Maybe FilePath -> IOError
 ```
 
 Adds a location description and maybe a file path and file handle to an IOError. If any of the file handle or file path is not given the corresponding value in the IOError remains unaltered.

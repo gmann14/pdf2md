@@ -1558,8 +1558,8 @@ Once you have defined a function, you can use it inside another function. For ex
 
 ```
 def repeat_lyrics():
-print_lyrics()
-print_lyrics()
+    print_lyrics()
+    print_lyrics()
 ```
 
 And then call repeat_lyrics:
@@ -1576,8 +1576,8 @@ def print_lyrics(): print("I'm a lumberjack, and I'm okay.") print("I sleep all 
 
 ```
 def repeat_lyrics():
-print_lyrics()
-print_lyrics()
+    print_lyrics()
+    print_lyrics()
 ```
 
 repeat_lyrics()
@@ -1616,8 +1616,8 @@ Inside the function, the arguments are assigned to variables called **parameters
 
 ```
 def print_twice(bruce):
-print(bruce)
-print(bruce)
+    print(bruce)
+    print(bruce)
 ```
 
 This function assigns the argument to a parameter named bruce. When the function is called, it prints the value of the parameter (whatever it is) twice.
@@ -1646,8 +1646,8 @@ When you create a variable inside a function, it is **local**, which means that 
 
 ```
 def cat_twice(part1, part2):
-cat = part1 + part2
-print_twice(cat)
+    cat = part1 + part2
+    print_twice(cat)
 ```
 
 This function takes two arguments, concatenates them, and prints the result twice. Here is an example that uses it:
@@ -1814,7 +1814,7 @@ None: A special value returned by void functions.
 
 ```
 >>> right_justify('monty')
-monty
+                                                                 monty
 ```
 
 *Hint: Use string concatenation and repetition. Also, Python provides a built-in function called* len *that returns the length of a string, so the value of* len('monty') *is 5*.
@@ -1825,15 +1825,15 @@ monty
 
 ```
 def do_twice(f):
-f()
-f()
+    f()
+    f()
 ```
 
 *Here’s an example that uses* do_twice *to call a function named* print_spam *twice*.
 
 ```
 def print_spam():
-print('spam')
+    print('spam')
 ```
 
 do_twice(print_spam)
@@ -2028,10 +2028,10 @@ The next step is also a generalization. Instead of drawing squares, polygon draw
 
 ```
 def polygon(t, n, length):
-angle = 360 / n
-for i in range(n):
-t.fd(length)
-t.lt(angle)
+    angle = 360 / n
+    for i in range(n):
+        t.fd(length)
+        t.lt(angle)
 ```
 
 polygon(bob, 7, 70)
@@ -2058,10 +2058,10 @@ The next step is to write circle, which takes a radius, r, as a parameter. Here 
 
 ```
 def circle(t, r):
-circumference = 2 * math.pi * r
-n = 50
-length = circumference / n
-polygon(t, n, length)
+    circumference = 2 * math.pi * r
+    n = 50
+    length = circumference / n
+    polygon(t, n, length)
 ```
 
 The first line computes the circumference of a circle with radius r using the formula 2*πr*. Since we use math.pi, we have to import math. By convention, import statements are usually at the beginning of the script.
@@ -2080,10 +2080,10 @@ Chapter 4. Case study: interface design
 
 ```
 def circle(t, r):
-circumference = 2 * math.pi * r
-n = int(circumference / 3) + 3
-length = circumference / n
-polygon(t, n, length)
+    circumference = 2 * math.pi * r
+    n = int(circumference / 3) + 3
+    length = circumference / n
+    polygon(t, n, length)
 ```
 
 Now the number of segments is an integer near circumference/3, so the length of each segment is approximately 3, which is small enough that the circles look good, but big enough to be efficient, and acceptable for any size circle.
@@ -2098,10 +2098,10 @@ One alternative is to start with a copy of polygon and transform it into arc. Th
 
 ```
 def arc(t, r, angle):
-arc_length = 2 * math.pi * r * angle / 360
-n = int(arc_length / 3) + 1
-step_length = arc_length / n
-step_angle = angle / n
+    arc_length = 2 * math.pi * r * angle / 360
+    n = int(arc_length / 3) + 1
+    step_length = arc_length / n
+    step_angle = angle / n
 ```
 
 for i in range(n): t.fd(step_length) t.lt(step_angle)
@@ -2114,17 +2114,17 @@ Now we can rewrite polygon and arc to use polyline:
 
 ```
 def polygon(t, n, length):
-angle = 360.0 / n
-polyline(t, n, length, angle)
+    angle = 360.0 / n
+    polyline(t, n, length, angle)
 ```
 
 ```
 def arc(t, r, angle):
-arc_length = 2 * math.pi * r * angle / 360
-n = int(arc_length / 3) + 1
-step_length = arc_length / n
-step_angle = float(angle) / n
-polyline(t, n, step_length, step_angle)
+    arc_length = 2 * math.pi * r * angle / 360
+    n = int(arc_length / 3) + 1
+    step_length = arc_length / n
+    step_angle = float(angle) / n
+    polyline(t, n, step_length, step_angle)
 ```
 
 Finally, we can rewrite circle to use arc:
@@ -2133,7 +2133,7 @@ Finally, we can rewrite circle to use arc:
 
 ```
 def circle(t, r):
-arc(t, r, 360)
+    arc(t, r, 360)
 ```
 
 This process—rearranging a program to improve interfaces and facilitate code re-use—is called **refactoring**. In this case, we noticed that there was similar code in arc and polygon, so we “factored it out” into polyline.
@@ -2332,7 +2332,7 @@ In order to write useful programs, we almost always need the ability to check co
 
 ```
 if x > 0:
-print('x is positive')
+    print('x is positive')
 ```
 
 The boolean expression after if is called the **condition**. If it is true, the indented statement runs. If not, nothing happens.
@@ -2343,7 +2343,7 @@ There is no limit on the number of statements that can appear in the body, but t
 
 ```
 if x < 0:
-pass # TODO: need to handle negative values!
+    pass          # TODO: need to handle negative values!
 ```
 
 ## 5.5 Alternative execution
@@ -2352,9 +2352,9 @@ A second form of the if statement is “alternative execution”, in which there
 
 ```
 if x % 2 == 0:
-print('x is even')
+    print('x is even')
 else:
-print('x is odd')
+    print('x is odd')
 ```
 
 If the remainder when x is divided by 2 is 0, then we know that x is even, and the program displays an appropriate message. If the condition is false, the second set of statements runs. Since the condition must be true or false, exactly one of the alternatives will run. The alternatives are called **branches**, because they are branches in the flow of execution.
@@ -2371,11 +2371,11 @@ elif is an abbreviation of “else if”. Again, exactly one branch will run. Th
 
 ```
 if choice == 'a':
-draw_a()
+    draw_a()
 elif choice == 'b':
-draw_b()
+    draw_b()
 elif choice == 'c':
-draw_c()
+    draw_c()
 ```
 
 Each condition is checked in order. If the first is false, the next is checked, and so on. If one of them is true, the corresponding branch runs and the statement ends. Even if more than one condition is true, only the first true branch runs.
@@ -2394,8 +2394,8 @@ Logical operators often provide a way to simplify nested conditional statements.
 
 ```
 if 0 < x:
-if x < 10:
-print('x is a positive single-digit number.')
+    if x < 10:
+        print('x is a positive single-digit number.')
 ```
 
 The print statement runs only if we make it past both conditionals, so we can get the same effect with the and operator:
@@ -2408,7 +2408,7 @@ For this kind of condition, Python provides a more concise option:
 
 ```
 if 0 < x < 10:
-print('x is a positive single-digit number.')
+    print('x is a positive single-digit number.')
 ```
 
 ## 5.8 Recursion
@@ -2417,11 +2417,11 @@ It is legal for one function to call another; it is also legal for a function to
 
 ```
 def countdown(n):
-if n <= 0:
-print('Blastoff!')
-else:
-print(n)
-countdown(n-1)
+    if n <= 0:
+        print('Blastoff!')
+    else:
+        print(n)
+        countdown(n-1)
 ```
 
 If n is 0 or negative, it outputs the word, “Blastoff!” Otherwise, it outputs n and then calls a function named countdown—itself—passing n-1 as an argument.
@@ -2456,10 +2456,10 @@ As another example, we can write a function that prints a string n times.
 
 ```
 def print_n(s, n):
-if n <= 0:
-return
-print(s)
-print_n(s, n-1)
+    if n <= 0:
+        return
+    print(s)
+    print_n(s, n-1)
 ```
 
 Chapter 5. Conditionals and recursion
@@ -2502,7 +2502,7 @@ If a recursion never reaches a base case, it goes on making recursive calls fore
 
 ```
 def recurse():
-recurse()
+    recurse()
 ```
 
 In most programming environments, a program with infinite recursion does not really run forever. Python reports an error message when the maximum recursion depth is reached: File "<stdin>", line 2, in recurse File "<stdin>", line 2, in recurse File "<stdin>", line 2, in recurse . . . File "<stdin>", line 2, in recurse RuntimeError: Maximum recursion depth exceeded This traceback is a little bigger than the one we saw in the previous chapter. When the error occurs, there are 1000 recurse frames on the stack!
@@ -2617,10 +2617,10 @@ Chapter 5. Conditionals and recursion
 
 ```
 def recurse(n, s):
-if n == 0:
-print(s)
-else:
-recurse(n-1, n+s)
+    if n == 0:
+        print(s)
+    else:
+        recurse(n-1, n+s)
 ```
 
 recurse(3, 0)
@@ -2685,7 +2685,7 @@ We have seen the return statement before, but in a fruitful function the return 
 
 ```
 def area(radius):
-return math.pi * radius**2
+    return math.pi * radius**2
 ```
 
 On the other hand, **temporary variables** like a can make debugging easier.
@@ -2696,10 +2696,10 @@ Chapter 6. Fruitful functions
 
 ```
 def absolute_value(x):
-if x < 0:
-return -x
-else:
-return x
+    if x < 0:
+        return -x
+    else:
+        return x
 ```
 
 Since these return statements are in an alternative conditional, only one runs.
@@ -2713,10 +2713,10 @@ In a fruitful function, it is a good idea to ensure that every possible path thr
 
 ```
 def absolute_value(x):
-if x < 0:
-return -x
-if x > 0:
-return x
+    if x < 0:
+        return -x
+    if x > 0:
+        return x
 ```
 
 | This function is incorrect because if | x      | happens to be 0, neither condition is true, and the |
@@ -2753,7 +2753,7 @@ Immediately you can write an outline of the function:
 
 ```
 def distance(x1, y1, x2, y2):
-return 0.0
+    return 0.0
 ```
 
 ### 6.2. Incremental development
@@ -2798,16 +2798,16 @@ Encapsulating these steps in a function, we get:
 
 ```
 def circle_area(xc, yc, xp, yp):
-radius = distance(xc, yc, xp, yp)
-result = area(radius)
-return result
+    radius = distance(xc, yc, xp, yp)
+    result = area(radius)
+    return result
 ```
 
 The temporary variables radius and result are useful for development and debugging, but once the program is working, we can make it more concise by composing the function calls:
 
 ```
 def circle_area(xc, yc, xp, yp):
-return area(distance(xc, yc, xp, yp))
+    return area(distance(xc, yc, xp, yp))
 ```
 
 ## 6.4 Boolean functions
@@ -2816,10 +2816,10 @@ Functions can return booleans, which is often convenient for hiding complicated 
 
 ```
 def is_divisible(x, y):
-if x % y == 0:
-return True
-else:
-return False
+    if x % y == 0:
+        return True
+    else:
+        return False
 ```
 
 ### 6.5. More recursion
@@ -2862,20 +2862,20 @@ If the argument happens to be 0, all we have to do is return 1:
 
 ```
 def factorial(n):
-if n == 0:
-return 1
+    if n == 0:
+        return 1
 ```
 
 Otherwise, and this is the interesting part, we have to make a recursive call to find the factorial of n − 1 and then multiply it by n:
 
 ```
 def factorial(n):
-if n == 0:
-return 1
-else:
-recurse = factorial(n-1)
-result = n * recurse
-return result
+    if n == 0:
+        return 1
+    else:
+        recurse = factorial(n-1)
+        result = n * recurse
+        return result
 ```
 
 The flow of execution for this program is similar to the flow of countdown in Section 5.8. If we call factorial with the value 3:
@@ -2942,12 +2942,12 @@ Chapter 6. Fruitful functions
 
 ```
 def fibonacci(n):
-if n == 0:
-return 0
-elif n == 1:
-return 1
-else:
-return fibonacci(n-1) + fibonacci(n-2)
+    if n == 0:
+        return 0
+    elif  n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
 ```
 
 If you try to follow the flow of execution here, even for fairly small values of n, your head explodes. But according to the leap of faith, if you assume that the two recursive calls work correctly, then it is clear that you get the right result by adding them together.
@@ -3003,16 +3003,16 @@ Adding print statements at the beginning and end of a function can help make the
 
 ```
 def factorial(n):
-space = ' ' * (4 * n)
-print(space, 'factorial', n)
-if n == 0:
-print(space, 'returning 1')
-return 1
-else:
-recurse = factorial(n-1)
-result = n * recurse
-print(space, 'returning', result)
-return result
+    space = ' ' * (4 * n)
+    print(space, 'factorial', n)
+    if n == 0:
+        print(space, 'returning 1')
+        return 1
+    else:
+        recurse = factorial(n-1)
+        result = n * recurse
+        print(space, 'returning', result)
+        return result
 ```
 
 space is a string of space characters that controls the indentation of the output. Here is the result of factorial(4) :
@@ -3043,15 +3043,15 @@ def b(z): prod = a(z, z) print(z, prod) return prod
 
 ```
 def a(x, y):
-x = x + 1
-return x * y
+    x = x + 1
+    return x * y
 ```
 
 ```
 def c(x, y, z):
-total = x + y + z
-square = b(total)**2
-return square
+    total = x + y + z
+    square = b(total)**2
+    return square
 ```
 
 ### 6.11. Exercises
@@ -3071,17 +3071,17 @@ Exercise 6.2. The Ackermann function, A(m, n), is defined:
 
 ```
 def first(word):
-return word[0]
+    return word[0]
 ```
 
 ```
 def last(word):
-return word[-1]
+    return word[-1]
 ```
 
 ```
 def middle(word):
-return word[1:-1]
+    return word[1:-1]
 ```
 
 *We’ll see how they work in Chapter 8*.
@@ -3179,10 +3179,10 @@ Another is the while statement. Here is a version of countdown that uses a while
 
 ```
 def countdown(n):
-while n > 0:
-print(n)
-n = n - 1
-print('Blastoff!')
+    while n > 0:
+        print(n)
+        n = n - 1
+    print('Blastoff!')
 ```
 
 You can almost read the while statement as if it were English. It means, “While n is greater than 0, display the value of n and then decrement n. When you get to 0, display the word Blastoff!”
@@ -3205,12 +3205,12 @@ For some other loops, it is not so easy to tell. For example:
 
 ```
 def sequence(n):
-while n != 1:
-print(n)
-if n % 2 == 0: # n is even
-n = n / 2
-else: # n is odd
-n = n*3 + 1
+    while n != 1:
+        print(n)
+        if n % 2 == 0:        # n is even
+            n = n / 2
+        else:                 # n is odd
+            n = n*3 + 1
 ```
 
 The condition for this loop is n != 1, so the loop will continue until n is 1, which makes the condition false.
@@ -3284,11 +3284,11 @@ When y == x, we can stop. Here is a loop that starts with an initial estimate, x
 
 ```
 while True:
-print(x)
-y = (x + a/x) / 2
-if y == x:
-break
-x = y
+    print(x)
+    y = (x + a/x) / 2
+    if y == x:
+        break
+    x = y
 ```
 
 For most values of a this works fine, but in general it is dangerous to test float equality. Floating-point values are only approximately right: most rational numbers, like 1/3, and √ irrational numbers, like 2, can’t be represented exactly with a float.
@@ -3297,7 +3297,7 @@ Rather than checking whether x and y are exactly equal, it is safer to use the b
 
 ```
 if abs(y-x) < epsilon:
-break
+    break
 ```
 
 Where epsilon has a value like 0.0000001 that determines how close is close enough.
@@ -3477,9 +3477,9 @@ A lot of computations involve processing a string one character at a time. Often
 ```
 index = 0
 while index < len(fruit):
-letter = fruit[index]
-print(letter)
-index = index + 1
+    letter = fruit[index]
+    print(letter)
+    index = index + 1
 ```
 
 This loop traverses the string and displays each letter on a line by itself. The loop condition is index < len(fruit), so when index is equal to the length of the string, the condition is false, and the body of the loop doesn’t run. The last character accessed is the one with the index len(fruit)-1, which is the last character in the string.
@@ -3584,12 +3584,12 @@ What does the following function do?
 
 ```
 def find(word, letter):
-index = 0
-while index < len(word):
-if word[index] == letter:
-return index
-index = index + 1
-return -1
+    index = 0
+    while index < len(word):
+        if word[index] == letter:
+            return index
+        index = index + 1
+    return -1
 ```
 
 ### 8.7. Looping and counting
@@ -3612,8 +3612,8 @@ The following program counts the number of times the letter a appears in a strin
 word = 'banana'
 count = 0
 for letter in word:
-if letter == 'a':
-count = count + 1
+    if letter == 'a':
+        count = count + 1
 print(count)
 ```
 
@@ -3706,7 +3706,7 @@ The relational operators work on strings. To see if two strings are equal:
 
 ```
 if word == 'banana':
-print('All right, bananas.')
+    print('All right, bananas.')
 ```
 
 Other relational operations are useful for putting words in alphabetical order:
@@ -3725,17 +3725,17 @@ When you use indices to traverse the values in a sequence, it is tricky to get t
 
 ```
 def is_reverse(word1, word2):
-if len(word1) != len(word2):
-return False
+    if len(word1) != len(word2):
+        return False
 ```
 
 i = 0 j = len(word2)
 
 ```
 while j > 0:
-if word1[i] != word2[j]:
-return False
-i = i+1
+    if word1[i] != word2[j]:
+        return False
+    i = i+1
 ```
 
 Chapter 8. Strings
@@ -3817,11 +3817,11 @@ def any_lowercase1(s): for c in s: if c.islower(): return True else: return Fals
 
 ```
 def any_lowercase2(s):
-for c in s:
-if 'c'.islower():
-return 'True'
-else:
-return 'False'
+    for c in s:
+        if 'c'.islower():
+            return 'True'
+        else:
+            return 'False'
 ```
 
 def any_lowercase3(s): for c in s: flag = c.islower() return flag
@@ -3899,8 +3899,8 @@ You can also use a file object as part of a for loop. This program reads words.t
 ```
 fin = open('words.txt')
 for line in fin:
-word = line.strip()
-print(word)
+    word = line.strip()
+    print(word)
 ```
 
 ## 9.2 Exercises
@@ -3925,10 +3925,10 @@ All of the exercises in the previous section have something in common; they can 
 
 ```
 def has_no_e(word):
-for letter in word:
-if letter == 'e':
-return False
-return True
+    for letter in word:
+        if letter == 'e':
+            return False
+    return True
 ```
 
 The for loop traverses the characters in word. If we find the letter “e”, we can immediately return False; otherwise we have to go to the next letter. If we exit the loop normally, that means we didn’t find an “e”, so we return True.
@@ -3959,7 +3959,7 @@ If you were really thinking like a computer scientist, you would have recognized
 
 ```
 def uses_all(word, required):
-return uses_only(required, word)
+    return uses_only(required, word)
 ```
 
 This is an example of a program development plan called **reduction to a previously solved problem**, which means that you recognize the problem you are working on as an instance of a solved problem and apply an existing solution.
@@ -3974,35 +3974,35 @@ For is_abecedarian we have to compare adjacent letters, which is a little tricky
 
 ```
 def is_abecedarian(word):
-previous = word[0]
-for c in word:
-if c < previous:
-return False
-previous = c
-return True
+    previous = word[0]
+    for c in word:
+        if c < previous:
+            return False
+        previous = c
+    return True
 ```
 
 An alternative is to use recursion:
 
 ```
 def is_abecedarian(word):
-if len(word) <= 1:
-return True
-if word[0] > word[1]:
-return False
-return is_abecedarian(word[1:])
+    if len(word) <= 1:
+        return True
+    if word[0] > word[1]:
+        return False
+    return is_abecedarian(word[1:])
 ```
 
 Another option is to use a while loop:
 
 ```
 def is_abecedarian(word):
-i = 0
-while i < len(word)-1:
-if word[i+1] < word[i]:
-return False
-i = i+1
-return True
+    i = 0
+    while i < len(word)-1:
+        if word[i+1] < word[i]:
+            return False
+        i = i+1
+    return True
 ```
 
 The loop starts at i=0 and ends when i=len(word)-1. Each time through the loop, it compares the ith character (which you can think of as the current character) to the i + 1th character (which you can think of as the next).
@@ -4015,19 +4015,19 @@ Here is a version of is_palindrome (see Exercise 6.3) that uses two indices; one
 
 ```
 def is_palindrome(word):
-i = 0
-j = len(word)-1
+    i = 0
+    j = len(word)-1
 ```
 
 ```
 while i<j:
-if word[i] != word[j]:
+    if word[i] != word[j]:
 ```
 
 ### 9.5. Debugging
 
 ```
-return False
+    return False
 i = i+1
 j = j-1
 ```
@@ -4038,7 +4038,7 @@ Or we could reduce to a previously solved problem and write:
 
 ```
 def is_palindrome(word):
-return is_reverse(word, word)
+    return is_reverse(word, word)
 ```
 
 Using is_reverse from Section 8.11.
@@ -4286,10 +4286,10 @@ To add up all the numbers in a list, you can use a loop like this:
 
 ```
 def add_all(t):
-total = 0
-for x in t:
-total += x
-return total
+    total = 0
+    for x in t:
+        total += x
+    return total
 ```
 
 total is initialized to 0. Each time through the loop, x gets one element from the list. The += operator provides a short way to update a variable. This **augmented assignment statement**,
@@ -4326,11 +4326,11 @@ Another common operation is to select some of the elements from a list and retur
 
 ```
 def only_upper(t):
-res = []
-for s in t:
-if s.isupper():
-res.append(s)
-return res
+    res = []
+    for s in t:
+        if s.isupper():
+            res.append(s)
+    return res
 ```
 
 Chapter 10. Lists
@@ -4481,7 +4481,7 @@ When you pass a list to a function, the function gets a reference to the list. I
 
 ```
 def delete_head(t):
-del t[0]
+    del t[0]
 ```
 
 Here’s how it is used:
@@ -4530,7 +4530,7 @@ This difference is important when you write functions that are supposed to modif
 
 ```
 def bad_delete_head(t):
-t = t[1:] # WRONG!
+    t = t[1:]              # WRONG!
 ```
 
 The slice operator creates a new list and the assignment makes t refer to it, but that doesn’t affect the caller.
@@ -4548,7 +4548,7 @@ An alternative is to write a function that creates and returns a new list. For e
 
 ```
 def tail(t):
-return t[1:]
+    return t[1:]
 ```
 
 This function leaves the original list unmodified. Here’s how it is used:
@@ -4575,7 +4575,7 @@ It is tempting to write list code like this:
 ### 10.13. Debugging
 
 ```
-t = t.sort() # WRONG!
+t = t.sort()           # WRONG!
 ```
 
 Because sort returns None, the next operation you perform with t is likely to fail.
@@ -4881,10 +4881,10 @@ Here is a function that takes a value and returns the first key that maps to tha
 
 ```
 def reverse_lookup(d, v):
-for k in d:
-if d[k] == v:
-return k
-raise LookupError()
+    for k in d:
+        if d[k] == v:
+            return k
+    raise LookupError()
 ```
 
 ### 11.5. Dictionaries and lists
@@ -4907,8 +4907,8 @@ And an unsuccessful one:
 ```
 >>> key = reverse_lookup(h, 3)
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
-File "<stdin>", line 5, in reverse_lookup
+  File "<stdin>", line 1, in <module>
+  File "<stdin>", line 5, in reverse_lookup
 LookupError
 ```
 
@@ -4967,7 +4967,7 @@ Lists can be values in a dictionary, as this example shows, but they cannot be k
 >>> d = dict()
 >>> d[t] = 'oops'
 Traceback (most recent call last):
-File "<stdin>", line 1, in ?
+  File "<stdin>", line 1, in ?
 TypeError: list objects are unhashable
 ```
 
@@ -5011,8 +5011,8 @@ known = {0:0, 1:1}
 
 ```
 def fibonacci(n):
-if n in known:
-return known[n]
+    if n in known:
+        return known[n]
 ```
 
 ```
@@ -5039,8 +5039,8 @@ verbose = True
 
 ```
 def example1():
-if verbose:
-print('Running example1')
+    if verbose:
+        print('Running example1')
 ```
 
 If you try to reassign a global variable, you might be surprised. The following example is supposed to keep track of whether the function has been called:
@@ -5049,7 +5049,7 @@ been_called = False
 
 ```
 def example2():
-been_called = True # WRONG
+    been_called = True         # WRONG
 ```
 
 But if you run it you will see that the value of been_called doesn’t change. The problem is that example2 creates a new local variable named been_called. The local variable goes away when the function ends, and has no effect on the global variable.
@@ -5060,8 +5060,8 @@ been_called = False
 
 ```
 def example2():
-global been_called
-been_called = True
+    global been_called
+    been_called = True
 ```
 
 The **global statement** tells the interpreter something like, “In this function, when I say been_called, I mean the global variable; don’t create a local one.”
@@ -5072,7 +5072,7 @@ count = 0
 
 ```
 def example3():
-count = count + 1 # WRONG
+    count = count + 1          # WRONG
 ```
 
 If you run it you get:
@@ -5085,8 +5085,8 @@ Python assumes that count is local, and under that assumption you are reading it
 
 ```
 def example3():
-global count
-count += 1
+    global count
+    count += 1
 ```
 
 If a global variable refers to a mutable value, you can modify the value without declaring the variable:
@@ -5097,15 +5097,15 @@ known = {0:0, 1:1}
 
 ```
 def example4():
-known[2] = 1
+    known[2] = 1
 ```
 
 So you can add, remove and replace elements of a global list or dictionary, but if you want to reassign the variable, you have to declare it:
 
 ```
 def example5():
-global known
-known = dict()
+    global known
+    known = dict()
 ```
 
 Global variables can be useful, but if you have a lot of them, and you modify them frequently, they can make programs hard to debug.
@@ -5369,7 +5369,7 @@ Functions can take a variable number of arguments. A parameter name that begins 
 
 ```
 def printall(*args):
-print(args)
+    print(args)
 ```
 
 The gather parameter can have any name you like, but args is conventional. Here’s how the function works:
@@ -5449,7 +5449,7 @@ You can use tuple assignment in a for loop to traverse a list of tuples:
 ```
 t = [('a', 0), ('b', 1), ('c', 2)]
 for letter, number in t:
-print(number, letter)
+    print(number, letter)
 ```
 
 Each time through the loop, Python selects the next tuple in the list and assigns the elements to letter and number. The output of this loop is:
@@ -5460,10 +5460,10 @@ If you combine zip, for and tuple assignment, you get a useful idiom for travers
 
 ```
 def has_match(t1, t2):
-for x, y in zip(t1, t2):
-if x == y:
-return True
-return False
+    for x, y in zip(t1, t2):
+        if x == y:
+            return True
+    return False
 ```
 
 If you need to traverse the elements of a sequence and their indices, you can use the built-in function enumerate:
@@ -5777,16 +5777,16 @@ Here is a program that reads a file and builds a histogram of the words in the f
 
 ```
 def process_file(filename):
-hist = dict()
-fp = open(filename)
-for line in fp:
-process_line(line, hist)
-return hist
+    hist = dict()
+    fp = open(filename)
+    for line in fp:
+        process_line(line, hist)
+    return hist
 ```
 
 ```
 def process_line(line, hist):
-line = line.replace('-', ' ')
+    line = line.replace('-', ' ')
 ```
 
 for word in line.split(): word = word.strip(string.punctuation + string.whitespace) word = word.lower() hist[word] = hist.get(word, 0) + 1
@@ -5805,7 +5805,7 @@ To count the total number of words in the file, we can add up the frequencies in
 
 ```
 def total_words(hist):
-return sum(hist.values())
+    return sum(hist.values())
 ```
 
 Chapter 13. Case study: data structure selection
@@ -5814,7 +5814,7 @@ The number of different words is just the number of items in the dictionary:
 
 ```
 def different_words(hist):
-return len(hist)
+    return len(hist)
 ```
 
 Here is some code to print the results:
@@ -5988,7 +5988,7 @@ Your first choice might be a list, since it is easy to add and remove elements, 
 
 ```
 def shift(prefix, word):
-return prefix[1:] + (word,)
+    return prefix[1:] + (word,)
 ```
 
 shift takes a tuple of words, prefix, and a string, word, and forms a new tuple that has all the words in prefix except the first, and word added to the end.
@@ -6216,9 +6216,9 @@ def walk(dirname): for name in os.listdir(dirname): path = os.path.join(dirname,
 
 ```
 if os.path.isfile(path):
-print(path)
+    print(path)
 else:
-walk(path)
+    walk(path)
 ```
 
 os.path.join takes a directory and a file name and joins them into a complete path.
@@ -6254,9 +6254,9 @@ It is better to go ahead and try—and deal with problems if they happen—which
 
 ```
 try:
-fin = open('bad_file')
+    fin = open('bad_file')
 except:
-print('Something went wrong.')
+    print('Something went wrong.')
 ```
 
 ### 14.6. Databases
@@ -6398,10 +6398,10 @@ Any file that contains Python code can be imported as a module. For example, sup
 
 ```
 def linecount(filename):
-count = 0
-for line in open(filename):
-count += 1
-return count
+    count = 0
+    for line in open(filename):
+        count += 1
+    return count
 ```
 
 ```
@@ -6453,8 +6453,8 @@ When you are reading and writing files, you might run into problems with whitesp
 ```
 >>> s = '1 2\t 3\n 4'
 >>> print(s)
-1 2 3
-4
+1 2  3
+ 4
 ```
 
 The built-in function repr can help. It takes any object as an argument and returns a string representation of the object. For strings, it represents whitespace characters with backslash sequences:
@@ -6612,7 +6612,7 @@ You can pass an instance as an argument in the usual way. For example:
 
 ```
 def print_point(p):
-print('(%g, %g)' % (p.x, p.y))
+    print('(%g, %g)' % (p.x, p.y))
 ```
 
 print_point takes a point as an argument and displays it in mathematical notation. To invoke it, you can pass blank as an argument:
@@ -6688,8 +6688,8 @@ You can also write functions that modify objects. For example, grow_rectangle ta
 
 ```
 def grow_rectangle(rect, dwidth, dheight):
-rect.width += dwidth
-rect.height += dheight
+    rect.width += dwidth
+    rect.height += dheight
 ```
 
 Here is an example that demonstrates the effect:
@@ -6899,7 +6899,7 @@ increment, which adds a given number of seconds to a Time object, can be written
 
 ```
 def increment(time, seconds):
-time.second += seconds
+    time.second += seconds
 ```
 
 if time.second >= 60: time.second -= 60 time.minute += 1
@@ -6946,8 +6946,8 @@ Once you are convinced they are correct, you can use them to rewrite add_time:
 
 ```
 def add_time(t1, t2):
-seconds = time_to_int(t1) + time_to_int(t2)
-return int_to_time(seconds)
+    seconds = time_to_int(t1) + time_to_int(t2)
+    return int_to_time(seconds)
 ```
 
 ### 16.5. Debugging
@@ -6980,9 +6980,9 @@ Or you could use an **assert statement**, which checks a given invariant and rai
 
 ```
 def add_time(t1, t2):
-assert valid_time(t1) and valid_time(t2)
-seconds = time_to_int(t1) + time_to_int(t2)
-return int_to_time(seconds)
+    assert valid_time(t1) and valid_time(t2)
+    seconds = time_to_int(t1) + time_to_int(t2)
+    return int_to_time(seconds)
 ```
 
 assert statements are useful because they distinguish code that deals with normal conditions from code that checks for errors.
@@ -7124,8 +7124,8 @@ Here’s a version of increment (from Section 16.3) rewritten as a method:
 
 ```
 def increment(self, seconds):
-seconds += self.time_to_int()
-return int_to_time(seconds)
+    seconds += self.time_to_int()
+    return int_to_time(seconds)
 ```
 
 This version assumes that time_to_int is written as a method. Also, note that it is a pure function, not a modifier.
@@ -7285,8 +7285,8 @@ def add_time(self, other): seconds = self.time_to_int() + other.time_to_int() re
 
 ```
 def increment(self, seconds):
-seconds += self.time_to_int()
-return int_to_time(seconds)
+    seconds += self.time_to_int()
+    return int_to_time(seconds)
 ```
 
 The built-in function isinstance takes a value and a class object, and returns True if the value is an instance of the class.
@@ -7345,8 +7345,8 @@ def histogram(s): d = dict() for c in s: if c not in d: d[c] = 1
 Chapter 17. Classes and methods
 
 ```
-else:
-d[c] = d[c]+1
+    else:
+        d[c] = d[c]+1
 return d
 ```
 
@@ -7496,8 +7496,8 @@ The class definition for Card looks like this:
 
 ```
 def __init__(self, suit=0, rank=2):
-self.suit = suit
-self.rank = rank
+    self.suit = suit
+    self.rank = rank
 ```
 
 As usual, the init method takes an optional parameter for each attribute. The default card is the 2 of Clubs.
@@ -7614,7 +7614,7 @@ Here is a __str__ method for Deck:
 
 ```
 def __str__(self):
-res = []
+    res = []
 ```
 
 ### 18.6. Add, remove, shuffle and sort
@@ -7639,7 +7639,7 @@ To deal cards, we would like a method that removes a card from the deck and retu
 
 ```
 def pop_card(self):
-return self.cards.pop()
+    return self.cards.pop()
 ```
 
 Since pop removes the *last* card in the list, we are dealing from the bottom of the deck.
@@ -7652,7 +7652,7 @@ To add a card, we can use the list method append:
 
 ```
 def add_card(self, card):
-self.cards.append(card)
+    self.cards.append(card)
 ```
 
 A method like this that uses another method without doing much work is sometimes called a **veneer**. The metaphor comes from woodworking, where a veneer is a thin layer of good quality wood glued to the surface of a cheaper piece of wood to improve the appearance.
@@ -7667,7 +7667,7 @@ As another example, we can write a Deck method named shuffle using the function 
 
 ```
 def shuffle(self):
-random.shuffle(self.cards)
+    random.shuffle(self.cards)
 ```
 
 Chapter 18. Inheritance
@@ -7700,8 +7700,8 @@ If we provide an init method in the Hand class, it overrides the one in the Deck
 
 ```
 def __init__(self, label=''):
-self.cards = []
-self.label = label
+    self.cards = []
+    self.label = label
 ```
 
 When you create a Hand, Python invokes this init method, not the one in Deck.
@@ -7827,17 +7827,17 @@ class Markov:
 
 ```
 def __init__(self):
-self.suffix_map = {}
-self.prefix = ()
+    self.suffix_map = {}
+    self.prefix = ()
 ```
 
 Next, we transform the functions into methods. For example, here’s process_word:
 
 ```
 def process_word(self, word, order=2):
-if len(self.prefix) < order:
-self.prefix += (word,)
-return
+    if len(self.prefix) < order:
+        self.prefix += (word,)
+        return
 ```
 
 Chapter 18. Inheritance
@@ -7898,22 +7898,22 @@ As an exercise, download my Markov code from [https://thinkpython.com/code/ mark
 
 ```
 class Ping(PingPongParent):
-def __init__(self, pong):
-self.pong = pong
+    def __init__(self, pong):
+        self.pong = pong
 ```
 
 ```
 class Pong(PingPongParent):
-def __init__(self, pings=None):
-if pings is None:
-self.pings = []
-else:
-self.pings = pings
+    def __init__(self, pings=None):
+        if pings is None:
+            self.pings = []
+        else:
+            self.pings = pings
 ```
 
 ```
 def add_ping(self, ping):
-self.pings.append(ping)
+    self.pings.append(ping)
 ```
 
 pong = Pong() ping = Ping(pong) pong.add_ping(ping) **Exercise 18.2**. *Write a Deck method called* deal_hands *that takes two parameters, the number of hands and the number of cards per hand. It should create the appropriate number of Hand objects, deal the appropriate number of cards per hand, and return a list of Hands*. **Exercise 18.3**. *The following are the possible hands in poker, in increasing order of value and decreasing order of probability*:
@@ -7970,9 +7970,9 @@ We saw conditional statements in Section 5.4. Conditional statements are often u
 
 ```
 if x > 0:
-y = math.log(x)
+    y = math.log(x)
 else:
-y = float('nan')
+    y = float('nan')
 ```
 
 This statement checks whether x is positive. If so, it computes math.log. If not, math.log would raise a ValueError. To avoid stopping the program, we generate a “NaN”, which is a special floating-point value that represents “Not a Number”.
@@ -7989,10 +7989,10 @@ Recursive functions can sometimes be rewritten using conditional expressions. Fo
 
 ```
 def factorial(n):
-if n == 0:
-return 1
-else:
-return n * factorial(n-1)
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
 ```
 
 Chapter 19. The Goodies
@@ -8001,25 +8001,25 @@ We can rewrite it like this:
 
 ```
 def factorial(n):
-return 1 if n == 0 else n * factorial(n-1)
+    return 1 if n == 0 else n * factorial(n-1)
 ```
 
 Another use of conditional expressions is handling optional arguments. For example, here is the init method from GoodKangaroo (see Exercise 17.2):
 
 ```
 def __init__(self, name, contents=None):
-self.name = name
-if contents == None:
-contents = []
-self.pouch_contents = contents
+    self.name = name
+    if contents == None:
+        contents = []
+    self.pouch_contents = contents
 ```
 
 We can rewrite this one like this:
 
 ```
 def __init__(self, name, contents=None):
-self.name = name
-self.pouch_contents = [] if contents == None else contents
+    self.name = name
+    self.pouch_contents = [] if contents == None else contents
 ```
 
 In general, you can replace a conditional statement with a conditional expression if both branches contain simple expressions that are either returned or assigned to the same variable.
@@ -8042,11 +8042,11 @@ List comprehensions can also be used for filtering. For example, this function s
 
 ```
 def only_upper(t):
-res = []
-for s in t:
-if s.isupper():
-res.append(s)
-return res
+    res = []
+    for s in t:
+        if s.isupper():
+            res.append(s)
+    return res
 ```
 
 ### 19.3. Generator expressions
@@ -8125,7 +8125,7 @@ For example, set subtraction is available as a method called difference or as an
 
 ```
 def subtract(d1, d2):
-return set(d1) - set(d2)
+    return set(d1) - set(d2)
 ```
 
 The result is a set instead of a dictionary, but for operations like iteration, the behavior is the same.
@@ -8136,12 +8136,12 @@ Some of the exercises in this book can be done concisely and efficiently with se
 
 ```
 def has_duplicates(t):
-d = {}
-for x in t:
-if x in d:
-return True
-d[x] = True
-return False
+    d = {}
+    for x in t:
+        if x in d:
+            return True
+        d[x] = True
+    return False
 ```
 
 When an element appears for the first time, it is added to the dictionary. If the same element appears again, the function returns True.
@@ -8150,7 +8150,7 @@ Using sets, we can write the same function like this:
 
 ```
 def has_duplicates(t):
-return len(set(t)) < len(t)
+    return len(set(t)) < len(t)
 ```
 
 An element can only appear in a set once, so if an element in t appears more than once, the set will be smaller than t. If there are no duplicates, the set will be the same size as t.
@@ -8163,7 +8163,7 @@ uses_only checks whether all letters in word are in available. We can rewrite it
 
 ```
 def uses_only(word, available):
-return set(word) <= set(available)
+    return set(word) <= set(available)
 ```
 
 The <= operator checks whether one set is a subset of another, including the possibility that they are equal, which is true if all the letters in word appear in available.
@@ -8195,7 +8195,7 @@ We can use Counters to rewrite is_anagram from Exercise 10.6:
 
 ```
 def is_anagram(word1, word2):
-return Counter(word1) == Counter(word2)
+    return Counter(word1) == Counter(word2)
 ```
 
 If two words are anagrams, they contain the same letters with the same counts, so their Counters are equivalent.
@@ -8261,13 +8261,13 @@ class Point:
 
 ```
 def __init__(self, x=0, y=0):
-self.x = x
-self.y = y
+    self.x = x
+    self.y = y
 ```
 
 ```
 def __str__(self):
-return '(%g, %g)' % (self.x, self.y)
+    return '(%g, %g)' % (self.x, self.y)
 ```
 
 Chapter 19. The Goodies
@@ -8319,7 +8319,7 @@ Named tuples provide a quick way to define simple classes. The drawback is that 
 
 ```
 class Pointier(Point):
-# add more methods here
+    # add more methods here
 ```
 
 Or you could switch to a conventional class definition.
@@ -8330,7 +8330,7 @@ In Section 12.4, we saw how to write a function that gathers its arguments into 
 
 ```
 def printall(*args):
-print(args)
+    print(args)
 ```
 
 You can call this function with any number of positional arguments (that is, arguments that don’t have keywords):
@@ -8353,7 +8353,7 @@ To gather keyword arguments, you can use the ** operator:
 
 ```
 def printall(*args, **kwargs):
-print(args, kwargs)
+    print(args, kwargs)
 ```
 
 You can call the keyword gathering parameter anything you want, but kwargs is a common choice. The result is a dictionary that maps from keywords to values:
@@ -8377,7 +8377,7 @@ Without the scatter operator, the function would treat d as a single positional 
 >>> d = dict(x=1, y=2)
 >>> Point(d)
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
+  File "<stdin>", line 1, in <module>
 TypeError: __new__() missing 1 required positional argument: 'y'
 ```
 
@@ -8403,7 +8403,7 @@ Chapter 19. The Goodies
 
 ```
 def binomial_coeff(n, k):
-"""Compute the binomial coefficient "n choose k".
+    """Compute the binomial coefficient "n choose k".
 ```
 
 ### n: number of trials k: number of successes
@@ -8412,9 +8412,9 @@ def binomial_coeff(n, k):
 returns: int
 """
 if k == 0:
-return 1
+    return 1
 if n == 0:
-return 0
+    return 0
 ```
 
 ```
@@ -8975,20 +8975,20 @@ class LinearMap:
 
 ```
 def __init__(self):
-self.items = []
+    self.items = []
 ```
 
 ```
 def add(self, k, v):
-self.items.append((k, v))
+    self.items.append((k, v))
 ```
 
 ```
 def get(self, k):
-for key, val in self.items:
-if key == k:
-return val
-raise KeyError
+    for key, val in self.items:
+        if key == k:
+            return val
+    raise KeyError
 ```
 
 add appends a key-value tuple to the list of items, which takes constant time.
@@ -9009,20 +9009,20 @@ def __init__(self, n=100): self.maps = [] for i in range(n): self.maps.append(Li
 
 ```
 def find_map(self, k):
-index = hash(k) % len(self.maps)
-return self.maps[index]
+    index = hash(k) % len(self.maps)
+    return self.maps[index]
 ```
 
 ```
 def add(self, k, v):
-m = self.find_map(k)
-m.add(k, v)
+    m = self.find_map(k)
+    m.add(k, v)
 ```
 
 ```
 def get(self, k):
-m = self.find_map(k)
-return m.get(k)
+    m = self.find_map(k)
+    return m.get(k)
 ```
 
 __init__ makes a list of n LinearMaps.
@@ -9047,13 +9047,13 @@ class HashMap:
 
 ```
 def __init__(self):
-self.maps = BetterMap(2)
-self.num = 0
+    self.maps = BetterMap(2)
+    self.num = 0
 ```
 
 ```
 def get(self, k):
-return self.maps.get(k)
+    return self.maps.get(k)
 ```
 
 def add(self, k, v): if self.num == len(self.maps.maps):
@@ -9066,7 +9066,7 @@ self.maps.add(k, v) self.num += 1
 
 ```
 def resize(self):
-new_maps = BetterMap(self.num * 2)
+    new_maps = BetterMap(self.num * 2)
 ```
 
 for m in self.maps.maps: for k, v in m.items: new_maps.add(k, v)

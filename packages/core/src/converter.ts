@@ -2599,35 +2599,76 @@ function assembleBlockText(
   return out.trim();
 }
 
+/** Lines of a code block, each sorted left to right. Same line rule as before, plus a page change. */
+function codeLines(items: ExtractedItem[]): ExtractedItem[][] {
+  const lines: ExtractedItem[][] = [];
+  let prev: ExtractedItem | null = null;
+  for (const item of items) {
+    const newLine =
+      !prev || item.page !== prev.page || Math.abs(item.y - prev.y) > prev.height * 0.5 || prev.hasEOL;
+    if (newLine) lines.push([item]);
+    else lines[lines.length - 1]?.push(item);
+    prev = item;
+  }
+  return lines.map((line) => [...line].sort((a, b) => a.x - b.x));
+}
+
+/** Width of one character column in points. */
+function codeCharWidth(items: ExtractedItem[]): number {
+  const sizes = items.map((i) => i.fontSize).sort((a, b) => a - b);
+  const size = sizes[Math.floor(sizes.length / 2)] ?? 10;
+  const widths = items
+    .filter((i) => i.str.length >= 2 && i.width > 0)
+    .map((i) => i.width / i.str.length)
+    .sort((a, b) => a - b);
+  const measured = widths[Math.floor(widths.length / 2)];
+  // 0.6 em is the Courier width. Fall back to it when nothing can be measured or the
+  // measurement is not believable for a text font.
+  if (measured === undefined || measured < size * 0.3 || measured > size * 0.9) return size * 0.6;
+  return measured;
+}
+
+/** True when at least 80% of the characters are in a monospace font. */
+function mostlyMonospace(items: ExtractedItem[]): boolean {
+  let mono = 0;
+  let total = 0;
+  for (const item of items) {
+    total += item.str.length;
+    if (item.monospace ?? isMonospace(item.fontName)) mono += item.str.length;
+  }
+  return total > 0 && mono / total >= 0.8;
+}
+
 function codeBlockToMarkdown(
   block: Block,
   linkMap: Map<ExtractedItem, string>,
 ): string {
-  // Assemble raw text preserving line breaks, without inline formatting
-  const lines: string[] = [];
-  let currentLine = "";
-  let prevItem: ExtractedItem | null = null;
+  // Assemble raw text preserving line breaks, without inline formatting.
+  // Indentation and spacing are rebuilt from the x position of each item.
+  const lines = codeLines(block.items);
+  const charWidth = codeCharWidth(block.items);
+  const minX = Math.min(...block.items.map((i) => i.x));
+  const grid = mostlyMonospace(block.items);
+  const column = (item: ExtractedItem): number =>
+    Math.max(0, Math.min(200, Math.round((item.x - minX) / charWidth)));
 
-  for (const item of block.items) {
-    if (prevItem) {
-      const yGap = Math.abs(item.y - prevItem.y);
-      const isNewLine = yGap > prevItem.height * 0.5 || prevItem.hasEOL;
-      if (isNewLine) {
-        lines.push(currentLine);
-        currentLine = item.str;
-      } else {
-        currentLine += separatorBetween(prevItem, item) + item.str;
+  const text = lines.map((line) => {
+    let out = "";
+    let prev: ExtractedItem | null = null;
+    for (const item of line) {
+      const col = column(item);
+      if (!prev) out = " ".repeat(col) + item.str;
+      else {
+        const sep = separatorBetween(prev, item);
+        // Items that touch stay joined: a rounded column must not split a token.
+        if (grid && sep !== "" && col > out.length) out = out.padEnd(col) + item.str;
+        else out += sep + item.str;
       }
-    } else {
-      currentLine = item.str;
+      prev = item;
     }
-    prevItem = item;
-  }
-  if (prevItem) {
-    lines.push(currentLine);
-  }
-
-  return "```\n" + lines.join("\n") + "\n```";
+    return out.trimEnd();
+  });
+  return "```\n" + text.join("\n") + "\n```";
 }
 
 function blocksToMarkdown(
