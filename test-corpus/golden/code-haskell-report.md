@@ -1530,9 +1530,10 @@ Different datatypes cannot share common field labels in the same scope. A field 
 
 CHAPTER 3. EXPRESSIONS
 
-| data | S   | =   | S1  | {   | x   | ::  | Int | }   | \|  | S2  | {   | x   | ::  | Int  | }   | --  | OK  |
-| ---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---- | --- | --- | --- |
-| data | T   | =   | T1  | {   | y   | ::  | Int | }   | \|  | T2  | {   | y   | ::  | Bool | }   | --  | BAD |
+```
+data S = S1 { x :: Int } | S2 { x :: Int }   -- OK
+data T = T1 { y :: Int } | T2 { y :: Bool }  -- BAD
+```
 
 Here S is legal but T is not, because y is given inconsistent typings in the latter.
 
@@ -2307,9 +2308,10 @@ data Circ a  =  Tag [Rec a]
 
 is allowed, whereas
 
-| type | Rec  | a   | =   | [Circ | a]  | --  | invalid |
-| ---- | ---- | --- | --- | ----- | --- | --- | ------- |
-| type | Circ | a   | =   | [Rec  | a]  | --  | invalid |
+```
+type Rec a   =  [Circ a]        -- invalid
+type Circ a  =  [Rec a]         -- invalid
+```
 
 is not. Similarly, type Rec a = [Rec a] is not allowed.
 
@@ -2352,9 +2354,10 @@ newtype Age = Age { unAge :: Int }
 
 brings into scope both a constructor and a de-constructor:
 
-| Age   | ::  | Int | ->  | Age |
-| ----- | --- | --- | --- | --- |
-| unAge | ::  | Age | ->  | Int |
+```
+Age   :: Int -> Age
+unAge :: Age -> Int
+```
 
 ## 4.3 Type Classes and Overloading
 
@@ -2422,10 +2425,11 @@ where k ≥ 0 . The type (*T u1 . . . uk* ) must take the form of a type constru
 
 This prohibits instance declarations such as:
 
-| instance | C   | (a,a)   | where | ... |
-| -------- | --- | ------- | ----- | --- |
-| instance | C   | (Int,a) | where | ... |
-| instance | C   | [[a]]   | where | ... |
+```
+instance C (a,a) where ...
+instance C (Int,a) where ...
+instance C [[a]] where ...
+```
 
 The declarations d may contain bindings only for the class methods of C . It is illegal to give a binding for a class method that is not in scope, but the name under which it is in scope is immaterial; in particular, it may be a qualified name. (This rule is identical to that used for subordinate names in export lists — Section 5.2.) For example, this is legal, even though range is in scope only with the qualified name Data.Ix.range.
 
@@ -2699,10 +2703,11 @@ Note that all clauses defining a function must be contiguous, and the number of 
 
 Alternative syntax is provided for binding functional values to infix operators. For example, these three function definitions are all equivalent:
 
-| plus | x      | y   | z   | =   | x+y+z      |
-| ---- | ------ | --- | --- | --- | ---------- |
-| x    | ‘plus‘ | y   | =   | \   | z -> x+y+z |
-| (x   | ‘plus‘ | y)  | z   | =   | x+y+z      |
+```
+plus x y z = x+y+z
+x ‘plus‘ y = \ z -> x+y+z
+(x ‘plus‘ y) z = x+y+z
+```
 
 4.5. STATIC SEMANTICS OF FUNCTION AND PATTERN BINDINGS
 
@@ -3023,11 +3028,15 @@ module Main where
   main = A.f >> B.f
 ```
 
-| module | A   | where |
-| ------ | --- | ----- |
-| f      | =   | ...   |
-| module | B   | where |
-| f      | =   | ...   |
+```
+module A where
+  f = ...
+```
+
+```
+module B where
+  f = ...
+```
 
 It is equivalent to the following single-module program:
 
@@ -3312,10 +3321,11 @@ module M1(x) where
   x = T
 ```
 
-| module | M2  | where |
-| ------ | --- | ----- |
-| import |     | M1(x) |
-| y      | =   | x     |
+```
+module M2 where
+  import M1(x)
+  y = x
+```
 
 In this example, there is no way to supply an explicit type signature for y since T is not in scope. Whether or not T is explicitly exported, module M2 knows enough about T to correctly type check the program.
 
@@ -3567,9 +3577,10 @@ class  Eq a  where
       (==), (/=)  ::  a -> a -> Bool
 ```
 
-| x   | /=  | y   | =   | not | (x  | ==  | y)  |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| x   | ==  | y   | =   | not | (x  | /=  | y)  |
+```
+x /= y  = not (x == y)
+x == y  = not (x /= y)
+```
 
 The Eq class provides equality (==) and inequality (/=) methods. All basic datatypes except for functions and IO are instances of this class. Instances of Eq can be derived for any user-defined datatype whose constituents are also instances of Eq.
 
@@ -3585,11 +3596,12 @@ compare x y | x == y    = EQ
             | otherwise = GT
 ```
 
-| x   | <=  | y   | =   | compare | x   | y   | /=  | GT  |
-| --- | --- | --- | --- | ------- | --- | --- | --- | --- |
-| x   | <   | y   | =   | compare | x   | y   | ==  | LT  |
-| x   | >=  | y   | =   | compare | x   | y   | /=  | LT  |
-| x   | >   | y   | =   | compare | x   | y   | ==  | GT  |
+```
+x <= y  = compare x y /= GT
+x <  y  = compare x y == LT
+x >= y  = compare x y /= LT
+x >  y  = compare x y == GT
+```
 
 -- Note that (min x y, max x y) = (x,y) or (y,x) max x y | x <= y = y | otherwise = x min x y | x <= y = x | otherwise = y
 
@@ -3757,10 +3769,11 @@ In the Prelude, lists, Maybe, and IO are all instances of Monad. The fail method
 
 Instances of Monad should satisfy the following laws:
 
-| return | a   | >>= k             | =   | k a             |
-| ------ | --- | ----------------- | --- | --------------- |
-| m      | >>= | return            | =   | m               |
-| m      | >>= | (\x -> k x >>= h) | =   | (m >>= k) >>= h |
+```
+return a >>= k           =  k a
+m >>= return             =  m
+m >>= (\x -> k x >>= h)  =  (m >>= k) >>= h
+```
 
 Instances of both Monad and Functor should additionally satisfy the law:
 
@@ -3867,18 +3880,20 @@ class  (Num a) => Fractional a  where
 
 Figure 6.2: Standard Numeric Classes and Related Operations, Part 1
 
-| (x  | ‘quot‘ | y)*y | +   | (x  | ‘rem‘ | y)  | ==  | x   |
-| --- | ------ | ---- | --- | --- | ----- | --- | --- | --- |
-| (x  | ‘div‘  | y)*y | +   | (x  | ‘mod‘ | y)  | ==  | x   |
+```
+(x ‘quot‘ y)*y + (x ‘rem‘ y) == x
+(x ‘div‘  y)*y + (x ‘mod‘ y) == x
+```
 
 | ‘quot‘           | is integer division truncated toward zero, while the result of | ‘div‘ is truncated toward negative                                                |
 | ---------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | infinity. The    | quotRem                                                        | class method takes a dividend and a divisor as arguments and returns a (quotient, |
 | remainder) pair; | divMod                                                         | is defined similarly:                                                             |
 
-| quotRem | x   | y   | =   | (x  | ‘quot‘ | y,  | x   | ‘rem‘ | y)  |
-| ------- | --- | --- | --- | --- | ------ | --- | --- | ----- | --- |
-| divMod  | x   | y   | =   | (x  | ‘div‘  | y,  | x   | ‘mod‘ | y)  |
+```
+quotRem x y  =  (x ‘quot‘ y, x ‘rem‘ y)
+divMod  x y  =  (x ‘div‘  y, x ‘mod‘ y)
+```
 
 Also available on integral numbers are the even and odd predicates:
 
@@ -3921,9 +3936,10 @@ gcd, lcm :: (Integral a) => a -> a-> a
 (ˆˆ)     :: (Fractional a, Integral b) => a -> b -> a
 ```
 
-| fromIntegral | ::  | (Integral | a,  | Num        | b)  | =>  | a   | ->  | b   |
-| ------------ | --- | --------- | --- | ---------- | --- | --- | --- | --- | --- |
-| realToFrac   | ::  | (Real     | a,  | Fractional | b)  | =>  | a   | ->  | b   |
+```
+fromIntegral :: (Integral a, Num b) => a -> b
+realToFrac   :: (Real a, Fractional b) => a -> b
+```
 
 Figure 6.3: Standard Numeric Classes and Related Operations, Part 2
 
@@ -3950,9 +3966,10 @@ signum x | x > 0 = 1
 
 6.4. NUMBERS
 
-| \|  | x   | ==  | 0   | =   | 0   |
-| --- | --- | --- | --- | --- | --- |
-| \|  | x   | <   | 0   | =   | -1  |
+```
+| x == 0  = 0
+| x <  0  = -1
+```
 
 ### 6.4.5 Trigonometric Functions
 
@@ -3994,9 +4011,10 @@ The functions isNaN, isInfinite, isDenormalized, isNegativeZero, and isIEEE all 
 
 Also available are the following coercion functions:
 
-| fromIntegral | ::  | (Integral | a,  | Num        | b)  | =>  | a   | ->  | b   |
-| ------------ | --- | --------- | --- | ---------- | --- | --- | --- | --- | --- |
-| realToFrac   | ::  | (Real     | a,  | Fractional | b)  | =>  | a   | ->  | b   |
+```
+fromIntegral :: (Integral a, Num b)    => a -> b
+realToFrac   :: (Real a, Fractional b) => a -> b
+```
 
 ## Chapter 7
 
@@ -4064,10 +4082,11 @@ The writeFile and appendFile functions write or append the string, their second 
 
 type FilePath = String
 
-| writeFile  | ::  | FilePath | ->  | String | ->  | IO  | ()     |
-| ---------- | --- | -------- | --- | ------ | --- | --- | ------ |
-| appendFile | ::  | FilePath | ->  | String | ->  | IO  | ()     |
-| readFile   | ::  | FilePath |     |        | ->  | IO  | String |
+```
+writeFile  :: FilePath -> String -> IO ()
+appendFile :: FilePath -> String -> IO ()
+readFile   :: FilePath           -> IO String
+```
 
 ### 7.2. SEQUENCING I/O OPERATIONS
 
@@ -4364,9 +4383,10 @@ foreign export c e v :: t
 
 Such a declaration enables external access to v, which may be a value, field name, or class method that is declared on the top-level of the same module or imported. Moreover, the Haskell system defines the external entity described by the string e, which may be used by external code using the calling convention c; an external invocation of the external entity e is translated into evaluation of v. The type t must be an instance of the type of v. For example, we may have
 
-| foreign | export | ccall | "addInt"   | (+) | ::  | Int   | ->  | Int   | ->  | Int   |
-| ------- | ------ | ----- | ---------- | --- | --- | ----- | --- | ----- | --- | ----- |
-| foreign | export | ccall | "addFloat" | (+) | ::  | Float | ->  | Float | ->  | Float |
+```
+foreign export ccall "addInt"   (+) :: Int   -> Int   -> Int
+foreign export ccall "addFloat" (+) :: Float -> Float -> Float
+```
 
 If an evaluation triggered by an external invocation of an exported Haskell value returns with an exception, the system behaviour is undefined. Thus, Haskell exceptions have to be caught within Haskell and explicitly marshalled to the foreign code.
 
@@ -4544,10 +4564,11 @@ Moreover, an implementation that does not support 64 bit integral types on the C
 
 In addition, to the symbols from Table 8.2 and 8.3, the header HsFFI.h must also contain the following prototypes:
 
-| void | hs_init     | (int *argc, char **argv[]); |
-| ---- | ----------- | --------------------------- |
-| void | hs_exit     | (void);                     |
-| void | hs_set_argv | (int argc, char *argv[]);   |
+```
+void hs_init     (int *argc, char **argv[]);
+void hs_exit     (void);
+void hs_set_argv (int argc, char *argv[]);
+```
 
 ```
 void hs_perform_gc (void);
@@ -4673,11 +4694,12 @@ compare x y
      | otherwise =  GT
 ```
 
-| x   | <=  | y   | =   | compare | x   | y   | /=  | GT  |
-| --- | --- | --- | --- | ------- | --- | --- | --- | --- |
-| x   | <   | y   | =   | compare | x   | y   | ==  | LT  |
-| x   | >=  | y   | =   | compare | x   | y   | /=  | LT  |
-| x   | >   | y   | =   | compare | x   | y   | ==  | GT  |
+```
+x <= y           =  compare x y /= GT
+x <  y           =  compare x y == LT
+x >= y           =  compare x y /= LT
+x >  y           =  compare x y == GT
+```
 
 -- note that (min x y, max x y) = (x,y) or (y,x) max x y | x <= y = y | otherwise = x min x y | x <= y = x | otherwise = y
 
@@ -4715,10 +4737,11 @@ enumFromThenTo x y z =
                     map toEnum [fromEnum x, fromEnum y .. fromEnum z]
 ```
 
-| class Bounded a | where |     |
-| --------------- | ----- | --- |
-| minBound        | ::    | a   |
-| maxBound        | ::    | a   |
+```
+class  Bounded a  where
+    minBound         :: a
+    maxBound         :: a
+```
 
 -- Numeric classes
 
@@ -4742,12 +4765,13 @@ class  (Num a, Ord a) => Real a  where
     toRational       ::  a -> Rational
 ```
 
-| class     | (Real a, | Enum a) | =>  |     |         |     | Integral a where |
-| --------- | -------- | ------- | --- | --- | ------- | --- | ---------------- |
-| quot,     | rem      | ::      | a   | ->  | a       | ->  | a                |
-| div,      | mod      | ::      | a   | ->  | a       | ->  | a                |
-| quotRem,  | divMod   | ::      | a   | ->  | a       | ->  | (a,a)            |
-| toInteger |          | ::      | a   | ->  | Integer |     |                  |
+```
+class  (Real a, Enum a) => Integral a  where
+    quot, rem        :: a -> a -> a
+    div, mod         :: a -> a -> a
+    quotRem, divMod  :: a -> a -> (a,a)
+    toInteger        :: a -> Integer
+```
 
 ```
     -- Minimal complete definition:
@@ -5009,14 +5033,16 @@ data Bool = False | True deriving (Eq, Ord, Enum, Read, Show, Bounded)
 
 (&&), (||) :: Bool -> Bool -> Bool True && x = x False && _ = False True || _ = True False || x = x
 
-| not |       | ::  | Bool -> Bool |
-| --- | ----- | --- | ------------ |
-| not | True  | =   | False        |
-| not | False | =   | True         |
+```
+not              :: Bool -> Bool
+not True         =  False
+not False        =  True
+```
 
-| otherwise | ::  | Bool |
-| --------- | --- | ---- |
-| otherwise | =   | True |
+```
+otherwise        :: Bool
+otherwise        =  True
+```
 
 -- Character type
 
@@ -5043,10 +5069,11 @@ instance  Enum Char  where
                                      | otherwise = maxBound
 ```
 
-| instance | Bounded | Char where         |
-| -------- | ------- | ------------------ |
-| minBound | =       | ’\0’               |
-| maxBound | =       | primUnicodeMaxChar |
+```
+instance  Bounded Char  where
+    minBound  =  ’\0’
+    maxBound  =  primUnicodeMaxChar
+```
 
 type String = [Char]
 
@@ -5126,34 +5153,42 @@ instance  Enum     Int  where ...
 instance  Bounded  Int  where ...
 ```
 
-| data     | Integer =  | ... -1 \| | 0 \| 1 | ... |
-| -------- | ---------- | --------- | ------ | --- |
-| instance | Eq         | Integer   | where  | ... |
-| instance | Ord        | Integer   | where  | ... |
-| instance | Num        | Integer   | where  | ... |
-| instance | Real       | Integer   | where  | ... |
-| instance | Integral   | Integer   | where  | ... |
-| instance | Enum       | Integer   | where  | ... |
-| data     | Float      |           |        |     |
-| instance | Eq         | Float     | where  | ... |
-| instance | Ord        | Float     | where  | ... |
-| instance | Num        | Float     | where  | ... |
-| instance | Real       | Float     | where  | ... |
-| instance | Fractional | Float     | where  | ... |
-| instance | Floating   | Float     | where  | ... |
-| instance | RealFrac   | Float     | where  | ... |
-| instance | RealFloat  | Float     | where  | ... |
-| data     | Double     |           |        |     |
-| instance | Eq         | Double    | where  | ... |
-| instance | Ord        | Double    | where  | ... |
-| instance | Num        | Double    | where  | ... |
+```
+data  Integer  =  ... -1 | 0 | 1 ...
+instance  Eq       Integer  where ...
+instance  Ord      Integer  where ...
+instance  Num      Integer  where ...
+instance  Real     Integer  where ...
+instance  Integral Integer  where ...
+instance  Enum     Integer  where ...
+```
 
-| instance | Real       | Double | where | ... |
-| -------- | ---------- | ------ | ----- | --- |
-| instance | Fractional | Double | where | ... |
-| instance | Floating   | Double | where | ... |
-| instance | RealFrac   | Double | where | ... |
-| instance | RealFloat  | Double | where | ... |
+```
+data  Float
+instance  Eq         Float  where ...
+instance  Ord        Float  where ...
+instance  Num        Float  where ...
+instance  Real       Float  where ...
+instance  Fractional Float  where ...
+instance  Floating   Float  where ...
+instance  RealFrac   Float  where ...
+instance  RealFloat  Float  where ...
+```
+
+```
+data  Double
+instance  Eq         Double  where ...
+instance  Ord        Double  where ...
+instance  Num        Double  where ...
+```
+
+```
+instance  Real       Double  where ...
+instance  Fractional Double  where ...
+instance  Floating   Double  where ...
+instance  RealFrac   Double  where ...
+instance  RealFloat  Double  where ...
+```
 
 ```
 -- The Enum instances for Floats and Doubles are slightly unusual.
@@ -5225,10 +5260,11 @@ instance  Monad []  where
 
 -- Tuples
 
-| data | (a,b)   | =      | (a,b)   | deriving | (Eq, | Ord,         | Bounded) |
-| ---- | ------- | ------ | ------- | -------- | ---- | ------------ | -------- |
-| data | (a,b,c) | =      | (a,b,c) | deriving | (Eq, | Ord,         | Bounded) |
-|      |         | -- Not | legal   | Haskell; | for  | illustration | only     |
+```
+data  (a,b)   =  (a,b)    deriving (Eq, Ord, Bounded)
+data  (a,b,c) =  (a,b,c)  deriving (Eq, Ord, Bounded)
+        -- Not legal Haskell; for illustration only
+```
 
 ```
 -- component projections for pairs:
@@ -5383,10 +5419,11 @@ init (x:xs)      =  x : init xs
 init []          =  error "Prelude.init: empty list"
 ```
 
-| null |       | ::  | [a] -> Bool |
-| ---- | ----- | --- | ----------- |
-| null | []    | =   | True        |
-| null | (_:_) | =   | False       |
+```
+null             :: [a] -> Bool
+null []          =  True
+null (_:_)       =  False
+```
 
 ```
 -- length returns the length of a finite list as an Int.
@@ -5599,9 +5636,10 @@ words s          =  case dropWhile Char.isSpace s of
 
 9.1. PRELUDE PRELUDELIST
 
-| unlines | ::  | [String]  | ->  | String |
-| ------- | --- | --------- | --- | ------ |
-| unlines | =   | concatMap | (++ | "\n")  |
+```
+unlines          :: [String] -> String
+unlines          =  concatMap (++ "\n")
+```
 
 ```
 unwords          :: [String] -> String
@@ -6031,9 +6069,10 @@ type FilePath = String
 
 data IOError -- The internals of this type are system dependent
 
-| instance | Show | IOError | where | ... |
-| -------- | ---- | ------- | ----- | --- |
-| instance | Eq   | IOError | where | ... |
+```
+instance  Show IOError  where ...
+instance  Eq IOError  where ...
+```
 
 ```
 ioError    ::  IOError -> IO a
@@ -6528,9 +6567,10 @@ The following is an example implementation of fixity resolution for Haskell expr
 
 ### import Control.Monad
 
-| type | Prec | =   | Int    |
-| ---- | ---- | --- | ------ |
-| type | Var  | =   | String |
+```
+type Prec   = Int
+type Var    = String
+```
 
 ```
 data Op = Op String Prec Fixity
@@ -6996,10 +7036,11 @@ fail :: String -> m a
 
 Fail with a message. This operation is not part of the mathematical definition of a monad, but is invoked on pattern-match failure in a do expression.
 
-| instance | Monad | []    |
-| -------- | ----- | ----- |
-| instance | Monad | IO    |
-| instance | Monad | Maybe |
+```
+instance Monad []
+instance Monad IO
+instance Monad Maybe
+```
 
 ```
 class Monad m => MonadPlus m where
@@ -7015,9 +7056,10 @@ mzero :: m a
 
 the identity of mplus. It should also satisfy the equations
 
-| mzero | >>= | f     | =   | mzero |
-| ----- | --- | ----- | --- | ----- |
-| v     | >>  | mzero | =   | mzero |
+```
+mzero >>= f  =  mzero
+v >> mzero   =  mzero
+```
 
 ### 13.2. FUNCTIONS
 
@@ -7042,9 +7084,10 @@ filterM :: (Monad m) => (a -> m Bool) -> [a] -> m [a]
 
 - A postfix ’_’ changes the result type from (m a) to (m ()). Thus, for example:
 
-| sequence  | ::  | Monad | m => | [m  | a]  | ->  | m   | [a] |
-| --------- | --- | ----- | ---- | --- | --- | --- | --- | --- |
-| sequence_ | ::  | Monad | m => | [m  | a]  | ->  | m   | ()  |
+```
+sequence  :: Monad m => [m a] -> m [a]
+sequence_ :: Monad m => [m a] -> m ()
+```
 
 - A prefix ’m’ generalizes an existing function to a monadic form. Thus, for example:
 
@@ -7657,39 +7700,40 @@ Rotate the argument right by the specified number of bits (which must be non-neg
 
 ## CHAPTER 15. DATA.BITS
 
-| instance | Bits | Int        |
-| -------- | ---- | ---------- |
-| instance | Bits | Int8       |
-| instance | Bits | Int16      |
-| instance | Bits | Int32      |
-| instance | Bits | Int64      |
-| instance | Bits | Integer    |
-| instance | Bits | Word       |
-| instance | Bits | Word8      |
-| instance | Bits | Word16     |
-| instance | Bits | Word32     |
-| instance | Bits | Word64     |
-| instance | Bits | WordPtr    |
-| instance | Bits | IntPtr     |
-| instance | Bits | CChar      |
-| instance | Bits | CSChar     |
-| instance | Bits | CUChar     |
-| instance | Bits | CShort     |
-| instance | Bits | CUShort    |
-| instance | Bits | CInt       |
-| instance | Bits | CUInt      |
-| instance | Bits | CLong      |
-| instance | Bits | CULong     |
-| instance | Bits | CLLong     |
-| instance | Bits | CULLong    |
-| instance | Bits | CPtrdiff   |
-| instance | Bits | CSize      |
-| instance | Bits | CWchar     |
-| instance | Bits | CSigAtomic |
-| instance | Bits | CIntPtr    |
-| instance | Bits | CUIntPtr   |
-| instance | Bits | CIntMax    |
-| instance | Bits | CUIntMax   |
+```
+instance Bits Int
+instance Bits Int8
+instance Bits Int16
+instance Bits Int32
+instance Bits Int64
+instance Bits Integer
+instance Bits Word
+instance Bits Word8
+instance Bits Word16
+instance Bits Word32
+instance Bits Word64
+instance Bits WordPtr
+instance Bits IntPtr
+instance Bits CChar
+instance Bits CSChar
+instance Bits CUChar
+instance Bits CShort
+instance Bits CUShort
+instance Bits CInt
+instance Bits CUInt
+instance Bits CLong
+instance Bits CULong
+instance Bits CLLong
+instance Bits CULLong
+instance Bits CPtrdiff
+instance Bits CSize
+instance Bits CWchar
+instance Bits CSigAtomic
+instance Bits CIntPtr
+instance Bits CUIntPtr
+instance Bits CIntMax
+instance Bits CUIntMax
+```
 
 ## Chapter 16
 
@@ -7938,14 +7982,15 @@ Selects ASCII lower-case letters, i.e. characters satisfying both isAscii and is
 
 Unicode General Categories (column 2 of the UnicodeData table) in the order they are listed in the Unicode standard.
 
-| instance | Bounded | GeneralCategory |
-| -------- | ------- | --------------- |
-| instance | Enum    | GeneralCategory |
-| instance | Eq      | GeneralCategory |
-| instance | Ord     | GeneralCategory |
-| instance | Read    | GeneralCategory |
-| instance | Show    | GeneralCategory |
-| instance | Ix      | GeneralCategory |
+```
+instance Bounded GeneralCategory
+instance Enum GeneralCategory
+instance Eq GeneralCategory
+instance Ord GeneralCategory
+instance Read GeneralCategory
+instance Show GeneralCategory
+instance Ix GeneralCategory
+```
 
 ```
 generalCategory :: Char -> GeneralCategory
@@ -8412,10 +8457,11 @@ data Colour = Red | Orange | Yellow | Green | Blue | Indigo | Violet
 
 we would have:
 
-| range   | (Yellow,Blue) |       | ==  | [Yellow,Green,Blue] |
-| ------- | ------------- | ----- | --- | ------------------- |
-| index   | (Yellow,Blue) | Green | ==  | 1                   |
-| inRange | (Yellow,Blue) | Red   | ==  | False               |
+```
+range   (Yellow,Blue)        ==  [Yellow,Green,Blue]
+index   (Yellow,Blue) Green  ==  1
+inRange (Yellow,Blue) Red    ==  False
+```
 
 ### 19.2. DERIVING INSTANCES OF IX
 
@@ -9733,15 +9779,16 @@ module Foreign (
 
 The module Foreign combines the interfaces of all modules providing language-independent marshalling support, namely
 
-| module | Data.Bits          |
-| ------ | ------------------ |
-| module | Data.Int           |
-| module | Data.Word          |
-| module | Foreign.Ptr        |
-| module | Foreign.ForeignPtr |
-| module | Foreign.StablePtr  |
-| module | Foreign.Storable   |
-| module | Foreign.Marshal    |
+```
+module Data.Bits
+module Data.Int
+module Data.Word
+module Foreign.Ptr
+module Foreign.ForeignPtr
+module Foreign.StablePtr
+module Foreign.Storable
+module Foreign.Marshal
+```
 
 217
 
@@ -9759,10 +9806,11 @@ module Foreign.C (
 
 The module Foreign.C combines the interfaces of all modules providing C-specific marshalling support, namely
 
-| module | Foreign.C.Types  |
-| ------ | ---------------- |
-| module | Foreign.C.String |
-| module | Foreign.C.Error  |
+```
+module Foreign.C.Types
+module Foreign.C.String
+module Foreign.C.Error
+```
 
 219
 
@@ -11131,10 +11179,11 @@ The type ForeignPtr represents references to objects that are maintained in a fo
 
 The ForeignPtr is parameterised in the same way as Ptr. The type argument of ForeignPtr should normally be an instance of class Storable.
 
-| instance | Eq   | (ForeignPtr | a)  |
-| -------- | ---- | ----------- | --- |
-| instance | Ord  | (ForeignPtr | a)  |
-| instance | Show | (ForeignPtr | a)  |
+```
+instance Eq (ForeignPtr a)
+instance Ord (ForeignPtr a)
+instance Show (ForeignPtr a)
+```
 
 245
 
@@ -11258,11 +11307,12 @@ module Foreign.Marshal (
 
 The module Foreign.Marshal re-exports the other modules in the Foreign.Marshal hierarchy:
 
-| module | Foreign.Marshal.Alloc |
-| ------ | --------------------- |
-| module | Foreign.Marshal.Array |
-| module | Foreign.Marshal.Error |
-| module | Foreign.Marshal.Utils |
+```
+module Foreign.Marshal.Alloc
+module Foreign.Marshal.Array
+module Foreign.Marshal.Error
+module Foreign.Marshal.Utils
+```
 
 and provides one function:
 
@@ -11968,49 +12018,50 @@ poke :: Ptr a -> a -> IO ()
 
 Write the given value to the given memory location. Alignment restrictions might apply; see peek.
 
-| instance | Storable | Bool          |
-| -------- | -------- | ------------- |
-| instance | Storable | Char          |
-| instance | Storable | Double        |
-| instance | Storable | Float         |
-| instance | Storable | Int           |
-| instance | Storable | Int8          |
-| instance | Storable | Int16         |
-| instance | Storable | Int32         |
-| instance | Storable | Int64         |
-| instance | Storable | Word          |
-| instance | Storable | Word8         |
-| instance | Storable | Word16        |
-| instance | Storable | Word32        |
-| instance | Storable | Word64        |
-| instance | Storable | WordPtr       |
-| instance | Storable | IntPtr        |
-| instance | Storable | CChar         |
-| instance | Storable | CSChar        |
-| instance | Storable | CUChar        |
-| instance | Storable | CShort        |
-| instance | Storable | CUShort       |
-| instance | Storable | CInt          |
-| instance | Storable | CUInt         |
-| instance | Storable | CLong         |
-| instance | Storable | CULong        |
-| instance | Storable | CLLong        |
-| instance | Storable | CULLong       |
-| instance | Storable | CFloat        |
-| instance | Storable | CDouble       |
-| instance | Storable | CPtrdiff      |
-| instance | Storable | CSize         |
-| instance | Storable | CWchar        |
-| instance | Storable | CSigAtomic    |
-| instance | Storable | CClock        |
-| instance | Storable | CTime         |
-| instance | Storable | CIntPtr       |
-| instance | Storable | CUIntPtr      |
-| instance | Storable | CIntMax       |
-| instance | Storable | CUIntMax      |
-| instance | Storable | (StablePtr a) |
-| instance | Storable | (Ptr a)       |
-| instance | Storable | (FunPtr a)    |
+```
+instance Storable Bool
+instance Storable Char
+instance Storable Double
+instance Storable Float
+instance Storable Int
+instance Storable Int8
+instance Storable Int16
+instance Storable Int32
+instance Storable Int64
+instance Storable Word
+instance Storable Word8
+instance Storable Word16
+instance Storable Word32
+instance Storable Word64
+instance Storable WordPtr
+instance Storable IntPtr
+instance Storable CChar
+instance Storable CSChar
+instance Storable CUChar
+instance Storable CShort
+instance Storable CUShort
+instance Storable CInt
+instance Storable CUInt
+instance Storable CLong
+instance Storable CULong
+instance Storable CLLong
+instance Storable CULLong
+instance Storable CFloat
+instance Storable CDouble
+instance Storable CPtrdiff
+instance Storable CSize
+instance Storable CWchar
+instance Storable CSigAtomic
+instance Storable CClock
+instance Storable CTime
+instance Storable CIntPtr
+instance Storable CUIntPtr
+instance Storable CIntMax
+instance Storable CUIntMax
+instance Storable (StablePtr a)
+instance Storable (Ptr a)
+instance Storable (FunPtr a)
+```
 
 ## 272 CHAPTER 37. FOREIGN.STORABLE
 
@@ -12190,11 +12241,12 @@ module System.Exit (
 
 Defines the exit codes that a program can return.
 
-| instance | Eq   | ExitCode |
-| -------- | ---- | -------- |
-| instance | Ord  | ExitCode |
-| instance | Read | ExitCode |
-| instance | Show | ExitCode |
+```
+instance Eq ExitCode
+instance Ord ExitCode
+instance Read ExitCode
+instance Show ExitCode
+```
 
 exitWith :: ExitCode -> IO a
 
@@ -12326,21 +12378,23 @@ This operation may fail with:
 
 #### data IOMode
 
-| =   | ReadMode      |
-| --- | ------------- |
-| \|  | WriteMode     |
-| \|  | AppendMode    |
-| \|  | ReadWriteMode |
+```
+=  ReadMode
+|  WriteMode
+|  AppendMode
+|  ReadWriteMode
+```
 
 See System.IO.openFile
 
-| instance | Enum | IOMode |
-| -------- | ---- | ------ |
-| instance | Eq   | IOMode |
-| instance | Ord  | IOMode |
-| instance | Read | IOMode |
-| instance | Show | IOMode |
-| instance | Ix   | IOMode |
+```
+instance Enum IOMode
+instance Eq IOMode
+instance Ord IOMode
+instance Read IOMode
+instance Show IOMode
+instance Ix IOMode
+```
 
 ### 41.3.2 Closing files
 
@@ -12448,11 +12502,12 @@ The default buffering mode when a handle is opened is implementation-dependent a
 
 CHAPTER 41. SYSTEM.IO
 
-| instance | Eq   | BufferMode |
-| -------- | ---- | ---------- |
-| instance | Ord  | BufferMode |
-| instance | Read | BufferMode |
-| instance | Show | BufferMode |
+```
+instance Eq BufferMode
+instance Ord BufferMode
+instance Read BufferMode
+instance Show BufferMode
+```
 
 ```
 hSetBuffering :: Handle -> BufferMode -> IO ()
@@ -12535,13 +12590,14 @@ This operation may fail with:
 
 A mode that determines the effect of hSeek hdl mode i.
 
-| instance | Enum | SeekMode |
-| -------- | ---- | -------- |
-| instance | Eq   | SeekMode |
-| instance | Ord  | SeekMode |
-| instance | Read | SeekMode |
-| instance | Show | SeekMode |
-| instance | Ix   | SeekMode |
+```
+instance Enum SeekMode
+instance Eq SeekMode
+instance Ord SeekMode
+instance Read SeekMode
+instance Show SeekMode
+instance Ix SeekMode
+```
 
 ```
 hTell :: Handle -> IO Integer

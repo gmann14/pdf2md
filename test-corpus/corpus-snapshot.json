@@ -8,16 +8,16 @@
     "structured": "66c2cae7bc4901e03a056a24fa4628f26908162d493c790cbb4a5b634ee180b1"
   },
   "code-book-think-python.pdf": {
-    "markdown": "714f33c3110da94c757d10acb92dacd2d35912489a137e0afba8caf2e2727513",
-    "structured": "17b64357c0999f9aab57ac5d703ae9b1cd45b4dac4062250a0c738c2036b16fc"
+    "markdown": "8fa1877736a09eafe7c66af775765062e2bc7d47f62afd0a01ae15a4edd4a026",
+    "structured": "198ba00183604a0676a0fe585b2c75ad65c4cb7f5fa501acea589f585cd8703a"
   },
   "code-git-cheatsheet.pdf": {
     "markdown": "8dd5ed82cbd448055644bbe7c4f580d41ef96f91432ed9ee8080f9d1f251ef6f",
     "structured": "255d2b8dac536e4e9fdc1490c536af596ce397e5f6a27a789a8ee1f9cc9a6eb0"
   },
   "code-haskell-report.pdf": {
-    "markdown": "ada568dd76353a29a3b67ab574bbf161818b4c7af2306a97be5bcb844583cfc4",
-    "structured": "c90bd28a860d2b5e4bddf940a5799183e939b1894280cc2d7d05cb593b536ae6"
+    "markdown": "27beaa4759bb0329daa5427e14ec833dfab6fabd574ccf57a55633a91e2cae2a",
+    "structured": "e8830547e7b6b62caa0847376b8ddadd0309a899a92af70b8b5dacda6cc9792a"
   },
   "financial-berkshire-letter.pdf": {
     "markdown": "0bb7b5ec52684c2f6a84204fe0a8543f94b046a142732c2e85e4ed4eb7caecc7",
@@ -108,7 +108,7 @@
     "structured": "48921360a006a978a6f72734ccb16a5a9e3201423d635661f0768d36b39bdb6a"
   },
   "whitepaper-bitcoin.pdf": {
-    "markdown": "4ebe73211e615f52b511f1222014b83e6eec0eb72f63ae6f270d4a2a41d1c2ef",
-    "structured": "f005e982dc85f2a94cfb4751d20f2b600e5584ce236cdcddfc8474c0acdc6916"
+    "markdown": "4e6b9166e159855c98ed46ce247ba770072c1f877b3893380ae5be03f7e5f0c2",
+    "structured": "d3f057b46dcf8a448fb6831a5da812f7c2a32ccae0554e66f3fe236dce7227bc"
   }
 }

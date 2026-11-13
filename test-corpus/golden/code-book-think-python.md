@@ -1009,11 +1009,12 @@ Not surprisingly, integers belong to the type int, strings belong to str and flo
 
 What about values like '2' and '42.0'? They look like numbers, but they are in quotation marks like strings.
 
-| >>> type( | '   | 2    | '   | )   |
-| --------- | --- | ---- | --- | --- |
-| <class    | '   | str  | '   | >   |
-| >>> type( | '   | 42.0 | '   | )   |
-| <class    | '   | str  | '   | >   |
+```
+>>> type('2')
+<class 'str'>
+>>> type('42.0')
+<class 'str'>
+```
 
 They’re strings.
 
@@ -1201,14 +1202,15 @@ It turns out that class is one of Python’s **keywords**. The interpreter uses 
 
 Python 3 has these keywords:
 
-| False  | class    | finally | is       | return |
-| ------ | -------- | ------- | -------- | ------ |
-| None   | continue | for     | lambda   | try    |
-| True   | def      | from    | nonlocal | while  |
-| and    | del      | global  | not      | with   |
-| as     | elif     | if      | or       | yield  |
-| assert | else     | import  | pass     |        |
-| break  | except   | in      | raise    |        |
+```
+False      class      finally    is         return
+None       continue   for        lambda     try
+True       def        from       nonlocal   while
+and        del        global     not        with
+as         elif       if         or         yield
+assert     else       import     pass
+break      except     in         raise
+```
 
 You don’t have to memorize this list. In most development environments, keywords are displayed in a different color; if you try to use one as a variable name, you’ll know.
 
@@ -1536,10 +1538,11 @@ x = math.exp(math.log(x+1))
 
 Almost anywhere you can put a value, you can put an arbitrary expression, with one exception: the left side of an assignment statement has to be a variable name. Any other expression on the left side is a syntax error (we will see exceptions to this rule later).
 
-| >>> minutes = hours * 60 | # right              |
-| ------------------------ | -------------------- |
-| >>> hours * 60 = minutes | # wrong!             |
-| SyntaxError: can'        | t assign to operator |
+```
+>>> minutes = hours * 60                 # right
+>>> hours * 60 = minutes                 # wrong!
+SyntaxError: can't assign to operator
+```
 
 ## 3.4 Adding new functions
 
@@ -1934,18 +1937,19 @@ do_twice(print_spam)
 
 1. *Write a function that draws a grid like the following*:
 
-| + - - - - + - - - - + |     |     |
-| --------------------- | --- | --- |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| + - - - - + - - - - + |     |     |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| \|                    | \|  | \|  |
-| + - - - - + - - - - + |     |     |
+```
++ - - - - + - - - - +
+|         |         |
+|         |         |
+|         |         |
+|         |         |
++ - - - - + - - - - +
+|         |         |
+|         |         |
+|         |         |
+|         |         |
++ - - - - + - - - - +
+```
 
 *Hint: to print more than one value on a line, you can print a comma-separated sequence of values*:
 
@@ -2429,12 +2433,13 @@ True and False are special values that belong to the type bool; they are not str
 
 The == operator is one of the **relational operators**; the others are:
 
-| x != y | # x is not equal to y             |
-| ------ | --------------------------------- |
-| x > y  | # x is greater than y             |
-| x < y  | # x is less than y                |
-| x >= y | # x is greater than or equal to y |
-| x <= y | # x is less than or equal to y    |
+```
+x != y               # x is not equal to y
+x > y                # x is greater than y
+x < y                # x is less than y
+x >= y               # x is greater than or equal to y
+x <= y               # x is less than or equal to y
+```
 
 Although these operations are probably familiar to you, the Python symbols are different from the mathematical symbols. A common error is to use a single equal sign (=) instead of a double equal sign (==). Remember that = is an assignment operator and == is a relational operator. There is no such thing as =< or =>.
 
@@ -4706,9 +4711,10 @@ In this case the delimiter is a space character, so join puts a space between wo
 
 If we run these assignment statements:
 
-| a = | '   | banana | '   |
-| --- | --- | ------ | --- |
-| b = | '   | banana | '   |
+```
+a = 'banana'
+b = 'banana'
+```
 
 We know that a and b both refer to a string, but we don’t know whether they refer to the *same* string. There are two possible states, shown in Figure 10.2.
 
@@ -4787,9 +4793,10 @@ Although this behavior can be useful, it is error-prone. In general, it is safer
 
 For immutable objects like strings, aliasing is not as much of a problem. In this example:
 
-| a = | '   | banana | '   |
-| --- | --- | ------ | --- |
-| b = | '   | banana | '   |
+```
+a = 'banana'
+b = 'banana'
+```
 
 It almost never makes a difference whether a and b refer to the same string or not.
 
@@ -4914,11 +4921,12 @@ t += [x]
 
 And these are wrong:
 
-| t.append([x])   | # WRONG! |
-| --------------- | -------- |
-| t = t.append(x) | # WRONG! |
-| t + [x]         | # WRONG! |
-| t = t + x       | # WRONG! |
+```
+t.append([x])          # WRONG!
+t = t.append(x)        # WRONG!
+t + [x]                # WRONG!
+t = t + x              # WRONG!
+```
 
 Try out each of these examples in interactive mode to make sure you understand what they do. Notice that only the last one causes a runtime error; the other three are legal, but they do the wrong thing.
 
@@ -5580,17 +5588,19 @@ Although it is not necessary, it is common to enclose tuples in parentheses:
 
 To create a tuple with a single element, you have to include a final comma:
 
-| >>> t1 =     | '   | a     | '   | ,   |
-| ------------ | --- | ----- | --- | --- |
-| >>> type(t1) |     |       |     |     |
-| <class       | '   | tuple | '   | >   |
+```
+>>> t1 = 'a',
+>>> type(t1)
+<class 'tuple'>
+```
 
 A value in parentheses is not a tuple:
 
-| >>> t2 = (   | '   | a   | '   | )   |
-| ------------ | --- | --- | --- | --- |
-| >>> type(t2) |     |     |     |     |
-| <class       | '   | str | '   | >   |
+```
+>>> t2 = ('a')
+>>> type(t2)
+<class 'str'>
+```
 
 Another way to create a tuple is the built-in function tuple. With no argument, it creates an empty tuple:
 
@@ -6225,9 +6235,10 @@ def different_words(hist):
 
 Here is some code to print the results:
 
-| print( | '   | Total number of words:     | '   | , total_words(hist))     |
-| ------ | --- | -------------------------- | --- | ------------------------ |
-| print( | '   | Number of different words: | '   | , different_words(hist)) |
+```
+print('Total number of words:', total_words(hist))
+print('Number of different words:', different_words(hist))
+```
 
 And the results:
 
@@ -6930,9 +6941,10 @@ The only problem with this example is that when you import the module it runs th
 
 Programs that will be imported as modules often use the following idiom:
 
-| if __name__ ==   | '   | __main__ | '   | :   |
-| ---------------- | --- | -------- | --- | --- |
-| print(linecount( | '   | wc.py    | '   | ))  |
+```
+if __name__ == '__main__':
+    print(linecount('wc.py'))
+```
 
 __name__ is a built-in variable that is set when the program starts. If the program is running as a script, __name__ has the value '__main__'; in that case, the test code runs. Otherwise, if the module is being imported, the test code is skipped.
 

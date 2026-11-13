@@ -2168,14 +2168,18 @@ function lineCellCount(block: Block): number {
  * block when its items form a table that keeps every row. Lines with a link
  * stay apart: table cells are plain text and would drop it.
  */
-export function joinTableRowBlocks(blocks: Block[], linkMap: ReadonlyMap<ExtractedItem, string> = new Map()): Block[] {
+export function joinTableRowBlocks(
+  blocks: Block[],
+  linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  isCode: (block: Block) => boolean = () => false,
+): Block[] {
   const out: Block[] = [];
   let i = 0;
   while (i < blocks.length) {
     const start = blocks[i] as Block;
     let end = i + 1;
     const rowLine = (block: Block): boolean =>
-      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item));
+      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item)) && !isCode(block);
     if (rowLine(start)) {
       while (end < blocks.length) {
         const prev = blocks[end - 1]?.items[0];
@@ -2227,10 +2231,32 @@ function detectTablesAndCode(
   linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
   bodyMonospace?: boolean,
 ): Block[] {
-  const detected = joinTableRowBlocks(blocks, linkMap).map((block) => {
+  /** A block in a resolved monospace font (body font not monospace) that passes the code test. */
+  const monoCode = (block: Block): boolean => {
+    if (bodyMonospace === true) return false;
+    let mono = 0;
+    let total = 0;
+    for (const item of block.items) {
+      total += item.str.length;
+      if (item.monospace === true) mono += item.str.length;
+    }
+    return total > 0 && mono / total >= 0.8 && isCodeBlock(block.items, codeFonts, { bodyMonospace });
+  };
+  const detected = joinTableRowBlocks(blocks, linkMap, monoCode).map((block) => {
+    // A dash or star "list item" in a monospace font is a line of code (YAML, a diff, a comment).
+    // A real bullet glyph or a number keeps it a list item, whatever the font.
+    if (
+      block.type === "list-item" && block.listKind === "bullet" &&
+      !TRUE_BULLET_PATTERN.test(block.items[0]?.str.trimStart() ?? "") && monoCode(block)
+    ) {
+      return { items: block.items, type: "code-block" as const };
+    }
     if (block.type !== "paragraph") return block;
 
-    // Check for table first (tables take priority over code blocks)
+    // Code first for blocks in a real monospace font: aligned code is not a table.
+    if (monoCode(block)) return { ...block, type: "code-block" as const };
+
+    // Tables take priority over code blocks, except for blocks in a real monospace font
     const tableRows = detectTable(block.items);
     if (tableRows) {
       return { ...block, type: "table" as const, tableRows };

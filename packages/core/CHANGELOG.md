@@ -59,6 +59,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Output change:** blocks of two or more lines in a monospace font are fenced
   as code unless they read as sentences, in a document whose body font is not
   monospace. A single line is fenced when it starts with a shell prompt.
+- **Output change:** aligned code in a monospace font is fenced, not turned into
+  a table, and a dash-marked line of monospace code is not a list item. A
+  table typed in a monospace font inside a proportional document is now fenced
+  with its columns aligned.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
