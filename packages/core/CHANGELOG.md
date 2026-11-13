@@ -144,3 +144,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   (mean word NID per page) for every tracked PDF and fails if it drops by more
   than 0.01. The shuffle-blocks and interleave-two-columns mutations are caught.
   No output change.
+- **Table metrics.** `eval/metrics/tables.ts` reads GFM tables with `markdown-it`
+  and scores them: TEDS (and TEDS-S), cell F1 and table detection F1. The
+  structure gate uses them, so the break-table-columns and shuffle-table-cells
+  mutations are caught. The validity ratchet gains `one-column-table` and
+  `mostly-empty-table` (both 0 on every tracked PDF today). The `ruled-table` and
+  `borderless-table` fixtures have floors. No output change.

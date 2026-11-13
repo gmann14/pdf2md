@@ -70,4 +70,13 @@ describe("table floors on generated fixtures", () => {
     expect(teds(f.truth.tables![0], tables[0])).toBeGreaterThanOrEqual(0.85);
     expect(cellF1(f.truth.tables![0], tables[0])).toBeGreaterThanOrEqual(0.85);
   });
+
+  it("ruled table: found once, TEDS at least 0.95", async () => {
+    const f = fixture("ruled-table");
+    const result = await convert(f.pdf.slice());
+    const tables = parseTables(result.markdown);
+    expect(tables).toHaveLength(1);
+    expect(teds(f.truth.tables![0], tables[0])).toBeGreaterThanOrEqual(0.95);
+    expect(cellF1(f.truth.tables![0], tables[0])).toBeGreaterThanOrEqual(0.95);
+  });
 });
