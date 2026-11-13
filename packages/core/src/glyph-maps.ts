@@ -12,7 +12,12 @@ export interface GlyphMap {
 
 export const GLYPH_MAPS: readonly GlyphMap[] = [
   // TeX math italic: slot 15 is epsilon (checked: scientific-rl-survey.pdf p10, academic-attention-paper.pdf p7).
-  { font: /^CMMI\d+$/, map: { "\u000f": "\u03B5" } },
+  // Slot 96 is the script l, which PDF.js returns as a backtick (slides-stanford-ml.pdf p2).
+  { font: /^CMMI\d+$/, map: { "\u000f": "\u03B5", "`": "\u2113" } },
+  // Wingdings: values from the audit's files (not tracked); U+25AA already maps in cleanText.
+  { font: /^Wingdings/, map: { "\uF0FC": "\u2713", "\uF046": "\u261E", "\uF06E": "\u25A0" } },
+  // OpenSymbol: read from the formula on whitepaper-bitcoin.pdf page 7.
+  { font: /^OpenSymbol$/, map: { "\uE09E": "(", "\uE09F": ")", "\uE085": ">", "\uE0C1": "\u03BB" } },
 ];
 
 /** Replace the characters of `text` that a rule for `fontName` knows. */

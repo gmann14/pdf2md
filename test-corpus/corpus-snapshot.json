@@ -8,8 +8,8 @@
     "structured": "2aac08d1202a8e2556faef46e720f90683039897c015a1b5bbb1f5b4177e2df2"
   },
   "code-book-think-python.pdf": {
-    "markdown": "b677aad31454edf7a5e5e2ce7dd2e803ccfc046644a99f7cbcc7b832f4fa871d",
-    "structured": "a8865e718ae910f84f75d7f4da0b063083d8f8d57120afb92847c17d62805bc2"
+    "markdown": "9c12554d8cccb1bd4de2df6036e0a0be73e989136c4cbb7ccf5ddd668bc2abd3",
+    "structured": "de40e5bd46e858c9b71080843fd471e1c231cd7555f7ca888be9ebe008f9c445"
   },
   "code-git-cheatsheet.pdf": {
     "markdown": "8dd5ed82cbd448055644bbe7c4f580d41ef96f91432ed9ee8080f9d1f251ef6f",
@@ -88,16 +88,16 @@
     "structured": "b1e40b7b438f64b1eb5d3006a9840c38f7ee89690214c575e8eb85932ac08d9a"
   },
   "scientific-resnet.pdf": {
-    "markdown": "ae130c25b297324eb18a75b175866d8aa1ba399998f2aaad66236211c9b60fc6",
-    "structured": "2a6b07e138d39c18e40c055fbf254e5018dcf7ce7b1b73220d43668cc2f8a139"
+    "markdown": "b517a06e1aae6c64a9be99387128fcef3da7c4a3d86b12f9483be48128337186",
+    "structured": "332013319c04c3c88a75605e467614246faa867e950d109a426e3af4cd20f500"
   },
   "scientific-rl-survey.pdf": {
     "markdown": "83e658b907a129a34e8eb0ffd220e631762a0b5773f416aa1ae6b1fc9233694f",
     "structured": "7442c158426b49af91aaeddb199d9b5ef4b9044aff61dcad08a99b3ed092c14b"
   },
   "slides-stanford-ml.pdf": {
-    "markdown": "1a36aaad7a7c0606f8ca58510c841e06bc1db87ffdbd1bf6c2aefb9a01184d1e",
-    "structured": "c38c8dc81c6140f5b001309a3c74b4f724248028f6148d68f62cb04407b73d28"
+    "markdown": "01b06383e2d006b5e1d2e5efdecc229f939236e40467e849d50ce5a3c09d3e95",
+    "structured": "b37979b7a9715b1ca30e44e534b799b69c31f457d8ff06eaf3eb9fd2e6d1e9af"
   },
   "tables-cdc-report.pdf": {
     "markdown": "b5fd7d2d92af2ac0e5926b2936503d65c4954b820a65f1a9b9d7ca04c5ec3da0",
@@ -108,7 +108,7 @@
     "structured": "5fa16c459f355abd39243f6373ceea81a2953eee7d38a8c792ad39b833ba0a4b"
   },
   "whitepaper-bitcoin.pdf": {
-    "markdown": "4ebe73211e615f52b511f1222014b83e6eec0eb72f63ae6f270d4a2a41d1c2ef",
-    "structured": "f005e982dc85f2a94cfb4751d20f2b600e5584ce236cdcddfc8474c0acdc6916"
+    "markdown": "bc57fc175ca02e553bed1b87ff087aae031e6f98ae149ab4d4a47798be865d5b",
+    "structured": "036f4067e4783a4c4a9761aa0d333e6216645fa3d564a96a7211804e656f8c42"
   }
 }

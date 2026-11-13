@@ -44,6 +44,8 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Changed
 
+- **Output change:** Private-use characters from symbol fonts are mapped to real
+  characters; bracket pieces are dropped; others become U+FFFD and are reported.
 - **Output change:** Mathematical alphanumeric letters are written as plain
   letters; ε in CMMI fonts is read; maths pages in MathTime fonts with no
   `= + ( )` get a warning.

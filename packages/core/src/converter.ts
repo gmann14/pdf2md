@@ -45,7 +45,8 @@ import {
   tocToMarkdown,
   collapseLeaders,
   markUnmappedGlyphs,
-  NEEDS_GLYPH_NAMES,
+  markPrivateUse,
+  NEEDS_FONT_LOOKUP,
   replaceByGlyphNames,
 } from "./detection.js";
 
@@ -390,7 +391,7 @@ async function extractPageItems(
   // Fonts are looked up only on pages with control characters (unmapped glyphs).
   const suspectFonts = new Set<string>();
   for (const item of textContent.items) {
-    if (isTextItem(item) && NEEDS_GLYPH_NAMES.test(item.str)) suspectFonts.add(item.fontName);
+    if (isTextItem(item) && NEEDS_FONT_LOOKUP.test(item.str)) suspectFonts.add(item.fontName);
   }
   const pageFonts = await readPageFonts(page, suspectFonts);
 
@@ -415,13 +416,17 @@ async function extractPageItems(
     // Read glyph names first, then show what is still unmapped as U+FFFD.
     const font = pageFonts.get(item.fontName);
     let named = font ? replaceByGlyphNames(item.str, font.differences) : item.str;
-    if (font?.name && NEEDS_GLYPH_NAMES.test(named)) named = remapGlyphs(font.name, named);
-    const { text: marked, lost } = markUnmappedGlyphs(named);
+    if (font?.name && NEEDS_FONT_LOOKUP.test(named)) named = remapGlyphs(font.name, named);
+    const unmapped = markUnmappedGlyphs(named);
+    // cleanText maps the known Symbol bullets and drops bracket pieces; private-use characters left are lost.
+    const privateUse = markPrivateUse(cleanText(unmapped.text));
+    const text = privateUse.text;
+    const lost = unmapped.lost + privateUse.lost;
     if (lost > 0) {
       lostGlyphs += lost;
       if (font?.name) lostByFont.set(font.name, (lostByFont.get(font.name) ?? 0) + lost);
     }
-    const counts = countCharacters(marked);
+    const counts = countCharacters(text);
     charCount += counts.charCount;
     badCharCount += counts.badCharCount;
 
@@ -442,7 +447,7 @@ async function extractPageItems(
     const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
 
     items.push({
-      str: cleanText(marked),
+      str: text,
       x,
       y,
       width: item.width,

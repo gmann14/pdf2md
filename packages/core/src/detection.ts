@@ -949,6 +949,25 @@ export function glyphNameToText(name: string): string | undefined {
 export const NEEDS_GLYPH_NAMES = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/;
 
 /**
+ * Characters that make a page worth a font lookup (one operator list): control
+ * codes, private-use characters, and the backtick (CMMI12 draws a script l there).
+ */
+export const NEEDS_FONT_LOOKUP = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uE000-\uF8FF`]/;
+
+/**
+ * Replace each private-use character (U+E000 to U+F8FF) with U+FFFD and say how
+ * many there were. Run it after `cleanText` and after the font tables.
+ */
+export function markPrivateUse(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(/[\uE000-\uF8FF]/g, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/**
  * Read control characters as the glyph names a font's `differences` list gives
  * their codes ("one.tab" is "1"). Characters whose code has no readable name
  * are left alone.
@@ -996,6 +1015,8 @@ export function cleanText(s: string): string {
     // private-use area; map them so list detection sees a bullet.
     .replace(/\uf0b7/g, "\u2022") // Symbol bullet
     .replace(/\uf0a7/g, "\u25aa") // Wingdings small square
+    // The pieces that build a tall bracket, brace or radical (CMEX10): no text.
+    .replace(/[\uF8E6-\uF8FE]/g, "")
     // Strip remaining C0 control chars (except tab, newline, carriage return)
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     // Strip remaining C1 control chars (U+0080-U+009F) that weren't mapped above
