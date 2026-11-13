@@ -134,3 +134,8 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Heading check.** `pnpm check:headings` lists every heading for the whole
   corpus with counts of likely-wrong ones (level skips, long, sentence-like,
   repeated), and `--diff` compares two snapshots.
+- **Generated fixtures with a known answer.** `eval/fixtures/generated.ts` builds
+  ten PDFs (columns, tables with and without borders, headings with and without
+  bookmarks, lists, code, footnotes, a Type 3 font with its own character map)
+  together with the right answer for each, for the reading-order, table, list and
+  code metrics. No output change.
