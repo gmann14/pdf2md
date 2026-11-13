@@ -357,7 +357,9 @@ function toItem(line: Line, horizontal: boolean): Item {
 
 /** Groups items whose boxes are at most LINK_GAP apart (union-find over a sweep). */
 function groupItems(items: Item[]): Item[][] {
-  const order = items.map((_, i) => i).sort((a, b) => items[a].minX - items[b].minX);
+  // Sweep down the page: a table's rules are stacked, so each line is only
+  // compared with the few lines that start within LINK_GAP of its end.
+  const order = items.map((_, i) => i).sort((a, b) => items[a].minY - items[b].minY);
   const parent = items.map((_, i) => i);
   const find = (i: number): number => {
     while (parent[i] !== i) {
@@ -370,8 +372,8 @@ function groupItems(items: Item[]): Item[][] {
     const p = items[order[a]];
     for (let b = a + 1; b < order.length; b++) {
       const q = items[order[b]];
-      if (q.minX > p.maxX + LINK_GAP) break;
-      if (q.minY > p.maxY + LINK_GAP || p.minY > q.maxY + LINK_GAP) continue;
+      if (q.minY > p.maxY + LINK_GAP) break;
+      if (q.minX > p.maxX + LINK_GAP || p.minX > q.maxX + LINK_GAP) continue;
       parent[find(order[b])] = find(order[a]);
     }
   }
@@ -572,6 +574,16 @@ export const MAX_OPEN_CELL_SHARE = 0.34;
 export const MIN_SLOT_FILL = 0.5;
 export const MAX_GRID_COLUMNS = 20;
 
+/** D1: refuse a grid when more than this share of its text cells span several tracks. */
+export const MAX_SPANNING_SHARE = 1 / 3;
+/** D2: a gap between two items on one baseline wider than this many text heights is a column gap. */
+export const COLUMN_GAP_HEIGHTS = 1.5;
+/** D2: this many rows with a column gap at the same x make a hidden column. */
+export const HIDDEN_COLUMN_ROWS = 3;
+
+/** D3: the fewest shared baselines that make a ruled row several rows. */
+const SHARED_BASELINES_MIN = 3;
+
 const BASELINE_TOL = 3; // pt; items this close vertically share a baseline
 const STACK_TOL = 2; // pt; slack when matching baselines across cells
 const TOUCH_GAP = 0.15; // share of text height; closer than this, items touch
@@ -631,25 +643,54 @@ function baselines(items: GridText[]): { y: number; items: GridText[] }[] {
   return lines;
 }
 
-/** Joins items on one baseline: nothing between items that touch, one space otherwise. */
-function joinLine(items: GridText[]): string {
-  let out = "";
-  let prev: GridText | null = null;
-  for (const item of items) {
-    if (prev) {
-      const gap = item.x - (prev.x + prev.width);
-      const size = Math.max(Math.min(prev.height, item.height), 1);
-      const touching = gap > -size * TOUCH_OVERLAP && gap < size * TOUCH_GAP;
-      if (!touching && !/\s$/.test(out) && !/^\s/.test(item.str)) out += " ";
-    }
-    out += item.str;
-    prev = item;
-  }
-  return out;
+/** Where a link applies: returns the URL an item is part of, if any. */
+export type HrefOf = (item: GridText) => string | undefined;
+
+interface Piece {
+  sep: string;
+  str: string;
+  url?: string;
 }
 
-function cellText(items: GridText[]): string {
-  return baselines(items).map((line) => joinLine(line.items)).join(" ").replace(/\s+/g, " ").trim();
+/** Pieces of one baseline: nothing between items that touch, one space otherwise. */
+function linePieces(items: GridText[], hrefOf?: HrefOf): Piece[] {
+  const pieces: Piece[] = [];
+  let prevItem: GridText | null = null;
+  let prevStr = "";
+  for (const item of items) {
+    let sep = "";
+    if (prevItem) {
+      const gap = item.x - (prevItem.x + prevItem.width);
+      const size = Math.max(Math.min(prevItem.height, item.height), 1);
+      const touching = gap > -size * TOUCH_OVERLAP && gap < size * TOUCH_GAP;
+      if (!touching && !/\s$/.test(prevStr) && !/^\s/.test(item.str)) sep = " ";
+    }
+    pieces.push({ sep, str: item.str, url: hrefOf?.(item) });
+    prevItem = item;
+    prevStr = item.str;
+  }
+  return pieces;
+}
+
+/** Writes pieces as text. Neighbours that share a link URL become one `[text](url)`. */
+function writePieces(pieces: Piece[]): string {
+  const merged: Piece[] = [];
+  for (const piece of pieces) {
+    const last = merged[merged.length - 1];
+    if (piece.url && last?.url === piece.url) last.str += piece.sep + piece.str;
+    else merged.push({ ...piece });
+  }
+  return merged.map((p) => (p.url ? `${p.sep}[${p.str.trim()}](${p.url})` : p.sep + p.str)).join("");
+}
+
+/** Joins items on one baseline (see linePieces). */
+function joinLine(items: GridText[], hrefOf?: HrefOf): string {
+  return writePieces(linePieces(items, hrefOf));
+}
+
+/** Baselines top to bottom joined with one space. A link that wraps is one link per line. */
+function cellText(items: GridText[], hrefOf?: HrefOf): string {
+  return baselines(items).map((line) => joinLine(line.items, hrefOf)).join(" ").replace(/\s+/g, " ").trim();
 }
 
 /** Step 4: drop tracks that are gutters or hold no text; renumber and recount the spans. */
@@ -689,6 +730,39 @@ function pruneTracks(
 }
 
 /**
+ * True when the lines of a cell read as one wrapped sentence: a line of three
+ * or more words is followed by a line that starts in lower case.
+ * Wrapped cells often have the same number of lines side by side; stacked rows
+ * do not run on like that.
+ */
+function looksLikeWrappedProse(lines: string[]): boolean {
+  let flows = 0;
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const words = lines[i].match(/\p{L}{2,}/gu)?.length ?? 0;
+    if (words >= 3 && /^["“‘'(]?\p{Ll}/u.test(lines[i + 1].trim())) flows++;
+  }
+  return flows >= 1;
+}
+
+/**
+ * Step D3: when every text cell of a ruled row (at least two) has the same
+ * number of baselines, and the baselines line up across the cells, the row is
+ * several rows. Cells that really wrap rarely agree on how many lines they
+ * have. Needs three or more lines: a two-line header that wraps in every cell
+ * ("Run time of / Algorithm A") would otherwise be split in two.
+ * Returns the shared baselines, or null.
+ */
+function sharedBaselines(cells: WorkCell[]): number[] | null {
+  if (cells.length < 2) return null;
+  if (cells.some((c) => looksLikeWrappedProse(baselines(c.items).map((l) => joinLine(l.items))))) return null;
+  const lines = cells.map((c) => baselines(c.items).map((l) => l.y));
+  const count = lines[0].length;
+  if (count < SHARED_BASELINES_MIN || lines.some((l) => l.length !== count)) return null;
+  const aligned = lines.every((l) => l.every((y, j) => Math.abs(y - lines[0][j]) <= STACK_TOL));
+  return aligned ? lines[0] : null;
+}
+
+/**
  * Step 6: a ruled row that holds several rows of numbers is several rows. A
  * number does not wrap, so two numbers under each other are two rows.
  */
@@ -696,6 +770,11 @@ function splitStackedRows(cells: WorkCell[], rows: Track[]): { cells: WorkCell[]
   const split = new Map<number, number[]>();
   rows.forEach((_, r) => {
     const single = cells.filter((c) => c.row === r && c.rowSpan === 1 && c.items.length > 0);
+    const shared = sharedBaselines(single);
+    if (shared) {
+      split.set(r, shared);
+      return;
+    }
     let best: number[] | null = null;
     let bestCell: WorkCell | null = null;
     for (const cell of single) {
@@ -757,12 +836,45 @@ function splitStackedRows(cells: WorkCell[], rows: Track[]): { cells: WorkCell[]
 }
 
 /**
+ * Step D2: true when, inside one ruled column, three or more rows show a gap
+ * wider than COLUMN_GAP_HEIGHTS text heights at the same place. Such a grid has
+ * columns the rules do not draw (a table with only horizontal rules and a few
+ * vertical ones).
+ */
+function hasHiddenColumns(cells: WorkCell[]): boolean {
+  const byColumn = new Map<number, { left: number; right: number; row: number }[]>();
+  for (const cell of cells) {
+    for (const line of baselines(cell.items)) {
+      for (let i = 1; i < line.items.length; i++) {
+        const prev = line.items[i - 1];
+        const next = line.items[i];
+        const left = prev.x + prev.width;
+        const height = Math.max(prev.height, next.height);
+        if (next.x - left > height * COLUMN_GAP_HEIGHTS) {
+          const gaps = byColumn.get(cell.col) ?? [];
+          gaps.push({ left, right: next.x, row: cell.row });
+          byColumn.set(cell.col, gaps);
+        }
+      }
+    }
+  }
+  for (const gaps of byColumn.values()) {
+    for (const gap of gaps) {
+      const rows = new Set(gaps.filter((o) => o.left <= gap.right && gap.left <= o.right).map((o) => o.row));
+      if (rows.size >= HIDDEN_COLUMN_ROWS) return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Puts text into the cells of a grid and decides whether it is a table.
- * Returns a new grid (the input is not changed) with `text` filled in, gutters
+ * `options.href` says which items are part of a link; their text is written
+ * as `[text](url)`. Returns a new grid (the input is not changed) with `text` filled in, gutters
  * and empty tracks removed and stacked number rows split; or null when the
  * grid does not look like a table (a diagram, a frame, a form of empty boxes).
  */
-export function fillGrid(grid: Grid, items: GridText[]): Grid | null {
+export function fillGrid(grid: Grid, items: GridText[], options: { href?: HrefOf } = {}): Grid | null {
   const nc = grid.xs.length - 1;
   const nr = grid.ys.length - 1;
   if (nc < 1 || nr < 1) return null;
@@ -803,7 +915,20 @@ export function fillGrid(grid: Grid, items: GridText[]): Grid | null {
 
   // Accept or refuse, part 2: the shape of the result.
   if (rows.length < 2 || cols.length < 2 || cols.length > MAX_GRID_COLUMNS) return null;
+  // D4: a boxed title is two cells side by side, not a table.
+  if (rows.length < 3 && cols.length < 3) return null;
   const withText = cells.filter((c) => c.items.length > 0);
+  // A number does not wrap: a cell that still holds several lines of numbers
+  // after the split step was misread (rows with headings between them, for
+  // example). The text detector does better there, so the grid is refused.
+  if (cells.some((c) => {
+    const lines = baselines(c.items);
+    return lines.length >= 2 && lines.every((l) => NUMBER_LINE.test(joinLine(l.items).replace(/\s+/g, "")));
+  })) return null;
+  // D1: a form page is mostly wide cells, not rows and columns.
+  if (withText.filter((c) => c.rowSpan > 1 || c.colSpan > 1).length / withText.length > MAX_SPANNING_SHARE) return null;
+  // D2: columns of text inside one ruled column mean the grid is only partly ruled.
+  if (hasHiddenColumns(withText)) return null;
   if (withText.filter((c) => c.closed).length < 4) return null;
   if (new Set(withText.map((c) => c.col)).size < 2 || new Set(withText.map((c) => c.row)).size < 2) return null;
   const covered = new Set<number>();
@@ -817,7 +942,7 @@ export function fillGrid(grid: Grid, items: GridText[]): Grid | null {
   const out: Cell[] = cells
     .map(({ items: cellItems, ...cell }) => ({
       ...cell,
-      text: cellText(cellItems),
+      text: cellText(cellItems, options.href),
       left: xs[cell.col],
       top: ys[cell.row],
       right: xs[cell.col + cell.colSpan],

@@ -128,13 +128,13 @@ If you have a business name, trade name, DBA name, or disregarded entity name, e
 
 Check the appropriate box on line 3a for the U.S. federal tax classification of the person whose name is entered on line 1. Check only one box on line 3a.
 
-IF the entity/individual on line 1 THEN check the box for . . . is a(n) . . .
-
-- Corporation Corporation. • Individual or Individual/sole proprietor. • Sole proprietorship
-
-- LLC classified as a partnership Limited liability company and for U.S. federal tax purposes or enter the appropriate tax • LLC that has filed Form 8832 or classification: 2553 electing to be taxed as a P = Partnership, corporation C = C corporation, or S = S corporation.
-
-- Partnership Partnership. • Trust/estate Trust/estate.
+| IF the entity/individual on line 1 is a(n) . . .                                                                                                | THEN check the box for . . .                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| • Corporation                                                                                                                                   | Corporation.                                                                                                                      |
+| • Individual or • Sole proprietorship                                                                                                           | Individual/sole proprietor.                                                                                                       |
+| • LLC classified as a partnership for U.S. federal tax purposes or • LLC that has filed Form 8832 or 2553 electing to be taxed as a corporation | Limited liability company and enter the appropriate tax classification: P = Partnership, C = C corporation, or S = S corporation. |
+| • Partnership                                                                                                                                   | Partnership.                                                                                                                      |
+| • Trust/estate                                                                                                                                  | Trust/estate.                                                                                                                     |
 
 ### Line 3b
 

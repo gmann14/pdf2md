@@ -38,6 +38,17 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Changed
 
+- **Output change:** Tables with drawn borders are read from their borders. The
+  converter reads the lines each page draws, builds a grid of cells from them,
+  and puts the page's text in the cells, so wrapped cells, empty columns and
+  merged cells keep their place (the Arduino pin tables, the NIST framework
+  tables and the W-4 withholding tables are tables now, not plain text). Grids
+  that look like forms, diagrams, boxed titles or half-ruled tables are left to
+  the text detector. A page with more than 5,000 drawn paths is not searched and
+  gets a `table_fallback` warning, so such a file's status is now `partial`.
+  Each page's drawing is now read on every conversion, which costs time: the 28
+  tracked PDFs took about 13 s before and about 21 s after (best of five runs on
+  a busy machine; `emphasis: false` no longer skips the read).
 - **No file-size limit in Node.** It was 15 MB everywhere. Browsers still
   default to 15 MB, and the web app passes it explicitly.
 - **`convert()` no longer rejects** on errors after the PDF is loaded; it

@@ -8765,7 +8765,12 @@ Suppose you have analyzed two algorithms and expressed their run times in terms 
 
 The following table shows the run time of these algorithms for different problem sizes:
 
-Input Run time of Run time of size Algorithm A Algorithm B 10 1 001 111 100 10 001 10 101 1 000 100 001 1 001 001 10 000 1 000 001 100 010 001
+| Input size | Run time of Algorithm A | Run time of Algorithm B |
+| ---------- | ----------------------- | ----------------------- |
+| 10         | 1 001                   | 111                     |
+| 100        | 10 001                  | 10 101                  |
+| 1 000      | 100 001                 | 1 001 001               |
+| 10 000     | 1 000 001               | 100 010 001             |
 
 At n = 10, Algorithm A looks pretty bad; it takes almost 10 times longer than Algorithm B. But for n = 100 they are about the same, and for larger values A is much better.
 

@@ -115,9 +115,9 @@ We will show in section 4.1 that this minimax game has a global optimum for pg =
 
 - Sample minibatch of m examples {x , . . . , x } from data generating distribution pdata(x). • Update the discriminator by ascending its stochastic gradient:
 
-∑ m
+m
 
-1 [ ( ) ( ( ( )))]
+1 ∑ [ ( ) ( ( ( )))]
 
 (i) (i)
 
@@ -249,13 +249,15 @@ and that by subtracting this expression from C(G) = V (DG
 
 , G), we obtain:
 
-( ∥ ) ( ∥ ) ∥ pdata p ∥ C(G) = − log(4) + KL pdata
+( ∥ ) ( ∥ ) ∥ pdata + pg
 
-∥ + g pdata + pg
+∥ pdata + p C(G) = − log(4) + KL pdata
 
-∥ + KL pg
+∥ ∥ + KL pg
 
-∥ (5) 2 ∥ 2
+∥ g
+
+2 ∥ (5) 2
 
 where KL is the Kullback–Leibler divergence. We recognize in the previous expression the Jensen– Shannon divergence between the model’s distribution and the data generating process:
 
@@ -317,7 +319,13 @@ Figure 2: Visualization of samples from the model. Rightmost column shows the ne
 
 Figure 3: Digits obtained by linearly interpolating between coordinates in z space of the full model.
 
-Deep directed Deep undirected Generative Adversarial models graphical models graphical models autoencoders Inference needed Enforced tradeoff during training. Synchronizing the between mixing Inference needed MCMC needed to discriminator with Training and power of during training. approximate the generator. reconstruction partition function Helvetica. generation gradient. Learned Learned Variational MCMC-based Inference approximate approximate inference inference inference inference Requires Markov Requires Markov Sampling No difficulties No difficulties chain chain Not explicitly Not explicitly Intractable, may be Intractable, may be represented, may be represented, may be Evaluating p(x) approximated with approximated with approximated with approximated with AIS AIS Parzen density Parzen density estimation estimation Any differentiable Any differentiable Nearly all models Careful design function is function is Model design incur extreme needed to ensure theoretically theoretically difficulty multiple properties permitted permitted
+|                 | Deep directed graphical models             | Deep undirected graphical models                                                          | Generative autoencoders                                                        | Adversarial models                                                             |
+| --------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Training        | Inference needed during training.          | Inference needed during training. MCMC needed to approximate partition function gradient. | Enforced tradeoff between mixing and power of reconstruction generation        | Synchronizing the discriminator with the generator. Helvetica.                 |
+| Inference       | Learned approximate inference              | Variational inference                                                                     | MCMC-based inference                                                           | Learned approximate inference                                                  |
+| Sampling        | No difficulties                            | Requires Markov chain                                                                     | Requires Markov chain                                                          | No difficulties                                                                |
+| Evaluating p(x) | Intractable, may be approximated with AIS  | Intractable, may be approximated with AIS                                                 | Not explicitly represented, may be approximated with Parzen density estimation | Not explicitly represented, may be approximated with Parzen density estimation |
+| Model design    | Nearly all models incur extreme difficulty | Careful design needed to ensure multiple properties                                       | Any differentiable function is theoretically permitted                         | Any differentiable function is theoretically permitted                         |
 
 Table 2: Challenges in generative modeling: a summary of the difficulties encountered by different approaches to deep generative modeling for each of the major operations involving a model.
 

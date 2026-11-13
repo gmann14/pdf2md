@@ -968,7 +968,15 @@ A name may optionally be *qualified* in certain circumstances by prepending them
 
 ### 2.5. NUMERIC LITERALS
 
-Since a qualified name is a lexeme, no spaces are allowed between the qualifier and the name. Sample lexical analyses are shown below. This Lexes as this f.g f . g (three tokens) F.g F.g (qualified ‘g’) f.. f .. (two tokens) F.. F.. (qualified ‘.’) F. F . (two tokens)
+Since a qualified name is a lexeme, no spaces are allowed between the qualifier and the name. Sample lexical analyses are shown below.
+
+| This | Lexes as this        |
+| ---- | -------------------- |
+| f.g  | f . g (three tokens) |
+| F.g  | F.g (qualified ‘g’)  |
+| f..  | f .. (two tokens)    |
+| F..  | F.. (qualified ‘.’)  |
+| F.   | F . (two tokens)     |
 
 The qualifier does not change the syntactic treatment of a name; for example, Prelude.+ is an infix operator with the same fixity as the definition of + in the Prelude (Section 4.4.2).
 
@@ -1124,7 +1132,14 @@ The grammar is ambiguous regarding the extent of lambda abstractions, let expres
 
 Sample parses are shown below.
 
-This Parses as f x + g y (f x) + (g y) - f x + y (- (f x)) + y let { ... } in x + y let { ... } in (x + y) z + let { ... } in x + y z + (let { ... } in (x + y)) f x y :: Int (f x y) :: Int \ x -> a+b :: Int \ x -> ((a+b) :: Int)
+| This                     | Parses as                    |
+| ------------------------ | ---------------------------- |
+| f x + g y                | (f x) + (g y)                |
+| - f x + y                | (- (f x)) + y                |
+| let { ... } in x + y     | let { ... } in (x + y)       |
+| z + let { ... } in x + y | z + (let { ... } in (x + y)) |
+| f x y :: Int             | (f x y) :: Int               |
+| \ x -> a+b :: Int        | \ x -> ((a+b) :: Int)        |
 
 For the sake of clarity, the rest of this section will assume that expressions involving infix operators have been resolved according to the fixities of the operators.
 
@@ -2526,7 +2541,18 @@ There are three kinds of fixity, non-, leftand right-associativity (infix, infix
 
 ### 4.4. NESTED DECLARATIONS
 
-Prec- Left associative Non-associative Right associative edence operators operators operators 9 !! . 8 ˆ, ˆˆ, ** 7 *, /, ‘div‘, ‘mod‘, ‘rem‘, ‘quot‘ 6 +, - 5 :, ++ 4 ==, /=, <, <=, >, >=, ‘elem‘, ‘notElem‘ 3 && 2 || 1 >>, >>= 0 $, $!, ‘seq‘
+| Precedence | Left associative operators        | Non-associative operators               | Right associative operators |
+| ------------ | --------------------------------- | --------------------------------------- | --------------------------- |
+| 9            | !!                                |                                         | .                           |
+| 8            |                                   |                                         | ˆ, ˆˆ, **                   |
+| 7            | *, /, ‘div‘, ‘mod‘, ‘rem‘, ‘quot‘ |                                         |                             |
+| 6            | +, -                              |                                         |                             |
+| 5            |                                   |                                         | :, ++                       |
+| 4            |                                   | ==, /=, <, <=, >, >=, ‘elem‘, ‘notElem‘ |                             |
+| 3            |                                   |                                         | &&                          |
+| 2            |                                   |                                         | \|\|                        |
+| 1            | >>, >>=                           |                                         |                             |
+| 0            |                                   |                                         | $, $!, ‘seq‘                |
 
 Table 4.1: Precedences and fixities of prelude operators
 
@@ -3571,7 +3597,14 @@ The Prelude defines only the most basic numeric types: fixed sized integers (Int
 
 CHAPTER 6. PREDEFINED TYPES AND CLASSES
 
-Type Class Description Integer Integral Arbitrary-precision integers Int Integral Fixed-precision integers (Integral a) => Ratio a RealFrac Rational numbers Float RealFloat Real floating-point, single precision Double RealFloat Real floating-point, double precision (RealFloat a) => Complex a Floating Complex floating-point
+| Type                       | Class     | Description                           |
+| -------------------------- | --------- | ------------------------------------- |
+| Integer                    | Integral  | Arbitrary-precision integers          |
+| Int                        | Integral  | Fixed-precision integers              |
+| (Integral a) => Ratio a    | RealFrac  | Rational numbers                      |
+| Float                      | RealFloat | Real floating-point, single precision |
+| Double                     | RealFloat | Real floating-point, double precision |
+| (RealFloat a) => Complex a | Floating  | Complex floating-point                |
 
 Table 6.1: Standard Numeric Types
 
@@ -4221,7 +4254,24 @@ In addition to the language extension discussed in previous sections, the FFI in
 
 ### 8.7. THE EXTERNAL C INTERFACE
 
-C symbol Haskell symbol Constraint on concrete C type HsChar Char integral type HsInt Int signed integral type, ≥ 30 bit HsInt8 Int8 signed integral type, 8 bit; int8_t if available HsInt16 Int16 signed integral type, 16 bit; int16_t if available HsInt32 Int32 signed integral type, 32 bit; int32_t if available HsInt64 Int64 signed integral type, 64 bit; int64_t if available HsWord8 Word8 unsigned integral type, 8 bit; uint8_t if available HsWord16 Word16 unsigned integral type, 16 bit; uint16_t if available HsWord32 Word32 unsigned integral type, 32 bit; uint32_t if available HsWord64 Word64 unsigned integral type, 64 bit; uint64_t if available HsFloat Float floating point type HsDouble Double floating point type HsBool Bool int HsPtr Ptr a (void *) HsFunPtr FunPtr a (void (*)(void)) HsStablePtr StablePtr a (void *)
+| C symbol    | Haskell symbol | Constraint on concrete C type                         |
+| ----------- | -------------- | ----------------------------------------------------- |
+| HsChar      | Char           | integral type                                         |
+| HsInt       | Int            | signed integral type, ≥ 30 bit                        |
+| HsInt8      | Int8           | signed integral type, 8 bit; int8_t if available      |
+| HsInt16     | Int16          | signed integral type, 16 bit; int16_t if available    |
+| HsInt32     | Int32          | signed integral type, 32 bit; int32_t if available    |
+| HsInt64     | Int64          | signed integral type, 64 bit; int64_t if available    |
+| HsWord8     | Word8          | unsigned integral type, 8 bit; uint8_t if available   |
+| HsWord16    | Word16         | unsigned integral type, 16 bit; uint16_t if available |
+| HsWord32    | Word32         | unsigned integral type, 32 bit; uint32_t if available |
+| HsWord64    | Word64         | unsigned integral type, 64 bit; uint64_t if available |
+| HsFloat     | Float          | floating point type                                   |
+| HsDouble    | Double         | floating point type                                   |
+| HsBool      | Bool           | int                                                   |
+| HsPtr       | Ptr a          | (void *)                                              |
+| HsFunPtr    | FunPtr a       | (void (*)(void))                                      |
+| HsStablePtr | StablePtr a    | (void *)                                              |
 
 Table 8.2: C Interface to Basic Haskell Types
 
@@ -4239,7 +4289,46 @@ Every Haskell system that implements the FFI needs to provide a C header file na
 
 CHAPTER 8. FOREIGN FUNCTION INTERFACE
 
-CPP symbol Haskell value Description HS_CHAR_MIN minBound :: Char HS_CHAR_MAX maxBound :: Char HS_INT_MIN minBound :: Int HS_INT_MAX maxBound :: Int HS_INT8_MIN minBound :: Int8 HS_INT8_MAX maxBound :: Int8 HS_INT16_MIN minBound :: Int16 HS_INT16_MAX maxBound :: Int16 HS_INT32_MIN minBound :: Int32 HS_INT32_MAX maxBound :: Int32 HS_INT64_MIN minBound :: Int64 HS_INT64_MAX maxBound :: Int64 HS_WORD8_MAX maxBound :: Word8 HS_WORD16_MAX maxBound :: Word16 HS_WORD32_MAX maxBound :: Word32 HS_WORD64_MAX maxBound :: Word64 HS_FLOAT_RADIX floatRadix :: Float HS_FLOAT_ROUND n/a rounding style as per [7] HS_FLOAT_EPSILON n/a difference between 1 and the least value greater than 1 as per [7] HS_DOUBLE_EPSILON n/a (as above) HS_FLOAT_DIG n/a number of decimal digits as per [7] HS_DOUBLE_DIG n/a (as above) HS_FLOAT_MANT_DIG floatDigits :: Float HS_DOUBLE_MANT_DIG floatDigits :: Double HS_FLOAT_MIN n/a minimum floating point number as per [7] HS_DOUBLE_MIN n/a (as above) HS_FLOAT_MIN_EXP fst . floatRange :: Float HS_DOUBLE_MIN_EXP fst . floatRange :: Double HS_FLOAT_MIN_10_EXP n/a minimum decimal exponent as per [7] HS_DOUBLE_MIN_10_EXP n/a (as above) HS_FLOAT_MAX n/a maximum floating point number as per [7] HS_DOUBLE_MAX n/a (as above) HS_FLOAT_MAX_EXP snd . floatRange :: Float HS_DOUBLE_MAX_EXP snd . floatRange :: Double HS_FLOAT_MAX_10_EXP n/a maximum decimal exponent as per [7] HS_DOUBLE_MAX_10_EXP n/a (as above) HS_BOOL_FALSE False HS_BOOL_TRUE True
+| CPP symbol           | Haskell value              | Description                                                        |
+| -------------------- | -------------------------- | ------------------------------------------------------------------ |
+| HS_CHAR_MIN          | minBound :: Char           |                                                                    |
+| HS_CHAR_MAX          | maxBound :: Char           |                                                                    |
+| HS_INT_MIN           | minBound :: Int            |                                                                    |
+| HS_INT_MAX           | maxBound :: Int            |                                                                    |
+| HS_INT8_MIN          | minBound :: Int8           |                                                                    |
+| HS_INT8_MAX          | maxBound :: Int8           |                                                                    |
+| HS_INT16_MIN         | minBound :: Int16          |                                                                    |
+| HS_INT16_MAX         | maxBound :: Int16          |                                                                    |
+| HS_INT32_MIN         | minBound :: Int32          |                                                                    |
+| HS_INT32_MAX         | maxBound :: Int32          |                                                                    |
+| HS_INT64_MIN         | minBound :: Int64          |                                                                    |
+| HS_INT64_MAX         | maxBound :: Int64          |                                                                    |
+| HS_WORD8_MAX         | maxBound :: Word8          |                                                                    |
+| HS_WORD16_MAX        | maxBound :: Word16         |                                                                    |
+| HS_WORD32_MAX        | maxBound :: Word32         |                                                                    |
+| HS_WORD64_MAX        | maxBound :: Word64         |                                                                    |
+| HS_FLOAT_RADIX       | floatRadix :: Float        |                                                                    |
+| HS_FLOAT_ROUND       | n/a                        | rounding style as per [7]                                          |
+| HS_FLOAT_EPSILON     | n/a                        | difference between 1 and the least value greater than 1 as per [7] |
+| HS_DOUBLE_EPSILON    | n/a                        | (as above)                                                         |
+| HS_FLOAT_DIG         | n/a                        | number of decimal digits as per [7]                                |
+| HS_DOUBLE_DIG        | n/a                        | (as above)                                                         |
+| HS_FLOAT_MANT_DIG    | floatDigits :: Float       |                                                                    |
+| HS_DOUBLE_MANT_DIG   | floatDigits :: Double      |                                                                    |
+| HS_FLOAT_MIN         | n/a                        | minimum floating point number as per [7]                           |
+| HS_DOUBLE_MIN        | n/a                        | (as above)                                                         |
+| HS_FLOAT_MIN_EXP     | fst . floatRange :: Float  |                                                                    |
+| HS_DOUBLE_MIN_EXP    | fst . floatRange :: Double |                                                                    |
+| HS_FLOAT_MIN_10_EXP  | n/a                        | minimum decimal exponent as per [7]                                |
+| HS_DOUBLE_MIN_10_EXP | n/a                        | (as above)                                                         |
+| HS_FLOAT_MAX         | n/a                        | maximum floating point number as per [7]                           |
+| HS_DOUBLE_MAX        | n/a                        | (as above)                                                         |
+| HS_FLOAT_MAX_EXP     | snd . floatRange :: Float  |                                                                    |
+| HS_DOUBLE_MAX_EXP    | snd . floatRange :: Double |                                                                    |
+| HS_FLOAT_MAX_10_EXP  | n/a                        | maximum decimal exponent as per [7]                                |
+| HS_DOUBLE_MAX_10_EXP | n/a                        | (as above)                                                         |
+| HS_BOOL_FALSE        | False                      |                                                                    |
+| HS_BOOL_TRUE         | True                       |                                                                    |
 
 Table 8.3: C Interface to Range and Precision of Basic Types
 

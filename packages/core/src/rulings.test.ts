@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { getPdfjs } from "./pdf-compat.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 import { buildGrids, fillGrid, gridRows, itemsInGrid, segmentsFromOperatorList, type GridText, type Segment } from "./rulings.js";
 
 const path = (...nums: number[]) => [new Float32Array(nums)];
@@ -230,5 +231,83 @@ describe("fillGrid (TB-10 step A)", () => {
   it("returns nothing for a grid with no text", () => {
     const [grid] = buildGrids(ruled([72, 172, 272], [100, 120, 140]));
     expect(fillGrid(grid, [])).toBeNull();
+  });
+  it("D2: refuses a grid whose ruled column holds text columns that are not ruled", () => {
+    const [grid] = buildGrids(ruled([72, 172, 472], [100, 120, 140, 160, 180]));
+    const rows = [0, 1, 2, 3].flatMap((r) => [
+      text(`row${r}`, 76, 114 + r * 20), text("1.2", 180, 114 + r * 20), text("3.4", 400, 114 + r * 20),
+    ]);
+    expect(fillGrid(grid, rows)).toBeNull();
+    // Two rows with such a gap are not enough to call it a hidden column.
+    expect(fillGrid(grid, rows.filter((t) => !/^(1\.2|3\.4)$/.test(t.str) || t.y < 135))).not.toBeNull();
+  });
+
+  it("D4: refuses a boxed title (two rows, two columns)", () => {
+    const [grid] = buildGrids(ruled([72, 172, 272], [100, 120, 140]));
+    expect(fillGrid(grid, [text("Official", 76, 114), text("Poverty", 176, 114), text("Measure", 76, 134), text("Report", 176, 134)])).toBeNull();
+  });
+
+  it("D1: refuses a grid whose text sits mostly in spanning cells (a form)", () => {
+    const ys = [100, 120, 140, 160, 180];
+    // The middle line exists only in the first row: the other rows are one wide cell each.
+    const [form] = buildGrids([v(72, 100, 180), v(272, 100, 180), v(172, 100, 120), ...ys.map((y) => h(y, 72, 272))]);
+    const wide = [1, 2, 3].map((r) => text(`field ${r}`, 76, 114 + r * 20));
+    expect(fillGrid(form, [text("a", 76, 114), text("b", 176, 114), ...wide])).toBeNull();
+    const [plain] = buildGrids(ruled([72, 172, 272], ys));
+    expect(fillGrid(plain, [text("a", 76, 114), text("b", 176, 114), ...wide, text("c", 176, 134), text("d", 176, 154), text("e", 176, 174)])).not.toBeNull();
+  });
+  it("keeps wrapped prose in one row, even when every cell wraps to the same number of lines", () => {
+    const [grid] = buildGrids(ruled([72, 272, 472], [100, 120, 180, 200]));
+    const filled = fillGrid(grid, [
+      text("Topic", 76, 114), text("Notes", 276, 114),
+      text("the first part of a long", 76, 134), text("it runs on past the end of", 276, 134),
+      text("sentence that wraps", 76, 146), text("the line and goes on to", 276, 146),
+      text("and then stops here", 76, 158), text("finish here in the end", 276, 158),
+      text("Last", 76, 194), text("Row", 276, 194),
+    ]);
+    expect(filled && gridRows(filled)).toHaveLength(3);
+  });
+
+  it("refuses a grid when numbers stay stacked in a cell after the split step", () => {
+    const [grid] = buildGrids(ruled([72, 172, 272], [100, 120, 180, 200]));
+    const filled = fillGrid(grid, [
+      text("Item", 76, 114), text("Cost", 176, 114),
+      text("Heading only", 76, 134), text("10", 176, 146), text("20", 176, 158),
+      text("Other", 76, 190), text("5", 176, 190),
+    ]);
+    expect(filled).toBeNull();
+  });
+  it("writes the items of a link as one Markdown link inside the cell", () => {
+    const [grid] = buildGrids(ruled([72, 172, 372], [100, 120, 140, 160]));
+    const url = "https://example.org/a?x=1";
+    const first = text("https://example.org/a?", 176, 134);
+    const second = { ...text("x=1", 176 + 110, 134) };
+    const filled = fillGrid(
+      grid,
+      [text("Name", 76, 114), text("Link", 176, 114), text("Site", 76, 134), first, second, text("Other", 76, 154), text("none", 176, 154)],
+      { href: (t) => (t === first || t === second ? url : undefined) },
+    );
+    expect(filled && gridRows(filled)[1]).toEqual(["Site", `[https://example.org/a?x=1](${url})`]);
+  });
+});
+
+describe("buildGrids and fillGrid scale with the size of the table (TB-9, TB-10)", () => {
+  const bigTable = (rows: number) => {
+    const xs = [72, 172, 272, 372, 472, 572];
+    const ys = Array.from({ length: rows + 1 }, (_, i) => 100 + i * 14);
+    const lines = [...xs.map((x) => v(x, ys[0], ys[rows])), ...ys.map((y) => h(y, 72, 572))];
+    const items = Array.from({ length: rows }, (_, r) =>
+      xs.slice(0, -1).map((x, c) => text(`r${r}c${c}`, x + 4, ys[r] + 11))).flat();
+    return { lines, items };
+  };
+
+  it("takes about four times as long for four times the rows, not sixteen", () => {
+    const work = (rows: number) => {
+      const { lines, items } = bigTable(rows);
+      const [grid] = buildGrids(lines);
+      const filled = fillGrid(grid, items);
+      expect(filled && gridRows(filled)).toHaveLength(rows);
+    };
+    expect(bestRatio(() => scalingRatio(work, 300, 3))).toBeLessThan(6);
   });
 });

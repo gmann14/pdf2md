@@ -232,24 +232,6 @@ universe (5.2 percent) than when using the SPM (4.4 percent) (Figure 9 and Table
 
 The Census Bureau has produced poverty estimates since the 1960s. Following the Office of Management and Budget’s (OMB) Statistical Policy Directive 14, the official poverty measure classifies families and individuals as in poverty if their pretax money income falls below a threshold adjusted by family composition. Poverty thresholds are adjusted annually for inflation using the Consumer Price Index for All Urban Consumers (CPI-U). The official
 
-Official Poverty Measure
-
-Measurement units Families (individuals related by birth, marriage, or adoption) or unrelated individuals.
-
-Poverty threshold Three times the cost of a minimum food diet in 1963.
-
-| Threshold   | Vary by family size, composition, and |
-| ----------- | ------------------------------------- |
-| adjustments | age of householder.                   |
-
-Updating thresholds Consumer Price Index for All Urban Consumers: all items.
-
-Resource measure Gross pretax cash income.
-
-Universe Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined.
-
-Time series 1959–present.
-
 | poverty measure can be used to                                    | Additionally, it accounts for       |
 | ----------------------------------------------------------------- | ----------------------------------- |
 | evaluate economic well-being back                                 | housing tenure by using different   |
@@ -280,23 +262,16 @@ Time series 1959–present.
 
 include family members, unmarried
 
-#### DIFFERENCES IN POVERTY MEASURES
-
-Supplemental Poverty Measure
-
-Resource units (official family definition plus any coresident unrelated children, foster children, and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition).
-
-Based on recent expenditures for food, clothing, shelter, utilities, telephone, and internet (FCSUti).
-
-Vary by family size, composition, and housing tenure with geographic adjustments for differences in housing costs.
-
-Most recent 5-year moving average of expenditures on FCSUti, lagged 1 year.
-
-Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.
-
-Official poverty measure universe, plus unrelated individuals under the age of 15.
-
-2009–present.
+| DIFFERENCES IN POVERTY MEASURES |                                                                                                                                             |                                                                                                                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                                 | Official Poverty Measure                                                                                                                    | Supplemental Poverty Measure                                                                                                                                                                                                        |
+| Measurement units               | Families (individuals related by birth, marriage, or adoption) or unrelated individuals.                                                    | Resource units (official family definition plus any coresident unrelated children, foster children, and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition). |
+| Poverty threshold               | Three times the cost of a minimum food diet in 1963.                                                                                        | Based on recent expenditures for food, clothing, shelter, utilities, telephone, and internet (FCSUti).                                                                                                                              |
+| Threshold adjustments           | Vary by family size, composition, and age of householder.                                                                                   | Vary by family size, composition, and housing tenure with geographic adjustments for differences in housing costs.                                                                                                                  |
+| Updating thresholds             | Consumer Price Index for All Urban Consumers: all items.                                                                                    | Most recent 5-year moving average of expenditures on FCSUti, lagged 1 year.                                                                                                                                                         |
+| Resource measure                | Gross pretax cash income.                                                                                                                   | Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.                         |
+| Universe                        | Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined. | Official poverty measure universe, plus unrelated individuals under the age of 15.                                                                                                                                                  |
+| Time series                     | 1959–present.                                                                                                                               | 2009–present.                                                                                                                                                                                                                       |
 
 partners and their relatives, coresiunder the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
 
@@ -2799,26 +2774,17 @@ Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to
 
 (Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
-
-1
-
-Below poverty Below poverty Below poverty Below poverty origin, and year Total Number Percent Total Number Percent Total Number Percent Total Number Percent
-
-19
-
-| 1979 | 13,370 | 2,921 | 21.8 | 5,483 | 1,535 | 28.0 | 7,314 | 1,232 | 16.8 | 574 | 154 | 26.8 |
-| ---- | ------ | ----- | ---- | ----- | ----- | ---- | ----- | ----- | ---- | --- | --- | ---- |
-| 1978 | 12,080 | 2,607 | 21.6 | 5,012 | 1,384 | 27.6 | 6,527 | 1,098 | 16.8 | 539 | 125 | 23.2 |
-| 1977 | 12,050 | 2,700 | 22.4 | 5,028 | 1,422 | 28.3 | 6,500 | 1,164 | 17.9 | 518 | 113 | 21.9 |
-| 1976 | 11,270 | 2,783 | 24.7 | 4,771 | 1,443 | 30.2 | 6,034 | 1,212 | 20.1 | 464 | 128 | 27.7 |
-| 1975 | 11,120 | 2,991 | 26.9 | N     | N     | N    | N     | N     | N    | N   | 137 | 32.6 |
-
-20
-
-| 1974 | 11,200 | 2,575 | 23.0 | N   | N   | N   | N   | N   | N   | N   | 117 | 28.9 |
-| ---- | ------ | ----- | ---- | --- | --- | --- | --- | --- | --- | --- | --- | ---- |
-| 1973 | 10,800 | 2,366 | 21.9 | N   | N   | N   | N   | N   | N   | N   | 95  | 24.9 |
+| Race, Hispanic origin, and year1 | All people |               |         | Under 18 years |               |         | 18 to 64 years |               |         | 65 years and over |               |         |
+| -------------------------------- | ---------- | ------------- | ------- | -------------- | ------------- | ------- | -------------- | ------------- | ------- | ----------------- | ------------- | ------- |
+|                                  | Total      | Below poverty |         | Total          | Below poverty |         | Total          | Below poverty |         | Total             | Below poverty |         |
+|                                  |            | Number        | Percent |                | Number        | Percent |                | Number        | Percent |                   | Number        | Percent |
+| 197919 . . . . . . . . . . . .   | 13,370     | 2,921         | 21.8    | 5,483          | 1,535         | 28.0    | 7,314          | 1,232         | 16.8    | 574               | 154           | 26.8    |
+| 1978 . . . . . . . . . . . . .   | 12,080     | 2,607         | 21.6    | 5,012          | 1,384         | 27.6    | 6,527          | 1,098         | 16.8    | 539               | 125           | 23.2    |
+| 1977 . . . . . . . . . . . . .   | 12,050     | 2,700         | 22.4    | 5,028          | 1,422         | 28.3    | 6,500          | 1,164         | 17.9    | 518               | 113           | 21.9    |
+| 1976 . . . . . . . . . . . . .   | 11,270     | 2,783         | 24.7    | 4,771          | 1,443         | 30.2    | 6,034          | 1,212         | 20.1    | 464               | 128           | 27.7    |
+| 1975 . . . . . . . . . . . . .   | 11,120     | 2,991         | 26.9    | N              | N             | N       | N              | N             | N       | N                 | 137           | 32.6    |
+| 197420 . . . . . . . . . . . .   | 11,200     | 2,575         | 23.0    | N              | N             | N       | N              | N             | N       | N                 | 117           | 28.9    |
+| 1973 . . . . . . . . . . . . .   | 10,800     | 2,366         | 21.9    | N              | N             | N       | N              | N             | N       | N                 | 95            | 24.9    |
 
 N Not available. ¹ Since 2003, federal surveys have allowed respondents to report more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows data using both approaches. Since Hispanic individuals may be any race, data for the Hispanic population overlap with data for race groups. Of those who reported only one race in the 2024 CPS ASEC, Hispanic origin was reported by 17.1 percent of White householders, 5.8 percent of Black householders, 2.4 percent of Asian householders, and 32.3 percent of American Indian and Alaska Native householders. Data users should exercise caution when interpreting aggregate results for the Hispanic population or for race groups because these populations consist of many distinct groups that differ in socioeconomic characteristics, culture, and nativity. Data on Hispanic origin was first collected in 1972. Data on Asian and Pacific Islander origin and American Indian and Alaska Native origin was first collected in 1987. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ² Implementation of 2020 Census-based population controls. ³ Estimates reflect the implementation of an updated processing system and should be used to make comparisons to 2018 and subsequent years. ⁴ The 2014 CPS ASEC included redesigned questions for income and health insurance coverage. All of the approximately 98,000 addresses were eligible to receive the redesigned set of health insurance coverage questions. The redesigned income questions were implemented to a subsample of these 98,000 addresses using a probability split panel design. Approximately 68,000 addresses were eligible to receive a set of income questions similar to those used in the 2013 CPS ASEC and the remaining 30,000 addresses were eligible to receive the redesigned income questions. The source of these 2013 estimates is the portion of the CPS ASEC sample that received the redesigned income questions, approximately 30,000 addresses. ⁵ The source of these 2013 estimates is the portion of the CPS ASEC sample that received the income questions consistent with the 2013 CPS ASEC, approximately 68,000 addresses. ⁶ Implementation of 2010 Census-based population controls. ⁷ Data have been revised to reflect a correction to the weights in the 2005 CPS ASEC. ⁸ Implementation of a 28,000-household sample expansion. ⁹ Implementation of 2000 Census-based population controls.
 

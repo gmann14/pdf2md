@@ -21,6 +21,16 @@ import type {
 import { MAX_FILE_SIZE } from "./types.js";
 import { resolvePageSelection, withContextPages } from "./pages.js";
 import {
+  buildGrids,
+  fillGrid,
+  gridRows,
+  itemsInGrid,
+  segmentsFromOperatorList,
+  type Grid,
+  type GridText,
+  type Segment,
+} from "./rulings.js";
+import {
   cleanText,
   detectTable,
   isCodeBlock,
@@ -96,12 +106,21 @@ interface Block {
   tableRows?: string[][];
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
+  /**
+   * `"lattice"`: a table read from drawn rules (TB-10). Table detection leaves
+   * such a block as it is and never merges it with a neighbour.
+   */
+  tableSource?: "lattice";
 }
 
 interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
   structTree?: StructTreeNode | null;
+  /** Ruling lines in the same space as the items (y down, reading frame). */
+  rulings: Segment[];
+  /** The page had too many drawn paths to look for ruled tables. */
+  rulingsSkipped: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -369,7 +388,32 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree };
+  const { segments, skipped } = await readRulings(page, frame, viewport.height);
+  return { items, links, structTree, rulings: segments, rulingsSkipped: skipped };
+}
+
+/**
+ * The ruling lines of a page, moved into the space the text items use: y down,
+ * then the reading frame (the same two steps as the items). A failure to read
+ * the page's drawing gives no lines: a table lost is better than a page lost.
+ */
+async function readRulings(
+  page: PDFPageProxy,
+  frame: (x: number, y: number) => [number, number],
+  pageHeight: number,
+): Promise<{ segments: Segment[]; skipped: boolean }> {
+  try {
+    const [pdfjs, list] = await Promise.all([getPdfjs(), page.getOperatorList()]);
+    const { segments, skipped } = segmentsFromOperatorList(list, pdfjs.OPS);
+    const moved = segments.map((s): Segment => {
+      const [ax, ay] = frame(s.x1, pageHeight - s.y1);
+      const [bx, by] = frame(s.x2, pageHeight - s.y2);
+      return { x1: Math.min(ax, bx), y1: Math.min(ay, by), x2: Math.max(ax, bx), y2: Math.max(ay, by) };
+    });
+    return { segments: moved, skipped };
+  } catch {
+    return { segments: [], skipped: false };
+  }
 }
 
 /**
@@ -2210,6 +2254,8 @@ function joinSplitTables(blocks: Block[]): Block[] {
     if (
       prev?.type === "table" &&
       block.type === "table" &&
+      prev.tableSource !== "lattice" &&
+      block.tableSource !== "lattice" &&
       prevRows && rows &&
       prevRows[0]?.length === rows[0]?.length &&
       prev.items[0]?.page === block.items[0]?.page
@@ -3461,6 +3507,78 @@ async function convertWithSignal(
 }
 
 /** The pipeline after the document has loaded; `convert` handles cleanup and cancellation. */
+// ---------------------------------------------------------------------------
+// Ruled (lattice) tables, TB-10
+// ---------------------------------------------------------------------------
+
+/** A table read from drawn rules, with the page items it took over. */
+interface LatticeTable {
+  page: number;
+  grid: Grid;
+  items: ExtractedItem[];
+}
+
+/**
+ * Finds the ruled tables of one page and takes their text out of the page's
+ * items, so the header and footer step, the column detector and the heading
+ * rules never see it. Returns the tables and the items that are left.
+ *
+ * Pages with a tagged table are not skipped: the NIST framework tables are
+ * tagged, and the tagged path writes them as plain text. Items taken here are
+ * gone from the tagged path, so it cannot write the same table twice.
+ */
+function findLatticeTables(
+  pageNum: number,
+  page: ExtractedPage,
+): { tables: LatticeTable[]; rest: ExtractedItem[] } {
+  if (page.rulings.length === 0) return { tables: [], rest: page.items };
+  const tables: LatticeTable[] = [];
+  let rest = page.items;
+  const links = matchLinksToText(page.items, page.links);
+  const href = (item: GridText): string | undefined => links.get(item as ExtractedItem);
+  for (const grid of buildGrids(page.rulings)) {
+    const filled = fillGrid(grid, rest, { href });
+    if (!filled) continue;
+    const taken = new Set(itemsInGrid(filled, rest));
+    if (taken.size === 0) continue;
+    rest = rest.filter((item) => !taken.has(item));
+    tables.push({ page: pageNum, grid: filled, items: [...taken] });
+  }
+  return { tables, rest };
+}
+
+/**
+ * Puts each ruled table into the block list: after the last block on its page
+ * that starts above the table and overlaps it sideways; failing that before the
+ * first block of the page; failing that after the last block of an earlier page.
+ */
+function insertLatticeBlocks(blocks: Block[], tables: LatticeTable[]): void {
+  for (const table of tables) {
+    const block: Block = {
+      items: table.items,
+      type: "table",
+      tableRows: gridRows(table.grid),
+      tableSource: "lattice",
+    };
+    const { left, right, top } = table.grid;
+    let after = -1;
+    let firstOnPage = -1;
+    let lastEarlier = -1;
+    blocks.forEach((other, i) => {
+      const first = other.items[0];
+      if (!first) return;
+      if (first.page < table.page) lastEarlier = i;
+      if (first.page !== table.page) return;
+      if (firstOnPage < 0) firstOnPage = i;
+      const minX = Math.min(...other.items.map((item) => item.x));
+      const maxX = Math.max(...other.items.map((item) => item.x + item.width));
+      if (first.y < top && minX < right && maxX > left) after = i;
+    });
+    const at = after >= 0 ? after + 1 : firstOnPage >= 0 ? firstOnPage : lastEarlier + 1;
+    blocks.splice(at, 0, block);
+  }
+}
+
 async function convertDocument(
   doc: PDFDocumentProxy,
   startTime: number,
@@ -3521,6 +3639,9 @@ async function convertDocument(
   const allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
+  // Ruled tables: their text is kept out of allItems (see findLatticeTables).
+  const latticeItems: ExtractedItem[] = [];
+  const latticeTables: LatticeTable[] = [];
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3533,8 +3654,21 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree } = await abortable(extractPageItems(page, i), signal);
-      allItems.push(...items);
+      const extracted = await abortable(extractPageItems(page, i), signal);
+      const { links, structTree } = extracted;
+      if (extracted.rulingsSkipped && selectedSet.has(i)) {
+        messages.push({
+          code: "table_fallback",
+          severity: "warning",
+          message: `Page ${i}: too many drawn paths to look for ruled tables; tables on this page are found from text positions only.`,
+        });
+      }
+      const lattice = findLatticeTables(i, extracted);
+      for (const table of lattice.tables) {
+        latticeItems.push(...table.items);
+        if (selectedSet.has(i)) latticeTables.push(table);
+      }
+      allItems.push(...lattice.rest);
       // Context pages only feed document statistics; their links and
       // structure are never output.
       if (selectedSet.has(i)) {
@@ -3556,7 +3690,7 @@ async function convertDocument(
   throwIfCancelled(signal);
 
   // Check if there's any extractable text on the selected pages
-  if (!allItems.some((item) => selectedSet.has(item.page))) {
+  if (!allItems.some((item) => selectedSet.has(item.page)) && latticeTables.length === 0) {
     return {
       status: "failed",
       markdown: "",
@@ -3591,7 +3725,7 @@ async function convertDocument(
   const contextItems = applyColumnReordering(filtered);
 
   // Build font profile for heading detection
-  const profile = buildFontProfile(contextItems);
+  const profile = buildFontProfile(latticeItems.length > 0 ? [...contextItems, ...latticeItems] : contextItems);
 
   // Detect code fonts (subset fonts used in indented blocks)
   const codeFonts = detectCodeFont(contextItems, profile.bodySize);
@@ -3631,6 +3765,7 @@ async function convertDocument(
   if (!taggedBlocks) demoteRunningHeads(blocks, profile, allItems);
   promoteFirstHeading(blocks);
   if (!taggedBlocks) rankHeadingLevels(blocks);
+  insertLatticeBlocks(blocks, latticeTables);
 
   // Match links to text items (before tables: rows with links stay apart)
   const linkMap = matchLinksToText(reordered, allLinks);

@@ -1,23 +1,23 @@
 {
   "academic-attention-paper.pdf": {
-    "markdown": "bfeebd2351b96c3d0a1cc0f926170979e7677331c780e9b0c427cc28c652f8ee",
-    "structured": "4e7e21ef71c026a6c4031b618fd5a5f9fb09e016968170e62ebc7708bd2faccc"
+    "markdown": "68bc2fffdf826c537c9811b61e56c33ef31e54ba31a9d38404f56786b692470c",
+    "structured": "5b2f063c5e3cdb8996c38b881b445135e752b5abfc3e394a56bdd55cb0b52e8d"
   },
   "academic-footnotes-philosophy.pdf": {
     "markdown": "f6a98d23fea1ff04d10c533feec52fa81839cfbed70667994ba72f02309a9fb0",
     "structured": "2aac08d1202a8e2556faef46e720f90683039897c015a1b5bbb1f5b4177e2df2"
   },
   "code-book-think-python.pdf": {
-    "markdown": "b677aad31454edf7a5e5e2ce7dd2e803ccfc046644a99f7cbcc7b832f4fa871d",
-    "structured": "a8865e718ae910f84f75d7f4da0b063083d8f8d57120afb92847c17d62805bc2"
+    "markdown": "b0042ed140d18b7a47c47d80db7841e5317977e401a95b37a6e0a44a80d50ee3",
+    "structured": "3d2dbd09684364299e98b24d92b0d20b73b8d57e50fe34a8bf3228618852085b"
   },
   "code-git-cheatsheet.pdf": {
     "markdown": "8dd5ed82cbd448055644bbe7c4f580d41ef96f91432ed9ee8080f9d1f251ef6f",
     "structured": "255d2b8dac536e4e9fdc1490c536af596ce397e5f6a27a789a8ee1f9cc9a6eb0"
   },
   "code-haskell-report.pdf": {
-    "markdown": "0ce17455b0a15b969a5de132772719ec9b7e8cabcda481439b51af2e64825335",
-    "structured": "c7c94106cad472bc76ab1d325dddb98de81a3d2ff781b957f5e3cd1676b64755"
+    "markdown": "3e5295db3e10c8e4f20c8c03812648724be2a661a5184b7b7ab29af635c0ad70",
+    "structured": "d3add83b216f02a62bbf056e53c40b6214cdf442884df6b9dea955e844307bd0"
   },
   "financial-berkshire-letter.pdf": {
     "markdown": "0bb7b5ec52684c2f6a84204fe0a8543f94b046a142732c2e85e4ed4eb7caecc7",
@@ -28,16 +28,16 @@
     "structured": "9d4bf9996d67577eb6a3e9e60cb73a09c995a0a63edabf4b3402439959823e16"
   },
   "government-irs-w4.pdf": {
-    "markdown": "9943f600425ce641e9645aa7e73b39d4e9dbee0cc911a2471c34aa3c6a456d28",
-    "structured": "d44bc6dddeb330b27e6861f50a108e0dfcaa293cd6af4fc48ac7dd9109640f98"
+    "markdown": "93fcbf9ec8491950b9b5bcd7ecfb0588aa7296c44f8685f107c07173f5841387",
+    "structured": "dfbb8064d84ea0f313690b24c725377932fb87b5843b31aeec0881a024f88f95"
   },
   "government-irs-w9.pdf": {
-    "markdown": "54ac7366c70f5f2778e8e6063bed790c17f21e0b09539ac9272e541986f83f22",
-    "structured": "9a0762f7911e852663198ff096805db1bc6200953ba10ea352d5ef4bfda124d8"
+    "markdown": "1a061eabf2cdb8b52d868dc3dcb36f85acae9b8a92a0394344d36b09faa11e32",
+    "structured": "ee2cad95fc4dcdb994ae7993f74fe64626a42489d7aaf9d311fc2b2fddc75e41"
   },
   "government-nist-cybersecurity.pdf": {
-    "markdown": "1d325010637608cf74473342d1f93511224ba366472838825ee59151001fb418",
-    "structured": "4faad54f42940e8ebfb1a04cd712b64ba7c1203c5534224d81b248d92562dc44"
+    "markdown": "a0060e0cc2b268deac5e02b7cc24aa9f150f93ef624a490897da1cd0f0284162",
+    "structured": "b6341f6862554188b1f8ef26b16320518f66729c0447b0008ba9da7485433179"
   },
   "infographic-cdc-diseases.pdf": {
     "markdown": "453e6a7ebcf202c128e290f15e5a9ad4acf2d7b476fcbf62a620741108f88c55",
@@ -45,7 +45,7 @@
   },
   "landscape-gantt-chart.pdf": {
     "markdown": "f18ab7b12b235065a75c5e52f11805a966619749efc5069524cce4d8348fe56f",
-    "structured": "29f3cfc03e75b91593eb0d60e9227b9182735ad419d5c6238c6a2775bca45fd1"
+    "structured": "df8d9e2022cc776ef003398f10d95e81d5ea62321752746bf0a979eefeed43e7"
   },
   "legal-contract-clauses.pdf": {
     "markdown": "c975f3201eac9de2a1bc8ad99a67aad109f105f3300f634b506f7afa11f091c2",
@@ -56,12 +56,12 @@
     "structured": "ed38e0a621f5919df0261f05bbf70e4fd561f73ddd5005745c70322af0d1d897"
   },
   "manual-arduino-guide.pdf": {
-    "markdown": "4e5b2ad5ee2b81f1af2dd38e2f13844cd53601663e3884ba6bd16593a082d189",
-    "structured": "b795b5da01a7fb584f43747255b6fb098d5ba00fc980cde3244e8132746dfad6"
+    "markdown": "290919854084663e900f020083f6f24be27238265d7b873005ba2cba575a8458",
+    "structured": "8f3b783b59500cdb9e2b67772a59a93c68bb91a8086d109c4dcd67235f6f9ff8"
   },
   "multicolumn-gan-paper.pdf": {
-    "markdown": "b99b6e5ad198a31cdb73bea8d2d3e68aee0faeeddd6956d2daaf8f6344dc9453",
-    "structured": "67f4f51f3d4adad76adb8c6817bd67ff60614a1264a7852e633641a3e028c4a5"
+    "markdown": "c1596727cf6f95af95177a532712626acb64b658bd89a50faf3f7d645521fb41",
+    "structured": "a9429d73b57f0ac02a7ed7fd87e0f798d9cd819b04a248dcc85c08b3defe8849"
   },
   "multicolumn-ieee-paper.pdf": {
     "markdown": "13f5382f820d7fc0c74473630366edc30469276fde9c561cf920d2fd8f3d737d",
@@ -88,8 +88,8 @@
     "structured": "b1e40b7b438f64b1eb5d3006a9840c38f7ee89690214c575e8eb85932ac08d9a"
   },
   "scientific-resnet.pdf": {
-    "markdown": "7a39005a8772d1286e39a181881ed84849ee0829213cc9fc5a1c3aa992fc74e6",
-    "structured": "111382df7f869de43fcd034867027ee3e0ddce3d8907f618717bc897acd455b7"
+    "markdown": "4e84052db2939bb84699d69003e8414b18bb7627c11adf7cf3f455f00422b2b2",
+    "structured": "4f81a0f5b37fa7eb4ec1009c349f19bbbc219ec1e7d69606bf88a295a434350f"
   },
   "scientific-rl-survey.pdf": {
     "markdown": "497808efc43d834166e0c946a47b66f04efc93556857c10f4b02cd6c9a58708c",
@@ -97,15 +97,15 @@
   },
   "slides-stanford-ml.pdf": {
     "markdown": "0fcbe695d83368e2fb729ff16ed71de51b9e7023bac2ea0b41485c3123c92f31",
-    "structured": "5a846662a7beec9ae4660b18699f3b27803977ccdb00c0b79a867a3875e1ce11"
+    "structured": "29ef593bfdc29f53845d3512cf631f216b8ac91d158296e673b5a3835779619d"
   },
   "tables-cdc-report.pdf": {
     "markdown": "b5fd7d2d92af2ac0e5926b2936503d65c4954b820a65f1a9b9d7ca04c5ec3da0",
     "structured": "0f9a3616eb661566d99df9e1d04679c9aa8956b528f37dc745f0ee2524fbcd87"
   },
   "tables-census-poverty.pdf": {
-    "markdown": "56943f557f9bd6786590f5fe912bf316dc120ecc4e90cbd2d291320ad2c16e91",
-    "structured": "5576ba5440d0f84c1d059ac0ccee0c7345fb679b50f251d4422606947756e24d"
+    "markdown": "43142603477e78e108fe5430a51dce466a7945e34b99b46accf9bfe2d19398bf",
+    "structured": "6134529a64764647c35316d8776d9beafcbf1f8678d96ff156796ce3c3b837da"
   },
   "whitepaper-bitcoin.pdf": {
     "markdown": "4ebe73211e615f52b511f1222014b83e6eec0eb72f63ae6f270d4a2a41d1c2ef",

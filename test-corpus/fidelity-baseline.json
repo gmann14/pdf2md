@@ -98,10 +98,10 @@
     }
   },
   "government-nist-cybersecurity.pdf": {
-    "wordRecall": 0.9355,
+    "wordRecall": 0.9356,
     "numericRecall": 0.9145,
     "spaceBeforePunctPer10k": 1.2,
-    "wordPrecision": 0.9991,
+    "wordPrecision": 0.9994,
     "fragmentRatePer10k": 0,
     "linkPrecision": 1,
     "linkRecall": 1,
@@ -278,10 +278,10 @@
   },
   "tables-census-poverty.pdf": {
     "wordRecall": 0.9817,
-    "numericRecall": 0.9846,
+    "numericRecall": 0.9848,
     "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9887,
-    "fragmentRatePer10k": 32.9,
+    "wordPrecision": 0.9888,
+    "fragmentRatePer10k": 32.3,
     "linkPrecision": 0.6889,
     "linkRecall": 0.8158,
     "linkTargetAccuracy": 0.9677,
