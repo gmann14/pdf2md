@@ -106,7 +106,8 @@ exits without failing, and the adapter tests skip the opendocsg conversion.
 The comparison script runs each set once per converter on the same machine and writes
 `test-corpus/.h2h/COMPARISON.md` and `comparison.json`: the 9-dimension score per PDF
 and per dimension (with and without metadata), total conversion time, and the text-fidelity
-metrics (word recall, numeric recall, link precision) for both converters.
+metrics (word recall, word precision, numeric recall, link precision) for both converters.
+Word precision is the share of output words that pair with a PDF word; it catches repeated or invented text that recall cannot see.
 
 **Read the heuristic score with care.** It counts whether things are present, not whether
 they are correct:

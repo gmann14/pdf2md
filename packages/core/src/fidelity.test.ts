@@ -179,6 +179,9 @@ describe("fidelity ratchet", () => {
     boldSpans: 0,
     italicSpans: 0,
     codeFences: 0,
+    wordPrecision: 1,
+    extraWords: 0,
+    fragmentRatePer10k: 0,
     ...over,
   });
   const base = { wordRecall: 0.95, numericRecall: 0.9, linkPrecision: 1, spaceBeforePunctPer10k: 0 };

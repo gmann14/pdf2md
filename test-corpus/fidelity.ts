@@ -77,6 +77,12 @@ export interface FidelityMetrics {
   boldSpans: number;
   italicSpans: number;
   codeFences: number;
+  /** Fraction (0–1) of output word tokens that pair one-to-one with a text-layer token. 1 when the output is empty. */
+  wordPrecision: number;
+  /** Output word tokens that cannot be paired with a text-layer token. */
+  extraWords: number;
+  /** Unpaired output tokens of one or two characters, per 10,000 output tokens (split-word debris). */
+  fragmentRatePer10k: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -126,6 +132,18 @@ export function multisetRecall(source: string[], output: string[]): number {
   return hit / source.length;
 }
 
+/** Tokens of `output` that cannot be paired one-to-one with a token of `source`. */
+export function unpairedTokens(source: string[], output: string[]): string[] {
+  const left = counts(source);
+  const extra: string[] = [];
+  for (const token of output) {
+    const n = left.get(token) ?? 0;
+    if (n > 0) left.set(token, n - 1);
+    else extra.push(token);
+  }
+  return extra;
+}
+
 // ---------------------------------------------------------------------------
 // Markdown handling
 // ---------------------------------------------------------------------------
@@ -144,7 +162,7 @@ export function extractMarkdownLinks(markdown: string): { text: string; url: str
 
 /** Strip Markdown syntax that is not document text: front matter, link targets, markers. */
 export function stripMarkdown(markdown: string): string {
-  let text = markdown.replace(/^---\n[\s\S]*?\n---\n?/, "");
+  let text = markdown.replace(/^---\n[\s\S]*?\n---\n?/, "").replace(/<!--[\s\S]*?-->/g, "");
   text = text.replace(MD_LINK_RE, (_m, label: string) => label);
   text = text
     .split("\n")
@@ -319,6 +337,11 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     matched += Math.min(n, budget.get(url) ?? 0);
   }
 
+  const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
+  const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
+  const fragments = extra.filter((t) => Array.from(t).length <= 2).length;
+  const fragmentRatePer10k = outputWordTokens.length === 0 ? 0 : (fragments / outputWordTokens.length) * 10_000;
+
   const outputWords = bodyText.split(/\s+/).filter(Boolean).length;
   const spaceBeforePunct = countSpaceBeforePunct(markdown);
 
@@ -337,6 +360,9 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     boldSpans: countBoldSpans(markdown),
     italicSpans: countItalicSpans(markdown),
     codeFences: countCodeFences(markdown),
+    wordPrecision,
+    extraWords: extra.length,
+    fragmentRatePer10k,
   };
 }
 
@@ -460,12 +486,12 @@ const pct = (v: number) => (v * 100).toFixed(1);
 /** Markdown table for the evaluate reports (separate from the 9-dimension score). */
 export function formatFidelityTable(rows: FidelityRow[]): string {
   const lines = [
-    "| PDF | Word recall % | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| PDF | Word recall % | Word precision % | Fragments /10k | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ];
   for (const r of rows) {
     lines.push(
-      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pct(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} |`,
+      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.wordPrecision)} | ${r.fragmentRatePer10k.toFixed(1)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pct(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} |`,
     );
   }
   return lines.join("\n");
@@ -489,6 +515,8 @@ export function fidelityReportSection(rows: FidelityRow[]): string {
 export interface FidelityTotals {
   files: number;
   meanWordRecall: number;
+  meanWordPrecision: number;
+  extraWords: number;
   meanNumericRecall: number;
   outputLinks: number;
   linkAnnotations: number;
@@ -506,6 +534,8 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
   return {
     files: rows.length,
     meanWordRecall: sum((r) => r.wordRecall) / n,
+    meanWordPrecision: sum((r) => r.wordPrecision) / n,
+    extraWords: sum((r) => r.extraWords),
     meanNumericRecall: sum((r) => r.numericRecall) / n,
     outputLinks: sum((r) => r.outputLinks),
     linkAnnotations: sum((r) => r.linkAnnotations),
@@ -519,7 +549,7 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
 }
 
 export function formatTotals(label: string, t: FidelityTotals): string {
-  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
+  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | word precision ${pct(t.meanWordPrecision)}% (${t.extraWords} extra words) | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -528,7 +558,8 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 
 export type FidelityBaseline = Record<
   string,
-  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "linkPrecision" | "spaceBeforePunctPer10k">
+  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "linkPrecision" | "spaceBeforePunctPer10k"> &
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -544,6 +575,8 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
       numericRecall: round4(r.numericRecall),
       linkPrecision: round4(r.linkPrecision),
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
+      wordPrecision: round4(r.wordPrecision),
+      fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
     };
   }
   return baseline;
@@ -555,12 +588,20 @@ export const RATCHET_TOLERANCE = {
   numericRecall: 0.0005,
   linkPrecision: 0.0005,
   spaceBeforePunctPer10k: 0.5,
+  wordPrecision: 0.0005,
+  fragmentRatePer10k: 0.5,
 } as const;
 
 export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]): string[] {
   const failures: string[] = [];
   if (row.wordRecall < base.wordRecall - RATCHET_TOLERANCE.wordRecall) {
     failures.push(`word recall ${pct(row.wordRecall)}% < baseline ${pct(base.wordRecall)}%`);
+  }
+  if (base.wordPrecision !== undefined && row.wordPrecision < base.wordPrecision - RATCHET_TOLERANCE.wordPrecision) {
+    failures.push(`word precision ${pct(row.wordPrecision)}% < baseline ${pct(base.wordPrecision)}%`);
+  }
+  if (base.fragmentRatePer10k !== undefined && row.fragmentRatePer10k > base.fragmentRatePer10k + RATCHET_TOLERANCE.fragmentRatePer10k) {
+    failures.push(`fragments ${row.fragmentRatePer10k.toFixed(1)}/10k > baseline ${base.fragmentRatePer10k.toFixed(1)}/10k`);
   }
   if (row.numericRecall < base.numericRecall - RATCHET_TOLERANCE.numericRecall) {
     failures.push(`numeric recall ${pct(row.numericRecall)}% < baseline ${pct(base.numericRecall)}%`);
