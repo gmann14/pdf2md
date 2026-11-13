@@ -2180,7 +2180,7 @@ These requirements are called **preconditions** because they are supposed to be 
 
 Preconditions are the responsibility of the caller. If the caller violates a (properly documented!) precondition and the function doesn’t work correctly, the bug is in the caller, not the function.
 
-If the preconditions are satisfied and the postconditions are not, the bug is in the function. If your preand postconditions are clear, they can help with debugging.
+If the preconditions are satisfied and the postconditions are not, the bug is in the function. If your pre- and postconditions are clear, they can help with debugging.
 
 ## 4.11 Glossary
 

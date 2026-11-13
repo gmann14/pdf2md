@@ -1667,61 +1667,43 @@ export function tableToMarkdown(rows: string[][]): string {
   return [header, separator, ...dataRows].join("\n");
 }
 
+/** Words that follow a suspended hyphen: "low- and middle-income", "short- to long-term". */
+const SUSPENDED_HYPHEN_NEXT = new Set(["and", "or", "to", "und", "oder", "et", "ou", "y", "o", "e"]);
+
+/** Short words between the parts of a compound: "state-of-the-art", "English-to-German", "greater-than-expected". */
+const COMPOUND_LINK_WORDS = new Set([
+  "of", "the", "to", "in", "on", "at", "by", "for", "and", "or", "a", "an", "than", "as", "up", "out",
+  "off", "per", "from", "with", "over", "de", "la", "le", "en", "du", "des", "der", "die", "das", "und", "y", "et",
+]);
+
+export interface LineEndHyphen {
+  /** Keep the hyphen character. */
+  hyphen: boolean;
+  /** Put a space between the two words. */
+  space: boolean;
+}
+
 /**
- * Rejoin words that were hyphenated across line/column breaks by PDF text extraction.
- * Handles two patterns:
- * 1. Line-end: "repre-\nsentation" → "representation"
- * 2. Mid-line (column merge): "repre- sentation" → "representation"
- * Preserves intentional hyphens (e.g., "well-known") which have no space after hyphen.
+ * What a hyphen at the end of a visual line means. `before` is the text up to and including the
+ * hyphen; `after` is the text that starts the next line. Null: leave the text alone.
  */
-export function rejoinHyphenatedWords(markdown: string): string {
-  const lines = markdown.split("\n");
-  const result: string[] = [];
-  let inCodeBlock = false;
-
-  for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
-
-    // Track code block boundaries
-    if (line.trimStart().startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
-      result.push(line);
-      continue;
-    }
-
-    // Don't modify lines inside code blocks
-    if (inCodeBlock) {
-      result.push(line);
-      continue;
-    }
-
-    // Mid-line: "word- continuation" → "wordcontinuation"
-    // The space after hyphen is the key signal that this is a PDF line-break artifact
-    line = line.replace(/([a-z])- ([a-z])/g, "$1$2");
-
-    // Line-end: "word-" + next line starts lowercase → rejoin
-    const nextLine = i + 1 < lines.length ? lines[i + 1] : null;
-    if (
-      nextLine !== null &&
-      /[a-z]-$/.test(line) &&
-      /^[a-z]/.test(nextLine) &&
-      !nextLine.trimStart().startsWith("```")
-    ) {
-      const dehyphenated = line.slice(0, -1);
-      const match = nextLine.match(/^([a-z]+)(.*)/);
-      if (match) {
-        result.push(dehyphenated + match[1]);
-        lines[i + 1] = match[2].trimStart();
-        if (lines[i + 1].length === 0 && match[2].trim().length === 0) {
-          i++;
-        }
-      } else {
-        result.push(line);
-      }
-    } else {
-      result.push(line);
-    }
-  }
-
-  return result.join("\n");
+export function lineEndHyphen(before: string, after: string): LineEndHyphen | null {
+  if (!/\p{L}-$/u.test(before)) return null;
+  const piece = before.match(/[^\s]+$/u)?.[0] ?? "";
+  if (/:\/\/|^www\./i.test(piece)) return null; // a web address: do not guess
+  // A capital or a digit after the hyphen: a real hyphen ("Anglo-Saxon", "pre-2020").
+  if (/^[\p{Lu}\p{N}]/u.test(after)) return { hyphen: true, space: false };
+  if (!/^\p{Ll}/u.test(after)) return null;
+  const nextWord = (after.match(/^\p{L}+/u)?.[0] ?? "").toLowerCase();
+  // "to-German" after "English-" is a compound that broke early, not a suspended hyphen.
+  const nextIsHyphenated = /^\p{L}+-\p{L}/u.test(after);
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord) && !nextIsHyphenated) return { hyphen: true, space: true };
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord)) return { hyphen: true, space: false };
+  const stem = piece.slice(0, -1);
+  if (stem.includes("/")) return { hyphen: true, space: false }; // "low/mid/high-level"
+  // A short all-capitals stem is a label or a name part ("PM-", "R-CNN", "Q-learning"), not half a word.
+  if (/^\p{Lu}{1,3}$/u.test(stem)) return { hyphen: true, space: false };
+  const lastPart = stem.split("-").pop()?.toLowerCase() ?? "";
+  if (stem.includes("-") && COMPOUND_LINK_WORDS.has(lastPart)) return { hyphen: true, space: false };
+  return { hyphen: false, space: false }; // a hyphen the typesetter added: drop it, join the halves
 }

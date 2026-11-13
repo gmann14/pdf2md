@@ -30,7 +30,7 @@ import {
   tableToMarkdown,
   detectColumnLayout,
   reorderColumnarItems,
-  rejoinHyphenatedWords,
+  lineEndHyphen,
   parseTocEntries,
   parseTrailingPageEntry,
   tocToMarkdown,
@@ -2562,9 +2562,17 @@ function assembleBlockText(
     const bold = allowBold && item.bold === true;
     const italic = allowEmphasis && item.italic === true;
     const url = linkMap.get(item);
-    const sep = prevItem ? separatorBetween(prevItem, item) : "";
-    prevItem = item;
+    let sep = prevItem ? separatorBetween(prevItem, item) : "";
     const last = runs[runs.length - 1];
+    if (prevItem && last && Math.abs(item.y - prevItem.y) >= Math.max(prevItem.height, 1) * 0.5) {
+      // The previous item ended a visual line: decide what its last hyphen means.
+      const joined = lineEndHyphen(last.text, item.str);
+      if (joined) {
+        if (!joined.hyphen) last.text = last.text.slice(0, -1);
+        sep = joined.space ? " " : "";
+      }
+    }
+    prevItem = item;
     // Punctuation and symbols join the current run rather than splitting it.
     const sameRun =
       last &&
@@ -3099,7 +3107,7 @@ function fixSplitLigatures(markdown: string): string {
 }
 
 function normalizeMarkdownFragment(markdown: string): string {
-  return rejoinHyphenatedWords(fixSplitLigatures(autoLinkUrls(markdown)));
+  return fixSplitLigatures(autoLinkUrls(markdown));
 }
 
 // ---------------------------------------------------------------------------

@@ -51,6 +51,11 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
 - `--help` prints to stdout.
+- **Output change:** Line-end hyphens are kept in suspended and compound words
+  (`low- and middle-income`, `state-of-the-art`). Hyphens inside link text and
+  tables are no longer removed. Split words with a typesetter's hyphen are
+  still joined. The repair now runs where lines are joined, not on the finished
+  Markdown, so `rejoinHyphenatedWords` is gone.
 
 ### Fixed
 

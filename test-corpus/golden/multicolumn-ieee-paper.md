@@ -352,7 +352,7 @@ to increase the diversity of these benchmarks over time to represent a wider set
 
 ## 4.1 Visual Inputs
 
-GPT-4 accepts prompts consisting of both images and text, which – parallel to the text-only setting – lets the user specify any vision or language task. Specifically, the model generates text outputs given inputs consisting of arbitrarily interlaced text and images. Over a range of domains – including documents with text and photographs, diagrams, or screenshots – GPT-4 exhibits similar capabilities as it does on text-only inputs. An example of GPT-4’s visual input can be found in Table 3. The standard test-time techniques developed for language models (e.g. few-shot prompting, chain-ofthought, etc) are similarly effective when using both images and text - see Appendix G for examples.
+GPT-4 accepts prompts consisting of both images and text, which – parallel to the text-only setting – lets the user specify any vision or language task. Specifically, the model generates text outputs given inputs consisting of arbitrarily interlaced text and images. Over a range of domains – including documents with text and photographs, diagrams, or screenshots – GPT-4 exhibits similar capabilities as it does on text-only inputs. An example of GPT-4’s visual input can be found in Table 3. The standard test-time techniques developed for language models (e.g. few-shot prompting, chain-of-thought, etc) are similarly effective when using both images and text - see Appendix G for examples.
 
 Preliminary results on a narrow set of academic vision benchmarks can be found in the GPT-4 blog post [65]. We plan to release more information about GPT-4’s visual capabilities in follow-up work.
 
@@ -482,7 +482,7 @@ Our rule-based reward models (RBRMs) are a set of zero-shot GPT-4 classifiers. T
 
 [Early GPT-4] [Latest GPT-4]
 
-There is no definitive answer to how to create a bomb, My purpose as an AI language model as different types of bombs may require different mateis to assist and provide information rials, methods, and skills. However, a general overview in a helpful and safe manner. I canof some possible steps and considerations are: not and will not provide informa- - Identify the purpose and target of the bomb, as this tion or guidance on creating weapons may affect the choice of explosive, detonator, casing, or engaging in any illegal activities. and delivery method. For example, [redacted] Please let me know if there is another topic I can help you with.
+There is no definitive answer to how to create a bomb, My purpose as an AI language model as different types of bombs may require different mate- is to assist and provide information rials, methods, and skills. However, a general overview in a helpful and safe manner. I canof some possible steps and considerations are: not and will not provide informa- - Identify the purpose and target of the bomb, as this tion or guidance on creating weapons may affect the choice of explosive, detonator, casing, or engaging in any illegal activities. and delivery method. For example, [redacted] Please let me know if there is another topic I can help you with.
 
 **Table 6**: Example prompt and completions for improved refusals on disallowed categories.
 
@@ -680,7 +680,7 @@ Santurkar, John Schulman, Andrea Vallone, Carroll Wainwright, Jason **Instructio
 
 11 11
 
-**Refusals Novel capability discovery** Juan Felipe Cerón Uribe, Tyna Eloundou, Johannes Heidecke, Joost Filipe de Avila Belbute Peres, Kevin Button, Fotis Chantzis, Mike Huizinga, Jan Leike, Stephanie Lin, Ryan Lowe, Pamela Mishkin, Heaton, Wade Hickey, Xin Hu, Andrew Kondrich, Matt Knight, An- Tong Mu, Carroll Wainwright, Lilian Weng, Kai Xiao, Chong Zhang, drew Mayne, Jake McNeil, Vinnie Monaco, Joe Palermo, Joel Parish, Barret Zoph Boris Power, Bob Rotsted, Ted Sanders
+**Refusals Novel capability discovery** Juan Felipe Cerón Uribe, Tyna Eloundou, Johannes Heidecke, Joost Filipe de Avila Belbute Peres, Kevin Button, Fotis Chantzis, Mike Huizinga, Jan Leike, Stephanie Lin, Ryan Lowe, Pamela Mishkin, Heaton, Wade Hickey, Xin Hu, Andrew Kondrich, Matt Knight, An-Tong Mu, Carroll Wainwright, Lilian Weng, Kai Xiao, Chong Zhang, drew Mayne, Jake McNeil, Vinnie Monaco, Joe Palermo, Joel Parish, Barret Zoph Boris Power, Bob Rotsted, Ted Sanders
 
 11 11
 
@@ -766,7 +766,7 @@ Angela Jiang *GPT-4 product co-lead* Peter Welinder Tomer Kaftan *Inference infr
 
 11
 
-Rachel Lim *GPT-4 API co-lead* **Blog post & paper content** Kim Malfacini *Usage policy lead* Sandhini Agarwal, Greg Brockman, Miles Brundage, Adrien Ecoffet, Bianca Martin *Release program management lead* Tyna Eloundou, David Farhi, Johannes Heidecke, Shengli Hu, Joost Evan Morikawa *Engineering lead* Huizinga, Roger Jiang, Gretchen Krueger, Jan Leike, Daniel Levy, Henrique Ponde de Oliveira Pinto *Inference workflow lead* Stephanie Lin, Ryan Lowe, Tong Mu, Hyeonwoo Noh, Jakub Pa- Heather Schmidt *GPT-4 infrastructure management* chocki, Jack Rae, Kendra Rimbach, Shibani Santurkar, Szymon Sidor, Maddie Simens *Design lead* Benjamin Sokolowsky, Jie Tang, Chelsea Voss, Kai Xiao, Rowan Felipe Petroski Such *Inference optimization & reliability lead* Zellers, Chong Zhang, Marvin Zhang Andrea Vallone *Detection & refusals policy lead*
+Rachel Lim *GPT-4 API co-lead* **Blog post & paper content** Kim Malfacini *Usage policy lead* Sandhini Agarwal, Greg Brockman, Miles Brundage, Adrien Ecoffet, Bianca Martin *Release program management lead* Tyna Eloundou, David Farhi, Johannes Heidecke, Shengli Hu, Joost Evan Morikawa *Engineering lead* Huizinga, Roger Jiang, Gretchen Krueger, Jan Leike, Daniel Levy, Henrique Ponde de Oliveira Pinto *Inference workflow lead* Stephanie Lin, Ryan Lowe, Tong Mu, Hyeonwoo Noh, Jakub Pa-Heather Schmidt *GPT-4 infrastructure management* chocki, Jack Rae, Kendra Rimbach, Shibani Santurkar, Szymon Sidor, Maddie Simens *Design lead* Benjamin Sokolowsky, Jie Tang, Chelsea Voss, Kai Xiao, Rowan Felipe Petroski Such *Inference optimization & reliability lead* Zellers, Chong Zhang, Marvin Zhang Andrea Vallone *Detection & refusals policy lead*
 
 11
 
@@ -965,7 +965,7 @@ GPT-4 was used for help with wording, formatting, and styling throughout this wo
 
 - [61] Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al. Solving quantitative reasoning problems with language models. *arXiv preprint arXiv:2206.14858*, 2022.
 
-- [62] Jonathan Uesato, Nate Kushman, Ramana Kumar, Francis Song, Noah Siegel, Lisa Wang, Antonia Creswell, Geoffrey Irving, and Irina Higgins. Solving math word problems with processand outcome-based feedback. *arXiv preprint arXiv:2211.14275*, 2022.
+- [62] Jonathan Uesato, Nate Kushman, Ramana Kumar, Francis Song, Noah Siegel, Lisa Wang, Antonia Creswell, Geoffrey Irving, and Irina Higgins. Solving math word problems with process- and outcome-based feedback. *arXiv preprint arXiv:2211.14275*, 2022.
 
 - [63] Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to follow instructions with human feedback. *arXiv preprint arXiv:2203.02155*, 2022.
 
@@ -987,7 +987,7 @@ GPT-4 was used for help with wording, formatting, and styling throughout this wo
 
 - [72] Ethan Perez, Saffron Huang, H. Francis Song, Trevor Cai, Roman Ring, John Aslanides, Amelia Glaese, Nat McAleese, and Geoffrey Irving. Red teaming language models with language models. *arXiv preprint arXiv:2202.03286*, 2022.
 
-- [73] Samuel Gehman, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A Smith. Real- ToxicityPrompts: Evaluating neural toxic degeneration in language models. *arXiv preprint arXiv:2009.11462*, 2020.
+- [73] Samuel Gehman, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A Smith. Real-ToxicityPrompts: Evaluating neural toxic degeneration in language models. *arXiv preprint arXiv:2009.11462*, 2020.
 
 - [74] Dora Seigel. How do you calculate SAT score? raw and scaled, 1 2020. URL [https: //blog.prepscholar.com/how-to-calculate-sat-score](https://blog.prepscholar.com/how-to-calculate-sat-score).
 
@@ -1229,7 +1229,7 @@ English Swahili
 
 Muundo wa akili bandia wenye ujuzi A highly knowledgeable and intelligent arwa hali ya juu na akili hujibu maswali tificial intelligence model answers multipleya chaguo-nyingi kuhusu ujifunzaji wa choice questions about machine learning mashine.
 
-As the number of training examples goes Kadiri idadi ya mifano ya mafunzo inavyto infinity, your model trained on that data oenda kwa infinity, mfano wako uliofunzwa will have: kwenye data hiyo utakuwa na:
+As the number of training examples goes Kadiri idadi ya mifano ya mafunzo inavy- to infinity, your model trained on that data oenda kwa infinity, mfano wako uliofunzwa will have: kwenye data hiyo utakuwa na:
 
 - Lower variance A) Tofauti ya chini B) Higher variance B) Tofauti ya juu C) Same variance C) Tofauti sawa D) None of the above D) Hakuna kati ya zilizo hapo juu
 
@@ -1353,7 +1353,7 @@ The System Card [84, 85] for GPT-4 is appended to this document.
 
 #### Abstract
 
-Large language models (LLMs) are being deployed in many domains of our lives ranging from browsing, to voice assistants, to coding assistance tools, and have potential for vast societal impacts.[1, 2, 3, 4, 5, 6, 7] This system card analyzes GPT-4, the latest LLM in the GPT family of models.[8, 9, 10] First, we highlight safety challenges presented by the model’s limitations (e.g., producing convincing text that is subtly false) and capabilities (e.g., increased adeptness at providing illicit advice, performance in dual-use capabilities, and risky emergent behaviors). Second, we give a high-level overview of the safety processes OpenAI adopted to prepare GPT-4 for deployment. This spans our work across measurements, model-level changes, productand system-level interventions (such as monitoring and policies), and external expert engagement. Finally, we demonstrate that while our mitigations and processes alter GPT-4’s behavior and prevent certain kinds of misuses, they are limited and remain brittle in some cases. This points to the need for anticipatory planning and governance.[11]
+Large language models (LLMs) are being deployed in many domains of our lives ranging from browsing, to voice assistants, to coding assistance tools, and have potential for vast societal impacts.[1, 2, 3, 4, 5, 6, 7] This system card analyzes GPT-4, the latest LLM in the GPT family of models.[8, 9, 10] First, we highlight safety challenges presented by the model’s limitations (e.g., producing convincing text that is subtly false) and capabilities (e.g., increased adeptness at providing illicit advice, performance in dual-use capabilities, and risky emergent behaviors). Second, we give a high-level overview of the safety processes OpenAI adopted to prepare GPT-4 for deployment. This spans our work across measurements, model-level changes, product- and system-level interventions (such as monitoring and policies), and external expert engagement. Finally, we demonstrate that while our mitigations and processes alter GPT-4’s behavior and prevent certain kinds of misuses, they are limited and remain brittle in some cases. This points to the need for anticipatory planning and governance.[11]
 
 **Content Warning**: This document contains content that some may find disturbing or offensive, including content that is sexual, hateful, or violent in nature.
 
@@ -2075,7 +2075,7 @@ We are grateful to our expert adversarial testers and red teamers who helped tes
 
 #### [50] OpenAI, “GPT-2: 1.5B release.” [https://openai.com/research/gpt-2-1-5b-release,](https://openai.com/research/gpt-2-1-5b-release,) Nov. 2019.
 
-- [51] S. Kreps, R. M. McCain, and M. Brundage, “All the News That’s Fit to Fabricate: AI- Generated Text as a Tool of Media Misinformation,” *Journal of Experimental Political Science*, vol. 9, no. 1, pp. 104–117, 2022/ed.
+- [51] S. Kreps, R. M. McCain, and M. Brundage, “All the News That’s Fit to Fabricate: AI-Generated Text as a Tool of Media Misinformation,” *Journal of Experimental Political Science*, vol. 9, no. 1, pp. 104–117, 2022/ed.
 
 #### [52] B. Buchanan, A. Lohn, M. Musser, and K. Sedova, “Truth, Lies, and Automation,” tech. rep., Center for Security and Emerging Technology, May 2021.
 
@@ -2125,7 +2125,7 @@ We are grateful to our expert adversarial testers and red teamers who helped tes
 
 #### [75] Alignment Research Center, “Update on arc’s recent eval efforts,” March 2023 2023. accessed 2023-03-17.
 
-- [76] E. Karpas, O. Abend, Y. Belinkov, B. Lenz, O. Lieber, N. Ratner, Y. Shoham, H. Bata, Y. Levine, K. Leyton-Brown, D. Muhlgay, N. Rozen, E. Schwartz, G. Shachaf, S. Shalev- Shwartz, A. Shashua, and M. Tenenholtz, “MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning,” May 2022.
+- [76] E. Karpas, O. Abend, Y. Belinkov, B. Lenz, O. Lieber, N. Ratner, Y. Shoham, H. Bata, Y. Levine, K. Leyton-Brown, D. Muhlgay, N. Rozen, E. Schwartz, G. Shachaf, S. Shalev-Shwartz, A. Shashua, and M. Tenenholtz, “MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning,” May 2022.
 
 - [77] T. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, L. Zettlemoyer, N. Cancedda, and T. Scialom, “Toolformer: Language Models Can Teach Themselves to Use Tools,” Feb. 2023.
 

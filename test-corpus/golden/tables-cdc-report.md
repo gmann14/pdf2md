@@ -66,11 +66,11 @@ were assessed. Prescription rates per 1,000 beneficiaries were calculated by dru
 
 †
 
-[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicareand-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment)
+[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare- and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment)
 
 §
 
-[https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-dprescribers/medicare-part-d-prescribers-by-provider-and-drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug)
+[https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d- prescribers/medicare-part-d-prescribers-by-provider-and-drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug)
 
 ¶
 
@@ -78,7 +78,7 @@ Cost includes the ingredient cost, dispensing fee, and sales tax and is based on
 
 ††
 
-[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicareand-medicaid-reports/medicare-monthly-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment)
+[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare- and-medicaid-reports/medicare-monthly-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment)
 
 §§
 
@@ -168,7 +168,7 @@ No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per C
 
 †
 
-It was not possible to distinguish oral from topical ketoconazole, but ketoconazole was included in the analysis because oral ketoconazole use is discouraged because of safety concerns. [https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazoleoral-tablets-unapproved](https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole-oral-tablets-unapproved)
+It was not possible to distinguish oral from topical ketoconazole, but ketoconazole was included in the analysis because oral ketoconazole use is discouraged because of safety concerns. [https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole- oral-tablets-unapproved](https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole-oral-tablets-unapproved)
 
 §
 
@@ -214,7 +214,7 @@ Column percentage.
 
 Row percentage.
 
-one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobialresistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing*** whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and overthe-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
+one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobialresistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing*** whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and over- the-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
 
 ### Variation in Prescribing by Prescriber Type and Region
 

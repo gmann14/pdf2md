@@ -32,6 +32,7 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
+import { lineEndHyphen } from "../packages/core/src/detection";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
 import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
@@ -426,11 +427,17 @@ export function countSpaceBeforePunct(markdown: string): number {
 
 /**
  * Join words the PDF hyphenated across a line break ("con-\ngress" → "congress"),
- * as the converter's own hyphen repair does, so a correctly rejoined word in the
- * output is not counted as two missing fragments.
+ * as the converter's own hyphen repair does (`lineEndHyphen`), so a correctly rejoined
+ * word in the output is not counted as two missing fragments, and a hyphen the
+ * converter rightly keeps ("state-of-the-\nart", "low-\nand middle-income") is not
+ * counted as extra words.
  */
 export function dehyphenateLineBreaks(text: string): string {
-  return text.replace(/(\p{Ll})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2");
+  return text.replace(/(\S*\p{L})-[ \t]*\n\s*(\p{Ll}\S*)/gu, (whole, stem: string, after: string) => {
+    const joined = lineEndHyphen(`${stem}-`, after);
+    if (!joined) return whole;
+    return `${stem}${joined.hyphen ? "-" : ""}${joined.space ? " " : ""}${after}`;
+  });
 }
 
 export function computeFidelity(layer: TextLayer, markdown: string): FidelityMetrics {
