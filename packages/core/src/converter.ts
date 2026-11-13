@@ -1177,6 +1177,17 @@ function pagesAtRecurringHeight(ys: number[], tolerance: number, minPages: numbe
   return count;
 }
 
+/**
+ * One or two characters of Han, kana or Hangul, or CJK punctuation: a piece of a
+ * line, not a running header. East Asian PDFs often draw one character per item,
+ * so the commonest characters repeat in the top band of most pages and would be
+ * deleted as a header. Not finding a header that is drawn one character per item
+ * is the cost; the lasting fix is to compare whole lines, which needs the
+ * line-building pass (TX-5).
+ */
+const CJK_FRAGMENT =
+  /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFFEF]{1,2}$/u;
+
 function normalizeRepeatedText(text: string): string {
   // Page numbers and dates vary per page, so compare with digits folded.
   return text.trim().replace(/\d+/g, "#");
@@ -1235,6 +1246,8 @@ function detectRepeatedText(
     const topOnPage = new Map<string, OnPage>();
     const bottomOnPage = new Map<string, OnPage>();
     for (const item of pageItems) {
+      // PDF.js can join two neighbouring characters into one item with a space between them.
+      if (CJK_FRAGMENT.test(item.str.replace(/\s+/g, ""))) continue;
       const normalized = normalizeRepeatedText(item.str);
       if (normalized.length === 0) continue;
       for (const [inBand, onPage] of [

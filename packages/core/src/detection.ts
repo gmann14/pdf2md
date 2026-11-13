@@ -946,6 +946,10 @@ export function cleanText(s: string): string {
     .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
     // Strip soft hyphens
     .replace(/\u00AD/g, "")
+    // Kangxi radicals: NFKC gives the ordinary Han character (all 214 assigned code points).
+    .replace(/[\u2F00-\u2FD5]/g, (c) => c.normalize("NFKC"))
+    // CJK Radicals Supplement has no NFKC mapping for these; add an entry only when a tracked file shows one.
+    .replace(/\u2ED4/g, "\u95E8") // simplified gate radical -> the character for "gate"
     // Collapse multiple spaces
     .replace(/ {2,}/g, " ");
 }

@@ -50,6 +50,11 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
+- **Output change:** single-character Chinese, Japanese and Korean items are no
+  longer removed as repeated headers (the Chinese UDHR file had lost 81
+  characters), and Kangxi radical code points are written as ordinary
+  characters. Spaces between Chinese characters are not yet closed (TX-10
+  step 2 waits for TX-6).
 - `--help` prints to stdout.
 
 ### Fixed

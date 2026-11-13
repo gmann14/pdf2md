@@ -110,7 +110,10 @@ const NUMBER_RE = /\d(?:[\d,.]*\d)?/g;
 const URL_RE = /https?:\/\/[^\s<>()[\]{}"']+/g;
 
 function normalizeText(text: string): string {
-  return text.normalize("NFKC").toLowerCase();
+  // NFKC maps the Kangxi radicals but not U+2ED4 (a CJK Radicals Supplement
+  // code point). The converter writes it as the ordinary character (TX-10), so
+  // apply the same mapping to the text layer, or "入门指南" would count as lost.
+  return text.normalize("NFKC").replace(/\u2ED4/g, "\u95E8").toLowerCase();
 }
 
 export function wordTokens(text: string): string[] {
