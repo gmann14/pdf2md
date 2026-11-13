@@ -23,6 +23,7 @@ import { resolvePageSelection, withContextPages } from "./pages.js";
 import {
   cleanText,
   detectTable,
+  detectTableLayout,
   isCodeBlock,
   isMonospace,
   detectCodeFont,
@@ -35,6 +36,8 @@ import {
   parseTrailingPageEntry,
   tocToMarkdown,
   collapseLeaders,
+  BROKEN_WORD_END,
+  isTextColumn,
 } from "./detection.js";
 
 // ---------------------------------------------------------------------------
@@ -2070,31 +2073,6 @@ const ROW_RUN_MIN = 3;
  */
 const ROW_RUN_MAX = 150;
 
-/** A cell ending in a word broken at the line end (`secre-`): prose, not a table cell. */
-const BROKEN_WORD_END = /\p{Ll}-$/u;
-
-/** A line of a text column is at least this share of the column's longest line. */
-const PROSE_LINE_SHARE = 0.7;
-/** Share of a text column's lines (the last aside) that run near its full width. */
-const PROSE_FULL_LINES = 0.75;
-/** Fewest characters in the longest line of a text column. */
-const PROSE_LINE_MIN = 25;
-
-/**
- * True when a column's cells read as the lines of a text column: 3 or more
- * lines, the longest of them long, and most lines but the last close to it
- * in length (ragged right, so not all).
- */
-function isTextColumn(cells: string[]): boolean {
-  const filled = cells.filter((cell) => cell !== "");
-  if (filled.length < 3) return false;
-  const longest = Math.max(...filled.map((cell) => cell.length));
-  if (longest < PROSE_LINE_MIN) return false;
-  const lines = filled.slice(0, -1);
-  const full = lines.filter((cell) => cell.length >= longest * PROSE_LINE_SHARE).length;
-  return full >= lines.length * PROSE_FULL_LINES;
-}
-
 /** The number of cells (runs set apart by a wide gap) when `block` is one line, else 0. */
 function lineCellCount(block: Block): number {
   if (block.type !== "paragraph" || block.toc) return 0;
@@ -2177,21 +2155,23 @@ function detectTablesAndCode(
   codeFonts: Set<string>,
   linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
 ): Block[] {
-  const detected = joinTableRowBlocks(blocks, linkMap).map((block) => {
-    if (block.type !== "paragraph") return block;
+  const detected = joinTableRowBlocks(blocks, linkMap).flatMap((block): Block[] => {
+    if (block.type !== "paragraph") return [block];
 
     // Check for table first (tables take priority over code blocks)
-    const tableRows = detectTable(block.items);
-    if (tableRows) {
-      return { ...block, type: "table" as const, tableRows };
+    const layout = detectTableLayout(block.items);
+    if (layout && "rows" in layout) {
+      return [{ ...block, type: "table" as const, tableRows: layout.rows }];
     }
+    // Running text set in columns: one paragraph block per column, read in turn.
+    if (layout) return layout.columns.map((items) => ({ ...block, items }));
 
     // Check for code block
     if (isCodeBlock(block.items, codeFonts)) {
-      return { ...block, type: "code-block" as const };
+      return [{ ...block, type: "code-block" as const }];
     }
 
-    return block;
+    return [block];
   });
   return joinSplitTables(detected);
 }

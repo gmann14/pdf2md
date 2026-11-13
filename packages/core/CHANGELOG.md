@@ -50,6 +50,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
+- **Output change:** Running text set in columns is no longer written as a
+  table, and alphabetical word lists set in columns are not either. Each
+  column is read down as its own paragraph, one after the other, so two-column
+  papers no longer have their lines interleaved.
 - `--help` prints to stdout.
 
 ### Fixed

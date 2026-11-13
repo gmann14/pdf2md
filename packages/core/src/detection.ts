@@ -51,6 +51,19 @@ function itemIsMonospace(item: DetectionItem): boolean {
  * Returns an array of rows (each row is an array of cell strings), or null.
  */
 export function detectTable(items: DetectionItem[], options: { joinScripts?: boolean } = {}): string[][] | null {
+  const layout = detectTableLayout(items, options);
+  return layout && "rows" in layout ? layout.rows : null;
+}
+
+/**
+ * Like `detectTable`, but says when the block is running text set in columns
+ * (or a word list) rather than a table: `columns` holds the block's own items
+ * grouped by column, each top to bottom, to be read one column after another.
+ */
+export function detectTableLayout<T extends DetectionItem>(
+  items: T[],
+  options: { joinScripts?: boolean } = {},
+): { rows: string[][] } | { columns: T[][] } | null {
   if (items.length < 4) return null; // Need at least 2x2
 
   // Sort items by Y (top-to-bottom), then X (left-to-right)
@@ -122,6 +135,18 @@ export function detectTable(items: DetectionItem[], options: { joinScripts?: boo
     if (maxX - minX > 30) return null; // 30 PDF points tolerance
   }
 
+  // Running text set in columns reads as rows across the page, but it is
+  // paragraphs read down each column.
+  const columnTexts = Array.from({ length: bestCount }, (_, col) => consistentRows.map((r) => r[col].str.trim()));
+  if (isWordList(columnTexts) && hasGutters(consistentRows)) {
+    return { columns: splitIntoColumns(items, columnAnchors(consistentRows, bestCount)) };
+  }
+  if (isProseColumns(columnTexts)) {
+    // Columns have a gutter. Without one the "columns" are the pieces of one
+    // paragraph (inline code or italics with wide spacing): leave it as text.
+    return hasGutters(consistentRows) ? { columns: splitIntoColumns(items, columnAnchors(consistentRows, bestCount)) } : null;
+  }
+
   // Guard: reject 2-column "tables" where cells are long prose text.
   // Real table cells are typically short; two-column layouts produce long cells.
   // The common rows are checked even when a wider shape won: two columns of
@@ -174,9 +199,9 @@ export function detectTable(items: DetectionItem[], options: { joinScripts?: boo
 
   // Drop columns that are empty in every row (leader-only or symbol columns).
   const keep = anchors.map((_, col) => merged.some((row) => row[col] !== ""));
-  if (keep.every(Boolean)) return merged;
+  if (keep.every(Boolean)) return { rows: merged };
   if (keep.filter(Boolean).length < 2) return null;
-  return merged.map((row) => row.filter((_, col) => keep[col]));
+  return { rows: merged.map((row) => row.filter((_, col) => keep[col])) };
 }
 
 /** Text that continues a row label from the line above: `(209,169)`, `and older`. */
@@ -210,6 +235,138 @@ function mergeWrappedRowLabels(cells: string[][]): string[][] {
     if (head) out.push(head);
   }
   return out;
+}
+
+/** A cell ending in a word broken at the line end (`secre-`): prose, not a table cell. */
+export const BROKEN_WORD_END = /\p{Ll}-$/u;
+
+/** A line of a text column is at least this share of the column's longest line. */
+const PROSE_LINE_SHARE = 0.7;
+/** Share of a text column's lines (the last aside) that run near its full width. */
+const PROSE_FULL_LINES = 0.75;
+/** Fewest characters in the longest line of a text column. */
+const PROSE_LINE_MIN = 25;
+
+/**
+ * True when a column's cells read as the lines of a text column: 3 or more
+ * lines, the longest of them long, and most lines but the last close to it
+ * in length (ragged right, so not all).
+ */
+export function isTextColumn(cells: string[]): boolean {
+  const filled = cells.filter((cell) => cell !== "");
+  if (filled.length < 3) return false;
+  const longest = Math.max(...filled.map((cell) => cell.length));
+  if (longest < PROSE_LINE_MIN) return false;
+  const lines = filled.slice(0, -1);
+  const full = lines.filter((cell) => cell.length >= longest * PROSE_LINE_SHARE).length;
+  return full >= lines.length * PROSE_FULL_LINES;
+}
+
+/** Smallest gutter between text columns, as a share of the font size. */
+const COLUMN_GUTTER = 0.6;
+
+/** How far (points) an item may start left of its column's median left edge. */
+const COLUMN_EDGE_SLACK = 3;
+
+/** True when every row leaves a gutter between each column and the next. */
+function hasGutters(rows: DetectionItem[][]): boolean {
+  return rows.every((row) =>
+    row.every((item, col) => {
+      const next = row[col + 1];
+      return !next || next.x - (item.x + item.width) >= item.fontSize * COLUMN_GUTTER;
+    }),
+  );
+}
+
+/**
+ * Group a block's items by the last column that starts at or before them. Each column
+ * keeps the block's reading order, so a line's pieces (a subscript, a word
+ * broken at the line end) stay in place. Every item lands in exactly one column.
+ */
+function splitIntoColumns<T extends DetectionItem>(items: T[], anchors: ColumnAnchor[]): T[][] {
+  const columns: T[][] = anchors.map(() => []);
+  for (const item of items) {
+    // The last column that starts at or before the item: a word set well
+    // inside a column (after the first words of a justified line) stays in it.
+    let best = 0;
+    anchors.forEach((a, col) => {
+      if (a.left <= item.x + COLUMN_EDGE_SLACK) best = col;
+    });
+    (columns[best] as T[]).push(item);
+  }
+  return columns.filter((column) => column.length > 0);
+}
+
+/** Fewest rows in a word list set in columns. */
+const WORD_LIST_MIN_ROWS = 6;
+/** Share of neighbouring words in a column that may break alphabetical order. */
+const WORD_LIST_DISORDER = 0.1;
+/** Share of a column's entries that must differ, so a repeated label column is not a list. */
+const WORD_LIST_DISTINCT = 0.8;
+
+/**
+ * True when the columns are a word list set in columns (an index or a
+ * vocabulary): at least 6 rows, no digit anywhere, every entry one or two
+ * words, and each column in alphabetical order with mostly different entries.
+ * A table sorted by one column has other columns that are not in order.
+ */
+function isWordList(columns: string[][]): boolean {
+  if (columns.length < 2) return false;
+  return columns.every((column) => {
+    const cells = column.map((cell) => cell.trim());
+    if (cells.length < WORD_LIST_MIN_ROWS) return false;
+    if (cells.some((cell) => cell === "" || /\d/.test(cell) || cell.split(/\s+/).length > 2)) return false;
+    if (new Set(cells.map((cell) => cell.toLowerCase())).size < cells.length * WORD_LIST_DISTINCT) return false;
+    const firstWords = cells.map((cell) => (cell.split(/\s+/)[0] as string).toLowerCase());
+    let outOfOrder = 0;
+    for (let i = 1; i < firstWords.length; i++) {
+      if ((firstWords[i - 1] as string).localeCompare(firstWords[i] as string) > 0) outOfOrder++;
+    }
+    return outOfOrder <= (firstWords.length - 1) * WORD_LIST_DISORDER;
+  });
+}
+
+/** Share of a column's row boundaries that fall in the middle of a sentence for it to read as prose. */
+const PROSE_RUN_SHARE = 0.6;
+/** Fewest rows a column needs before its sentences are tested. */
+const PROSE_RUN_MIN_ROWS = 3;
+/** A cell that closes a sentence or a figure: the next cell starts afresh. */
+const SENTENCE_END = /[.:;?!\d]$/;
+
+/**
+ * True when a column's cells read as running text wrapped over several lines:
+ * most cells carry on a sentence from the cell above (it does not end in a
+ * stop or a digit, and this one starts in lower case). This holds for short
+ * lines too, which the length test of `isTextColumn` does not.
+ */
+function isSentenceColumn(cells: string[]): boolean {
+  const filled = cells.map((cell) => cell.trim()).filter((cell) => cell !== "");
+  if (filled.length < PROSE_RUN_MIN_ROWS) return false;
+  let midSentence = 0;
+  for (let i = 1; i < filled.length; i++) {
+    const above = filled[i - 1] as string;
+    const below = filled[i] as string;
+    if (above.includes(" ") && !SENTENCE_END.test(above) && /^\p{Ll}/u.test(below)) midSentence++;
+  }
+  return midSentence >= (filled.length - 1) * PROSE_RUN_SHARE;
+}
+
+/** True when over half of a column's cells start with a number. */
+function isNumberColumn(cells: string[]): boolean {
+  const filled = cells.map((cell) => cell.trim()).filter((cell) => cell !== "");
+  return filled.length > 0 && filled.filter((cell) => STARTS_NUMERIC.test(cell)).length > filled.length / 2;
+}
+
+/**
+ * True when the columns of a table are running text set side by side: every
+ * column is a text column, or at least two columns carry sentences across
+ * their rows and none is mostly numbers.
+ */
+function isProseColumns(columns: string[][]): boolean {
+  if (columns.length < 2) return false;
+  if (columns.every(isTextColumn)) return true;
+  if (columns.some((column) => column.some((cell) => BROKEN_WORD_END.test(cell.trim())))) return true;
+  return columns.filter(isSentenceColumn).length >= 2 && !columns.some(isNumberColumn);
 }
 
 /** A cell that is only a list bullet. */

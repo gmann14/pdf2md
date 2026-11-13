@@ -5626,12 +5626,7 @@ CHAPTER 10. SYNTAX REFERENCE
 
 The following is an example implementation of fixity resolution for Haskell expressions. Fixity resolution also applies to Haskell patterns, but patterns are a subset of expressions so in what follows we consider only expressions for simplicity.
 
-| The function                                                                                                   | resolve                                                     | takes a list in which the elements are expressions or operators, i.e. an instance of   |
-| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| the infixexp                                                                                                   | non-terminal in the context-free grammar. It returns either | Just e where e is the resolved                                                         |
-| expression, or                                                                                                 | Nothing                                                     | if the input does not represent a valid expression. In a compiler, of course, it would |
-| be better to return more information about the operators involved for the purposes of producing a useful error |                                                             |                                                                                        |
-| message, but the                                                                                               | Maybe                                                       | type will suffice to illustrate the algorithm here.                                    |
+The function resolve takes a list in which the elements are expressions or operators, i.e. an instance of the *infixexp* non-terminal in the context-free grammar. It returns either Just e where e is the resolved expression, or Nothing if the input does not represent a valid expression. In a compiler, of course, it would be better to return more information about the operators involved for the purposes of producing a useful error message, but the Maybe type will suffice to illustrate the algorithm here.
 
 ### import Control.Monad
 
@@ -10833,10 +10828,7 @@ This operation may fail with:
 
 #### data SeekMode
 
-| =   | AbsoluteSeek | the position of | hdl | is set to        | i   | .                          |
-| --- | ------------ | --------------- | --- | ---------------- | --- | -------------------------- |
-| \|  | RelativeSeek | the position of | hdl | is set to offset | i   | from the current position. |
-| \|  | SeekFromEnd  | the position of | hdl | is set to offset | i   | from the end of the file.  |
+**= AbsoluteSeek** the position of hdl is set to i. | **RelativeSeek** the position of hdl is set to offset i from the current position. | **SeekFromEnd** the position of hdl is set to offset i from the end of the file.
 
 A mode that determines the effect of hSeek hdl mode i.
 
