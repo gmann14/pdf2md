@@ -106,7 +106,8 @@ exits without failing, and the adapter tests skip the opendocsg conversion.
 The comparison script runs each set once per converter on the same machine and writes
 `test-corpus/.h2h/COMPARISON.md` and `comparison.json`: the 9-dimension score per PDF
 and per dimension (with and without metadata), total conversion time, and the text-fidelity
-metrics (word recall, numeric recall, link precision) for both converters.
+metrics (word recall, word precision, numeric recall, link precision) for both converters. Link recall and link target accuracy are in the fidelity report; a link precision of "–" means the output had no links.
+Word precision is the share of output words that pair with a PDF word; it catches repeated or invented text that recall cannot see.
 
 **Read the heuristic score with care.** It counts whether things are present, not whether
 they are correct:
@@ -126,6 +127,19 @@ they are correct:
   the hand-checked reference tests.
 
 Timings are single runs on one machine: indicative, not a benchmark (see `pnpm bench`).
+
+## Fidelity ratchet
+
+`pnpm test:fidelity` compares each tracked PDF with `test-corpus/fidelity-baseline.json`. Word recall and
+word precision may lose at most `max(3, 0.05% of the words)` words against the baseline. Both must also stay
+at or above 99%, unless the PDF has a dated entry in `test-corpus/fidelity-waivers.json` with its own lower
+floor and a reason. The number of waivers is pinned in `packages/core/src/eval-ratchet-rules.test.ts`.
+
+The ratchet also counts Markdown validity problems per PDF (`eval/metrics/validity.ts`: stray pipe lines, ragged table rows, unclosed fences, unpaired asterisks, empty headings or links, raw HTML, control and replacement characters). Each count is stored in the baseline and may not rise; when one does, the failure message lists the first ten problems with their lines.
+
+`--update-baseline` keeps the better of the old and new number for every metric. A worse number is refused
+(exit code 1) unless you pass `--allow-regression <pdf> --reason "<at least 10 characters>"`; allowed
+regressions are appended to `test-corpus/fidelity-regressions.log`.
 
 ## Hand-checked reference tests
 

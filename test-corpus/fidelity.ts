@@ -27,12 +27,14 @@
  * `--update-baseline` rewrites test-corpus/fidelity-baseline.json from real-pdfs.
  */
 
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
+import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
+import { textProblems } from "../eval/gate";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -45,6 +47,10 @@ export interface TextLayerPage {
   bandNumbers: string[];
   /** URLs of Link annotations on this page. */
   annotationUrls: string[];
+  /** http(s) link annotations with the text under them; wrapped links on consecutive lines are merged. */
+  links: SourceLink[];
+  /** Link annotations that go to a place in the document (no URL). */
+  internalLinkAnnotations: number;
 }
 
 export interface TextLayer {
@@ -66,8 +72,18 @@ export interface FidelityMetrics {
   bareUrls: number;
   /** `](http…)` links in the output. */
   outputLinks: number;
-  /** Fraction (0–1) of output links matched by an annotation or bare URL. 1 when there are no links. */
-  linkPrecision: number;
+  /** Fraction (0–1) of output links paired with a PDF link or a URL printed in the text. `undefined` when the output has no links. */
+  linkPrecision: number | undefined;
+  /** Fraction (0–1) of PDF link annotations (wrapped links merged) found in the output. `undefined` when the PDF has none. */
+  linkRecall: number | undefined;
+  /** Fraction (0–1) of found links whose URL equals the PDF link's URL. `undefined` when none were found. */
+  linkTargetAccuracy: number | undefined;
+  /** Link annotations that point inside the document (no URL). */
+  internalLinkAnnotations: number;
+  /** http(s) link annotations in the PDF after wrapped links are merged. */
+  sourceLinks: number;
+  /** Markdown validity problems per rule (see eval/metrics/validity.ts). A rule with no problem is absent. */
+  validity: Partial<Record<ValidityRule, number>>;
   /** Output words (whitespace-separated). */
   outputWords: number;
   /** Occurrences of `[a-z] [.,;:)]` in the output. */
@@ -77,6 +93,12 @@ export interface FidelityMetrics {
   boldSpans: number;
   italicSpans: number;
   codeFences: number;
+  /** Fraction (0–1) of output word tokens that pair one-to-one with a text-layer token. 1 when the output is empty. */
+  wordPrecision: number;
+  /** Output word tokens that cannot be paired with a text-layer token. */
+  extraWords: number;
+  /** Unpaired output tokens of one or two characters, per 10,000 output tokens (split-word debris). */
+  fragmentRatePer10k: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -126,6 +148,142 @@ export function multisetRecall(source: string[], output: string[]): number {
   return hit / source.length;
 }
 
+/** Tokens of `output` that cannot be paired one-to-one with a token of `source`. */
+export function unpairedTokens(source: string[], output: string[]): string[] {
+  const left = counts(source);
+  const extra: string[] = [];
+  for (const token of output) {
+    const n = left.get(token) ?? 0;
+    if (n > 0) left.set(token, n - 1);
+    else extra.push(token);
+  }
+  return extra;
+}
+
+// ---------------------------------------------------------------------------
+// Links
+// ---------------------------------------------------------------------------
+
+export interface SourceLink {
+  url: string;
+  /** Text under the link annotation in the PDF; empty for an image link. */
+  anchor: string;
+}
+
+export interface LinkScore {
+  sourceLinks: number;
+  outputLinks: number;
+  found: number;
+  linkRecall: number | undefined;
+  linkTargetAccuracy: number | undefined;
+  linkPrecision: number | undefined;
+}
+
+/** Token F1 of two link texts: harmonic mean of the share of each side's words found in the other. */
+function anchorSimilarity(sourceAnchor: string, outputText: string): number {
+  const a = wordTokens(stripMarkdown(sourceAnchor));
+  const b = wordTokens(stripMarkdown(outputText));
+  if (a.length === 0 || b.length === 0) return 0;
+  const left = counts(a);
+  let shared = 0;
+  for (const token of b) {
+    const n = left.get(token) ?? 0;
+    if (n > 0) {
+      left.set(token, n - 1);
+      shared++;
+    }
+  }
+  if (shared === 0) return 0;
+  const precision = shared / b.length;
+  const recall = shared / a.length;
+  return (2 * precision * recall) / (precision + recall);
+}
+
+const ANCHOR_MATCH = 0.6;
+
+/**
+ * Score the output's links against the PDF's link annotations.
+ * Each source link is paired with at most one output link and vice versa: first an unused output link with
+ * similar text and the same URL, then the unused output link with the most similar text. A link with no
+ * anchor text (an image link) pairs by equal URL only.
+ */
+export function scoreLinks(
+  source: readonly SourceLink[],
+  output: ReadonlyArray<{ text: string; url: string }>,
+  sourceText: string,
+): LinkScore {
+  const used = new Set<number>();
+  let found = 0;
+  let sameTarget = 0;
+  for (const link of source) {
+    const key = normalizeUrl(link.url);
+    let best = -1;
+    let bestScore = -1;
+    output.forEach((out, i) => {
+      if (used.has(i)) return;
+      const sameUrl = normalizeUrl(out.url) === key;
+      let score: number;
+      if (link.anchor.trim() === "") score = sameUrl ? 1 : 0;
+      else score = anchorSimilarity(link.anchor, out.text);
+      if (score < ANCHOR_MATCH) return;
+      const rank = score + (sameUrl ? 10 : 0);
+      if (rank > bestScore) {
+        bestScore = rank;
+        best = i;
+      }
+    });
+    if (best === -1) continue;
+    used.add(best);
+    found++;
+    if (normalizeUrl(output[best]?.url ?? "") === key) sameTarget++;
+  }
+  const printed = new Set((sourceText.match(URL_RE) ?? []).map(normalizeUrl));
+  let acceptable = used.size;
+  output.forEach((out, i) => {
+    if (!used.has(i) && printed.has(normalizeUrl(out.url))) acceptable++;
+  });
+  return {
+    sourceLinks: source.length,
+    outputLinks: output.length,
+    found,
+    linkRecall: source.length === 0 ? undefined : found / source.length,
+    linkTargetAccuracy: found === 0 ? undefined : sameTarget / found,
+    linkPrecision: output.length === 0 ? undefined : acceptable / output.length,
+  };
+}
+
+/** A link annotation rectangle in viewport space (origin top-left, y down), with the text under it. */
+export interface RawLinkAnnotation {
+  url: string;
+  anchor: string;
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+/**
+ * Merge annotations with the same URL that sit on consecutive lines (vertical gap under 1.5 line heights):
+ * a link that wraps over two lines is two annotations in the PDF and one link in the output.
+ */
+export function mergeWrappedLinks(annotations: readonly RawLinkAnnotation[]): SourceLink[] {
+  const sorted = [...annotations].sort((a, b) => a.minY - b.minY || a.minX - b.minX);
+  const merged: RawLinkAnnotation[] = [];
+  for (const ann of sorted) {
+    const previous = [...merged].reverse().find((m) => normalizeUrl(m.url) === normalizeUrl(ann.url));
+    const height = Math.max(ann.maxY - ann.minY, 1);
+    if (previous && ann.minY >= previous.minY && ann.minY - previous.maxY < 1.5 * Math.max(height, previous.maxY - previous.minY)) {
+      previous.anchor = `${previous.anchor} ${ann.anchor}`.trim();
+      previous.maxY = Math.max(previous.maxY, ann.maxY);
+      previous.minX = Math.min(previous.minX, ann.minX);
+      previous.maxX = Math.max(previous.maxX, ann.maxX);
+    } else {
+      merged.push({ ...ann });
+    }
+  }
+  return merged.map((m) => ({ url: m.url, anchor: m.anchor }));
+}
+
 // ---------------------------------------------------------------------------
 // Markdown handling
 // ---------------------------------------------------------------------------
@@ -144,7 +302,7 @@ export function extractMarkdownLinks(markdown: string): { text: string; url: str
 
 /** Strip Markdown syntax that is not document text: front matter, link targets, markers. */
 export function stripMarkdown(markdown: string): string {
-  let text = markdown.replace(/^---\n[\s\S]*?\n---\n?/, "");
+  let text = markdown.replace(/^---\n[\s\S]*?\n---\n?/, "").replace(/<!--[\s\S]*?-->/g, "");
   text = text.replace(MD_LINK_RE, (_m, label: string) => label);
   text = text
     .split("\n")
@@ -295,29 +453,24 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   }
   const outputNumbers = numericTokens(bodyText);
 
-  // Links: every annotation URL or bare text-layer URL pays for one output link.
-  const budget = new Map<string, number>();
+  // Links: annotations (wrapped links merged) and bare URLs in the text layer against the output's links.
   let linkAnnotations = 0;
   let bareUrls = 0;
+  let internalLinkAnnotations = 0;
   for (const page of layer.pages) {
-    for (const url of page.annotationUrls) {
-      linkAnnotations++;
-      const key = normalizeUrl(url);
-      budget.set(key, (budget.get(key) ?? 0) + 1);
-    }
-    for (const url of page.text.match(URL_RE) ?? []) {
-      bareUrls++;
-      const key = normalizeUrl(url);
-      budget.set(key, (budget.get(key) ?? 0) + 1);
-    }
+    linkAnnotations += page.annotationUrls.length;
+    bareUrls += (page.text.match(URL_RE) ?? []).length;
+    internalLinkAnnotations += page.internalLinkAnnotations;
   }
-  const outputLinkUrls = extractMarkdownLinks(markdown.replace(/^---\n[\s\S]*?\n---\n?/, ""))
-    .map((l) => l.url)
-    .filter((url) => /^https?:\/\//i.test(url));
-  let matched = 0;
-  for (const [url, n] of counts(outputLinkUrls.map(normalizeUrl))) {
-    matched += Math.min(n, budget.get(url) ?? 0);
-  }
+  const outputLinks = extractMarkdownLinks(markdown.replace(/^---\n[\s\S]*?\n---\n?/, "")).filter((l) =>
+    /^https?:\/\//i.test(l.url),
+  );
+  const linkScore = scoreLinks(layer.pages.flatMap((p) => p.links), outputLinks, sourceText);
+
+  const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
+  const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
+  const fragments = extra.filter((t) => Array.from(t).length <= 2).length;
+  const fragmentRatePer10k = outputWordTokens.length === 0 ? 0 : (fragments / outputWordTokens.length) * 10_000;
 
   const outputWords = bodyText.split(/\s+/).filter(Boolean).length;
   const spaceBeforePunct = countSpaceBeforePunct(markdown);
@@ -329,14 +482,22 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     numericRecall: multisetRecall(sourceNumbers, outputNumbers),
     linkAnnotations,
     bareUrls,
-    outputLinks: outputLinkUrls.length,
-    linkPrecision: outputLinkUrls.length === 0 ? 1 : matched / outputLinkUrls.length,
+    outputLinks: outputLinks.length,
+    linkPrecision: linkScore.linkPrecision,
+    linkRecall: linkScore.linkRecall,
+    linkTargetAccuracy: linkScore.linkTargetAccuracy,
+    internalLinkAnnotations,
+    sourceLinks: linkScore.sourceLinks,
+    validity: validityCounts(markdown),
     outputWords,
     spaceBeforePunct,
     spaceBeforePunctPer10k: outputWords === 0 ? 0 : (spaceBeforePunct / outputWords) * 10_000,
     boldSpans: countBoldSpans(markdown),
     italicSpans: countItalicSpans(markdown),
     codeFences: countCodeFences(markdown),
+    wordPrecision,
+    extraWords: extra.length,
+    fragmentRatePer10k,
   };
 }
 
@@ -416,13 +577,40 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
       }
 
       const annotationUrls: string[] = [];
-      for (const ann of annotations as Array<{ subtype?: string; url?: string }>) {
-        if (ann.subtype === "Link" && typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
+      const rawLinks: RawLinkAnnotation[] = [];
+      let internalLinkAnnotations = 0;
+      for (const ann of annotations as Array<{ subtype?: string; url?: string; dest?: unknown; rect?: number[] }>) {
+        if (ann.subtype !== "Link") continue;
+        if (typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
           annotationUrls.push(ann.url);
+          if (!ann.rect || ann.rect.length < 4) continue;
+          // Rectangle in viewport space (rotation applied, origin top-left), like the items above.
+          const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(ann.rect) as number[];
+          const minX = Math.min(x1 ?? 0, x2 ?? 0);
+          const maxX = Math.max(x1 ?? 0, x2 ?? 0);
+          const minY = Math.min(y1 ?? 0, y2 ?? 0);
+          const maxY = Math.max(y1 ?? 0, y2 ?? 0);
+          const anchor = items
+            .filter((item) => {
+              const cx = item.x + item.width / 2;
+              const cy = item.y - item.fontSize * 0.3;
+              return item.str.trim() !== "" && cx >= minX && cx <= maxX && cy >= minY && cy <= maxY;
+            })
+            .map((item) => item.str.trim())
+            .join(" ");
+          rawLinks.push({ url: ann.url, anchor, minX, maxX, minY, maxY });
+        } else if (ann.dest !== undefined && ann.dest !== null) {
+          internalLinkAnnotations++;
         }
       }
 
-      pages.push({ text: joinRawItems(items), bandNumbers, annotationUrls });
+      pages.push({
+        text: joinRawItems(items),
+        bandNumbers,
+        annotationUrls,
+        links: mergeWrappedLinks(rawLinks),
+        internalLinkAnnotations,
+      });
       page.cleanup();
     }
   } finally {
@@ -456,16 +644,17 @@ export async function fidelityForFile(
 }
 
 const pct = (v: number) => (v * 100).toFixed(1);
+const pctOrDash = (v: number | undefined) => (v === undefined ? "–" : pct(v));
 
 /** Markdown table for the evaluate reports (separate from the 9-dimension score). */
 export function formatFidelityTable(rows: FidelityRow[]): string {
   const lines = [
-    "| PDF | Word recall % | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| PDF | Word recall % | Numeric recall % | Links out / annot / bare | Link precision % | Space-before-punct /10k | Bold | Italic | Code fences | Word precision % | Fragments /10k | Link recall % | Link target accuracy % |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ];
   for (const r of rows) {
     lines.push(
-      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pct(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} |`,
+      `| ${r.file} | ${pct(r.wordRecall)} | ${pct(r.numericRecall)} | ${r.outputLinks} / ${r.linkAnnotations} / ${r.bareUrls} | ${pctOrDash(r.linkPrecision)} | ${r.spaceBeforePunctPer10k.toFixed(1)} | ${r.boldSpans} | ${r.italicSpans} | ${r.codeFences} | ${pct(r.wordPrecision)} | ${r.fragmentRatePer10k.toFixed(1)} | ${pctOrDash(r.linkRecall)} | ${pctOrDash(r.linkTargetAccuracy)} |`,
     );
   }
   return lines.join("\n");
@@ -489,16 +678,25 @@ export function fidelityReportSection(rows: FidelityRow[]): string {
 export interface FidelityTotals {
   files: number;
   meanWordRecall: number;
+  meanWordPrecision: number;
+  extraWords: number;
   meanNumericRecall: number;
   outputLinks: number;
   linkAnnotations: number;
   bareUrls: number;
   meanLinkPrecision: number;
+  /** Pooled over all PDFs: found links / PDF link annotations (wrapped links merged). `undefined` when no PDF has links. */
+  pooledLinkRecall: number | undefined;
   spaceBeforePunct: number;
   boldSpans: number;
   italicSpans: number;
   codeFences: number;
 }
+
+const meanDefined = (xs: Array<number | undefined>): number | undefined => {
+  const defined = xs.filter((x): x is number => x !== undefined);
+  return defined.length === 0 ? undefined : defined.reduce((a, b) => a + b, 0) / defined.length;
+};
 
 export function totals(rows: FidelityRow[]): FidelityTotals {
   const n = rows.length || 1;
@@ -506,11 +704,15 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
   return {
     files: rows.length,
     meanWordRecall: sum((r) => r.wordRecall) / n,
+    meanWordPrecision: sum((r) => r.wordPrecision) / n,
+    extraWords: sum((r) => r.extraWords),
     meanNumericRecall: sum((r) => r.numericRecall) / n,
     outputLinks: sum((r) => r.outputLinks),
     linkAnnotations: sum((r) => r.linkAnnotations),
     bareUrls: sum((r) => r.bareUrls),
-    meanLinkPrecision: sum((r) => r.linkPrecision) / n,
+    meanLinkPrecision: meanDefined(rows.map((r) => r.linkPrecision)) ?? 1,
+    pooledLinkRecall:
+      sum((r) => r.sourceLinks) === 0 ? undefined : sum((r) => (r.linkRecall ?? 0) * r.sourceLinks) / sum((r) => r.sourceLinks),
     spaceBeforePunct: sum((r) => r.spaceBeforePunct),
     boldSpans: sum((r) => r.boldSpans),
     italicSpans: sum((r) => r.italicSpans),
@@ -519,7 +721,7 @@ export function totals(rows: FidelityRow[]): FidelityTotals {
 }
 
 export function formatTotals(label: string, t: FidelityTotals): string {
-  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
+  return `${label}: ${t.files} files | word recall ${pct(t.meanWordRecall)}% | word precision ${pct(t.meanWordPrecision)}% (${t.extraWords} extra words) | numeric recall ${pct(t.meanNumericRecall)}% | links ${t.outputLinks} (annot ${t.linkAnnotations} + bare ${t.bareUrls}) precision ${pct(t.meanLinkPrecision)}% recall ${pctOrDash(t.pooledLinkRecall)}% | space-before-punct ${t.spaceBeforePunct} | bold ${t.boldSpans} | italic ${t.italicSpans} | code fences ${t.codeFences}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -528,7 +730,8 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 
 export type FidelityBaseline = Record<
   string,
-  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "linkPrecision" | "spaceBeforePunctPer10k">
+  Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy" | "validity">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -542,31 +745,167 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
     baseline[r.file] = {
       wordRecall: round4(r.wordRecall),
       numericRecall: round4(r.numericRecall),
-      linkPrecision: round4(r.linkPrecision),
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
+      wordPrecision: round4(r.wordPrecision),
+      fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
+      validity: { ...r.validity },
     };
+    // JSON has no undefined: omit a link metric that has nothing to measure.
+    if (r.linkPrecision !== undefined) baseline[r.file].linkPrecision = round4(r.linkPrecision);
+    if (r.linkRecall !== undefined) baseline[r.file].linkRecall = round4(r.linkRecall);
+    if (r.linkTargetAccuracy !== undefined) baseline[r.file].linkTargetAccuracy = round4(r.linkTargetAccuracy);
   }
   return baseline;
 }
 
-/** Ratchet tolerances: metrics may only improve, within measurement noise. */
+/** Ratchet tolerances: metrics may only improve, within measurement noise. Word recall and precision use `allowedWords`. */
 export const RATCHET_TOLERANCE = {
-  wordRecall: 0.005,
   numericRecall: 0.0005,
   linkPrecision: 0.0005,
+  linkRecall: 0.0005,
+  linkTargetAccuracy: 0.0005,
   spaceBeforePunctPer10k: 0.5,
+  fragmentRatePer10k: 0.5,
 } as const;
+
+/** Words a PDF may lose against its baseline before the gate fails: max(3, 0.05% of the words). */
+export const allowedWords = (words: number): number => Math.max(3, Math.round(0.0005 * words));
+
+export interface FloorWaiver {
+  file: string;
+  metric: "wordRecall" | "wordPrecision";
+  floor: number;
+  reason: string;
+  date: string;
+}
+
+/** Absolute floors: no PDF may sit below these for ever just because its baseline does. */
+export const ABSOLUTE_FLOORS = { wordRecall: 0.99, wordPrecision: 0.99 } as const;
+
+export const WAIVERS_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-waivers.json");
+export const REGRESSIONS_LOG_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-regressions.log");
+
+const pct2 = (v: number) => `${(v * 100).toFixed(2)}%`;
+
+export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[]): string[] {
+  const failures: string[] = [];
+  const metrics = [
+    ["wordRecall", "word recall", row.wordRecall],
+    ["wordPrecision", "word precision", row.wordPrecision],
+  ] as const;
+  for (const [metric, label, value] of metrics) {
+    const waiver = waivers.find((w) => w.file === row.file && w.metric === metric);
+    if (waiver) {
+      if (value < waiver.floor) {
+        failures.push(`${label} ${pct2(value)} is below the waived floor ${pct2(waiver.floor)} (${waiver.reason})`);
+      }
+    } else if (value < ABSOLUTE_FLOORS[metric]) {
+      failures.push(`${label} ${pct2(value)} is below the floor ${pct2(ABSOLUTE_FLOORS[metric])}`);
+    }
+  }
+  return failures;
+}
+
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision"] as const;
+const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k"] as const;
+
+/**
+ * Merge a fresh run into the old baseline, keeping the better number for every metric.
+ * A worse number is refused unless `allow` has a reason for that PDF. Files only in `fresh`
+ * are added; files only in `old` are kept.
+ */
+export function mergeBaseline(
+  old: FidelityBaseline,
+  fresh: FidelityBaseline,
+  allow: ReadonlyMap<string, string>,
+): { baseline: FidelityBaseline; refused: string[]; allowed: string[] } {
+  const baseline: FidelityBaseline = { ...old };
+  const refused: string[] = [];
+  const allowed: string[] = [];
+  for (const [file, next] of Object.entries(fresh)) {
+    const prev = old[file];
+    if (!prev) {
+      baseline[file] = { ...next };
+      continue;
+    }
+    const merged: Record<string, unknown> = { ...prev };
+    for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
+      for (const metric of metrics) {
+        const was = (prev as unknown as Record<string, number | undefined>)[metric];
+        const now = (next as unknown as Record<string, number | undefined>)[metric];
+        if (now === undefined) continue;
+        if (was === undefined || (higher ? now >= was : now <= was)) {
+          merged[metric] = now;
+        } else if (allow.has(file)) {
+          merged[metric] = now;
+          allowed.push(`${file} ${metric} ${was} -> ${now}`);
+        } else {
+          refused.push(`${file} ${metric} ${now} ${higher ? "<" : ">"} ${was}`);
+        }
+      }
+    }
+    // Validity counts: lower is better, per rule. A rule missing from the baseline counts as 0.
+    if (next.validity) {
+      const rules = new Set([...Object.keys(prev.validity ?? {}), ...Object.keys(next.validity)]) as Set<ValidityRule>;
+      const validity: Partial<Record<ValidityRule, number>> = {};
+      for (const rule of rules) {
+        const was = prev.validity?.[rule] ?? 0;
+        const now = next.validity[rule] ?? 0;
+        let value = now;
+        if (prev.validity !== undefined && now > was) {
+          if (allow.has(file)) allowed.push(`${file} validity ${rule} ${was} -> ${now}`);
+          else {
+            refused.push(`${file} validity ${rule} ${now} > ${was}`);
+            value = was;
+          }
+        }
+        if (value > 0) validity[rule] = value;
+      }
+      merged.validity = validity;
+    }
+    baseline[file] = merged as FidelityBaseline[string];
+  }
+  return { baseline, refused, allowed };
+}
 
 export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]): string[] {
   const failures: string[] = [];
-  if (row.wordRecall < base.wordRecall - RATCHET_TOLERANCE.wordRecall) {
-    failures.push(`word recall ${pct(row.wordRecall)}% < baseline ${pct(base.wordRecall)}%`);
+  const lostWords = Math.round((base.wordRecall - row.wordRecall) * row.sourceWords);
+  if (lostWords > allowedWords(row.sourceWords)) {
+    failures.push(
+      `word recall ${pct(row.wordRecall)}% < baseline ${pct(base.wordRecall)}% (${lostWords} words lost, ${allowedWords(row.sourceWords)} allowed)`,
+    );
+  }
+  const extraAdded = base.wordPrecision === undefined ? 0 : Math.round((base.wordPrecision - row.wordPrecision) * row.outputWords);
+  if (base.wordPrecision !== undefined && extraAdded > allowedWords(row.outputWords)) {
+    failures.push(
+      `word precision ${pct(row.wordPrecision)}% < baseline ${pct(base.wordPrecision)}% (${extraAdded} extra words, ${allowedWords(row.outputWords)} allowed)`,
+    );
+  }
+  if (base.fragmentRatePer10k !== undefined && row.fragmentRatePer10k > base.fragmentRatePer10k + RATCHET_TOLERANCE.fragmentRatePer10k) {
+    failures.push(`fragments ${row.fragmentRatePer10k.toFixed(1)}/10k > baseline ${base.fragmentRatePer10k.toFixed(1)}/10k`);
   }
   if (row.numericRecall < base.numericRecall - RATCHET_TOLERANCE.numericRecall) {
     failures.push(`numeric recall ${pct(row.numericRecall)}% < baseline ${pct(base.numericRecall)}%`);
   }
-  if (row.linkPrecision < base.linkPrecision - RATCHET_TOLERANCE.linkPrecision) {
-    failures.push(`link precision ${pct(row.linkPrecision)}% < baseline ${pct(base.linkPrecision)}%`);
+  for (const [metric, label, none] of [
+    ["linkRecall", "link recall", "no links found"],
+    ["linkTargetAccuracy", "link target accuracy", "no links found"],
+    ["linkPrecision", "link precision", "no links output"],
+  ] as const) {
+    const was = base[metric];
+    const now = row[metric];
+    if (was === undefined) continue;
+    if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
+    else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+  }
+  if (base.validity) {
+    const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;
+    for (const rule of rules) {
+      const was = base.validity[rule] ?? 0;
+      const now = row.validity[rule] ?? 0;
+      if (now > was) failures.push(`validity ${rule}: ${now} > baseline ${was}`);
+    }
   }
   if (row.spaceBeforePunctPer10k > base.spaceBeforePunctPer10k + RATCHET_TOLERANCE.spaceBeforePunctPer10k) {
     failures.push(
@@ -587,6 +926,7 @@ export async function ratchetShard(
   shardCount: number,
 ): Promise<{ checked: number; problems: string[] }> {
   const baseline = JSON.parse(await readFile(BASELINE_PATH, "utf-8")) as FidelityBaseline;
+  const waivers = JSON.parse(await readFile(WAIVERS_PATH, "utf-8").catch(() => "[]")) as FloorWaiver[];
   const files = (await listPdfs(corpusDir)).filter((_, i) => i % shardCount === shard);
   const problems: string[] = [];
   for (const file of files) {
@@ -601,17 +941,8 @@ export async function ratchetShard(
       problems.push(`${row.file}: missing from fidelity-baseline.json`);
       continue;
     }
-    for (const failure of ratchetFailures(row, base)) problems.push(`${row.file}: ${failure}`);
-    // PDFs that print "**" themselves (Python/Haskell operators, footnote marks)
-    // would trip the marker check on their own text, so it is skipped for them.
-    if (!layer.pages.some((page) => page.text.includes("**"))) {
-      for (const problem of emphasisMarkerProblems(markdown)) problems.push(`${row.file}: ${problem}`);
-    }
-    // Likewise, a literal `*` in the rendered output is a failed emphasis
-    // marker only when the PDF prints no `*` of its own.
-    if (!layer.pages.some((page) => page.text.includes("*"))) {
-      for (const problem of literalMarkerProblems(markdown)) problems.push(`${row.file}: ${problem}`);
-    }
+    for (const problem of textProblems({ file: row.file, layer, markdown, baseline: base })) problems.push(`${row.file}: ${problem}`);
+    for (const failure of floorFailures(row, waivers)) problems.push(`${row.file}: ${failure}`);
   }
   return { checked: files.length, problems };
 }
@@ -634,11 +965,21 @@ async function main(): Promise<void> {
   let jsonOut: string | undefined;
   let saveMd: string | undefined;
   let updateBaseline = false;
+  const allow = new Map<string, string>();
+  let pendingAllow: string | undefined;
   const dirs: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--json") jsonOut = args[++i];
     else if (args[i] === "--save-md") saveMd = args[++i];
     else if (args[i] === "--update-baseline") updateBaseline = true;
+    else if (args[i] === "--allow-regression") pendingAllow = args[++i];
+    else if (args[i] === "--reason") {
+      const reason = args[++i] ?? "";
+      if (!pendingAllow) throw new Error("--reason must follow --allow-regression <pdf>");
+      if (reason.trim().length < 10) throw new Error("--reason needs at least 10 characters");
+      allow.set(pendingAllow, reason.trim());
+      pendingAllow = undefined;
+    }
     else dirs.push(resolve(args[i]));
   }
   if (dirs.length === 0) {
@@ -675,11 +1016,25 @@ async function main(): Promise<void> {
   for (const [label, rows] of Object.entries(all)) console.log(formatTotals(label, totals(rows)));
 
   if (jsonOut) await writeFile(jsonOut, JSON.stringify(all, null, 2) + "\n", "utf-8");
+  if (pendingAllow) throw new Error("--allow-regression <pdf> needs a following --reason \"<text>\"");
   if (updateBaseline) {
     const rows = all["real-pdfs"];
     if (!rows) throw new Error("--update-baseline needs real-pdfs in the run");
-    await writeFile(BASELINE_PATH, JSON.stringify(toBaseline(rows), null, 2) + "\n", "utf-8");
+    const old = JSON.parse(await readFile(BASELINE_PATH, "utf-8").catch(() => "{}")) as FidelityBaseline;
+    const { baseline, refused, allowed } = mergeBaseline(old, toBaseline(rows), allow);
+    await writeFile(BASELINE_PATH, JSON.stringify(baseline, null, 2) + "\n", "utf-8");
     console.log(`\nBaseline written to ${BASELINE_PATH}`);
+    if (allowed.length > 0) {
+      const date = new Date().toISOString().slice(0, 10);
+      const lines = allowed.map((a) => `${date} ${a} reason: ${allow.get(a.split(" ")[0] ?? "") ?? ""}`);
+      await appendFile(REGRESSIONS_LOG_PATH, `${lines.join("\n")}\n`, "utf-8");
+      console.log(`Allowed regressions logged to ${REGRESSIONS_LOG_PATH}`);
+    }
+    if (refused.length > 0) {
+      for (const r of refused) console.error(`refused: ${r}`);
+      console.error("Worse numbers were not written. Use --allow-regression <pdf> --reason \"<text>\" if intended.");
+      process.exit(1);
+    }
   }
 }
 

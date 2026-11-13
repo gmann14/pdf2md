@@ -1,0 +1,90 @@
+// @vitest-environment node
+
+import { describe, expect, it } from "vitest";
+import { scoreLinks, type SourceLink } from "../../../test-corpus/fidelity";
+
+const SOURCE: SourceLink[] = [
+  { url: "https://a.example/", anchor: "Alpha report" },
+  { url: "https://b.example/", anchor: "Beta data set" },
+  { url: "https://c.example/", anchor: "Gamma" },
+];
+
+describe("link scoring", () => {
+  it("scores recall, target accuracy and precision per annotation", () => {
+    const s = scoreLinks(SOURCE, [
+      { text: "Alpha report", url: "https://a.example/" },
+      { text: "Beta data", url: "https://wrong.example/" },
+    ], "");
+    expect(s.linkRecall).toBeCloseTo(0.6667, 4);
+    expect(s.linkTargetAccuracy).toBe(0.5);
+    expect(s.linkPrecision).toBe(1);
+  });
+
+  it("gives recall 0 and an undefined precision when the output has no links", () => {
+    const s = scoreLinks(SOURCE, [], "");
+    expect(s.linkRecall).toBe(0);
+    expect(s.linkPrecision).toBeUndefined();
+    expect(s.linkTargetAccuracy).toBeUndefined();
+  });
+
+  it("gives undefined recall when the PDF has no links, and counts an invented link against precision", () => {
+    const s = scoreLinks([], [{ text: "here", url: "https://invented.example/" }], "plain text with no address");
+    expect(s.linkRecall).toBeUndefined();
+    expect(s.linkPrecision).toBe(0);
+  });
+
+  it("accepts an auto-linked bare URL that is printed in the source text", () => {
+    const s = scoreLinks([], [{ text: "https://x.example/doc", url: "https://x.example/doc" }], "See https://x.example/doc for details.");
+    expect(s.linkPrecision).toBe(1);
+  });
+
+  it("matches the right annotation when the same anchor text links to two places", () => {
+    const twice: SourceLink[] = [{ url: "https://one.example/", anchor: "here" }, { url: "https://two.example/", anchor: "here" }];
+    const s = scoreLinks(twice, [{ text: "here", url: "https://two.example/" }, { text: "here", url: "https://one.example/" }], "");
+    expect(s.linkRecall).toBe(1);
+    expect(s.linkTargetAccuracy).toBe(1); // prefer the unused output link with the same URL before any other
+  });
+});
+
+describe("fidelity table stays readable by the report parser", () => {
+  it("parseFidelitySection reads word recall, numeric recall and link precision back from formatFidelityTable", async () => {
+    const { formatFidelityTable } = await import("../../../test-corpus/fidelity");
+    const { parseFidelitySection } = await import("../../../autoresearch/compare-results");
+    const row = {
+      file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 0.9, sourceNumbers: 10, numericRecall: 0.8,
+      linkAnnotations: 2, bareUrls: 0, outputLinks: 2, linkPrecision: 0.5, linkRecall: 1, linkTargetAccuracy: 1, internalLinkAnnotations: 0, sourceLinks: 2, validity: {},
+      outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
+      wordPrecision: 0.95, extraWords: 5, fragmentRatePer10k: 0,
+    };
+    const parsed = parseFidelitySection(`## Text Fidelity\n\n${formatFidelityTable([row])}`);
+    expect(parsed?.["x.pdf"]).toEqual({ wordRecall: 90, numericRecall: 80, linkPrecision: 50 });
+    const noLinks = parseFidelitySection(`## Text Fidelity\n\n${formatFidelityTable([{ ...row, outputLinks: 0, linkPrecision: undefined }])}`);
+    expect(noLinks?.["x.pdf"]?.linkPrecision).toBe(100);
+  });
+});
+
+describe("link ratchet and merging", () => {
+  it("fails when links that were found are all dropped, instead of scoring 100%", async () => {
+    const { ratchetFailures } = await import("../../../test-corpus/fidelity");
+    const row = {
+      file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 1, sourceNumbers: 0, numericRecall: 1, linkAnnotations: 3, bareUrls: 0,
+      outputLinks: 0, linkPrecision: undefined, linkRecall: 0, linkTargetAccuracy: undefined, internalLinkAnnotations: 0, sourceLinks: 3, validity: {},
+      outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
+      wordPrecision: 1, extraWords: 0, fragmentRatePer10k: 0,
+    };
+    const base = { wordRecall: 1, numericRecall: 1, spaceBeforePunctPer10k: 0, linkRecall: 0.97, linkTargetAccuracy: 1, linkPrecision: 1 };
+    const failures = ratchetFailures(row, base).join("\n");
+    expect(failures).toMatch(/link recall: baseline 97\.0%, now no links found|link recall 0\.0% < baseline 97\.0%/);
+    expect(failures).toMatch(/link target accuracy: baseline 100\.0%, now no links found/);
+    expect(failures).toMatch(/link precision: baseline 100\.0%, now no links output/);
+  });
+
+  it("merges a link that wraps over two lines into one source link", async () => {
+    const { mergeWrappedLinks } = await import("../../../test-corpus/fidelity");
+    const box = (anchor: string, minY: number) => ({ url: "https://w.example/", anchor, minX: 50, maxX: 300, minY, maxY: minY + 10 });
+    expect(mergeWrappedLinks([box("see the long", 100), box("link text", 112), box("far below", 300)])).toEqual([
+      { url: "https://w.example/", anchor: "see the long link text" },
+      { url: "https://w.example/", anchor: "far below" },
+    ]);
+  });
+});
