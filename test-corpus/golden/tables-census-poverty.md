@@ -28,7 +28,7 @@ The authors also would like to thank the Census Bureau **field representatives**
 
 P60-283
 
-**Robert L. Santos**, Director
+**U.S. Census Bureau Robert L. Santos**, Director
 
 ### Suggested Citation
 
@@ -1449,7 +1449,7 @@ Nativity
 | Outside principal cities               | 182,800 | 16,790 | 708 | 9.2  | 0.4 | 183,900 | 16,500 | 619 | 9.0  | 0.3 | –291  | –0.2  |
 | Outside metropolitan statistical areas | 43,340  | 6,516  | 601 | 15.0 | 0.9 | 42,890  | 5,807  | 556 | 13.5 | 0.8 | *–709 | *–1.5 |
 
-Footnotes available at end of table.
+Footnotes available at end of table. U.S. Census Bureau
 
 U.S. Census Bureau
 
@@ -1521,7 +1521,7 @@ Poverty in the United States: 2023 separately due to sample size. ³ Information
 - 31,440 5,693 270 18.1 0.8 31,780 5,677 275 17.9 0.8 –16 –0.2 Female
 - 32,180 7,092 266 22.0 0.8 32,610 6,689 248 20.5 0.7 *–404 *–1.5
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
+* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. U.S. Census Bureau ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
@@ -3708,6 +3708,8 @@ Poverty in the United States: 2023 defined as those who reported Asian and no ot
 
 4 Estimates reflect the implementation of revised Supplemental Poverty Measure (SPM) methodology. More information is provided in the SPM technical documentation available at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. ⁵ Estimates reflect the implementation of an updated processing system and should be used to make comparisons to 2018 and subsequent years. ⁶ The 2014 CPS ASEC included redesigned questions for income and health insurance coverage. All of the approximately 98,000 addresses were eligible to receive the redesigned set of health insurance coverage questions. The redesigned income questions were implemented to a subsample of these 98,000 addresses using a probability split panel design. Approximately 68,000 addresses were eligible to receive a set of income questions similar to those used in the 2013 CPS ASEC and the remaining 30,000 addresses were eligible to receive the redesigned income questions. The source of these 2013 estimates is the portion of the CPS ASEC sample that received the redesigned income questions, approximately 30,000 addresses. ⁷ The source of these 2013 estimates is the portion of the CPS ASEC sample that received the income questions consistent with the 2013 CPS ASEC, approximately 68,000 addresses. ⁸ Implementation of 2010 Census-based population controls. Note: Details may not sum to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
+U.S. Census Bureau
+
 Table B-3. **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2022 and 2023**—Con.
 
 (Numbers in thousands. Margins of error in thousands or percentage points as appropriate. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
@@ -4396,4 +4398,4 @@ found at <[https://ask.census.](https://ask.census.gov/)
 
 [gov/](https://ask.census.gov/)>. [historical-poverty-people/hstpov2.xlsx](https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-people/hstpov2.xlsx)>.
 
-P60-283 **Current Population Reports** U.S. Census Bureau
+P60-283 Poverty in the United States: 2023 **Current Population Reports** U.S. Census Bureau

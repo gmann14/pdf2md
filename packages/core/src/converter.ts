@@ -1112,6 +1112,8 @@ const HEADER_FOOTER_X_TOLERANCE = 36;
  * at the same height.
  */
 const HEADER_FOOTER_Y_TOLERANCE = 2;
+/** Lettered running heads may drift further from page to page than page numbers do. */
+const HEADER_FOOTER_TEXT_Y_TOLERANCE = 8;
 /**
  * A running header sits at one of a few fixed heights (odd and even pages,
  * landscape pages), each shared by several pages. A clause reference or
@@ -1360,8 +1362,13 @@ function filterHeadersFooters(
   const positionIndex = new Map<RepeatedPoint[], PositionIndex>();
   const cellKey = (cx: number, cy: number) => `${cx},${cy}`;
   const cellOf = (x: number, y: number) =>
-    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_Y_TOLERANCE)] as const;
-  const pagesAtPosition = (points: RepeatedPoint[], item: ExtractedItem, minPages: number) => {
+    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_TEXT_Y_TOLERANCE)] as const;
+  const pagesAtPosition = (
+    points: RepeatedPoint[],
+    item: ExtractedItem,
+    minPages: number,
+    yTolerance = HEADER_FOOTER_Y_TOLERANCE,
+  ) => {
     let index = positionIndex.get(points);
     if (!index) {
       index = { cells: new Map(), cellPages: new Map() };
@@ -1396,7 +1403,7 @@ function filterHeadersFooters(
           }
           if (
             Math.abs(p.x - item.x) <= HEADER_FOOTER_X_TOLERANCE &&
-            Math.abs(p.y - item.y) <= HEADER_FOOTER_Y_TOLERANCE
+            Math.abs(p.y - item.y) <= yTolerance
           ) {
             pages.add(p.page);
             if (pages.size >= minPages) return pages.size;
@@ -1557,7 +1564,15 @@ function filterHeadersFooters(
   const strip = (placement: RepeatedPlacement, letterless: boolean, band: "top" | "bottom", item: ExtractedItem) => {
     if (!near(placement[band], item.x)) return false;
     if (letterless && numbersOnLine(item) >= TABLE_ROW_NUMBERS) return false;
-    if (!letterless) return true;
+    if (!letterless) {
+      // A copy is a running head only where other pages have a copy at the same place. The same
+      // words elsewhere in the band (a byline under the title, a chapter title lower down) are content.
+      const copies = band === "top" ? placement.topPoints : placement.bottomPoints;
+      return (
+        pagesAtPosition(copies, item, placement.minPagesAtPosition, HEADER_FOOTER_TEXT_Y_TOLERANCE) >=
+        placement.minPagesAtPosition
+      );
+    }
     if (onOutermostLine(item, band)) {
       // A contents entry on the page's last (or first) line: text beside it
       // and page numbers right-aligned with it on the lines inside.
