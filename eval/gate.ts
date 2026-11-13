@@ -21,8 +21,8 @@ export interface TextGateInput {
 
 /** Every check that needs only the PDF's own text layer. Empty list means pass. */
 export function textProblems(input: TextGateInput): string[] {
-  const { file, layer, markdown, baseline } = input;
-  const row: FidelityRow = { file, status: "success", ...computeFidelity(layer, markdown) };
+  const { file, layer, markdown, pages, baseline } = input;
+  const row: FidelityRow = { file, status: "success", ...computeFidelity(layer, markdown, pages) };
   const problems = ratchetFailures(row, baseline);
   // When a validity count rose, show where: rule, line and text for the first ten problems.
   if (problems.some((problem) => problem.startsWith("validity "))) {

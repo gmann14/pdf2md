@@ -20,13 +20,10 @@ const FILES = [
 ];
 
 // Remove a name when the item in brackets builds the metric that catches it.
-// EV-2, EV-3 and EV-4 removed six names. `sort-words-in-paragraphs` and `re-add-running-headers` are now
-// caught by the word-precision and marker checks; EV-11 (page NID) and EV-16 (furniture leaks) still add the
-// dedicated metrics for them and must keep these two mutations caught.
-const PENDING = new Set([
-  "shuffle-blocks", // EV-11
-  "interleave-two-columns", // EV-11
-]);
+// EV-2, EV-3 and EV-4 removed six names. `re-add-running-headers` is caught by the marker checks;
+// EV-16 (furniture leaks) still adds the dedicated metric for it and must keep it caught.
+// EV-11 (page NID) removed `shuffle-blocks` and `interleave-two-columns`. Nothing is pending now.
+const PENDING = new Set<string>([]);
 
 interface LoadedPdf {
   file: string;
@@ -73,7 +70,7 @@ beforeAll(async () => {
     const result = await convert(bytes.slice().buffer, { perPage: true });
     const pages = (result.pages ?? []).map((page) => page.markdown);
     const markdown = documentOf(pages);
-    const row: FidelityRow = { file, status: result.status, ...computeFidelity(layer, markdown) };
+    const row: FidelityRow = { file, status: result.status, ...computeFidelity(layer, markdown, pages) };
     const baseline = toBaseline([row])[file];
     const cleanProblems = textProblems({ file, layer, markdown, pages, baseline });
     loaded.push({ file, layer, pages, baseline, furnitureLines: repeatedEdgeLines(layer), cleanProblems });

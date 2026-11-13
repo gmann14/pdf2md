@@ -139,3 +139,8 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   bookmarks, lists, code, footnotes, a Type 3 font with its own character map)
   together with the right answer for each, for the reading-order, table, list and
   code metrics. No output change.
+- **Reading-order metrics.** `eval/metrics/text.ts` adds NID (normalised indel
+  distance) and block Kendall tau. The fidelity ratchet now stores `pageOrderNid`
+  (mean word NID per page) for every tracked PDF and fails if it drops by more
+  than 0.01. The shuffle-blocks and interleave-two-columns mutations are caught.
+  No output change.
