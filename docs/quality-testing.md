@@ -140,6 +140,15 @@ On 7 Nov 2026: pdf2md 61/106, @opendocsg/pdf2md 0.3.6 54/106. pdf2md leads on ta
 and emphasis. On 8 Nov 2026, after the heading fixes: pdf2md 94/106, with every heading,
 list, link, order, present and absent check passing; tables 15/25 and emphasis 2/4 remain.
 
+## Corpus snapshot
+
+`packages/core/src/corpus-snapshot.test.ts` hashes the Markdown (and the JSON, pages and chunks) of the 28 tracked PDFs in `test-corpus/real-pdfs/` and compares them with `test-corpus/corpus-snapshot.json`. It fails on a one-character change.
+
+- Refactor step ("output identical"): run the test. It must pass with no update.
+- Behaviour change: the test fails. Compare `test-corpus/.corpus-snapshot/<name>.md` with `<name>.actual.md` (`git diff --no-index` works on any two files) and check every difference is intended. Then run `UPDATE_CORPUS_SNAPSHOT=1 pnpm --filter @pdf2md/core exec vitest run src/corpus-snapshot.test.ts` and commit the new `corpus-snapshot.json` with the fix. Say in the commit body how many PDFs changed.
+- Fresh clone: only the hashes are committed, so the readable `.md` files are absent. To get a diff, check out the last commit where the test passed, run update mode (do not commit), return to your branch and run the test.
+- The hashes are untested across operating systems and Node versions. If CI disagrees with a local run, do not regenerate on CI; report which PDFs differ.
+
 ## Corpus-wide heading check
 
 The reference tests check 18 headings. `pnpm check:headings` looks at every heading
