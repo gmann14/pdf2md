@@ -82,7 +82,7 @@ npx tsx --require ./test-corpus/node-polyfills.cjs test-corpus/evaluate-blind-2.
 npx tsx --require ./test-corpus/node-polyfills.cjs test-corpus/evaluate-blind-3.ts
 ```
 
-Test PDFs are not included in the repository (too large). The evaluation scripts, scoring logic, and generated markdown results are all committed for transparency.
+Test PDFs are not included in the repository (too large). The evaluation scripts and scoring logic are committed. The committed outputs are the golden files in `test-corpus/golden/` (one Markdown file per tracked PDF, default options); CI fails when the converter's output differs from them. A golden diff is a prompt to read what changed, not a verdict: the ratchets (`pnpm test:fidelity`) say whether the change is worse. To accept a change on purpose, run `pnpm --filter @pdf2md/core exec vitest run --config vitest.corpus.config.ts src/golden.corpus.test.ts -u` and read the diff of `test-corpus/golden/` before committing it. The old scorer still writes `test-corpus/results/`, which is git-ignored.
 
 ## Head-to-head comparison with @opendocsg/pdf2md
 
