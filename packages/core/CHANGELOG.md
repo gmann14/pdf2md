@@ -54,6 +54,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Fixed
 
+- **CLI never overwrites its input.** `pdf2md in.pdf -o in.pdf` now stops with
+  exit 1 and leaves the PDF untouched. The check follows symlinks and hard links.
+  Output files are written to a temporary file and renamed into place, so a crash
+  leaves the old file or the new one, never half of one.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

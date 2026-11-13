@@ -115,6 +115,9 @@ npx @pdf2md/core --output json --chunk-by token --max-tokens 800 document.pdf > 
 | `-v, --version` | Print the version |
 
 Prints to stdout unless `--out` is given. Warnings and errors go to stderr.
+The tool refuses to overwrite an input file, including through a symlink or a
+hard link, and writes each output file through a temporary file and a rename, so
+a crash never leaves a half-written file.
 Exit codes: `0` success, `2` partial (converted with warnings), `1` failure.
 
 ## Conversion Pipeline

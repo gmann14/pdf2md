@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { convert, oversizedResult } from "../converter.js";
 import { validatePageRange } from "../pages.js";
@@ -209,9 +209,43 @@ function exitCodeFor(result: ConversionResult): number {
   return result.status === "partial" ? EXIT_PARTIAL : EXIT_SUCCESS;
 }
 
+/**
+ * True when both paths are the same file on disk. `stat` follows symlinks, and
+ * comparing device and inode also catches hard links. A missing file is never the same.
+ */
+async function sameFile(a: string, b: string): Promise<boolean> {
+  try {
+    const [first, second] = await Promise.all([stat(a), stat(b)]);
+    return first.dev === second.dev && first.ino === second.ino;
+  } catch {
+    return false;
+  }
+}
+
+/** The first real input (not stdin) that `target` would overwrite, if any. */
+async function overwrittenInput(inputs: string[], target: string): Promise<string | undefined> {
+  for (const input of inputs) {
+    if (input !== "-" && (await sameFile(input, target))) return input;
+  }
+  return undefined;
+}
+
+function refuseOverwrite(input: string): number {
+  console.error(`Refusing to overwrite the input file ${input}. Choose a different --out.`);
+  return EXIT_FAILURE;
+}
+
+/** Writes to a temporary file in the same folder, then renames it, so a crash never leaves half a file. */
 async function writeOutput(path: string, text: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, text);
+  const tmp = `${path}.${process.pid}.tmp`;
+  try {
+    await writeFile(tmp, text);
+    await rename(tmp, path);
+  } catch (err) {
+    await rm(tmp, { force: true });
+    throw err;
+  }
 }
 
 /** One output file name per input in a directory, without collisions. */
@@ -253,6 +287,13 @@ async function run(config: CliConfig): Promise<number> {
 
   if (!batch) {
     const file = files[0];
+    let target: string | undefined;
+    if (config.out !== undefined) {
+      const intoDir = config.out.endsWith("/") || config.out.endsWith(sep) || (await isDirectory(config.out));
+      target = intoDir ? join(config.out, outputName(file === "-" ? "stdin" : file, ext, new Set())) : config.out;
+      const clash = await overwrittenInput([file], target);
+      if (clash !== undefined) return refuseOverwrite(clash);
+    }
     const converted = await convertOne(file, config);
     if ("error" in converted) {
       console.error(converted.error);
@@ -262,11 +303,9 @@ async function run(config: CliConfig): Promise<number> {
     report(result, config.quiet, "");
     if (result.status === "failed") return EXIT_FAILURE;
     const text = render(result, config.options);
-    if (config.out === undefined) {
+    if (target === undefined) {
       process.stdout.write(text);
     } else {
-      const intoDir = config.out.endsWith("/") || config.out.endsWith(sep) || (await isDirectory(config.out));
-      const target = intoDir ? join(config.out, outputName(file === "-" ? "stdin" : file, ext, new Set())) : config.out;
       await writeOutput(target, text);
     }
     return exitCodeFor(result);
@@ -297,6 +336,12 @@ async function run(config: CliConfig): Promise<number> {
     else if (code === EXIT_PARTIAL && exitCode === EXIT_SUCCESS) exitCode = EXIT_PARTIAL;
     if (result.status === "failed") continue;
     const target = join(config.out, outputName(file, ext, used));
+    const clash = await overwrittenInput(files, target);
+    if (clash !== undefined) {
+      refuseOverwrite(clash);
+      exitCode = EXIT_FAILURE;
+      continue;
+    }
     await writeOutput(target, render(result, config.options));
     if (!config.quiet) console.error(`${file} -> ${target}`);
   }

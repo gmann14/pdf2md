@@ -269,4 +269,50 @@ describe("pdf2md CLI (built binary)", () => {
     expect(fromStdin.code).toBe(0);
     expect(fromStdin.stdout).toBe(cli([simple]).stdout);
   });
+
+  it("refuses to write the output over the input file (AP-1)", () => {
+    const input = join(dir, "ap1-input.pdf");
+    copyFileSync(simple, input);
+    const before = readFileSync(input);
+
+    const { code, stdout, stderr } = cli([input, "-o", input]);
+
+    expect(code).not.toBe(0);
+    expect(stdout).toBe("");
+    expect(stderr).toMatch(/refusing to overwrite the input file/i);
+    expect(readFileSync(input).equals(before)).toBe(true);
+  });
+
+  it("refuses when --out reaches the input through a symlink (AP-1)", () => {
+    const input = join(dir, "ap1-real.pdf");
+    const link = join(dir, "ap1-link.md");
+    copyFileSync(simple, input);
+    symlinkSync(input, link);
+    const before = readFileSync(input);
+
+    const { code, stderr } = cli([input, "-o", link]);
+
+    expect(code).not.toBe(0);
+    expect(stderr).toMatch(/refusing to overwrite the input file/i);
+    expect(readFileSync(input).equals(before)).toBe(true);
+  });
+
+  it("leaves no temporary file behind after a normal write (AP-1)", () => {
+    const outDir = join(dir, "ap1-out");
+    mkdirSync(outDir);
+    const { code } = cli([simple, "-o", join(outDir, "report.md")]);
+    expect(code).toBe(0);
+    expect(readdirSync(outDir)).toEqual(["report.md"]);
+    expect(readFileSync(join(outDir, "report.md"), "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it("still converts a batch into the folder that holds the inputs (AP-1)", () => {
+    const folder = join(dir, "ap1-batch");
+    mkdirSync(folder);
+    copyFileSync(simple, join(folder, "a.pdf"));
+    const { code } = cli([join(folder, "a.pdf"), join(folder, "b.pdf"), "--out", folder]);
+    // b.pdf does not exist, so the run fails, but a.pdf is converted beside itself.
+    expect(code).toBe(1);
+    expect(readdirSync(folder).sort()).toEqual(["a.md", "a.pdf"]);
+  });
 });
