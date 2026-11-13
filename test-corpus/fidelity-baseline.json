@@ -4,7 +4,7 @@
     "numericRecall": 0.9709,
     "spaceBeforePunctPer10k": 22.7,
     "wordPrecision": 0.9912,
-    "fragmentRatePer10k": 74.4,
+    "fragmentRatePer10k": 74.3,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -98,10 +98,10 @@
     }
   },
   "government-nist-cybersecurity.pdf": {
-    "wordRecall": 0.9356,
+    "wordRecall": 0.9357,
     "numericRecall": 0.9145,
     "spaceBeforePunctPer10k": 1.2,
-    "wordPrecision": 0.9992,
+    "wordPrecision": 0.9993,
     "fragmentRatePer10k": 0,
     "linkPrecision": 1,
     "linkRecall": 1,
@@ -177,7 +177,7 @@
     "wordRecall": 0.9957,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
-    "wordPrecision": 0.9956,
+    "wordPrecision": 0.9957,
     "fragmentRatePer10k": 18,
     "linkPrecision": 1,
     "linkRecall": 1,
@@ -219,10 +219,10 @@
     "validity": {}
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.9623,
+    "wordRecall": 0.9641,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.9381,
+    "wordPrecision": 0.9413,
     "fragmentRatePer10k": 172.8,
     "linkPrecision": 0.6452,
     "linkRecall": 1,
@@ -232,10 +232,10 @@
     }
   },
   "scientific-resnet.pdf": {
-    "wordRecall": 0.9969,
+    "wordRecall": 0.997,
     "numericRecall": 0.9957,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9955,
+    "wordPrecision": 0.9957,
     "fragmentRatePer10k": 15.2,
     "linkPrecision": 0.8,
     "linkRecall": 1,
@@ -243,18 +243,18 @@
     "validity": {}
   },
   "scientific-rl-survey.pdf": {
-    "wordRecall": 0.9745,
+    "wordRecall": 0.9751,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9824,
+    "wordPrecision": 0.9838,
     "fragmentRatePer10k": 47.4,
     "validity": {}
   },
   "slides-stanford-ml.pdf": {
-    "wordRecall": 0.9836,
+    "wordRecall": 0.9837,
     "numericRecall": 0.9518,
     "spaceBeforePunctPer10k": 86.9,
-    "wordPrecision": 0.9811,
+    "wordPrecision": 0.9812,
     "fragmentRatePer10k": 168.4,
     "linkPrecision": 1,
     "validity": {
@@ -268,7 +268,7 @@
     "numericRecall": 0.9617,
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 0.9995,
-    "fragmentRatePer10k": 2.7,
+    "fragmentRatePer10k": 2.6,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -280,7 +280,7 @@
     "wordRecall": 0.982,
     "numericRecall": 0.9846,
     "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9889,
+    "wordPrecision": 0.9891,
     "fragmentRatePer10k": 32.9,
     "linkPrecision": 0.6889,
     "linkRecall": 0.8158,

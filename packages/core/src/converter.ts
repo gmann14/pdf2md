@@ -30,7 +30,9 @@ import {
   tableToMarkdown,
   detectColumnLayout,
   reorderColumnarItems,
+  buildHyphenVocabulary,
   lineEndHyphen,
+  type HyphenVocabulary,
   parseTocEntries,
   parseTrailingPageEntry,
   tocToMarkdown,
@@ -2546,6 +2548,8 @@ function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
 interface RenderContext {
   /** Link target for each text item that sits under a link annotation. */
   linkMap: Map<ExtractedItem, string>;
+  /** Words and compounds the document spells out whole, to settle line-end hyphens. */
+  hyphenVocab?: HyphenVocabulary;
 }
 
 function assembleBlockText(
@@ -2572,7 +2576,7 @@ function assembleBlockText(
     const last = runs[runs.length - 1];
     if (prevItem && last && Math.abs(item.y - prevItem.y) >= Math.max(prevItem.height, 1) * 0.5) {
       // The previous item ended a visual line: decide what its last hyphen means.
-      const joined = lineEndHyphen(last.text, item.str);
+      const joined = lineEndHyphen(last.text, item.str, ctx.hyphenVocab);
       if (joined) {
         if (!joined.hyphen) last.text = last.text.slice(0, -1);
         sep = joined.space ? " " : "";
@@ -3649,7 +3653,7 @@ async function convertDocument(
   // Match links to text items (before tables: rows with links stay apart)
   const linkMap = matchLinksToText(reordered, allLinks);
 
-  const ctx: RenderContext = { linkMap };
+  const ctx: RenderContext = { linkMap, hyphenVocab: buildHyphenVocabulary(reordered) };
 
   // Post-process: detect tables and code blocks
   const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);

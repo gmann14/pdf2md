@@ -1667,6 +1667,9 @@ export function tableToMarkdown(rows: string[][]): string {
   return [header, separator, ...dataRows].join("\n");
 }
 
+/** Longest stretch of a word the hyphen rules read: a bound that keeps them linear. */
+const MAX_HYPHEN_PIECE = 64;
+
 /** Words that follow a suspended hyphen: "low- and middle-income", "short- to long-term". */
 const SUSPENDED_HYPHEN_NEXT = new Set(["and", "or", "to", "und", "oder", "et", "ou", "y", "o", "e"]);
 
@@ -1675,6 +1678,29 @@ const COMPOUND_LINK_WORDS = new Set([
   "of", "the", "to", "in", "on", "at", "by", "for", "and", "or", "a", "an", "than", "as", "up", "out",
   "off", "per", "from", "with", "over", "de", "la", "le", "en", "du", "des", "der", "die", "das", "und", "y", "et",
 ]);
+
+/** The document's own spelling of words, used to settle a hyphen at a line end. */
+export interface HyphenVocabulary {
+  /** Lower-case hyphenated words seen whole in the text: "well-known". */
+  compounds: ReadonlySet<string>;
+  /** Lower-case plain words seen in the text. */
+  words: ReadonlySet<string>;
+}
+
+/** Collect the hyphenated and plain words of a document from its text items. */
+export function buildHyphenVocabulary(items: ReadonlyArray<{ str: string }>): HyphenVocabulary {
+  const compounds = new Set<string>();
+  const words = new Set<string>();
+  for (const item of items) {
+    for (const raw of item.str.split(" ")) {
+      if (raw.endsWith("-") || raw.length > MAX_HYPHEN_PIECE) continue; // a line-end hyphen, or no real word
+      const token = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+      if (/^\p{L}+(?:-\p{L}+)+$/u.test(token)) compounds.add(token);
+      else if (/^\p{L}+$/u.test(token)) words.add(token);
+    }
+  }
+  return { compounds, words };
+}
 
 export interface LineEndHyphen {
   /** Keep the hyphen character. */
@@ -1687,10 +1713,15 @@ export interface LineEndHyphen {
  * What a hyphen at the end of a visual line means. `before` is the text up to and including the
  * hyphen; `after` is the text that starts the next line. Null: leave the text alone.
  */
-export function lineEndHyphen(before: string, after: string): LineEndHyphen | null {
-  if (!/\p{L}-$/u.test(before)) return null;
-  const piece = before.match(/[^\s]+$/u)?.[0] ?? "";
-  if (/:\/\/|^www\./i.test(piece)) return null; // a web address: do not guess
+export function lineEndHyphen(before: string, after: string, vocab?: HyphenVocabulary): LineEndHyphen | null {
+  // Every pattern below sees only a bounded tail or head, so a long run of text cannot make this slow.
+  if (!/\p{L}-$/u.test(before.slice(-4))) return null;
+  let start = before.length;
+  while (start > 0 && !/\s/.test(before[start - 1])) start--;
+  const token = before.slice(start); // the last word, with no regex scan of the whole string
+  if (token.includes("://") || token.slice(0, 4).toLowerCase() === "www.") return null; // a web address: do not guess
+  const piece = token.slice(-MAX_HYPHEN_PIECE);
+  after = after.slice(0, MAX_HYPHEN_PIECE);
   // A capital or a digit after the hyphen: a real hyphen ("Anglo-Saxon", "pre-2020").
   if (/^[\p{Lu}\p{N}]/u.test(after)) return { hyphen: true, space: false };
   if (!/^\p{Ll}/u.test(after)) return null;
@@ -1705,5 +1736,8 @@ export function lineEndHyphen(before: string, after: string): LineEndHyphen | nu
   if (/^\p{Lu}{1,3}$/u.test(stem)) return { hyphen: true, space: false };
   const lastPart = stem.split("-").pop()?.toLowerCase() ?? "";
   if (stem.includes("-") && COMPOUND_LINK_WORDS.has(lastPart)) return { hyphen: true, space: false };
+  // The document spells this compound with a hyphen elsewhere: keep it.
+  const lastWord = stem.match(/[\p{L}-]+$/u)?.[0].toLowerCase() ?? "";
+  if (vocab?.compounds.has(`${lastWord}-${nextWord}`)) return { hyphen: true, space: false };
   return { hyphen: false, space: false }; // a hyphen the typesetter added: drop it, join the halves
 }

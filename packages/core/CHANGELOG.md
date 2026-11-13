@@ -54,7 +54,8 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Output change:** Line-end hyphens are kept in suspended and compound words
   (`low- and middle-income`, `state-of-the-art`). Hyphens inside link text and
   tables are no longer removed. Split words with a typesetter's hyphen are
-  still joined. The repair now runs where lines are joined, not on the finished
+  still joined. A hyphen at a line end is also kept when the document spells the
+  same compound with a hyphen elsewhere. The repair now runs where lines are joined, not on the finished
   Markdown, so `rejoinHyphenatedWords` is gone.
 
 ### Fixed

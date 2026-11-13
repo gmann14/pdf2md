@@ -156,7 +156,7 @@ Deputy Director and Chief Operating Officer
 
 ### INTRODUCTION
 
-The U.S. Census Bureau produces annual poverty estimates to measure the economic wellbeing of households, families, and individuals in the United States. This report provides estimates of two measures of poverty: the official poverty measure and the Supplemental Poverty Measure (SPM). The official poverty measure, produced since the 1960s, defines poverty by comparing pretax money income to a national poverty threshold adjusted by
+The U.S. Census Bureau produces annual poverty estimates to measure the economic well-being of households, families, and individuals in the United States. This report provides estimates of two measures of poverty: the official poverty measure and the Supplemental Poverty Measure (SPM). The official poverty measure, produced since the 1960s, defines poverty by comparing pretax money income to a national poverty threshold adjusted by
 
 1,
 

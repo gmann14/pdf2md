@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
-import { lineEndHyphen } from "./detection.js";
+import { buildHyphenVocabulary, lineEndHyphen } from "./detection.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 import { makePdf } from "./testing/make-pdf.js";
 
 /** One page, one PDF line per string, 14pt apart. Returns the Markdown. */
@@ -90,4 +91,35 @@ describe("lineEndHyphen", () => {
   for (const [before, after, want] of cases) {
     it(`${before} | ${after}`, () => expect(lineEndHyphen(before, after)).toEqual(want));
   }
+});
+
+describe("lineEndHyphen stays linear", () => {
+  it("does not slow down with a long run of non-space characters before the hyphen", () => {
+    const ratio = bestRatio(() =>
+      scalingRatio((n) => {
+        lineEndHyphen(`${"x".repeat(n)} yy-`, "zz");
+        lineEndHyphen(`${"x".repeat(n)}-`, "zz");
+        lineEndHyphen(`${"x".repeat(n)}-`, "and");
+      }, 20_000),
+    );
+    expect(ratio).toBeLessThan(8);
+  });
+
+  it("does not slow down when the next line is long", () => {
+    const ratio = bestRatio(() =>
+      scalingRatio((n) => {
+        lineEndHyphen("word-", "a".repeat(n));
+      }, 20_000),
+    );
+    expect(ratio).toBeLessThan(8);
+  });
+
+  it("builds the vocabulary in linear time for long punctuation runs", () => {
+    const ratio = bestRatio(() =>
+      scalingRatio((n) => {
+        buildHyphenVocabulary([{ str: `${"-".repeat(n)}a ${"x".repeat(n)}` }]);
+      }, 20_000),
+    );
+    expect(ratio).toBeLessThan(8);
+  });
 });

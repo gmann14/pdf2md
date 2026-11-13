@@ -3581,7 +3581,7 @@ The standard numeric types are listed in Table 6.1. The finite-precision integer
 
 29 29
 
-the range [ − 2 , 2 − 1 ]. As Int is an instance of the Bounded class, maxBound and minBound can be used to determine the exact Int range defined by an implementation. Float is implementationdefined; it is desirable that this type be at least equal in range and precision to the IEEE single-precision type. Similarly, Double should cover IEEE double-precision. The results of exceptional conditions (such as overflow or underflow) on the fixed-precision numeric types are undefined; an implementation may choose error (⊥, semantically), a truncated value, or a special value such as infinity, indefinite, etc.
+the range [ − 2 , 2 − 1 ]. As Int is an instance of the Bounded class, maxBound and minBound can be used to determine the exact Int range defined by an implementation. Float is implementation-defined; it is desirable that this type be at least equal in range and precision to the IEEE single-precision type. Similarly, Double should cover IEEE double-precision. The results of exceptional conditions (such as overflow or underflow) on the fixed-precision numeric types are undefined; an implementation may choose error (⊥, semantically), a truncated value, or a special value such as infinity, indefinite, etc.
 
 The standard numeric classes and other numeric functions defined in the Prelude are shown in Figures 6.2– 6.3. Figure 6.1 shows the class dependencies and built-in types that are instances of the numeric classes.
 
@@ -3788,7 +3788,7 @@ The following program simply removes all non-ASCII characters from its standard 
 
 main = interact (filter isAscii)
 
-**Files** These functions operate on files of characters. Files are named by strings using some implementationspecific method to resolve strings as file names.
+**Files** These functions operate on files of characters. Files are named by strings using some implementation-specific method to resolve strings as file names.
 
 The writeFile and appendFile functions write or append the string, their second argument, to the file, their first argument. The readFile function reads a file and returns the contents of the file as a string. The file is read lazily, on demand, as with getContents.
 
@@ -4231,7 +4231,7 @@ Table 8.2: C Interface to Basic Haskell Types
 
 Consequently, the Haskell FFI emphasises Haskell-side marshalling.
 
-The interface to the marshalling libraries is provided by the module Foreign (Chapter 24) plus a languagedependent module per supported language. In particular, the standard requires the availability of the module Foreign.C (Chapter 25), which simplifies portable interfacing with external C code. Language-dependent modules, such as Foreign.C, generally provide Haskell types representing the basic types of the foreign language using a representation that is compatible with the foreign types as implemented by the default implementation of the foreign language on the present architecture. This is especially important for languages where the standard leaves some aspects of the implementation of basic types open. For example, in C, the size of the various integral types is not fixed. Thus, to represent C interfaces faithfully in Haskell, for each integral type in C, we need to have an integral type in Haskell that is guaranteed to have the same size as the corresponding C type.
+The interface to the marshalling libraries is provided by the module Foreign (Chapter 24) plus a language-dependent module per supported language. In particular, the standard requires the availability of the module Foreign.C (Chapter 25), which simplifies portable interfacing with external C code. Language-dependent modules, such as Foreign.C, generally provide Haskell types representing the basic types of the foreign language using a representation that is compatible with the foreign types as implemented by the default implementation of the foreign language on the present architecture. This is especially important for languages where the standard leaves some aspects of the implementation of basic types open. For example, in C, the size of the various integral types is not fixed. Thus, to represent C interfaces faithfully in Haskell, for each integral type in C, we need to have an integral type in Haskell that is guaranteed to have the same size as the corresponding C type.
 
 ## 8.7 The External C Interface
 
@@ -4295,7 +4295,7 @@ Primitives that are not definable in Haskell, indicated by names starting with �
 
 Declarations for special types such as Integer, or () are included in the Prelude for completeness even though the declaration may be incomplete or syntactically invalid. An ellipsis “...” is often used in places where the remainder of a definition cannot be given in Haskell.
 
-To reduce the occurrence of unexpected ambiguity errors, and to improve efficiency, a number of commonlyused functions over lists use the Int type rather than using a more general numeric type, such as Integral a or Num a. These functions are: take, drop, !!, length, splitAt, and replicate. The more general versions are given in the Data.List library, with the prefix “generic”; for example genericLength.
+To reduce the occurrence of unexpected ambiguity errors, and to improve efficiency, a number of commonly-used functions over lists use the Int type rather than using a more general numeric type, such as Integral a or Num a. These functions are: take, drop, !!, length, splitAt, and replicate. The more general versions are given in the Data.List library, with the prefix “generic”; for example genericLength.
 
 105
 
@@ -7395,7 +7395,7 @@ A strict version of foldl.
 
 foldl1 :: (a -> a -> a) -> [a] -> a
 
-foldl1 is a variant of foldl that has no starting value argument, and thus must be applied to nonempty lists.
+foldl1 is a variant of foldl that has no starting value argument, and thus must be applied to non-empty lists.
 
 foldl1’ :: (a -> a -> a) -> [a] -> a
 
@@ -7409,7 +7409,7 @@ foldr f z [x1, x2, ..., xn] == x1 ‘f‘ (x2 ‘f‘ ... (xn ‘f‘ z)...)
 
 foldr1 :: (a -> a -> a) -> [a] -> a
 
-foldr1 is a variant of foldr that has no starting value argument, and thus must be applied to nonempty lists.
+foldr1 is a variant of foldr that has no starting value argument, and thus must be applied to non-empty lists.
 
 CHAPTER 20. DATA.LIST
 

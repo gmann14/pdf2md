@@ -32,7 +32,7 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
-import { lineEndHyphen } from "../packages/core/src/detection";
+import { buildHyphenVocabulary, lineEndHyphen, type HyphenVocabulary } from "../packages/core/src/detection";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
 import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
@@ -432,9 +432,9 @@ export function countSpaceBeforePunct(markdown: string): number {
  * converter rightly keeps ("state-of-the-\nart", "low-\nand middle-income") is not
  * counted as extra words.
  */
-export function dehyphenateLineBreaks(text: string): string {
-  return text.replace(/(\S*\p{L})-[ \t]*\n\s*(\p{Ll}\S*)/gu, (whole, stem: string, after: string) => {
-    const joined = lineEndHyphen(`${stem}-`, after);
+export function dehyphenateLineBreaks(text: string, vocab?: HyphenVocabulary): string {
+  return text.replace(/(\S{0,64}\p{L})-[ \t]*\n\s*(\p{Ll}\S*)/gu, (whole, stem: string, after: string) => {
+    const joined = lineEndHyphen(`${stem}-`, after, vocab);
     if (!joined) return whole;
     return `${stem}${joined.hyphen ? "-" : ""}${joined.space ? " " : ""}${after}`;
   });
@@ -444,7 +444,7 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   const sourceText = layer.pages.map((p) => p.text).join("\n");
   const bodyText = stripMarkdown(markdown);
 
-  const sourceWordTokens = wordTokens(dehyphenateLineBreaks(sourceText));
+  const sourceWordTokens = wordTokens(dehyphenateLineBreaks(sourceText, buildHyphenVocabulary([{ str: sourceText.replace(/\s+/g, " ") }])));
   const outputWordTokens = wordTokens(bodyText);
 
   // Numbers: remove one occurrence per page-band number (page numbers, running dates).
