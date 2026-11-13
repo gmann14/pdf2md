@@ -52,7 +52,7 @@ describe("fidelity table stays readable by the report parser", () => {
     const { parseFidelitySection } = await import("../../../autoresearch/compare-results");
     const row = {
       file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 0.9, sourceNumbers: 10, numericRecall: 0.8,
-      linkAnnotations: 2, bareUrls: 0, outputLinks: 2, linkPrecision: 0.5, linkRecall: 1, linkTargetAccuracy: 1, internalLinkAnnotations: 0, sourceLinks: 2,
+      linkAnnotations: 2, bareUrls: 0, outputLinks: 2, linkPrecision: 0.5, linkRecall: 1, linkTargetAccuracy: 1, internalLinkAnnotations: 0, sourceLinks: 2, validity: {},
       outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
       wordPrecision: 0.95, extraWords: 5, fragmentRatePer10k: 0,
     };
@@ -68,7 +68,7 @@ describe("link ratchet and merging", () => {
     const { ratchetFailures } = await import("../../../test-corpus/fidelity");
     const row = {
       file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 1, sourceNumbers: 0, numericRecall: 1, linkAnnotations: 3, bareUrls: 0,
-      outputLinks: 0, linkPrecision: undefined, linkRecall: 0, linkTargetAccuracy: undefined, internalLinkAnnotations: 0, sourceLinks: 3,
+      outputLinks: 0, linkPrecision: undefined, linkRecall: 0, linkTargetAccuracy: undefined, internalLinkAnnotations: 0, sourceLinks: 3, validity: {},
       outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
       wordPrecision: 1, extraWords: 0, fragmentRatePer10k: 0,
     };

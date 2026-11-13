@@ -25,7 +25,6 @@ const FILES = [
 // dedicated metrics for them and must keep these two mutations caught.
 const PENDING = new Set([
   "shuffle-blocks", // EV-11
-  "unbalanced-markers", // EV-8
   "interleave-two-columns", // EV-11
 ]);
 

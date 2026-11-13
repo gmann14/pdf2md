@@ -1,13 +1,12 @@
 import {
   computeFidelity,
-  emphasisMarkerProblems,
-  literalMarkerProblems,
   ratchetFailures,
   type FidelityBaseline,
   type FidelityRow,
   type TextLayer,
 } from "../test-corpus/fidelity";
 import { outputShapeProblems } from "../test-corpus/output-shape";
+import { validityProblems } from "./metrics/validity";
 import type { StructureTruth } from "./types";
 
 export interface TextGateInput {
@@ -25,9 +24,10 @@ export function textProblems(input: TextGateInput): string[] {
   const { file, layer, markdown, baseline } = input;
   const row: FidelityRow = { file, status: "success", ...computeFidelity(layer, markdown) };
   const problems = ratchetFailures(row, baseline);
-  // A PDF that prints "**" or "*" itself would trip the marker checks on its own text.
-  if (!layer.pages.some((page) => page.text.includes("**"))) problems.push(...emphasisMarkerProblems(markdown));
-  if (!layer.pages.some((page) => page.text.includes("*"))) problems.push(...literalMarkerProblems(markdown));
+  // When a validity count rose, show where: rule, line and text for the first ten problems.
+  if (problems.some((problem) => problem.startsWith("validity "))) {
+    for (const found of validityProblems(markdown).slice(0, 10)) problems.push(`  ${found.rule} line ${found.line}: ${found.text}`);
+  }
   problems.push(...outputShapeProblems(file, markdown));
   return problems;
 }

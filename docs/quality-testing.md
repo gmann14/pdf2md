@@ -135,6 +135,8 @@ word precision may lose at most `max(3, 0.05% of the words)` words against the b
 at or above 99%, unless the PDF has a dated entry in `test-corpus/fidelity-waivers.json` with its own lower
 floor and a reason. The number of waivers is pinned in `packages/core/src/eval-ratchet-rules.test.ts`.
 
+The ratchet also counts Markdown validity problems per PDF (`eval/metrics/validity.ts`: stray pipe lines, ragged table rows, unclosed fences, unpaired asterisks, empty headings or links, raw HTML, control and replacement characters). Each count is stored in the baseline and may not rise; when one does, the failure message lists the first ten problems with their lines.
+
 `--update-baseline` keeps the better of the old and new number for every metric. A worse number is refused
 (exit code 1) unless you pass `--allow-regression <pdf> --reason "<at least 10 characters>"`; allowed
 regressions are appended to `test-corpus/fidelity-regressions.log`.

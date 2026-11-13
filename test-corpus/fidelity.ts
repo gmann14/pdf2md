@@ -33,6 +33,7 @@ import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
+import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
 
 // ---------------------------------------------------------------------------
@@ -81,6 +82,8 @@ export interface FidelityMetrics {
   internalLinkAnnotations: number;
   /** http(s) link annotations in the PDF after wrapped links are merged. */
   sourceLinks: number;
+  /** Markdown validity problems per rule (see eval/metrics/validity.ts). A rule with no problem is absent. */
+  validity: Partial<Record<ValidityRule, number>>;
   /** Output words (whitespace-separated). */
   outputWords: number;
   /** Occurrences of `[a-z] [.,;:)]` in the output. */
@@ -485,6 +488,7 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     linkTargetAccuracy: linkScore.linkTargetAccuracy,
     internalLinkAnnotations,
     sourceLinks: linkScore.sourceLinks,
+    validity: validityCounts(markdown),
     outputWords,
     spaceBeforePunct,
     spaceBeforePunctPer10k: outputWords === 0 ? 0 : (spaceBeforePunct / outputWords) * 10_000,
@@ -727,7 +731,7 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 export type FidelityBaseline = Record<
   string,
   Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy">>
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy" | "validity">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -744,6 +748,7 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
       wordPrecision: round4(r.wordPrecision),
       fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
+      validity: { ...r.validity },
     };
     // JSON has no undefined: omit a link metric that has nothing to measure.
     if (r.linkPrecision !== undefined) baseline[r.file].linkPrecision = round4(r.linkPrecision);
@@ -823,11 +828,11 @@ export function mergeBaseline(
       baseline[file] = { ...next };
       continue;
     }
-    const merged: Record<string, number | undefined> = { ...prev };
+    const merged: Record<string, unknown> = { ...prev };
     for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
       for (const metric of metrics) {
-        const was = (prev as Record<string, number | undefined>)[metric];
-        const now = (next as Record<string, number | undefined>)[metric];
+        const was = (prev as unknown as Record<string, number | undefined>)[metric];
+        const now = (next as unknown as Record<string, number | undefined>)[metric];
         if (now === undefined) continue;
         if (was === undefined || (higher ? now >= was : now <= was)) {
           merged[metric] = now;
@@ -838,6 +843,25 @@ export function mergeBaseline(
           refused.push(`${file} ${metric} ${now} ${higher ? "<" : ">"} ${was}`);
         }
       }
+    }
+    // Validity counts: lower is better, per rule. A rule missing from the baseline counts as 0.
+    if (next.validity) {
+      const rules = new Set([...Object.keys(prev.validity ?? {}), ...Object.keys(next.validity)]) as Set<ValidityRule>;
+      const validity: Partial<Record<ValidityRule, number>> = {};
+      for (const rule of rules) {
+        const was = prev.validity?.[rule] ?? 0;
+        const now = next.validity[rule] ?? 0;
+        let value = now;
+        if (prev.validity !== undefined && now > was) {
+          if (allow.has(file)) allowed.push(`${file} validity ${rule} ${was} -> ${now}`);
+          else {
+            refused.push(`${file} validity ${rule} ${now} > ${was}`);
+            value = was;
+          }
+        }
+        if (value > 0) validity[rule] = value;
+      }
+      merged.validity = validity;
     }
     baseline[file] = merged as FidelityBaseline[string];
   }
@@ -874,6 +898,14 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
     if (was === undefined) continue;
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
     else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+  }
+  if (base.validity) {
+    const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;
+    for (const rule of rules) {
+      const was = base.validity[rule] ?? 0;
+      const now = row.validity[rule] ?? 0;
+      if (now > was) failures.push(`validity ${rule}: ${now} > baseline ${was}`);
+    }
   }
   if (row.spaceBeforePunctPer10k > base.spaceBeforePunctPer10k + RATCHET_TOLERANCE.spaceBeforePunctPer10k) {
     failures.push(
