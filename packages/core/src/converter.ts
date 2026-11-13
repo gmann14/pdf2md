@@ -21,6 +21,13 @@ import type {
 import { MAX_FILE_SIZE } from "./types.js";
 import { resolvePageSelection, withContextPages } from "./pages.js";
 import {
+  classifyPage,
+  countCharacters,
+  garbledPagesMessage,
+  type PageFacts,
+  type PageStatus,
+} from "./page-status.js";
+import {
   cleanText,
   detectTable,
   isCodeBlock,
@@ -102,6 +109,10 @@ interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
   structTree?: StructTreeNode | null;
+  /** Non-white-space characters in the text layer, before headers and footers are stripped. */
+  charCount: number;
+  /** Of those, the unreadable ones (U+FFFD, private use, control codes). */
+  badCharCount: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -312,6 +323,8 @@ async function extractPageItems(
 
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
+  let charCount = 0;
+  let badCharCount = 0;
   for (const item of textContent.items) {
     if (!isTextItem(item)) {
       if (item.type === "beginMarkedContentProps" && item.id) {
@@ -323,6 +336,10 @@ async function extractPageItems(
       }
       continue;
     }
+
+    const counts = countCharacters(item.str);
+    charCount += counts.charCount;
+    badCharCount += counts.badCharCount;
 
     if (item.str.trim() === "") {
       // Whitespace-only runs are dropped, but they mark a word break.
@@ -369,7 +386,7 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree };
+  return { items, links, structTree, charCount, badCharCount };
 }
 
 /**
@@ -3521,6 +3538,8 @@ async function convertDocument(
   const allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
+  // Facts for the page status of each selected page that was read.
+  const pageFacts = new Map<number, PageFacts>();
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3533,13 +3552,17 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree } = await abortable(extractPageItems(page, i), signal);
+      const { items, links, structTree, charCount, badCharCount } = await abortable(
+        extractPageItems(page, i),
+        signal,
+      );
       allItems.push(...items);
       // Context pages only feed document statistics; their links and
       // structure are never output.
       if (selectedSet.has(i)) {
         allLinks.push(...links);
         structTrees.push(structTree);
+        pageFacts.set(i, { charCount, badShare: charCount > 0 ? badCharCount / charCount : 0 });
       }
     } catch (err) {
       // A page that failed because of a cancel is not a parse warning.
@@ -3574,6 +3597,23 @@ async function convertDocument(
         processingMs: performance.now() - startTime,
       },
     };
+  }
+
+  // Page status (AP-13). Context pages are not selected, and a page that
+  // failed to parse has its own warning, so neither gets an entry.
+  const pageStatus: PageStatus[] = [];
+  for (const pageNumber of selected) {
+    const facts = pageFacts.get(pageNumber);
+    if (!facts) continue;
+    pageStatus.push({ pageNumber, status: classifyPage(facts), charCount: facts.charCount });
+  }
+  const garbledPages = pageStatus.filter((p) => p.status === "garbled").map((p) => p.pageNumber);
+  if (garbledPages.length > 0) {
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: garbledPagesMessage(garbledPages),
+    });
   }
 
   options?.onProgress?.({
@@ -3716,5 +3756,7 @@ async function convertDocument(
     structured,
     chunks,
     pages: options?.perPage ? pages : undefined,
+    // Only when some page is not plain text, so ordinary results do not grow.
+    pageStatus: pageStatus.some((p) => p.status !== "text") ? pageStatus : undefined,
   };
 }

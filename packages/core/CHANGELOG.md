@@ -29,6 +29,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **`maxFileSizeBytes` and `timeoutMs` options.** Both return a failed result
   instead of throwing.
 - **`getPdfInfo()`, `resolvePageSelection()` and `validatePageRange()`.**
+- **`garbled_text` warning and `pageStatus`.** A page whose text is mostly unreadable
+  symbols (a font with no usable character map: 20 or more characters, 30% or more
+  of them U+FFFD, private use or control codes) is reported as `garbled`. The
+  result gets `pageStatus` (one entry per selected page, only when some page is
+  not plain text) and the status is `partial`. This is the first part of page
+  status; scanned, mixed and blank pages are not detected yet.
 - **`@pdf2md/core/compat`.** A drop-in for `@opendocsg/pdf2md`'s default export.
   See `docs/migrating-from-opendocsg.md`.
 - **CLI.** `--pages`, `-o/--out`, stdin (`-`), directory batch mode, `--yaml`,
