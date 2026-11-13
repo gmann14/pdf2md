@@ -132,6 +132,47 @@ describe("makePdf, new features", () => {
   });
 });
 
+describe("makePdf, fields (PRE-1 E5)", () => {
+  it("writes text and checkbox widgets that PDF.js reads back", async () => {
+    const data = makePdf({
+      pages: [BODY, BODY],
+      fields: [
+        { page: 1, name: "first", rect: [150, 694, 300, 712], type: "text", value: "Jane (J.)" },
+        { page: 1, name: "empty", rect: [150, 660, 300, 678], type: "text" },
+        { page: 1, name: "yes", rect: [80, 658, 92, 670], type: "checkbox", checked: true },
+        { page: 1, name: "no", rect: [80, 638, 92, 650], type: "checkbox" },
+        { page: 2, name: "other", rect: [150, 594, 300, 612], type: "text", value: "Second page" },
+      ],
+    });
+    const { doc } = await open(data);
+    const first = (await (await doc.getPage(1)).getAnnotations()) as Array<Record<string, unknown>>;
+    expect(first).toHaveLength(4);
+    const byName = Object.fromEntries(first.map((a) => [a.fieldName as string, a]));
+    expect(byName.first).toMatchObject({ subtype: "Widget", fieldType: "Tx", fieldValue: "Jane (J.)", rect: [150, 694, 300, 712] });
+    expect(byName.empty).toMatchObject({ fieldType: "Tx", fieldValue: "" });
+    expect(byName.yes).toMatchObject({ fieldType: "Btn", checkBox: true, fieldValue: "Yes" });
+    expect(byName.no).toMatchObject({ fieldType: "Btn", checkBox: true, fieldValue: "Off" });
+    const second = (await (await doc.getPage(2)).getAnnotations()) as Array<Record<string, unknown>>;
+    expect(second).toHaveLength(1);
+    expect(second[0]).toMatchObject({ fieldName: "other", fieldValue: "Second page" });
+  });
+
+  it("keeps links and fields on one page together", async () => {
+    const data = makePdf({
+      pages: [BODY],
+      links: [{ page: 1, rect: [72, 696, 200, 711], url: "https://example.com/" }],
+      fields: [{ page: 1, name: "a", rect: [150, 594, 300, 612], type: "text", value: "x" }],
+    });
+    const { doc } = await open(data);
+    const annotations = (await (await doc.getPage(1)).getAnnotations()) as Array<{ subtype: string }>;
+    expect(annotations.map((a) => a.subtype).sort()).toEqual(["Link", "Widget"]);
+  });
+
+  it("refuses a field on a page that does not exist", () => {
+    expect(() => makePdf({ pages: [BODY], fields: [{ page: 3, name: "a", rect: [0, 0, 1, 1], type: "text" }] })).toThrow(/page 3/);
+  });
+});
+
 describe("makeRawPdf", () => {
   it("writes a file PDF.js can open from hand-written objects", async () => {
     const stream = "BT /F1 12 Tf 72 700 Td (Raw page) Tj ET";

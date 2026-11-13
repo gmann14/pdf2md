@@ -117,6 +117,11 @@ export interface ConvertOptions {
    */
   emphasis?: boolean;
   /**
+   * Write the values of fill-in form fields (default true): typed text in
+   * bold, checkboxes as `[x]` and `[ ]`. With `emphasis: false` the values are plain.
+   */
+  formFields?: boolean;
+  /**
    * Reject files larger than this many bytes with the `oversized` code.
    * Defaults to no limit in Node.js and to `MAX_FILE_SIZE` (15 MB) in
    * browsers, where PDF.js memory use (5-10x the file size) is the constraint.

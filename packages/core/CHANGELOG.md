@@ -51,6 +51,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
 - `--help` prints to stdout.
+- **Output change:** Filled form fields are written (values in bold, checkboxes
+  as `[x]` and `[ ]`); turn off with `formFields: false`. The text typed into a
+  fill-in field and the state of a checkbox are read from the form, not the page
+  text. Radio buttons are written only when the file states the button's value.
 
 ### Fixed
 

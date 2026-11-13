@@ -37,6 +37,8 @@ import {
   collapseLeaders,
 } from "./detection.js";
 
+import { FORM_FONT, FORM_MARK_FONT, readWidgets, widgetItems, type FormWidget } from "./form-fields.js";
+
 // ---------------------------------------------------------------------------
 // Internal types
 // ---------------------------------------------------------------------------
@@ -101,6 +103,8 @@ interface Block {
 interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
+  /** Fill-in form fields (top-down rects); empty unless `formFields` was asked for. */
+  fields: FormWidget[];
   structTree?: StructTreeNode | null;
 }
 
@@ -299,6 +303,7 @@ function readingFrame(turn: 0 | 1 | 2 | 3, width: number, height: number): (x: n
 async function extractPageItems(
   page: PDFPageProxy,
   pageNum: number,
+  formFields = false,
 ): Promise<ExtractedPage> {
   const [textContent, annotations, structTree] = await Promise.all([
     page.getTextContent(),
@@ -369,7 +374,9 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree };
+  const fields = formFields ? readWidgets(annotations, frame, viewport.height, pageNum) : [];
+
+  return { items, links, fields, structTree };
 }
 
 /**
@@ -3469,6 +3476,7 @@ async function convertDocument(
   options: ConvertOptions | undefined,
 ): Promise<ConversionResult> {
   const signal = options?.signal;
+  const formFields = options?.formFields !== false;
   const totalPages = doc.numPages;
   // Pages to output, and pages to read: a `pages` selection also reads up to
   // 10 neighbouring pages so headers/footers and the font profile come from
@@ -3520,6 +3528,7 @@ async function convertDocument(
   // Extract text and links from all pages
   const allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
+  const allFields: FormWidget[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
 
   for (const [index, i] of parsePages.entries()) {
@@ -3533,12 +3542,13 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree } = await abortable(extractPageItems(page, i), signal);
+      const { items, links, fields, structTree } = await abortable(extractPageItems(page, i, formFields), signal);
       allItems.push(...items);
       // Context pages only feed document statistics; their links and
       // structure are never output.
       if (selectedSet.has(i)) {
         allLinks.push(...links);
+        for (const field of fields) allFields.push(field);
         structTrees.push(structTree);
       }
     } catch (err) {
@@ -3614,12 +3624,22 @@ async function convertDocument(
   }
   const boldFonts = new Set([...fonts.styles].filter(([, style]) => style.bold).map(([id]) => id));
 
+  // Form field values join the items here, after fonts are resolved: their
+  // font names are not on any operator list. Set their styles after
+  // `boldFonts` is built, so a lone bold value is not read as a heading.
+  const formItems = widgetItems(allFields, reordered, profile.bodySize);
+  if (formItems.length > 0) {
+    fonts.styles.set(FORM_FONT, { bold: true, italic: false, monospace: false });
+    fonts.styles.set(FORM_MARK_FONT, { bold: false, italic: false, monospace: false });
+  }
+  const withFields = formItems.length > 0 ? [...reordered, ...formItems] : reordered;
+
   // Prefer tagged PDF semantics when a usable structure tree maps to text.
   // Empty/malformed trees fall back to the established visual heuristics.
   const taggedBlocks = buildTaggedBlocks(reordered, structTrees, profile);
 
   // Group into blocks (paragraphs, headings, list items)
-  const rawBlocks = taggedBlocks ?? groupIntoBlocks(reordered, profile, emphasisFonts, boldFonts);
+  const rawBlocks = taggedBlocks ?? groupIntoBlocks(withFields, profile, emphasisFonts, boldFonts);
 
   // Merge consecutive very short blocks (diagram labels, formula fragments)
   // Join headings broken at a hyphen; table-of-contents lines become list
