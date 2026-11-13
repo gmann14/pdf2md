@@ -63,6 +63,8 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Fixed
 
+- A line that starts with a dash and a very long run of spaces no longer takes
+  quadratic time to classify (the bullet pattern backtracked in its lookahead).
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

@@ -903,7 +903,9 @@ const TRUE_BULLET_PATTERN =
 /** Characters that are bullets only when white space follows: hyphen, U+2010, en dash, star. */
 // The lookahead rejects "- - comment" and "* * *". A star followed by a non-space is
 // kept: the rendered text of a bullet can open with emphasis ("- *Term* text").
-const DASH_BULLET_PATTERN = /^[-\u2010\u2013*]\s+(?!\s*(?:[-\u2010\u2013]|\*(?:\s|$)))/;
+// The lookahead also rejects white space, so \s+ cannot give back a space and
+// let the check pass: that backtracking was quadratic on a long run of spaces.
+const DASH_BULLET_PATTERN = /^[-\u2010\u2013*]\s+(?![\s\-\u2010\u2013]|\*(?:\s|$))/;
 const BRACKET_NUM_PATTERN = /^\[(\d{1,3})\]\s+/;
 /** A dash or star on its own: a bullet drawn as a separate item. */
 const DASH_GLYPH_ONLY = /^[-\u2010\u2013*]$/;
