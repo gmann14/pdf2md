@@ -2542,9 +2542,15 @@ function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   return gap > -size * TOUCHING_OVERLAP && gap < size * TOUCHING_GAP ? "" : " ";
 }
 
+/** What the Markdown writers need beyond the blocks themselves. */
+interface RenderContext {
+  /** Link target for each text item that sits under a link annotation. */
+  linkMap: Map<ExtractedItem, string>;
+}
+
 function assembleBlockText(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   // Items are joined with a space unless they touch on the same line.
   // Consecutive items with the same style form one emphasis run, and
@@ -2561,7 +2567,7 @@ function assembleBlockText(
   for (const item of block.items) {
     const bold = allowBold && item.bold === true;
     const italic = allowEmphasis && item.italic === true;
-    const url = linkMap.get(item);
+    const url = ctx.linkMap.get(item);
     let sep = prevItem ? separatorBetween(prevItem, item) : "";
     const last = runs[runs.length - 1];
     if (prevItem && last && Math.abs(item.y - prevItem.y) >= Math.max(prevItem.height, 1) * 0.5) {
@@ -2609,7 +2615,7 @@ function assembleBlockText(
 
 function codeBlockToMarkdown(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   // Assemble raw text preserving line breaks, without inline formatting
   const lines: string[] = [];
@@ -2640,7 +2646,7 @@ function codeBlockToMarkdown(
 
 function blocksToMarkdown(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   const parts: string[] = [];
 
@@ -2653,11 +2659,11 @@ function blocksToMarkdown(
         break;
       }
       case "code-block": {
-        parts.push(codeBlockToMarkdown(block, linkMap));
+        parts.push(codeBlockToMarkdown(block, ctx));
         break;
       }
       default: {
-        const text = assembleBlockText(block, linkMap);
+        const text = assembleBlockText(block, ctx);
         if (text.length === 0) continue;
 
         switch (block.type) {
@@ -2690,7 +2696,7 @@ function blocksToMarkdown(
 /** Markdown for each selected page; a block belongs to the page of its first item. */
 function pagesToMarkdown(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   pageNumbers: number[],
 ): PageMarkdown[] {
   const byPage = new Map<number, Block[]>();
@@ -2703,7 +2709,7 @@ function pagesToMarkdown(
   }
   return pageNumbers.map((pageNumber) => ({
     pageNumber,
-    markdown: normalizeMarkdownFragment(blocksToMarkdown(byPage.get(pageNumber) ?? [], linkMap)),
+    markdown: normalizeMarkdownFragment(blocksToMarkdown(byPage.get(pageNumber) ?? [], ctx)),
   }));
 }
 
@@ -2719,7 +2725,7 @@ function joinPages(pages: PageMarkdown[], markers: "none" | "comment"): string {
 
 function blockToMarkdown(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   if (block.type === "table") {
     return block.tableRows && block.tableRows.length > 0
@@ -2728,10 +2734,10 @@ function blockToMarkdown(
   }
 
   if (block.type === "code-block") {
-    return normalizeMarkdownFragment(codeBlockToMarkdown(block, linkMap));
+    return normalizeMarkdownFragment(codeBlockToMarkdown(block, ctx));
   }
 
-  const text = assembleBlockText(block, linkMap);
+  const text = assembleBlockText(block, ctx);
   if (text.length === 0) return "";
 
   if (block.type === "heading") {
@@ -2796,7 +2802,7 @@ function createSection(
   title: string,
   level: number,
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   index: number,
 ): StructuredSection {
   const { pageStart, pageEnd } = pageRangeForBlocks(blocks);
@@ -2805,7 +2811,7 @@ function createSection(
     title,
     level,
     markdown: blocks
-      .map((block) => blockToMarkdown(block, linkMap))
+      .map((block) => blockToMarkdown(block, ctx))
       .filter(Boolean)
       .join("\n\n")
       .replace(/\n{3,}/g, "\n\n")
@@ -2818,7 +2824,7 @@ function createSection(
 
 function buildStructuredOutput(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): StructuredOutput {
   const rootSections: StructuredSection[] = [];
   const stack: StructuredSection[] = [];
@@ -2831,7 +2837,7 @@ function buildStructuredOutput(
       sectionIndex === 1 ? "Document" : `Section ${sectionIndex}`,
       0,
       pendingBlocks,
-      linkMap,
+      ctx,
       sectionIndex,
     );
     rootSections.push(section);
@@ -2843,13 +2849,13 @@ function buildStructuredOutput(
     if (block.type === "heading") {
       if (stack.length === 0) flushPending();
 
-      const headingText = assembleBlockText(block, linkMap).replace(/\*\*/g, "").trim();
+      const headingText = assembleBlockText(block, ctx).replace(/\*\*/g, "").trim();
       const level = block.headingLevel ?? 1;
       const section = createSection(
         headingText || `Section ${sectionIndex}`,
         level,
         [block],
-        linkMap,
+        ctx,
         sectionIndex,
       );
       sectionIndex++;
@@ -2871,7 +2877,7 @@ function buildStructuredOutput(
     }
 
     const current = stack[stack.length - 1];
-    const blockMarkdown = blockToMarkdown(block, linkMap);
+    const blockMarkdown = blockToMarkdown(block, ctx);
     if (blockMarkdown.length === 0) continue;
     current.markdown = [current.markdown, blockMarkdown].filter(Boolean).join("\n\n");
     const { pageStart, pageEnd } = pageRangeForBlocks([block]);
@@ -2917,7 +2923,7 @@ function makeChunk(
 
 function buildChunks(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   structured: StructuredOutput,
   options?: ConvertOptions,
 ): ConversionChunk[] | undefined {
@@ -2933,7 +2939,7 @@ function buildChunks(
     const pages = new Map<number, string[]>();
     for (const block of blocks) {
       const page = block.items[0]?.page ?? 1;
-      const markdown = blockToMarkdown(block, linkMap);
+      const markdown = blockToMarkdown(block, ctx);
       if (markdown.length === 0) continue;
       const pageBlocks = pages.get(page) ?? [];
       pageBlocks.push(markdown);
@@ -3643,6 +3649,8 @@ async function convertDocument(
   // Match links to text items (before tables: rows with links stay apart)
   const linkMap = matchLinksToText(reordered, allLinks);
 
+  const ctx: RenderContext = { linkMap };
+
   // Post-process: detect tables and code blocks
   const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);
 
@@ -3661,10 +3669,10 @@ async function convertDocument(
   let pages: PageMarkdown[] | undefined;
   if (wantsPages) {
     // Render page by page, so the pages join to exactly `markdown`.
-    pages = pagesToMarkdown(enrichedBlocks, linkMap, selected);
+    pages = pagesToMarkdown(enrichedBlocks, ctx, selected);
     markdown = joinPages(pages, "none");
   } else {
-    markdown = normalizeMarkdownFragment(blocksToMarkdown(enrichedBlocks, linkMap));
+    markdown = normalizeMarkdownFragment(blocksToMarkdown(enrichedBlocks, ctx));
   }
 
   // Extract metadata if requested (yamlFrontMatter implies includeMetadata)
@@ -3704,10 +3712,10 @@ async function convertDocument(
   const wantsStructured =
     options?.outputFormat === "json" || options?.chunkBy !== undefined;
   const structured = wantsStructured
-    ? buildStructuredOutput(enrichedBlocks, linkMap)
+    ? buildStructuredOutput(enrichedBlocks, ctx)
     : undefined;
   const chunks = structured
-    ? buildChunks(enrichedBlocks, linkMap, structured, options)
+    ? buildChunks(enrichedBlocks, ctx, structured, options)
     : undefined;
 
   // A cancel that lands after the last PDF.js call still wins over the result.
