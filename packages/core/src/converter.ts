@@ -2723,7 +2723,8 @@ function codeBlockToMarkdown(
   // Indentation and spacing are rebuilt from the x position of each item.
   const lines = codeLines(block.items);
   const charWidth = codeCharWidth(block.items);
-  const minX = Math.min(...block.items.map((i) => i.x));
+  let minX = Infinity; // a loop, not Math.min(...items): spreading a huge array overflows the stack
+  for (const item of block.items) if (item.x < minX) minX = item.x;
   const grid = mostlyMonospace(block.items);
   const column = (item: ExtractedItem): number =>
     Math.max(0, Math.min(200, Math.round((item.x - minX) / charWidth)));
