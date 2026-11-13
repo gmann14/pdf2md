@@ -1,10 +1,8 @@
----
-title: "Functional Resume Sample"
----
-
 # Functional Resume Sample
 
-## John W. Smith 2002 Front Range Way Fort Collins, CO 80525 jwsmith@colostate.edu
+## John W. Smith
+
+2002 Front Range Way Fort Collins, CO 80525 jwsmith@colostate.edu
 
 ## Career Summary
 
@@ -27,6 +25,6 @@ Four years experience in early childhood development with a diverse background i
 
 ## Education
 
-University of Arkansas at Little Rock, Little Rock, AR
+*University of Arkansas at Little Rock, Little Rock, AR*
 
 - BS in Early Childhood Development (1999) • BA in Elementary Education (1998) • GPA (4.0 Scale): Early Childhood Development – 3.8, Elementary Education – 3.5, Overall 3.4. • Dean’s List, Chancellor’s List

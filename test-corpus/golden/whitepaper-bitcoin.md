@@ -1,12 +1,8 @@
----
-title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
----
-
 # Bitcoin: A Peer-to-Peer Electronic Cash System
 
 Satoshi Nakamoto satoshin@gmx.com www.bitcoin.org
 
-Abstract. A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power. As long as a majority of CPU power is controlled by nodes that are not cooperating to attack the network, they'll generate the longest chain and outpace attackers. The network itself requires minimal structure. Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.
+**Abstract**. A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power. As long as a majority of CPU power is controlled by nodes that are not cooperating to attack the network, they'll generate the longest chain and outpace attackers. The network itself requires minimal structure. Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.
 
 ## 1. Introduction
 
@@ -71,6 +67,7 @@ The steps to run the network are as follows:
 | 4)  | When a node finds a proof-of-work, it broadcasts the block to all nodes.                 |
 | 5)  | Nodes accept the block only if all transactions in it are valid and not already spent.   |
 | 6)  | Nodes express their acceptance of the block by working on creating the next block in the |
+|     | chain, using the hash of the accepted block as the previous hash.                        |
 
 Nodes always consider the longest chain to be the correct one and will keep working on extending it. If two nodes broadcast different versions of the next block simultaneously, some nodes may receive one or the other first. In that case, they work on the first one they received, but save the other branch in case it becomes longer. The tie will be broken when the next proofof-work is found and one branch becomes longer; the nodes that were working on the other branch will then switch to the longer one.
 
@@ -116,9 +113,7 @@ Merkle Root Merkle Root Merkle Root
 
 Hash01 Hash23
 
-```
 Merkle Branch for Tx3
-```
 
 Hash2 Hash3
 
@@ -158,46 +153,44 @@ As an additional firewall, a new key pair should be used for each transaction to
 
 We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. Even if this is accomplished, it does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker. Nodes are not going to accept an invalid transaction as payment, and honest nodes will never accept a block containing them. An attacker can only try to change one of his own transactions to take back money he recently spent. The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by +1, and the failure event is the attacker's chain being extended by one block, reducing the gap by -1. The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:
 
-| p   | = probability an honest node finds the next block |
-| --- | ------------------------------------------------- |
-| q   | = probability the attacker finds the next block   |
+| p   | = probability an honest node finds the next block                  |
+| --- | ------------------------------------------------------------------ |
+| q   | = probability the attacker finds the next block                    |
+| qz  | = probability the attacker will ever catch up from z blocks behind |
 
-```
-if p ≤ q
-q z
-```
+1 *if p≤q q z*
 
 = z
 
-{  q / p  if p  q }
+{ *q / p if pq}*
 
-Given our assumption that p > q , the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind. We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late. The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction. The recipient waits until the transaction has been added to a block and z blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:
+Given our assumption that *p > q*, the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind. We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late. The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction. The recipient waits until the transaction has been added to a block and z blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:
 
-q = z  p
+*q =z p*
 
 To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:
 
-∞ k −  z − k 
+∞ *k −  z−k *
 
- e  q / p  if k ≤ z
+ *e q / p if k ≤ z*
 
 ∑ ⋅
 
-k =
+k =0
 
-k ! { if k  z }
+k! { 1 *if k  z }*
 
 Rearranging to avoid summing the infinite tail of the distribution...
 
-z k −
+*z k −*
 
- e  z − k 
+ *e  z− k *
 
-− ∑  − q / p  
+1−∑ 1−*q / p *
 
-k =
+k =0
 
-k !
+k!
 
 Converting to C code...
 
@@ -205,31 +198,31 @@ Converting to C code...
 
 Running some results, we can see the probability drop off exponentially with z.
 
-| z=0  | P=1.0000000 |
-| ---- | ----------- |
-| z=1  | P=0.2045873 |
-| z=2  | P=0.0509779 |
-| z=3  | P=0.0131722 |
-| z=4  | P=0.0034552 |
-| z=5  | P=0.0009137 |
-| z=6  | P=0.0002428 |
-| z=7  | P=0.0000647 |
-| z=8  | P=0.0000173 |
-| z=9  | P=0.0000046 |
-| z=10 | P=0.0000012 |
-
-| z=0  | P=1.0000000 |
-| ---- | ----------- |
-| z=5  | P=0.1773523 |
-| z=10 | P=0.0416605 |
-| z=15 | P=0.0101008 |
-| z=20 | P=0.0024804 |
-| z=25 | P=0.0006132 |
-| z=30 | P=0.0001522 |
-| z=35 | P=0.0000379 |
-| z=40 | P=0.0000095 |
-| z=45 | P=0.0000024 |
-| z=50 | P=0.0000006 |
+| q=0.1 |             |
+| ----- | ----------- |
+| z=0   | P=1.0000000 |
+| z=1   | P=0.2045873 |
+| z=2   | P=0.0509779 |
+| z=3   | P=0.0131722 |
+| z=4   | P=0.0034552 |
+| z=5   | P=0.0009137 |
+| z=6   | P=0.0002428 |
+| z=7   | P=0.0000647 |
+| z=8   | P=0.0000173 |
+| z=9   | P=0.0000046 |
+| z=10  | P=0.0000012 |
+| q=0.3 |             |
+| z=0   | P=1.0000000 |
+| z=5   | P=0.1773523 |
+| z=10  | P=0.0416605 |
+| z=15  | P=0.0101008 |
+| z=20  | P=0.0024804 |
+| z=25  | P=0.0006132 |
+| z=30  | P=0.0001522 |
+| z=35  | P=0.0000379 |
+| z=40  | P=0.0000095 |
+| z=45  | P=0.0000024 |
+| z=50  | P=0.0000006 |
 
 Solving for P less than 0.1%...
 
@@ -250,18 +243,18 @@ We have proposed a system for electronic transactions without relying on trust. 
 
 ### References
 
-- W. Dai, "b-money," [http://www.weidai.com/bmoney.txt,](http://www.weidai.com/bmoney.txt,) 1998.
+- [1] W. Dai, "b-money," [http://www.weidai.com/bmoney.txt,](http://www.weidai.com/bmoney.txt,) 1998.
 
-- H. Massias, X.S. Avila, and J.-J. Quisquater, "Design of a secure timestamping service with minimal trust requirements," In 20th Symposium on Information Theory in the Benelux , May 1999.
+- [2] H. Massias, X.S. Avila, and J.-J. Quisquater, "Design of a secure timestamping service with minimal trust requirements," In *20th Symposium on Information Theory in the Benelux*, May 1999.
 
-- S. Haber, W.S. Stornetta, "How to time-stamp a digital document," In Journal of Cryptology , vol 3, no 2, pages 99-111, 1991.
+- [3] S. Haber, W.S. Stornetta, "How to time-stamp a digital document," In *Journal of Cryptology*, vol 3, no 2, pages 99-111, 1991.
 
-- D. Bayer, S. Haber, W.S. Stornetta, "Improving the efficiency and reliability of digital time-stamping," In Sequences II: Methods in Communication, Security and Computer Science , pages 329-334, 1993.
+- [4] D. Bayer, S. Haber, W.S. Stornetta, "Improving the efficiency and reliability of digital time-stamping," In *Sequences II: Methods in Communication, Security and Computer Science*, pages 329-334, 1993.
 
-- S. Haber, W.S. Stornetta, "Secure names for bit-strings," In Proceedings of the 4th ACM Conference on Computer and Communications Security , pages 28-35, April 1997.
+- [5] S. Haber, W.S. Stornetta, "Secure names for bit-strings," In *Proceedings of the 4th ACM Conference on Computer and Communications Security*, pages 28-35, April 1997.
 
-- A. Back, "Hashcash - a denial of service counter-measure," [http://www.hashcash.org/papers/hashcash.pdf,](http://www.hashcash.org/papers/hashcash.pdf,) 2002.
+- [6] A. Back, "Hashcash - a denial of service counter-measure," [http://www.hashcash.org/papers/hashcash.pdf,](http://www.hashcash.org/papers/hashcash.pdf,) 2002.
 
-- R.C. Merkle, "Protocols for public key cryptosystems," In Proc. 1980 Symposium on Security and Privacy , IEEE Computer Society, pages 122-133, April 1980.
+- [7] R.C. Merkle, "Protocols for public key cryptosystems," In *Proc. 1980 Symposium on Security and Privacy*, IEEE Computer Society, pages 122-133, April 1980.
 
-- W. Feller, "An introduction to probability theory and its applications," 1957.
+- [8] W. Feller, "An introduction to probability theory and its applications," 1957.

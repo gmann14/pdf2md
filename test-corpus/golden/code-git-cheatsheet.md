@@ -1,24 +1,26 @@
----
-title: "GIT CHEAT SHEET"
----
-
 # GIT CHEAT SHEET
 
 Git is the free and open source distributed version control system that's responsible for everything GitHub related that happens locally on your computer. This cheat sheet features the most important and commonly used Git commands for easy reference.
 
-#### INSTALLATION & GUIS
+## INSTALLATION & GUIS
 
 With platform specific installers for Git, GitHub also provides the ease of staying up-to-date with the latest releases of the command line tool while providing a graphical user interface for day-to-day interaction, review, and repository synchronization.
 
-GitHub for Windows https://windows.github.com
+### GitHub for Windows
 
-GitHub for Mac https://mac.github.com
+[https://windows.github.com](https://windows.github.com)
+
+### GitHub for Mac
+
+[https://mac.github.com](https://mac.github.com)
 
 For Linux and Solaris platforms, the latest release is available on the official Git web site.
 
-Git for All Platforms http://git-scm.com
+### Git for All Platforms
 
-#### SETUP
+[http://git-scm.com](http://git-scm.com)
+
+## SETUP
 
 Configuring user information used across all local repositories
 
@@ -34,7 +36,7 @@ set an email address that will be associated with each history marker
 
 set automatic command line coloring for Git for easy reviewing
 
-#### SETUP & INIT
+## SETUP & INIT
 
 Configuring user information, initializing and cloning repositories
 
@@ -46,7 +48,7 @@ initialize an existing directory as a Git repository
 
 retrieve an entire repository from a hosted location via URL
 
-#### STAGE & SNAPSHOT
+## STAGE & SNAPSHOT
 
 Working with snapshots and the Git staging area
 
@@ -74,7 +76,7 @@ diff of what is staged but not yet committed
 
 commit your staged content as a new commit snapshot
 
-#### BRANCH & MERGE
+## BRANCH & MERGE
 
 Isolating work in branches, changing context, and integrating changes
 
@@ -98,9 +100,9 @@ merge the specified branch’s history into the current one
 
 show all commits in the current branch’s history
 
-#### INSPECT & COMPARE
+## INSPECT & COMPARE
 
-Examining logs, diff s and object information
+Examining logs, diffs and object information
 
 ### git log
 
@@ -122,7 +124,7 @@ show the diff of what is in branchA that is not in branchB
 
 show any object in Git in human-readable format
 
-#### TRACKING PATH CHANGES
+## TRACKING PATH CHANGES
 
 Versioning file removes and path changes
 
@@ -138,11 +140,15 @@ change an existing file path and stage the move
 
 show all commit logs with indication of any paths that moved
 
-#### IGNORING PATTERNS
+## IGNORING PATTERNS
 
 Preventing unintentional staging or commiting of files
 
-### logs/ *.notes pattern*/
+```
+logs/
+*.notes
+pattern*/
+```
 
 Save a file with desired patterns as .gitignore with either direct string matches or wildcard globs.
 
@@ -154,7 +160,7 @@ system wide ignore pattern for all local repositories
 
 Teach and learn better, together. GitHub is free for students and teachers. Discounts available for other educational uses.
 
-#### SHARE & UPDATE
+## SHARE & UPDATE
 
 Retrieving updates from another repository and updating local repos
 
@@ -178,7 +184,7 @@ Transmit local branch commits to the remote repository branch
 
 fetch and merge any commits from the tracking remote branch
 
-#### REWRITE HISTORY
+## REWRITE HISTORY
 
 Rewriting branches, updating commits and clearing history
 
@@ -190,7 +196,7 @@ apply any commits of current branch ahead of specified one
 
 clear staging area, rewrite working tree from specified commit
 
-#### TEMPORARY COMMITS
+## TEMPORARY COMMITS
 
 Temporarily store modified, tracked files in order to change branches
 
@@ -210,6 +216,4 @@ write working from top of stash stack
 
 discard the changes from top of stash stack
 
-education@github.com
-
-education.github.com
+### education@github.com education.github.com

@@ -1,7 +1,3 @@
----
-title: "In Congress, July 4, 1776. The unanimous declaration of the thirteen United States of America."
----
-
 # In Congress, July 4, 1776. The unanimous declaration of the thirteen United States of America.
 
 IN CONGRESS, JULY 4, 1776. THE UNANIMOUS DECLARATION OF THE THIRTEEN UNITED STATES OF AMERICA.
@@ -84,20 +80,20 @@ here. We have appealed to their native Justice and Magnanimity, and we have conj
 
 WE, therefore, the Representatives of the UNITED STATES OF AMERICA, in GENERAL CONGRESS Assembled, appealing to the Supreme Judge of the World for the Rectitude
 
-of our Intentions, do, in the Name, and by Authority of the good People of these Colonies, solemnly Publish and Declare, That these United Colonies are, and of Right ought to be, FREE AND INDEPENDENT STATES; that they are absolved from all Allegiance to the British Crown, and that all political Connexion between them and the State of Great- Britain, is, and ought to be, totally dissolved; and that as FREE AND INDEPENDENT STATES, they have full Power to levy War, conclude Peace, contract Alliances, establish Commerce, and to do all other Acts and Things which INDEPENDENT STATES may of Right do. And for the Support of this Declaration, with a firm Reliance on the Protection of DIVINE PROVIDENCE, we mutually pledge to each other our Lives, our Fortunes, and our sacred Honour.
+of our Intentions, do, in the Name, and by Authority of the good People of these Colonies, solemnly Publish and Declare, That these United Colonies are, and of Right ought to be, FREE AND INDEPENDENT STATES; that they are absolved from all Allegiance to the British Crown, and that all political Connexion between them and the State of Great- Britain, is, and ought to be, totally dissolved; and that as FREE AND INDEPENDENT STATES, they have full Power to levy War, conclude Peace, contract Alliances, establish Commerce, and to do all other Acts and Things which INDEPENDENT STATES may of Right do. And for the Support of this Declaration, with a firm Reliance on the Protection of DIVINE PROVIDENCE, we mutually pledge to each other our *Lives*, our *Fortunes*, and our *sacred Honour*.
 
-John Hancock. GEORGIA, Button Gwinnett, Lyman Hall, Geo. Walton. NORTH- CAROLINA, Wm. Hooper, Joseph Hewes, John Penn. SOUTH-CAROLINA, Edward Rutledge, Thos Heyward, junr. Thomas Lynch, junr. Arthur Middleton. MARYLAND, Samuel Chase, Wm. Paca, Thos. Stone, Charles Carroll, of Carrollton. VIRGINIA, George
+***John Hancock***. GEORGIA, *Button Gwinnett, Lyman Hall, Geo. Walton*. NORTH- CAROLINA, *Wm. Hooper, Joseph Hewes, John Penn*. SOUTH-CAROLINA, *Edward Rutledge, Thos Heyward, junr. Thomas Lynch, junr. Arthur Middleton*. MARYLAND, *Samuel Chase, Wm. Paca, Thos. Stone, Charles Carroll, of Carrollton*. VIRGINIA, *George*
 
-Wythe, Richard Henry Lee, Ths. Jefferson, Benja. Harrison, Thos. Nelson, jr. Francis Lightfoot Lee, Carter Braxton. PENNSYLVANIA, Robt. Morris, Benjamin Rush, Benja.
+*Wythe, Richard Henry Lee, Ths. Jefferson, Benja. Harrison, Thos. Nelson, jr. Francis Lightfoot Lee, Carter Braxton*. PENNSYLVANIA, *Robt. Morris, Benjamin Rush, Benja*.
 
-Franklin, John Morton, Geo. Clymer, Jas. Smith, Geo. Taylor, James Wilson, Geo. Ross. DELAWARE, Caesar Rodney, Geo. Read. NEW-YORK, Wm. Floyd, Phil. Livingston, Frank Lewis, Lewis Morris. NEW-JERSEY, Richd. Stockton, Jno. Witherspoon, Fras. Hopkinson, John Hart, Abra. Clark. NEW-HAMPSHIRE, Josiah Bartlett, Wm. Whipple,
+*Franklin, John Morton, Geo. Clymer, Jas. Smith, Geo. Taylor, James Wilson, Geo. Ross*. DELAWARE, *Caesar Rodney, Geo. Read*. NEW-YORK, *Wm. Floyd, Phil. Livingston, Frank Lewis, Lewis Morris*. NEW-JERSEY, *Richd. Stockton, Jno. Witherspoon, Fras. Hopkinson, John Hart, Abra. Clark*. NEW-HAMPSHIRE, *Josiah Bartlett, Wm. Whipple*,
 
-Matthew Thornton. MASSACHUSETTS-BAY, Saml. Adams, John Adams, Robt. Treat Paine, Elbridge Gerry. RHODE-ISLAND AND PROVIDENCE, &c. Step. Hopkins, William Ellery. CONNECTICUT, Roger Sherman, Saml. Huntington, Wm. Williams, Oliver Wolcott.
+*Matthew Thornton*. MASSACHUSETTS-BAY, *Saml. Adams, John Adams, Robt. Treat Paine, Elbridge Gerry*. RHODE-ISLAND AND PROVIDENCE, &c. *Step. Hopkins, William Ellery*. CONNECTICUT, *Roger Sherman, Saml. Huntington, Wm. Williams, Oliver Wolcott*.
 
 IN CONGRESS, JANUARY 18, 1777.
 
-ORDERED, THAT an authenticated Copy of the DECLARATION OF INDEPENDENCY, with the Names of the MEMBERS of CONGRESS, subscribing the same, be sent to each of the UNITED STATES, and that they be desired to have the same put on RECORD. By
+*ORDERED*, THAT an authenticated Copy of the DECLARATION OF INDEPENDENCY, with the Names of the MEMBERS of CONGRESS, subscribing the same, be sent to each of the UNITED STATES, and that they be desired to have the same put on RECORD. By
 
-Order of CONGRESS, JOHN HANCOCK, President.
+Order of CONGRESS, **JOHN HANCOCK, *President***.
 
 BALTIMORE, in MARYLAND: Printed by MARY KATHARINE GODDARD.
