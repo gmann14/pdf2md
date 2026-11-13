@@ -1273,9 +1273,7 @@ GPT-4 To answer question I.1.a, we need to express the temperature T (x) in ever
 
 For a stationary regime, the heat equation for the one-dimensional heat conduction in the bar is:
 
-2 2
-
-#### d T /dx = 0
+2 2 d T /dx = 0
 
 Integrating once, we get: dT /dx = C1
 

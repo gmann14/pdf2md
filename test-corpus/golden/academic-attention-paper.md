@@ -88,13 +88,11 @@ In practice, we compute the attention function on a set of queries simultaneousl
 
 T
 
-QK Attention(Q, K, V ) = softmax( √ )V (1) dk
+Attention(Q, K, V) = softmax( QK dk √ )V (1)
 
 The two most commonly used attention functions are additive attention [2], and dot-product (multiplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor
 
-1
-
-of √ d
+of √ 1 d
 
 . Additive attention computes the compatibility function using a feed-forward network with
 
@@ -126,7 +124,7 @@ Multi-head attention allows the model to jointly attend to information from diff
 
 O
 
-MultiHead(Q, K, V ) = Concat(head1, ..., headh)W
+MultiHead(Q, K, V) = Concat(head1, ..., headh)W
 
 Q K V
 

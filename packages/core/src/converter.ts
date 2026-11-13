@@ -37,6 +37,7 @@ import {
   tocToMarkdown,
   collapseLeaders,
 } from "./detection.js";
+import { isMathLine, orderMathItems } from "./maths.js";
 
 // ---------------------------------------------------------------------------
 // Internal types
@@ -97,6 +98,8 @@ interface Block {
   tableRows?: string[][];
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
+  /** A formula: kept whole, with no list, heading or emphasis reading (IN-11). */
+  math?: boolean;
 }
 
 interface ExtractedPage {
@@ -703,6 +706,8 @@ function groupIntoBlocks(
     return a.x - b.x;
   });
 
+  const mathZones = findMathZones(sorted);
+  const mathItems = mathZones.items;
   const blocks: Block[] = [];
   let currentItems: ExtractedItem[] = [sorted[0]];
 
@@ -719,15 +724,33 @@ function groupIntoBlocks(
     const sizeChange =
       Math.abs(curr.fontSize - prev.fontSize) > prev.fontSize * 0.15;
     const pageDiff = curr.page !== prev.page;
+    // Two rows of one formula stay together, even across a wide gap (a
+    // continuation line under `f(x) = a + b`). A formula next to prose, on a
+    // different baseline, always starts a new block.
+    const prevMath = mathItems.has(prev);
+    const currMath = mathItems.has(curr);
+    const mathJoin = prevMath && currMath && !pageDiff && verticalGap <= prev.fontSize * 3;
+    // Only a formula that is offset from a line of prose beside it counts: a
+    // wrapped prose line that ends in a few symbols starts at the margin, and
+    // a stray index or limit (`j`) is not a line of prose.
+    const proseParts = mathZones.rowParts.get(prevMath ? curr : prev) ?? 0;
+    const mathEdge =
+      prevMath !== currMath &&
+      !pageDiff &&
+      proseParts >= 3 &&
+      verticalGap > prev.height * 0.5 &&
+      Math.abs((mathZones.rowLeft.get(curr) ?? curr.x) - (mathZones.rowLeft.get(prev) ?? prev.x)) > prev.fontSize * 1.5;
 
     if (
       (pageDiff ||
-        verticalGap > lineHeight ||
-        (sizeChange && verticalGap > prev.height * 0.3) ||
-        endsStyledLine(currentItems, curr, bodyFont)) &&
+        mathEdge ||
+        (!mathJoin &&
+          (verticalGap > lineHeight ||
+            (sizeChange && verticalGap > prev.height * 0.3) ||
+            endsStyledLine(currentItems, curr, bodyFont)))) &&
       !opensLabelledLine(currentItems, curr, sorted.slice(Math.max(0, i - 4), i - 1))
     ) {
-      blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts));
+      blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts, mathItems));
       currentItems = [curr];
     } else {
       currentItems.push(curr);
@@ -735,10 +758,77 @@ function groupIntoBlocks(
   }
 
   if (currentItems.length > 0) {
-    blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts));
+    blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts, mathItems));
   }
 
   return blocks;
+}
+
+/** Where the formulas are on the pages (IN-11). */
+interface MathZones {
+  /** Items on a visual line that is a formula. */
+  items: WeakSet<ExtractedItem>;
+  /** The left edge of the visual line each item sits on. */
+  rowLeft: WeakMap<ExtractedItem, number>;
+  /** The number of whitespace-separated parts on the visual line each item sits on. */
+  rowParts: WeakMap<ExtractedItem, number>;
+}
+
+/**
+ * Find the formula lines. Items are grouped into rows (same page, baselines
+ * within 0.3 of the font size) and each row is joined left to right. A row is
+ * a formula when its text passes `isMathLine` and it is not set in a
+ * monospace font (code is not maths). A short row of a stacked fraction (`dk`
+ * under a formula, `QK` over it) that lies within the width of a formula row
+ * next to it joins the formula.
+ */
+function findMathZones(sorted: ExtractedItem[]): MathZones {
+  const items = new WeakSet<ExtractedItem>();
+  const rowLeft = new WeakMap<ExtractedItem, number>();
+  const rowParts = new WeakMap<ExtractedItem, number>();
+  interface Row { items: ExtractedItem[]; left: number; right: number; math: boolean; text: string }
+  const rows: Row[] = [];
+  let current: ExtractedItem[] = [];
+  const flush = () => {
+    if (current.length === 0) return;
+    const byX = [...current].sort((a, b) => a.x - b.x);
+    const text = byX.map((item) => item.str).join(" ");
+    const left = byX[0].x;
+    const right = Math.max(...byX.map((item) => item.x + item.width));
+    const code = current.some((item) => item.monospace === true);
+    rows.push({ items: current, left, right, math: !code && isMathLine(text), text });
+    const parts = text.trim().split(/\s+/).length;
+    for (const item of current) {
+      rowLeft.set(item, left);
+      rowParts.set(item, parts);
+    }
+    current = [];
+  };
+  for (const item of sorted) {
+    const anchor = current[0];
+    if (anchor && (item.page !== anchor.page || Math.abs(item.y - anchor.y) > item.fontSize * 0.3)) flush();
+    current.push(item);
+  }
+  flush();
+
+  const joins = new Set<Row>();
+  rows.forEach((row, index) => {
+    if (row.math) return;
+    const tokens = row.text.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length > 4 || tokens.some((token) => /\p{L}{3,}/u.test(token) || token.length > 6)) return;
+    if (row.items.some((item) => item.monospace === true)) return;
+    const size = row.items[0].fontSize;
+    for (const other of [rows[index - 1], rows[index + 1]]) {
+      if (!other?.math || other.items[0].page !== row.items[0].page) continue;
+      const distance = Math.abs(other.items[0].y - row.items[0].y);
+      const within = row.left >= other.left - size && row.right <= other.right + size;
+      if (distance >= 0.3 * size && distance <= 1.0 * size && within) joins.add(row);
+    }
+  });
+  for (const row of rows) {
+    if (row.math || joins.has(row)) for (const item of row.items) items.add(item);
+  }
+  return { items, rowLeft, rowParts };
 }
 
 // ---------------------------------------------------------------------------
@@ -951,8 +1041,13 @@ function classifyBlock(
   profile: FontProfile,
   emphasisFonts?: Set<string>,
   boldFonts: Set<string> = new Set(),
+  mathItems?: WeakSet<ExtractedItem>,
 ): Block {
   const firstItem = items[0];
+  // A formula is a paragraph, whatever its first characters look like.
+  if (mathItems && items.every((item) => mathItems.has(item))) {
+    return { items: orderMathItems(items), type: "paragraph", math: true };
+  }
   // A footnote that opens with its raised label is body text, not a
   // numbered heading.
   if (items.length > 1 && isLineLabel(items[0], items[1])) return { items, type: "paragraph" };
@@ -1938,7 +2033,8 @@ function mergeShortBlocks(blocks: Block[]): Block[] {
         for (let j = i; j < runEnd; j++) {
           mergedItems.push(...blocks[j].items);
         }
-        result.push({ items: mergedItems, type: "paragraph" });
+        const math = blocks.slice(i, runEnd).every((merged) => merged.math === true);
+        result.push(math ? { items: mergedItems, type: "paragraph", math } : { items: mergedItems, type: "paragraph" });
         i = runEnd;
         continue;
       }
@@ -2181,9 +2277,10 @@ function detectTablesAndCode(
   const detected = joinTableRowBlocks(blocks, linkMap).map((block) => {
     if (block.type !== "paragraph") return block;
 
-    // Check for table first (tables take priority over code blocks)
+    // Check for table first (tables take priority over code blocks). Two
+    // lines of a formula can line up by chance, so a formula needs three rows.
     const tableRows = detectTable(block.items);
-    if (tableRows) {
+    if (tableRows && (!block.math || tableRows.length >= 3)) {
       return { ...block, type: "table" as const, tableRows };
     }
 
@@ -2543,6 +2640,20 @@ function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   return gap > -size * TOUCHING_OVERLAP && gap < size * TOUCHING_GAP ? "" : " ";
 }
 
+/**
+ * `separatorBetween` for a formula: a closing bracket or mark that follows a
+ * letter or digit on the same row, within about an em (`(y − θ x )`), belongs
+ * to it (`:` and `.` do not: they are operators and ellipses in formulas), even where the gap is wider than in running text.
+ */
+function mathSeparatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
+  const sep = separatorBetween(prev, next);
+  if (sep === "" || prev.hasEOL || prev.width <= 0) return sep;
+  if (!/^[)\],;]/.test(next.str) || !/[\p{L}\p{N}]$/u.test(prev.str)) return sep;
+  if (Math.abs(next.y - prev.y) >= Math.max(prev.height, 1) * 0.8) return sep;
+  const size = Math.max(Math.min(prev.fontSize, next.fontSize), 1);
+  return next.x - (prev.x + prev.width) < size * 1.5 ? "" : sep;
+}
+
 function assembleBlockText(
   block: Block,
   linkMap: Map<ExtractedItem, string>,
@@ -2553,7 +2664,7 @@ function assembleBlockText(
   // output is `**primitive services**`, never `**primitive** **services**`.
   // Headings get no emphasis, and a block that is bold throughout (a bold
   // line that is not a heading) gets no bold.
-  const allowEmphasis = block.type !== "heading" && !block.toc;
+  const allowEmphasis = block.type !== "heading" && !block.toc && !block.math;
   const lettered = block.items.filter(hasLetter);
   const allowBold = allowEmphasis && !lettered.every((item) => item.bold === true);
 
@@ -2563,7 +2674,7 @@ function assembleBlockText(
     const bold = allowBold && item.bold === true;
     const italic = allowEmphasis && item.italic === true;
     const url = linkMap.get(item);
-    const sep = prevItem ? separatorBetween(prevItem, item) : "";
+    const sep = prevItem ? (block.math ? mathSeparatorBetween(prevItem, item) : separatorBetween(prevItem, item)) : "";
     prevItem = item;
     const last = runs[runs.length - 1];
     // Punctuation and symbols join the current run rather than splitting it.

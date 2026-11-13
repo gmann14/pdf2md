@@ -44,7 +44,9 @@ to find an optimal policy, π , which achieves the maximum the agent receives is
 
 ∗
 
-can contain strong temporal correlations. π = argmax E[R|π]. (1)
+can contain strong temporal correlations.
+
+π = argmax E[R|π]. (1)
 
 - π
 
@@ -102,7 +104,9 @@ function V (s), and vice-versa, the optimal state-value funcmethods can also be 
 
 ∗ π
 
-as a rollout has to terminate for the return to be calculated. V (s) = max V (s) ∀s ∈ S. (3)
+as a rollout has to terminate for the return to be calculated.
+
+V (s) = max V (s) ∀s ∈ S. (3)
 
 π
 
@@ -124,7 +128,9 @@ ing the *advantage* function A (**s, a**) [6, 43]. Unlike producing followed fro
 
 absolute state-action values, as with Q , A instead represents
 
-π relative state-action values. Learning relative values is akin Q (**s, a) =** E[R|**s, a**, π]. (4) to removing a baseline or average level of a signal; more
+π relative state-action values. Learning relative values is akin Q (**s, a) =** E[R|**s, a**, π]. (4)
+
+to removing a baseline or average level of a signal; more
 
 π
 
@@ -172,9 +178,7 @@ our estimate. This is the foundation of Q-learning [159] and π . Typically, a p
 
 the state-action-reward-state-action (SARSA) algorithm [112]: parameters are updated to maximise the expected return E[R|θ] using either gradient-based or gradient-free optimisation [26].
 
-π π
-
-Q (st, at) ← Q (st, at) + αδ, (6) Neural networks that encode policies have been successfully trained using both gradient-free [37, 23, 64] and gradient-
+π π Q (st, at) ← Q (st, at) + αδ, (6) Neural networks that encode policies have been successfully trained using both gradient-free [37, 23, 64] and gradient-
 
 π
 
@@ -201,7 +205,11 @@ Gaussian distributions, whilst for discrete actions this could expectation over 
 
 be the individual probabilities of a multinomial distribution. respect to parameters θ:
 
-The result is a stochastic policy from which we can directly ∇θ EX [f (X; θ)] = EX [f (X; θ)∇θ log p(X)]. (7) sample actions. With gradient-free methods, finding better policies requires a heuristic search across a predefined class As this computation relies on the empirical return of a of models. Methods such as evolution strategies essentially trajectory, the resulting gradients possess a high variance. perform hill-climbing in a subspace of policies [116], whilst By introducing unbiased estimates that are less noisy it is more complex methods, such as compressed network search, possible to reduce the variance. The general methodology impose additional inductive biases [64]. Perhaps the greatest for performing this is to subtract a baseline, which means advantage of gradient-free policy search is that they can also weighting updates by an advantage rather than the pure return. optimise non-differentiable policies. The simplest baseline is the average return taken over several
+The result is a stochastic policy from which we can directly
+
+∇θ EX [f (X; θ)] = EX [f (X; θ)∇θ log p(X)]. (7)
+
+sample actions. With gradient-free methods, finding better policies requires a heuristic search across a predefined class As this computation relies on the empirical return of a of models. Methods such as evolution strategies essentially trajectory, the resulting gradients possess a high variance. perform hill-climbing in a subspace of policies [116], whilst By introducing unbiased estimates that are less noisy it is more complex methods, such as compressed network search, possible to reduce the variance. The general methodology impose additional inductive biases [64]. Perhaps the greatest for performing this is to subtract a baseline, which means advantage of gradient-free policy search is that they can also weighting updates by an advantage rather than the pure return. optimise non-differentiable policies. The simplest baseline is the average return taken over several
 
 **Policy Gradients**: Gradients can provide a strong learning episodes [164], but many more options are available [123].
 

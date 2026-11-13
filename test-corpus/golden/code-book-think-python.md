@@ -2589,17 +2589,13 @@ Chapter 5. Conditionals and recursion
 
 **Exercise 5.2**. *Fermat’s Last Theorem says that there are no positive integers a, b, and c such that*
 
-*n n n*
-
-*a + b = c*
+n n n a + b = c
 
 *for any values of n greater than 2*.
 
 1. *Write a function named* check_fermat *that takes four parameters*—a, b, c *and* n—*and checks to see if Fermat’s theorem holds. If n is greater than 2 and*
 
-*n n n*
-
-*a + b = c*
+n n n a + b = c
 
 *the program should print, “Holy smokes, Fermat was wrong!” Otherwise the program should print, “No, that doesn’t work*.”
 
@@ -2741,9 +2737,7 @@ To deal with increasingly complex programs, you might want to try a process call
 
 As an example, suppose you want to find the distance between two points, given by the coordinates (x1, y1) and (x2, y2). By the Pythagorean theorem, the distance is:
 
-√ distance = (x2 − x1)2
-
-\+ (y2 − y1)2
+√ distance = (x2 − x1)2 + (y2 − y1)2
 
 The first step is to consider what a distance function should look like in Python. In other words, what are the inputs (parameters) and what is the output (return value)?
 
@@ -2842,9 +2836,7 @@ To give you an idea of what you can do with the tools you have learned so far, w
 
 If you saw that definition in the dictionary, you might be annoyed. On the other hand, if you looked up the definition of the factorial function, denoted with the symbol !, you might get something like this:
 
-0! = 1
-
-*n! = n(n −* 1)!
+0! = 1 n! = n(n − 1)!
 
 Chapter 6. Fruitful functions
 
@@ -2930,9 +2922,7 @@ Of course, it’s a bit strange to assume that the function works correctly when
 
 After factorial, the most common example of a recursively defined mathematical function is fibonacci, which has the following definition (see [http://en.wikipedia.org/ wiki/Fibonacci_number](http://en.wikipedia.org/wiki/Fibonacci_number)):
 
-fibonacci(0) = 0
-
-fibonacci(1) = 1
+fibonacci(0) = 0 fibonacci(1) = 1
 
 fibonacci(n) = fibonacci(n − 1) + fibonacci(n − 2)
 
@@ -3374,11 +3364,11 @@ Chapter 7. Iteration
 
 √
 
-∞
+∞ 1 2 2 (4k)!(1103 + 26390k) = π 9801
 
-1 2 2 (4k)!(1103 + 26390k) = π 9801
+∑ 4 4k
 
-∑ 4 4*k k*=0
+k=0
 
 (k!) 396
 
@@ -6063,11 +6053,11 @@ Finding a hard bug requires reading, running, ruminating, and sometimes retreati
 
 −s
 
-*f = cr*
+f = cr
 
 *where s and c are parameters that depend on the language and the text. If you take the logarithm of both sides of this equation, you get*:
 
-log f = log *c − s* log r
+log f = log c − s log r
 
 *So if you plot log f versus log r, you should get a straight line with slope −s and intercept log c*.
 

@@ -165,9 +165,9 @@ H
 
 th
 
-input token the time (2) a random token 10% of the time (3) as Ti ∈ R
+input token the time (2) a random token 10% of the time (3)
 
-H
+as Ti ∈ RH
 
 . the unchanged i-th token 10% of the time. Then, For a given token, its input representation is Ti will be used to predict the original token with constructed by summing the corresponding token, cross entropy loss. We compare variations of this segment, and position embeddings. A visualizaprocedure in Appendix C.2. tion of this construction can be seen in Figure 2. **Task #2: Next Sentence Prediction (NSP) 3.1 Pre-training BERT** Many important downstream tasks such as Ques-
 

@@ -57,6 +57,13 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   `<EOS>`, `__init__` or `> 50%` now renders as typed, and `<script>` in a PDF no
   longer reaches the output as live HTML. Ordinary prose, `my_var`, `2 * 3`
   and `AT&T` stay as they are.
+- **Output change:** formula lines are no longer turned into list items,
+  headings or emphasis, and a display equation is kept in one paragraph. A line
+  that holds an operator (`=`, `+`, `∑`, `→` and similar) and at most one word
+  is read as maths. Its lines stay together, the pieces of a stacked fraction are
+  written in reading order, and an equation set apart from the prose around it
+  is its own paragraph. Nothing is added to the text: there is no LaTeX and no
+  `$` wrapper. Code in a monospace font, and prose with an equals sign, are left alone.
 - `--help` prints to stdout.
 
 ### Fixed

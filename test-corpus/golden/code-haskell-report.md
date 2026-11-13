@@ -2159,9 +2159,7 @@ where *cx* is a context. This declaration introduces a new *type constructor T* 
 
 The types of the data constructors are given by:
 
-*Ki :: ∀ u1 . . . uk . cxi ⇒ ti1 → · · · → tiki*
-
-→ (*T u1 . . . uk* )
+Ki :: ∀ u1 . . . uk . cxi ⇒ ti1 → · · · → tiki → (T u1 . . . uk)
 
 where *cxi* is the largest subset of *cx* that constrains only those type variables free in the types *ti1 , . . . , tiki*
 
@@ -5395,7 +5393,12 @@ delivers a layout-insensitive translation of *tokens*, where *tokens* is the res
 
 ### 10.3. LAYOUT
 
-L (< n >: ts) (m : ms) = ; : (L ts (m : ms)) if m = n = } : (L (< n >: ts) ms) if n < m L (< n >: ts) ms = L ts ms
+```
+L (< n >: ts) (m : ms) = ; : (L ts (m : ms)) if m = n
+= } : (L (< n >: ts) ms) if n < m
+```
+
+L (< n >: ts) ms = L ts ms
 
 L ({n} : ts) (m : ms) = { : (L ts (n : m : ms)) if n > m (N ote 1) L ({n} : ts) [] = { : (L ts [n]) if n > 0 (N ote 1) L ({n} : ts) ms = { : } : (L (< n >: ts) ms) (N ote 2)
 
@@ -5408,9 +5411,10 @@ L (} : ts) ms = parse-error (N ote 3)
 L ({ : ts) ms = { : (L ts (0 : ms)) (N ote 4)
 ```
 
-L (t : ts) (m : ms) = } : (L (t : ts) ms) if m/ = 0 and parse-error(t) (N ote 5) L (t : ts) ms = t : (L ts ms)
+L (t : ts) (m : ms) = } : (L (t : ts) ms) if m/ = 0 and parse-error(t) (N ote 5)
 
 ```
+L (t : ts) ms = t : (L ts ms)
 L [ ] [] = [ ]
 L [ ] (m : ms) = } : L [ ] ms if m 6 = 0 (N ote 6)
 ```

@@ -26,7 +26,7 @@
     "numericRecall": 0.963,
     "spaceBeforePunctPer10k": 0.9,
     "wordPrecision": 0.999,
-    "fragmentRatePer10k": 6.9,
+    "fragmentRatePer10k": 6.8,
     "linkPrecision": 0.9915,
     "linkRecall": 0.9915,
     "linkTargetAccuracy": 0.9231,
@@ -213,11 +213,11 @@
     "validity": {}
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.9576,
+    "wordRecall": 0.9577,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.9381,
-    "fragmentRatePer10k": 172.8,
+    "wordPrecision": 0.9383,
+    "fragmentRatePer10k": 170.9,
     "linkPrecision": 0.6452,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -247,12 +247,12 @@
   "slides-stanford-ml.pdf": {
     "wordRecall": 0.9836,
     "numericRecall": 0.9518,
-    "spaceBeforePunctPer10k": 86.9,
+    "spaceBeforePunctPer10k": 71.7,
     "wordPrecision": 0.9811,
-    "fragmentRatePer10k": 168.4,
+    "fragmentRatePer10k": 168,
     "linkPrecision": 1,
     "validity": {
-      "stray-pipe-line": 12
+      "stray-pipe-line": 10
     }
   },
   "tables-cdc-report.pdf": {
