@@ -44,6 +44,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Changed
 
+- **Output change:** Mathematical alphanumeric letters are written as plain
+  letters; ε in CMMI fonts is read; maths pages in MathTime fonts with no
+  `= + ( )` get a warning.
 - **Output change:** Characters with no Unicode mapping are written as U+FFFD and
   reported with a `garbled_text` warning; digits in fonts with suffixed glyph
   names are read.

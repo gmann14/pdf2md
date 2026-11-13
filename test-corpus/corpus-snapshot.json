@@ -1,7 +1,7 @@
 {
   "academic-attention-paper.pdf": {
-    "markdown": "6b795de1ca0dbdd077df2e4f5666de2d6efd307528a9de60a8c889d2552dc10e",
-    "structured": "61379a55d1955422ae601cedc594fb58d55d58603224a0e548e64c82e047c4b3"
+    "markdown": "281cc8a30223ba48d2df971d9d47a731f7b2329d58cb140640ccedff0cb5c2b7",
+    "structured": "56f18753bf90c25fcc5dae72bc1c2e356e431fc83ecca167bd9d7c5ed1bfaff0"
   },
   "academic-footnotes-philosophy.pdf": {
     "markdown": "f6a98d23fea1ff04d10c533feec52fa81839cfbed70667994ba72f02309a9fb0",
@@ -16,8 +16,8 @@
     "structured": "255d2b8dac536e4e9fdc1490c536af596ce397e5f6a27a789a8ee1f9cc9a6eb0"
   },
   "code-haskell-report.pdf": {
-    "markdown": "ab202e7b915bf5dc7ab523aa39609d74191124af2b82b436866ed8d665f9c04c",
-    "structured": "033264608be686576d5a747fab15e39ed59620221e676938f984da404c29b7e6"
+    "markdown": "efec657b61775016c3fd2264ae6d66b2b42a1b43f211a4607a49292570a51518",
+    "structured": "2c7517e382f97aad3eafb9c2cb8cf65b9b00c9a1882cd9497a31ed242f95f9e8"
   },
   "financial-berkshire-letter.pdf": {
     "markdown": "0bb7b5ec52684c2f6a84204fe0a8543f94b046a142732c2e85e4ed4eb7caecc7",
@@ -92,12 +92,12 @@
     "structured": "2a6b07e138d39c18e40c055fbf254e5018dcf7ce7b1b73220d43668cc2f8a139"
   },
   "scientific-rl-survey.pdf": {
-    "markdown": "c9e463689a8f79770ad6ed9ee7f02caf1b29fd750652eca32f9b9365e1dc215d",
-    "structured": "f7dbe75487b23e5be981571b13efdf420f5084a7b1ce00864aa17a6d320f38de"
+    "markdown": "83e658b907a129a34e8eb0ffd220e631762a0b5773f416aa1ae6b1fc9233694f",
+    "structured": "7442c158426b49af91aaeddb199d9b5ef4b9044aff61dcad08a99b3ed092c14b"
   },
   "slides-stanford-ml.pdf": {
-    "markdown": "11c5f77ceea3ef4b1aa5cd4dcc2efcd8c0dc442f6cfc158b515e48c9e9a97dba",
-    "structured": "71bf33ca265cabe6851b53d6684a8d52295b3e2af38cf58d37d0d4217e8d4044"
+    "markdown": "1a36aaad7a7c0606f8ca58510c841e06bc1db87ffdbd1bf6c2aefb9a01184d1e",
+    "structured": "c38c8dc81c6140f5b001309a3c74b4f724248028f6148d68f62cb04407b73d28"
   },
   "tables-cdc-report.pdf": {
     "markdown": "b5fd7d2d92af2ac0e5926b2936503d65c4954b820a65f1a9b9d7ca04c5ec3da0",

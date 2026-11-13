@@ -143,6 +143,9 @@ Exit codes: `0` success, `2` partial (converted with warnings), `1` failure.
   `ConversionCode` (`oversized`, `timeout`, `cancelled`, `parse_failed`, …).
 - No OCR support (scanned/image-based PDFs return an error)
 - Password-protected PDFs are not supported
+- Some maths fonts have a wrong character map inside the PDF (for example `=`
+  stored as `D`). pdf2md cannot repair them; it warns (`garbled_text`) when a
+  page uses one of the known fonts (MathTime) and shows none of `= + ( )`.
 
 ## License
 

@@ -961,12 +961,22 @@ export function replaceByGlyphNames(s: string, differences: readonly unknown[]):
 }
 
 
+/** Mathematical alphanumerics (italic, bold, script ... letters and digits) fold to plain letters. */
+export function foldMathAlphanumerics(s: string): string {
+  return s
+    .replace(/[\u{1D400}-\u{1D7FF}]/gu, (c) => c.normalize("NFKC"))
+    // Variation selectors some maths fonts add after brackets and operators.
+    .replace(/(?<=[()[\]{}|\u2200-\u22FF\u2A00-\u2AFF\u27E6-\u27EF\u2308-\u230B])[\uFE00-\uFE0F]/gu, "")
+    // A combining slash next to "=" is "not equal to" (the font draws the slash first).
+    .replace(/\u0338 ?=|=\u0338/g, "\u2260");
+}
+
 /**
  * Clean PDF-extracted text: replace ligatures, strip control characters,
- * normalize special spaces, and collapse whitespace.
+ * normalize special spaces, collapse whitespace, and fold maths letters.
  */
 export function cleanText(s: string): string {
-  return s
+  return foldMathAlphanumerics(s
     // Replace common ligatures
     .replace(/\uFB00/g, "ff")
     .replace(/\uFB01/g, "fi")
@@ -997,7 +1007,7 @@ export function cleanText(s: string): string {
     // Strip soft hyphens
     .replace(/\u00AD/g, "")
     // Collapse multiple spaces
-    .replace(/ {2,}/g, " ");
+    .replace(/ {2,}/g, " "));
 }
 
 // ---------------------------------------------------------------------------

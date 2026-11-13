@@ -561,7 +561,7 @@ When faced with a regression problem, why might linear regression, and specifica
 
 (i) T (i) (i)
 
-y = θ x + � ,
+y = θ x + ε ,
 
 ## 3 T
 
@@ -573,19 +573,19 @@ are not linearly independent, then X X will not be invertible. Even in such case
 
 (i)
 
-where � is an error term that captures either unmodeled effects (such as if there are some features very pertinent to predicting housing price, but that we’d left out of the regression), or random noise. Let us further assume
+where ε is an error term that captures either unmodeled effects (such as if there are some features very pertinent to predicting housing price, but that we’d left out of the regression), or random noise. Let us further assume
 
 (i)
 
-that the � are distributed IID (independently and identically distributed) according to a Gaussian distribution (also called a Normal distribution) with
+that the ε are distributed IID (independently and identically distributed) according to a Gaussian distribution (also called a Normal distribution) with
 
 2 (i)
 
-mean zero and some variance σ . We can write this assumption as “� ∼
+mean zero and some variance σ . We can write this assumption as “ε ∼
 
 2 (i)
 
-N (0, σ ).” I.e., the density of � is given by (
+N (0, σ ).” I.e., the density of ε is given by (
 
 (i) 2
 
@@ -593,7 +593,7 @@ N (0, σ ).” I.e., the density of � is given by (
 
 (i)
 
-1 (� ) p(� ) = √ exp −
+1 (ε ) p(ε ) = √ exp −
 
 2
 
@@ -641,7 +641,7 @@ L(θ) = L(θ; X, ~ y) = p(~ y|X; θ).
 
 (i)
 
-Note that by the independence assumption on the � ’s (and hence also the
+Note that by the independence assumption on the ε ’s (and hence also the
 
 (i) (i)
 
@@ -8393,9 +8393,9 @@ A,B 2 i=1 t=0
 
 We could also potentially use other loss functions for learning the model. For example, it has been found in recent work Luo et al. [2018] that using ‖ · ‖2 norm (without the square) may be helpful in certain cases. Having learned A and B, one option is to build a **deterministic** model, in which given an input st and at, the output st+1 is exactly determined. Specifically, we always compute st+1 according to Equation (15.6). Alternatively, we may also build a **stochastic** model, in which st+1 is a random function of the inputs, by modeling it as
 
-st+1 = Ast + Bat + �t,
+st+1 = Ast + Bat + εt,
 
-where here �t is a noise term, usually modeled as �t ∼ N (0, Σ). (The covariance matrix Σ can also be estimated from data in a straightforward way.) Here, we’ve written the next-state st+1 as a linear function of the current state and action; but of course, non-linear functions are also possible. Specifically, one can learn a model st+1 = Aφs(st) + Bφa(at), where φs and φa are some non-linear feature mappings of the states and actions. Alternatively, one can also use non-linear learning algorithms, such as locally weighted linear regression, to learn to estimate st+1 as a function of st and at. These approaches can also be used to build either deterministic or stochastic simulators of an MDP.
+where here εt is a noise term, usually modeled as εt ∼ N (0, Σ). (The covariance matrix Σ can also be estimated from data in a straightforward way.) Here, we’ve written the next-state st+1 as a linear function of the current state and action; but of course, non-linear functions are also possible. Specifically, one can learn a model st+1 = Aφs(st) + Bφa(at), where φs and φa are some non-linear feature mappings of the states and actions. Alternatively, one can also use non-linear learning algorithms, such as locally weighted linear regression, to learn to estimate st+1 as a function of st and at. These approaches can also be used to build either deterministic or stochastic simulators of an MDP.
 
 ### Fitted value iteration
 
@@ -8591,13 +8591,13 @@ fitted value iteration, where for each action, we sample s1
 
 , . . . , sk
 
-∼ Psa to approximate the expectation. (And again, if the simulator is deterministic, we can set k = 1.) In practice, there are often other ways to approximate this step as well. For example, one very common case is if the simulator is of the form st+1 = f (st, at) + �t, where f is some deterministic function of the states (such as f (st, at) = Ast + Bat), and � is zero-mean Gaussian noise. In this case, we can pick the action given by
+∼ Psa to approximate the expectation. (And again, if the simulator is deterministic, we can set k = 1.) In practice, there are often other ways to approximate this step as well. For example, one very common case is if the simulator is of the form st+1 = f (st, at) + εt, where f is some deterministic function of the states (such as f (st, at) = Ast + Bat), and ε is zero-mean Gaussian noise. In this case, we can pick the action given by
 
 arg max V (f (s, a)).
 
 a
 
-In other words, here we are just setting �t = 0 (i.e., ignoring the noise in the simulator), and setting k = 1. Equivalent, this can be derived from Equation (15.9) using the approximation
+In other words, here we are just setting εt = 0 (i.e., ignoring the noise in the simulator), and setting k = 1. Equivalent, this can be derived from Equation (15.9) using the approximation
 
 ′ ′
 
@@ -8605,7 +8605,7 @@ Es′ [V (s )] ≈ V (Es′ [s ]) (15.10) = V (f (s, a)), (15.11)
 
 ′
 
-where here the expectation is over the random s ∼ Psa. So long as the noise terms �t are small, this will usually be a reasonable approximation. However, for problems that don’t lend themselves to such approximations, having to sample k|A| states using the model, in order to approximate the expectation above, can be computationally expensive.
+where here the expectation is over the random s ∼ Psa. So long as the noise terms εt are small, this will usually be a reasonable approximation. However, for problems that don’t lend themselves to such approximations, having to sample k|A| states using the model, in order to approximate the expectation above, can be computationally expensive.
 
 ## 15.5 Connections between Policy and Value Iteration (Optional)
 

@@ -6,6 +6,7 @@ import type {
   TextMarkedContent,
 } from "pdfjs-dist/types/src/display/api";
 import { isNode } from "./env.js";
+import { remapGlyphs } from "./glyph-maps.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { initPdfWorker } from "./pdf-worker.js";
 import type {
@@ -48,6 +49,14 @@ import {
   replaceByGlyphNames,
 } from "./detection.js";
 
+/**
+ * MathTime fonts (MT2MIT, MT2MIS, MT2SYT). One textbook's PDF has a wrong
+ * character map for them: "=" reads as "D", "+" as "C", "(" as "." and ")" as "/".
+ */
+const WRONG_MAP_MATH_FONT = /^MT2(?:MI|SY)/;
+/** A maths font needs this many characters on a page before its lack of = + ( ) means anything. */
+const WRONG_MAP_MIN_CHARS = 10;
+
 // ---------------------------------------------------------------------------
 // Internal types
 // ---------------------------------------------------------------------------
@@ -84,6 +93,8 @@ export interface FontStyle {
 /** Style of a resolved PDF font, monospace included. */
 interface ResolvedFont extends FontStyle {
   monospace: boolean;
+  /** Real font name without the subset prefix; empty when the font has none. */
+  name: string;
 }
 
 interface AnnotationLink {
@@ -241,6 +252,15 @@ export function fontStyleFromName(name: string): FontStyle {
   return { bold: BOLD_FONT_NAME.test(base), italic: ITALIC_FONT_NAME.test(base) };
 }
 
+/** The real name of a PDF.js font, without the subset prefix, once the page's operator list is built. */
+function fontRealName(page: PDFPageProxy, fontId: string): string | undefined {
+  if (!page.commonObjs.has(fontId)) return undefined;
+  const font: unknown = page.commonObjs.get(fontId);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name } = font as { name?: unknown };
+  return typeof name === "string" && name !== "" ? name.replace(/^[A-Z]{6}\+/, "") : undefined;
+}
+
 /**
  * Resolve a PDF.js font id (e.g. "g_d0_f3") to its style. The font object is
  * only on `commonObjs` once the page's operator list has been built.
@@ -261,6 +281,7 @@ function resolveFontStyle(page: PDFPageProxy, fontId: string): ResolvedFont | un
     bold: fromName.bold || bold === true,
     italic: fromName.italic || italic === true,
     monospace: (realName !== "" && isMonospace(realName)) || fixedPitch === true,
+    name: realName,
   };
 }
 
@@ -393,7 +414,8 @@ async function extractPageItems(
 
     // Read glyph names first, then show what is still unmapped as U+FFFD.
     const font = pageFonts.get(item.fontName);
-    const named = font ? replaceByGlyphNames(item.str, font.differences) : item.str;
+    let named = font ? replaceByGlyphNames(item.str, font.differences) : item.str;
+    if (font?.name && NEEDS_GLYPH_NAMES.test(named)) named = remapGlyphs(font.name, named);
     const { text: marked, lost } = markUnmappedGlyphs(named);
     if (lost > 0) {
       lostGlyphs += lost;
@@ -467,8 +489,10 @@ async function resolveFonts(
   doc: PDFDocumentProxy,
   items: ExtractedItem[],
   signal?: AbortSignal,
-): Promise<{ styles: Map<string, ResolvedFont>; errors: string[] }> {
+): Promise<{ styles: Map<string, ResolvedFont>; names: Map<string, string>; errors: string[] }> {
   const styles = new Map<string, ResolvedFont>();
+  // Real names of every font seen on a page that was read, the body font included.
+  const names = new Map<string, string>();
   const candidates = items.filter(hasLetter);
   const chars = new Map<string, number>();
   for (const item of candidates) {
@@ -476,7 +500,6 @@ async function resolveFonts(
   }
   const bodyFont = [...chars].sort((a, b) => b[1] - a[1])[0]?.[0];
   const needed = new Set([...chars.keys()].filter((id) => id !== bodyFont));
-  if (needed.size === 0) return { styles, errors: [] };
 
   const fontsByPage = new Map<number, Set<string>>();
   for (const item of items) {
@@ -510,6 +533,12 @@ async function resolveFonts(
       for (const id of fonts) {
         const style = resolveFontStyle(page, id);
         if (style) styles.set(id, style);
+        if (style?.name) names.set(id, style.name);
+      }
+      // The body font's name is free when this page uses it.
+      if (bodyFont !== undefined && !names.has(bodyFont)) {
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
       }
     } catch (err) {
       throwIfCancelled(signal);
@@ -520,11 +549,29 @@ async function resolveFonts(
     for (const id of fonts) needed.delete(id);
   }
 
+  // A font that is the only one (or on no read page) still needs its name, for
+  // the maths-font check. One operator list at most.
+  if (bodyFont !== undefined && !names.has(bodyFont)) {
+    const first = candidates.find((item) => item.fontName === bodyFont);
+    if (first) {
+      throwIfCancelled(signal);
+      try {
+        const page = await abortable(doc.getPage(first.page), signal);
+        await abortable(page.getOperatorList(), signal);
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
+      } catch {
+        // No name: the check that needs it is skipped for this font.
+        throwIfCancelled(signal);
+      }
+    }
+  }
+
   for (const item of items) {
     const style = styles.get(item.fontName);
     if (style) item.monospace = style.monospace;
   }
-  return { styles, errors };
+  return { styles, names, errors };
 }
 
 /**
@@ -3738,6 +3785,36 @@ async function convertDocument(
   for (const message of fonts.errors) {
     messages.push({ code: "parse_failed", severity: "warning", message });
   }
+
+  // Maths fonts whose character map is known to be wrong in some files (TX-3).
+  const mathPages = new Map<string, Set<number>>();
+  const mathText = new Map<string, string[]>();
+  for (const item of reordered) {
+    const name = fonts.names.get(item.fontName);
+    if (!name || !WRONG_MAP_MATH_FONT.test(name)) continue;
+    const key = `${name}\u0000${item.page}`;
+    const parts = mathText.get(key) ?? [];
+    parts.push(item.str);
+    mathText.set(key, parts);
+  }
+  for (const [key, parts] of mathText) {
+    const text = parts.join("");
+    if (text.length < WRONG_MAP_MIN_CHARS || /[=+()]/.test(text)) continue;
+    const [name, page] = key.split("\u0000");
+    const set = mathPages.get(name) ?? new Set<number>();
+    set.add(Number(page));
+    mathPages.set(name, set);
+  }
+  if (mathPages.size > 0) {
+    const names = [...mathPages.keys()];
+    const pages = [...new Set([...mathPages.values()].flatMap((set) => [...set]))];
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `The maths font${names.length === 1 ? "" : "s"} ${names.join(", ")} ${names.length === 1 ? "is" : "are"} used on ${describePages(pages)} and no = + ( ) appears in ${names.length === 1 ? "it" : "them"}. In some files with ${names.length === 1 ? "this font" : "these fonts"} these signs come out as D, C, . and /, so the formulas on ${pages.length === 1 ? "this page" : "these pages"} may have wrong letters. Check them against the page.`,
+    });
+  }
+
   const boldFonts = new Set([...fonts.styles].filter(([, style]) => style.bold).map(([id]) => id));
 
   // Prefer tagged PDF semantics when a usable structure tree maps to text.
