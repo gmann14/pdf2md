@@ -1,8 +1,11 @@
 import MarkdownIt from "markdown-it";
+import { parseTables, tableShapeProblems } from "./tables";
 
 export type ValidityRule =
   | "stray-pipe-line"
   | "ragged-table-row"
+  | "one-column-table"
+  | "mostly-empty-table"
   | "unclosed-fence"
   | "unpaired-asterisk"
   | "empty-heading"
@@ -54,6 +57,16 @@ export function validityProblems(markdown: string): ValidityProblem[] {
       if (lines[i].trim() !== "" && cellCount(lines[i]) !== width) add("ragged-table-row", i);
     }
   }
+
+  // Tables with one column, or mostly empty cells (EV-12). parseTables and the table_open tokens list the same tables in order.
+  const tableStarts = tokens.filter((token) => token.type === "table_open" && token.map).map((token) => (token.map as [number, number])[0]);
+  const tableGrids = parseTables(markdown);
+  tableGrids.forEach((grid, i) => {
+    const [problem] = tableShapeProblems([grid]);
+    const start = tableStarts[i];
+    if (!problem || start === undefined) return;
+    add(problem.includes("one column") ? "one-column-table" : "mostly-empty-table", start);
+  });
 
   // A fence that is opened and never closed.
   let open: { index: number; char: string; length: number } | null = null;
