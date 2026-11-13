@@ -20,6 +20,8 @@ import type {
 } from "./types.js";
 import { MAX_FILE_SIZE } from "./types.js";
 import { resolvePageSelection, withContextPages } from "./pages.js";
+import { buildGrids, segmentsFromOperatorList, squaresFromOperatorList, type Box, type Segment } from "./rulings.js";
+import { checkboxMark, fillForm, findCheckboxes, type CheckboxHit } from "./form-grids.js";
 import {
   cleanText,
   detectTable,
@@ -94,6 +96,8 @@ interface Block {
   headingSource?: "number" | "size" | "style";
   listMarker?: string;
   tableRows?: string[][];
+  /** Written as plain text: no bold or italic (the cells of a drawn form). */
+  plain?: boolean;
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
 }
@@ -101,6 +105,10 @@ interface Block {
 interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
+  /** Small stroked squares (drawn checkboxes) in the same space as the items. */
+  squares: Box[];
+  /** Ruling lines in the same space as the items (y down, reading frame). */
+  rulings: Segment[];
   structTree?: StructTreeNode | null;
 }
 
@@ -369,7 +377,35 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree };
+  const { squares, rulings } = await readDrawing(page, frame, viewport.height);
+  return { items, links, squares, rulings, structTree };
+}
+
+/**
+ * The drawing of a page (TB-24): its small stroked squares and its ruling
+ * lines, moved into the space the text items use (y down, then the reading
+ * frame). A failure to read the page's drawing gives nothing: a form lost is
+ * better than a page lost.
+ */
+async function readDrawing(
+  page: PDFPageProxy,
+  frame: (x: number, y: number) => [number, number],
+  pageHeight: number,
+): Promise<{ squares: Box[]; rulings: Segment[] }> {
+  try {
+    const [pdfjs, list] = await Promise.all([getPdfjs(), page.getOperatorList()]);
+    const move = <B extends { x1: number; y1: number; x2: number; y2: number }>(b: B): Box => {
+      const [ax, ay] = frame(b.x1, pageHeight - b.y1);
+      const [bx, by] = frame(b.x2, pageHeight - b.y2);
+      return { x1: Math.min(ax, bx), y1: Math.min(ay, by), x2: Math.max(ax, bx), y2: Math.max(ay, by) };
+    };
+    return {
+      squares: squaresFromOperatorList(list, pdfjs.OPS).squares.map(move),
+      rulings: segmentsFromOperatorList(list, pdfjs.OPS).segments.map(move),
+    };
+  } catch {
+    return { squares: [], rulings: [] };
+  }
 }
 
 /**
@@ -481,6 +517,11 @@ function trustedCodeFonts(
 function applyEmphasis(blocks: Block[], styles: Map<string, ResolvedFont>): void {
   for (const block of blocks) {
     for (const item of block.items) {
+      if (block.plain) {
+        item.bold = false;
+        item.italic = false;
+        continue;
+      }
       const style = styles.get(item.fontName);
       item.bold = style?.bold ?? false;
       item.italic = style?.italic ?? false;
@@ -3461,6 +3502,122 @@ async function convertWithSignal(
 }
 
 /** The pipeline after the document has loaded; `convert` handles cleanup and cancellation. */
+// ---------------------------------------------------------------------------
+// Drawn checkboxes (TB-24)
+// ---------------------------------------------------------------------------
+
+/**
+ * Takes the drawn checkboxes out of one page: each square with a label becomes
+ * a list item `- [ ] Label` or `- [x] Label`. The label items and the letter
+ * ticked inside a square leave the page's items, so that headings, columns and
+ * paragraphs never see them. `widgetRects` are the form fields that already
+ * write their own marker (TB-23); a square on one is skipped.
+ */
+function takeCheckboxes(
+  items: ExtractedItem[],
+  squares: Box[],
+  widgetRects: Box[] = [],
+): { blocks: Block[]; rest: ExtractedItem[] } {
+  if (squares.length === 0) return { blocks: [], rest: items };
+  const { boxes, consumed } = findCheckboxes(squares, items, widgetRects);
+  if (boxes.length === 0) return { blocks: [], rest: items };
+  const taken = new Set<ExtractedItem>(consumed);
+  for (const hit of boxes) for (const item of hit.label) taken.add(item);
+  const blocks = boxes.map((hit: CheckboxHit<ExtractedItem>): Block => ({
+    items: [checkboxMark(hit), ...hit.label],
+    type: "list-item",
+    listMarker: "-",
+  }));
+  return { blocks, rest: items.filter((item) => !taken.has(item)) };
+}
+
+/**
+ * Puts a group of blocks into the block list: after the last block on `page`
+ * that starts above `y`; failing that before the first block of the page;
+ * failing that after the last block of an earlier page.
+ */
+function insertBlockGroup(blocks: Block[], group: Block[], page: number, y: number): void {
+  let after = -1;
+  let firstOnPage = -1;
+  let lastEarlier = -1;
+  blocks.forEach((other, i) => {
+    const first = other.items[0];
+    if (!first) return;
+    if (first.page < page) lastEarlier = i;
+    if (first.page !== page) return;
+    if (firstOnPage < 0) firstOnPage = i;
+    // Level with `y` counts as above: boxes on one line keep their left to right order.
+    if (first.y <= y + 0.5) after = i;
+  });
+  blocks.splice(after >= 0 ? after + 1 : firstOnPage >= 0 ? firstOnPage : lastEarlier + 1, 0, ...group);
+}
+
+/** A group of blocks that belong together, and where they sit on the page. */
+interface PlacedGroup {
+  page: number;
+  y: number;
+  /** Left edge: the order of groups level with one another. */
+  x: number;
+  blocks: Block[];
+}
+
+/** Inserts the groups top to bottom, page by page, so that each lands after the earlier ones above it. */
+function insertPlacedGroups(blocks: Block[], groups: PlacedGroup[]): void {
+  for (const group of [...groups].sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x)) {
+    insertBlockGroup(blocks, group.blocks, group.page, group.y);
+  }
+}
+
+/**
+ * Reads the drawn grids that are forms (a caption and its answer in one box)
+ * and takes the text of their cells out of the page items. Each form cell
+ * becomes a plain paragraph: `Caption: answer`, a caption alone, or the
+ * cell's text. Grids that are not forms are left to the table rules.
+ *
+ * The body size is taken from the items that are left, because the page
+ * statistics are not built yet when pages are read.
+ */
+function takeFormGrids(
+  items: ExtractedItem[],
+  pages: { page: number; rulings: Segment[] }[],
+  selected: Set<number>,
+): { rest: ExtractedItem[]; groups: PlacedGroup[] } {
+  const groups: PlacedGroup[] = [];
+  if (pages.length === 0) return { rest: items, groups };
+  const byPage = new Map<number, ExtractedItem[]>();
+  for (const item of items) {
+    const list = byPage.get(item.page);
+    if (list) list.push(item);
+    else byPage.set(item.page, [item]);
+  }
+  let bodySize: number | undefined;
+  const taken = new Set<ExtractedItem>();
+  for (const { page, rulings } of pages) {
+    const pageItems = byPage.get(page);
+    if (!pageItems || rulings.length === 0) continue;
+    for (const grid of buildGrids(rulings)) {
+      if (grid.cells.length < 3) continue;
+      bodySize ??= buildFontProfile(items).bodySize;
+      const cells = fillForm(grid, pageItems.filter((item) => !taken.has(item)), bodySize);
+      if (!cells) continue;
+      const blocks: Block[] = [];
+      for (const cell of cells) {
+        for (const item of cell.items) taken.add(item as ExtractedItem);
+        const first = cell.items[0] as ExtractedItem | undefined;
+        if (!first) continue;
+        // A pair: the caption as one item with its colon, then the answer's own items.
+        const blockItems =
+          cell.kind === "pair" && cell.caption !== undefined && cell.answer
+            ? [{ ...first, str: cell.caption, spaceAfter: true } as ExtractedItem, ...(cell.answer as ExtractedItem[])]
+            : (cell.items as ExtractedItem[]);
+        blocks.push({ items: blockItems, type: "paragraph", plain: true });
+      }
+      if (selected.has(page) && blocks.length > 0) groups.push({ page, y: grid.top, x: grid.left, blocks });
+    }
+  }
+  return { rest: taken.size > 0 ? items.filter((item) => !taken.has(item)) : items, groups };
+}
+
 async function convertDocument(
   doc: PDFDocumentProxy,
   startTime: number,
@@ -3518,9 +3675,12 @@ async function convertDocument(
   });
 
   // Extract text and links from all pages
-  const allItems: ExtractedItem[] = [];
+  let allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
+  // Drawn checkboxes and forms (TB-24): their text is kept out of allItems.
+  const checkboxGroups: PlacedGroup[] = [];
+  const drawnPages: { page: number; rulings: Segment[] }[] = [];
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3533,8 +3693,16 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree } = await abortable(extractPageItems(page, i), signal);
-      allItems.push(...items);
+      const extracted = await abortable(extractPageItems(page, i), signal);
+      const { links, structTree } = extracted;
+      const checkboxes = takeCheckboxes(extracted.items, extracted.squares);
+      if (selectedSet.has(i)) {
+        for (const block of checkboxes.blocks) {
+          checkboxGroups.push({ page: i, y: block.items[0]?.y ?? 0, x: block.items[0]?.x ?? 0, blocks: [block] });
+        }
+      }
+      if (extracted.rulings.length > 0) drawnPages.push({ page: i, rulings: extracted.rulings });
+      allItems.push(...checkboxes.rest);
       // Context pages only feed document statistics; their links and
       // structure are never output.
       if (selectedSet.has(i)) {
@@ -3555,8 +3723,14 @@ async function convertDocument(
 
   throwIfCancelled(signal);
 
+  // Drawn forms: the text of their boxes leaves the page items here, before
+  // headers, columns and headings are looked at.
+  const forms = takeFormGrids(allItems, drawnPages, selectedSet);
+  allItems = forms.rest;
+  const formGroups = [...checkboxGroups, ...forms.groups];
+
   // Check if there's any extractable text on the selected pages
-  if (!allItems.some((item) => selectedSet.has(item.page))) {
+  if (!allItems.some((item) => selectedSet.has(item.page)) && formGroups.length === 0) {
     return {
       status: "failed",
       markdown: "",
@@ -3631,9 +3805,15 @@ async function convertDocument(
   if (!taggedBlocks) demoteRunningHeads(blocks, profile, allItems);
   promoteFirstHeading(blocks);
   if (!taggedBlocks) rankHeadingLevels(blocks);
+  insertPlacedGroups(blocks, formGroups);
 
   // Match links to text items (before tables: rows with links stay apart)
-  const linkMap = matchLinksToText(reordered, allLinks);
+  const linkMap = matchLinksToText(
+    formGroups.length > 0
+      ? [...reordered, ...formGroups.flatMap((group) => group.blocks.flatMap((block) => block.items))]
+      : reordered,
+    allLinks,
+  );
 
   // Post-process: detect tables and code blocks
   const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);

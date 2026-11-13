@@ -18,11 +18,13 @@ Personal name on your social security card? If not, to ensure you get
 
 City or town, state, and ZIP code credit for your earnings, contact SSA at 800-772-1213 or go to *www.ssa.gov*.
 
-(c) Single or Married filing separately
+(c)
 
-Married filing jointly or Qualifying surviving spouse
+- [ ] Single or Married filing separately
 
-Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)
+- [ ] Married filing jointly or Qualifying surviving spouse
+
+- [ ] Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)
 
 Caution: To claim certain credits or deductions on your tax return, you (and/or your spouse if married filing jointly) are required to have a social security number valid for employment. See page 2 for more information.
 

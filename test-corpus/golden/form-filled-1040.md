@@ -4,29 +4,27 @@ Form Department of the Treasury—Internal Revenue Service
 
 **1040A U.S. Individual Income Tax Return** (99) 2007 IRS Use Only—Do not write or staple in this space.
 
-Your first name and initial Last name OMB No. 1545-0074
+Label (See page 15.) L A B E Use the L IRS label. H Otherwise, E please print R E or type. Presidential
 
-## Label
+Your first name and initial: John E.
 
-Your social security number
+Last name: Michaels
 
-(See page 15.) **L A** John E. Michaels 011 00 2222
+OMB No. 1545-0074
 
-**B E** If a joint return, spouse’s first name and initial Last name **Spouse’s social security number**
+Your social security number: 011 00 2222 Spouse’s social security number 011 00 1111 You must enter  your SSN(s) above.
 
-Use the L
+If a joint return, spouse’s first name and initial: Susan R.
 
-Susan R. Michaels 011 00 1111 **IRS label. H** Home address (number and street). If you have a P.O. box, see page 15. Apt. no.
+Last name: Michaels
 
-You **must** enter Otherwise, E
+Home address (number and street). If you have a P.O. box, see page 15.: 1040 Main Street
 
-your SSN(s) above.
+Apt. no.
 
-please print R 1040 Main Street
+City, town or post office, state, and ZIP code. If you have a foreign address, see page 15.: Hometown, TX 77099
 
-E or type. City, town or post office, state, and ZIP code. If you have a foreign address, see page 15.
-
-Checking a box below will not **Presidential** Hometown, TX 77099 change your tax or refund.
+Checking a box below will not change your tax or refund.
 
 **Election Campaign**  Check here if you, or your spouse if filing jointly, want $3 to go to this fund (see page 15)  **You Spouse**
 
@@ -44,7 +42,7 @@ full name here.  5 Qualifying widow(er) with dependent child (see page 17)
 
 box 6a. **6a and 6b**
 
-### b Spouse
+## b Spouse
 
 No. of children
 
@@ -193,21 +191,21 @@ Direct 44a Amount of line 43 you want **refunded to you**. If Form 8888 is attac
 
 deposit? See page 52  b Routing
 
-and fill in number c Type: Checking Savings
-
-44b, 44c,  d Account and 44d or number Form 8888.
+number c Type: Checking Savings and fill in 44b, 44c,  d Account and 44d or number Form 8888.
 
 45 Amount of line 43 you want **applied to your 2008 estimated tax**. 45 **Amount 46 Amount you owe**. Subtract line 42 from line 37. For details on how **you owe** to pay, see page 53.  46 47 Estimated tax penalty (see page 53). 47
 
-Yes. No
+Complete the following.
 
 ### Third party
 
-Do you want to allow another person to discuss this return with the IRS (see page 54)? Complete the following.
+Do you want to allow another person to discuss this return with the IRS (see page 54)? **Yes. No**
+
+Phone Personal identification
 
 ### designee
 
-Designee’s Phone Personal identification name  no.  ( ) number (PIN)
+Designee’s name  no.  ( ) number (PIN)
 
 ### Sign
 

@@ -8,15 +8,27 @@ Before you begin. For guidance related to the purpose of Form W-9, see *Purpose 
 
 2 Business name/disregarded entity name, if different from above.
 
-3a Check the appropriate box for federal tax classification of the entity/individual whose name is entered on line 1. Check 4 Exemptions (codes apply only to only one of the following seven boxes. certain entities, not individuals; see instructions on page 3): Individual/sole proprietor C corporation S corporation Partnership Trust/estate
+3a Check the appropriate box for federal tax classification of the entity/individual whose name is entered on line 1. Check 4 Exemptions (codes apply only to only one of the following seven boxes. certain entities, not individuals; see instructions on page 3):
+
+- [ ] Individual/sole proprietor
+
+- [ ] C corporation
+
+- [ ] S corporation
+
+- [ ] Partnership
+
+- [ ] Trust/estate
 
 on page 3.
 
-LLC. Enter the tax classification (C = C corporation, S = S corporation, P = Partnership) . . . . Exempt payee code (if any)
+Exempt payee code (if any)
 
-Note: Check the “LLC” box above and, in the entry space, enter the appropriate code (C, S, or P) for the tax classification of the LLC, unless it is a disregarded entity. A disregarded entity should instead check the appropriate Exemption from Foreign Account Tax box for the tax classification of its owner. Compliance Act (FATCA) reporting
+- [ ] LLC. Enter the tax classification (C = C corporation, S = S corporation, P = Partnership) . . . .
 
-Other (see instructions) code (if any)
+Note: Check the “LLC” box above and, in the entry space, enter the appropriate code (C, S, or P) for the tax classification of the LLC, unless it is a disregarded entity. A disregarded entity should instead check the appropriate Exemption from Foreign Account Tax box for the tax classification of its owner. Compliance Act (FATCA) reporting code (if any)
+
+- [ ] Other (see instructions)
 
 Print or type.
 

@@ -51,6 +51,13 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
 - `--help` prints to stdout.
+- **Output change:** Drawn forms: caption and answer in one box are written as
+  "Caption: answer"; drawn checkboxes are written as `- [ ]` / `- [x]`. A box
+  with a small caption over a larger answer becomes one line, a caption over an
+  empty box stays a line of its own, and a small stroked square with a label to
+  its right becomes a list item (a tick drawn as a letter inside it makes it
+  `[x]`). Ticks drawn as lines, boxes filled with a colour, fields drawn as an
+  underline and radio buttons drawn as circles are not read.
 
 ### Fixed
 
