@@ -128,6 +128,17 @@ they are correct:
 
 Timings are single runs on one machine: indicative, not a benchmark (see `pnpm bench`).
 
+## Fidelity ratchet
+
+`pnpm test:fidelity` compares each tracked PDF with `test-corpus/fidelity-baseline.json`. Word recall and
+word precision may lose at most `max(3, 0.05% of the words)` words against the baseline. Both must also stay
+at or above 99%, unless the PDF has a dated entry in `test-corpus/fidelity-waivers.json` with its own lower
+floor and a reason. The number of waivers is pinned in `packages/core/src/eval-ratchet-rules.test.ts`.
+
+`--update-baseline` keeps the better of the old and new number for every metric. A worse number is refused
+(exit code 1) unless you pass `--allow-regression <pdf> --reason "<at least 10 characters>"`; allowed
+regressions are appended to `test-corpus/fidelity-regressions.log`.
+
 ## Hand-checked reference tests
 
 `test-corpus/reference/` holds 106 known-answer tests (present, absent, order, table,

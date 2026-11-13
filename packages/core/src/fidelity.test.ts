@@ -192,7 +192,7 @@ describe("fidelity ratchet", () => {
 
   it("rejects regressions beyond tolerance", () => {
     const failures = ratchetFailures(
-      row({ wordRecall: 0.94, numericRecall: 0.89, linkPrecision: 0.5, spaceBeforePunctPer10k: 3 }),
+      row({ sourceWords: 10_000, wordRecall: 0.94, numericRecall: 0.89, linkPrecision: 0.5, spaceBeforePunctPer10k: 3 }),
       base,
     );
     expect(failures).toHaveLength(4);

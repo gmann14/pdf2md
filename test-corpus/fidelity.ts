@@ -27,7 +27,7 @@
  * `--update-baseline` rewrites test-corpus/fidelity-baseline.json from real-pdfs.
  */
 
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
@@ -582,23 +582,108 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
   return baseline;
 }
 
-/** Ratchet tolerances: metrics may only improve, within measurement noise. */
+/** Ratchet tolerances: metrics may only improve, within measurement noise. Word recall and precision use `allowedWords`. */
 export const RATCHET_TOLERANCE = {
-  wordRecall: 0.005,
   numericRecall: 0.0005,
   linkPrecision: 0.0005,
   spaceBeforePunctPer10k: 0.5,
-  wordPrecision: 0.0005,
   fragmentRatePer10k: 0.5,
 } as const;
 
+/** Words a PDF may lose against its baseline before the gate fails: max(3, 0.05% of the words). */
+export const allowedWords = (words: number): number => Math.max(3, Math.round(0.0005 * words));
+
+export interface FloorWaiver {
+  file: string;
+  metric: "wordRecall" | "wordPrecision";
+  floor: number;
+  reason: string;
+  date: string;
+}
+
+/** Absolute floors: no PDF may sit below these for ever just because its baseline does. */
+export const ABSOLUTE_FLOORS = { wordRecall: 0.99, wordPrecision: 0.99 } as const;
+
+export const WAIVERS_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-waivers.json");
+export const REGRESSIONS_LOG_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-regressions.log");
+
+const pct2 = (v: number) => `${(v * 100).toFixed(2)}%`;
+
+export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[]): string[] {
+  const failures: string[] = [];
+  const metrics = [
+    ["wordRecall", "word recall", row.wordRecall],
+    ["wordPrecision", "word precision", row.wordPrecision],
+  ] as const;
+  for (const [metric, label, value] of metrics) {
+    const waiver = waivers.find((w) => w.file === row.file && w.metric === metric);
+    if (waiver) {
+      if (value < waiver.floor) {
+        failures.push(`${label} ${pct2(value)} is below the waived floor ${pct2(waiver.floor)} (${waiver.reason})`);
+      }
+    } else if (value < ABSOLUTE_FLOORS[metric]) {
+      failures.push(`${label} ${pct2(value)} is below the floor ${pct2(ABSOLUTE_FLOORS[metric])}`);
+    }
+  }
+  return failures;
+}
+
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "wordPrecision"] as const;
+const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k"] as const;
+
+/**
+ * Merge a fresh run into the old baseline, keeping the better number for every metric.
+ * A worse number is refused unless `allow` has a reason for that PDF. Files only in `fresh`
+ * are added; files only in `old` are kept.
+ */
+export function mergeBaseline(
+  old: FidelityBaseline,
+  fresh: FidelityBaseline,
+  allow: ReadonlyMap<string, string>,
+): { baseline: FidelityBaseline; refused: string[]; allowed: string[] } {
+  const baseline: FidelityBaseline = { ...old };
+  const refused: string[] = [];
+  const allowed: string[] = [];
+  for (const [file, next] of Object.entries(fresh)) {
+    const prev = old[file];
+    if (!prev) {
+      baseline[file] = { ...next };
+      continue;
+    }
+    const merged: Record<string, number | undefined> = { ...prev };
+    for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
+      for (const metric of metrics) {
+        const was = (prev as Record<string, number | undefined>)[metric];
+        const now = (next as Record<string, number | undefined>)[metric];
+        if (now === undefined) continue;
+        if (was === undefined || (higher ? now >= was : now <= was)) {
+          merged[metric] = now;
+        } else if (allow.has(file)) {
+          merged[metric] = now;
+          allowed.push(`${file} ${metric} ${was} -> ${now}`);
+        } else {
+          refused.push(`${file} ${metric} ${now} ${higher ? "<" : ">"} ${was}`);
+        }
+      }
+    }
+    baseline[file] = merged as FidelityBaseline[string];
+  }
+  return { baseline, refused, allowed };
+}
+
 export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]): string[] {
   const failures: string[] = [];
-  if (row.wordRecall < base.wordRecall - RATCHET_TOLERANCE.wordRecall) {
-    failures.push(`word recall ${pct(row.wordRecall)}% < baseline ${pct(base.wordRecall)}%`);
+  const lostWords = Math.round((base.wordRecall - row.wordRecall) * row.sourceWords);
+  if (lostWords > allowedWords(row.sourceWords)) {
+    failures.push(
+      `word recall ${pct(row.wordRecall)}% < baseline ${pct(base.wordRecall)}% (${lostWords} words lost, ${allowedWords(row.sourceWords)} allowed)`,
+    );
   }
-  if (base.wordPrecision !== undefined && row.wordPrecision < base.wordPrecision - RATCHET_TOLERANCE.wordPrecision) {
-    failures.push(`word precision ${pct(row.wordPrecision)}% < baseline ${pct(base.wordPrecision)}%`);
+  const extraAdded = base.wordPrecision === undefined ? 0 : Math.round((base.wordPrecision - row.wordPrecision) * row.outputWords);
+  if (base.wordPrecision !== undefined && extraAdded > allowedWords(row.outputWords)) {
+    failures.push(
+      `word precision ${pct(row.wordPrecision)}% < baseline ${pct(base.wordPrecision)}% (${extraAdded} extra words, ${allowedWords(row.outputWords)} allowed)`,
+    );
   }
   if (base.fragmentRatePer10k !== undefined && row.fragmentRatePer10k > base.fragmentRatePer10k + RATCHET_TOLERANCE.fragmentRatePer10k) {
     failures.push(`fragments ${row.fragmentRatePer10k.toFixed(1)}/10k > baseline ${base.fragmentRatePer10k.toFixed(1)}/10k`);
@@ -628,6 +713,7 @@ export async function ratchetShard(
   shardCount: number,
 ): Promise<{ checked: number; problems: string[] }> {
   const baseline = JSON.parse(await readFile(BASELINE_PATH, "utf-8")) as FidelityBaseline;
+  const waivers = JSON.parse(await readFile(WAIVERS_PATH, "utf-8").catch(() => "[]")) as FloorWaiver[];
   const files = (await listPdfs(corpusDir)).filter((_, i) => i % shardCount === shard);
   const problems: string[] = [];
   for (const file of files) {
@@ -643,6 +729,7 @@ export async function ratchetShard(
       continue;
     }
     for (const failure of ratchetFailures(row, base)) problems.push(`${row.file}: ${failure}`);
+    for (const failure of floorFailures(row, waivers)) problems.push(`${row.file}: ${failure}`);
     // PDFs that print "**" themselves (Python/Haskell operators, footnote marks)
     // would trip the marker check on their own text, so it is skipped for them.
     if (!layer.pages.some((page) => page.text.includes("**"))) {
@@ -675,11 +762,21 @@ async function main(): Promise<void> {
   let jsonOut: string | undefined;
   let saveMd: string | undefined;
   let updateBaseline = false;
+  const allow = new Map<string, string>();
+  let pendingAllow: string | undefined;
   const dirs: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--json") jsonOut = args[++i];
     else if (args[i] === "--save-md") saveMd = args[++i];
     else if (args[i] === "--update-baseline") updateBaseline = true;
+    else if (args[i] === "--allow-regression") pendingAllow = args[++i];
+    else if (args[i] === "--reason") {
+      const reason = args[++i] ?? "";
+      if (!pendingAllow) throw new Error("--reason must follow --allow-regression <pdf>");
+      if (reason.trim().length < 10) throw new Error("--reason needs at least 10 characters");
+      allow.set(pendingAllow, reason.trim());
+      pendingAllow = undefined;
+    }
     else dirs.push(resolve(args[i]));
   }
   if (dirs.length === 0) {
@@ -716,11 +813,25 @@ async function main(): Promise<void> {
   for (const [label, rows] of Object.entries(all)) console.log(formatTotals(label, totals(rows)));
 
   if (jsonOut) await writeFile(jsonOut, JSON.stringify(all, null, 2) + "\n", "utf-8");
+  if (pendingAllow) throw new Error("--allow-regression <pdf> needs a following --reason \"<text>\"");
   if (updateBaseline) {
     const rows = all["real-pdfs"];
     if (!rows) throw new Error("--update-baseline needs real-pdfs in the run");
-    await writeFile(BASELINE_PATH, JSON.stringify(toBaseline(rows), null, 2) + "\n", "utf-8");
+    const old = JSON.parse(await readFile(BASELINE_PATH, "utf-8").catch(() => "{}")) as FidelityBaseline;
+    const { baseline, refused, allowed } = mergeBaseline(old, toBaseline(rows), allow);
+    await writeFile(BASELINE_PATH, JSON.stringify(baseline, null, 2) + "\n", "utf-8");
     console.log(`\nBaseline written to ${BASELINE_PATH}`);
+    if (allowed.length > 0) {
+      const date = new Date().toISOString().slice(0, 10);
+      const lines = allowed.map((a) => `${date} ${a} reason: ${allow.get(a.split(" ")[0] ?? "") ?? ""}`);
+      await appendFile(REGRESSIONS_LOG_PATH, `${lines.join("\n")}\n`, "utf-8");
+      console.log(`Allowed regressions logged to ${REGRESSIONS_LOG_PATH}`);
+    }
+    if (refused.length > 0) {
+      for (const r of refused) console.error(`refused: ${r}`);
+      console.error("Worse numbers were not written. Use --allow-regression <pdf> --reason \"<text>\" if intended.");
+      process.exit(1);
+    }
   }
 }
 
