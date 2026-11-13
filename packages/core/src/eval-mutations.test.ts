@@ -23,8 +23,6 @@ const ctx: MutationContext = { seed: 7, furnitureLines: ["Harbour Trust Annual R
 
 // Remove a name when the item in brackets builds the metric that catches it.
 const PENDING = new Set([
-  "break-table-columns", // EV-12
-  "shuffle-table-cells", // EV-12
   "rotate-heading-levels", // EV-18
   "swap-headings-and-body", // EV-18
   "lower-case-headings", // EV-18
