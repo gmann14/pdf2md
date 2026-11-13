@@ -33,6 +33,7 @@ import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
+import { textProblems } from "../eval/gate";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -908,18 +909,8 @@ export async function ratchetShard(
       problems.push(`${row.file}: missing from fidelity-baseline.json`);
       continue;
     }
-    for (const failure of ratchetFailures(row, base)) problems.push(`${row.file}: ${failure}`);
+    for (const problem of textProblems({ file: row.file, layer, markdown, baseline: base })) problems.push(`${row.file}: ${problem}`);
     for (const failure of floorFailures(row, waivers)) problems.push(`${row.file}: ${failure}`);
-    // PDFs that print "**" themselves (Python/Haskell operators, footnote marks)
-    // would trip the marker check on their own text, so it is skipped for them.
-    if (!layer.pages.some((page) => page.text.includes("**"))) {
-      for (const problem of emphasisMarkerProblems(markdown)) problems.push(`${row.file}: ${problem}`);
-    }
-    // Likewise, a literal `*` in the rendered output is a failed emphasis
-    // marker only when the PDF prints no `*` of its own.
-    if (!layer.pages.some((page) => page.text.includes("*"))) {
-      for (const problem of literalMarkerProblems(markdown)) problems.push(`${row.file}: ${problem}`);
-    }
   }
   return { checked: files.length, problems };
 }
