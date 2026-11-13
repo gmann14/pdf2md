@@ -309,6 +309,8 @@ export function stripMarkdown(markdown: string): string {
     .filter((line) => !/^\s*\|?\s*:?-{3,}/.test(line) && !/^```/.test(line))
     .map((line) => line.replace(/^#{1,6}\s+/, ""))
     .join("\n");
+  // Backslash escapes (IN-1) are not words: compare the characters they show.
+  text = text.replace(/\\([!-\/:-@\[-`{-~])/g, "$1");
   return text.replace(/\*\*|__|`/g, "").replace(/\|/g, " ");
 }
 

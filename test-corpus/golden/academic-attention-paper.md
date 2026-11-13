@@ -454,9 +454,9 @@ The code we used to train and evaluate our models is available at [https://githu
 
 ## Input-Input Layer5
 
-It is in this spirit that a majority of American governments have passed new laws since 2009 making the registration or voting process more difficult . <EOS> <pad> <pad> <pad> <pad> <pad> <pad>
+It is in this spirit that a majority of American governments have passed new laws since 2009 making the registration or voting process more difficult . \<EOS> \<pad> \<pad> \<pad> \<pad> \<pad> \<pad>
 
-It is in a . of or this spirit that have new the laws since 2009 voting more <pad> <pad> majority passed making process difficult <EOS> <pad> <pad> <pad> <pad> American registration governments
+It is in a . of or this spirit that have new the laws since 2009 voting more \<pad> \<pad> majority passed making process difficult \<EOS> \<pad> \<pad> \<pad> \<pad> American registration governments
 
 Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.
 
@@ -488,7 +488,7 @@ be be be be
 
 14 just just just just
 
-- - - -
+- \- - -
 
 | this    | this    | this    | this    |
 | ------- | ------- | ------- | ------- |
@@ -503,12 +503,12 @@ be be be be
 | opinion | opinion | opinion | opinion |
 | .       | .       | .       | .       |
 
-### <EOS> <EOS> <EOS> <EOS>
+### \<EOS> \<EOS> \<EOS> \<EOS>
 
-<pad> <pad> <pad> <pad>
+\<pad> \<pad> \<pad> \<pad>
 
 at layer 5 of 6. The heads clearly learned to perform different tasks. sentence. We give two such examples above, from two different heads from the encoder self-attention Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the **Input-Input Layer5 Input-Input Layer5**
 
 The The The The Law Law Law Law will will will will never never never never be be be be perfect perfect perfect perfect , , , , but but but but its its its its application application application application should should should should be be be be
 
-15 just just just just - - - - this this this this is is is is what what what what we we we we are are are are missing missing missing missing , , , , in in in in my my my my opinion opinion opinion opinion . . . . <EOS> <EOS> <EOS> <EOS> <pad> <pad> <pad> <pad>
+15 just just just just - - - - this this this this is is is is what what what what we we we we are are are are missing missing missing missing , , , , in in in in my my my my opinion opinion opinion opinion . . . . \<EOS> \<EOS> \<EOS> \<EOS> \<pad> \<pad> \<pad> \<pad>

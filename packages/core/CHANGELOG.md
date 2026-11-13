@@ -50,6 +50,13 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
+- **Output change:** characters from the PDF that Markdown would act on are
+  now backslash-escaped where they would otherwise act: `*`, `_`, `` ` ``, `~~`,
+  `<` before a tag, `&` before an entity, `[` and `]` in links, and `#`, `>`,
+  `-`, `+`, `1.` or a rule at the start of a paragraph or list item. Text such as
+  `<EOS>`, `__init__` or `> 50%` now renders as typed, and `<script>` in a PDF no
+  longer reaches the output as live HTML. Ordinary prose, `my_var`, `2 * 3`
+  and `AT&T` stay as they are.
 - `--help` prints to stdout.
 
 ### Fixed

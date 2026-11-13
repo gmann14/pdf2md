@@ -6,6 +6,7 @@ import type {
   TextMarkedContent,
 } from "pdfjs-dist/types/src/display/api";
 import { isNode } from "./env.js";
+import { escapeLineStart, escapeMarkdownText, type EscapeContext } from "./escape.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { initPdfWorker } from "./pdf-worker.js";
 import type {
@@ -2577,6 +2578,11 @@ function assembleBlockText(
     }
   }
 
+  // Escape the plain text once, before `emphasize` adds the converter's own
+  // `**` and `*` markers, so those markers are never escaped.
+  const context: EscapeContext = block.type === "heading" ? "heading" : "inline";
+  for (const run of runs) run.text = escapeMarkdownText(run.text, run.url ? "link-text" : context);
+
   // Group runs by link, then render each group with nested emphasis.
   let out = "";
   for (let i = 0; i < runs.length; ) {
@@ -2666,7 +2672,7 @@ function blocksToMarkdown(
           case "paragraph": {
             // Split paragraphs with inline bullet characters into list items
             const plain = collapseLeaders(text);
-            parts.push(splitInlineBullets(plain) ?? plain);
+            parts.push(splitInlineBullets(plain) ?? escapeLineStart(plain));
             break;
           }
         }
@@ -2736,7 +2742,7 @@ function blockToMarkdown(
   }
 
   const plain = collapseLeaders(text);
-  return normalizeMarkdownFragment(splitInlineBullets(plain) ?? plain);
+  return normalizeMarkdownFragment(splitInlineBullets(plain) ?? escapeLineStart(plain));
 }
 
 /** A list item's Markdown; a TOC block becomes one item per entry. */
@@ -2749,7 +2755,7 @@ function listItemToMarkdown(block: Block, text: string): string {
     .replace(NUMBERED_PATTERN, "")
     .replace(LETTER_LIST_PATTERN, "")
     .trim();
-  return `${block.listMarker} ${cleaned}`;
+  return `${block.listMarker} ${escapeLineStart(cleaned)}`;
 }
 
 function pageRangeForBlocks(blocks: Block[]): { pageStart: number; pageEnd: number } {
@@ -3001,11 +3007,11 @@ function splitInlineBullets(text: string): string | null {
   const firstBulletIdx = text.search(INLINE_BULLET_RE);
   const preamble = text.slice(0, firstBulletIdx).trim();
 
-  const listItems = parts.map((p) => `- ${p}`).join("\n");
+  const listItems = parts.map((p) => `- ${escapeLineStart(p)}`).join("\n");
   if (preamble.length > 0 && firstBulletIdx > 0) {
     // First segment is preamble text, rest are list items
-    const bulletParts = parts.slice(1).map((p) => `- ${p}`).join("\n");
-    return `${preamble}\n\n${bulletParts}`;
+    const bulletParts = parts.slice(1).map((p) => `- ${escapeLineStart(p)}`).join("\n");
+    return `${escapeLineStart(preamble)}\n\n${bulletParts}`;
   }
   return listItems;
 }

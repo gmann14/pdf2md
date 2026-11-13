@@ -21,7 +21,7 @@ I Supervised learning 5
 
 - 2.1 Logistic regression — 20
 - 2.2 Digression: the perceptron learning algorithn — 23
-- 2.3 Another algorithm for maximizing `(θ) — 24
+- 2.3 Another algorithm for maximizing \`(θ) — 24
 
 - 3 Generalized linear models — 26
 
@@ -439,7 +439,7 @@ the function f : R 7 → R is given by
 
 f (A) = A11 + 5A12
 
-+ A21A22.
+\+ A21A22.
 
 2 By slowly letting the learning rate α decrease to zero as the algorithm runs, it is also possible to ensure that the parameters will converge to the global minimum rather than merely oscillate around the minimum.
 
@@ -669,9 +669,9 @@ i=1
 
 Now, given this probabilistic model relating the y ’s and the x ’s, what is a reasonable way of choosing our best guess of the parameters θ? The principal of **maximum likelihood** says that we should choose θ so as to make the data as high probability as possible. I.e., we should choose θ to maximize L(θ).
 
-Instead of maximizing L(θ), we can also maximize any strictly increasing function of L(θ). In particular, the derivations will be a bit simpler if we instead maximize the **log likelihood `**(θ):
+Instead of maximizing L(θ), we can also maximize any strictly increasing function of L(θ). In particular, the derivations will be a bit simpler if we instead maximize the **log likelihood \`**(θ):
 
-`(θ) = log L(θ) ∏
+\`(θ) = log L(θ) ∏
 
 n (
 
@@ -707,7 +707,7 @@ n
 
 i=1
 
-Hence, maximizing `(θ) gives the same answer as minimizing
+Hence, maximizing \`(θ) gives the same answer as minimizing
 
 ∑ n
 
@@ -931,7 +931,7 @@ i=1
 
 As before, it will be easier to maximize the log likelihood:
 
-`(θ) = log L(θ) ∑
+\`(θ) = log L(θ) ∑
 
 n (i) (i) (i) (i)
 
@@ -939,9 +939,9 @@ n (i) (i) (i) (i)
 
 i=1
 
-How do we maximize the likelihood? Similar to our derivation in the case of linear regression, we can use gradient ascent. Written in vectorial notation, our updates will therefore be given by θ := θ + α∇θ`(θ). (Note the positive rather than negative sign in the update formula, since we’re maximizing, rather than minimizing, a function now.) Let’s start by working with just one training example (x, y), and take derivatives to derive the stochastic gradient ascent rule: ( ) ∂ 1 1 ∂ T
+How do we maximize the likelihood? Similar to our derivation in the case of linear regression, we can use gradient ascent. Written in vectorial notation, our updates will therefore be given by θ := θ + α∇θ\`(θ). (Note the positive rather than negative sign in the update formula, since we’re maximizing, rather than minimizing, a function now.) Let’s start by working with just one training example (x, y), and take derivatives to derive the stochastic gradient ascent rule: ( ) ∂ 1 1 ∂ T
 
-`(θ) = y (1 y ∂θ g(θT
+\`(θ) = y (1 y ∂θ g(θT
 
 − − ) g(θ x)
 
@@ -1019,23 +1019,23 @@ f(x) f(x) f(x)
 
 −10 −10 −10 1 1.5 2 2.5 3 3.5 4 4.5 5 1 1.5 2 2.5 3 3.5 4 4.5 5 1 1.5 2 2.5 3 3.5 4 4.5 5 x x x
 
-## 2.3 Another algorithm for maximizing `(θ)
+## 2.3 Another algorithm for maximizing \`(θ)
 
-Returning to logistic regression with g(z) being the sigmoid function, let’s now talk about a different algorithm for maximizing `(θ). To get us started, let’s consider Newton’s method for finding a zero of a function. Specifically, suppose we have some function f : R 7 → R, and we wish to find a value of θ so that f (θ) = 0. Here, θ ∈ R is a real number. Newton’s method performs the following update:
+Returning to logistic regression with g(z) being the sigmoid function, let’s now talk about a different algorithm for maximizing \`(θ). To get us started, let’s consider Newton’s method for finding a zero of a function. Specifically, suppose we have some function f : R 7 → R, and we wish to find a value of θ so that f (θ) = 0. Here, θ ∈ R is a real number. Newton’s method performs the following update:
 
 f (θ) θ := θ − f ′
 
 . (θ)
 
-This method has a natural interpretation in which we can think of it as approximating the function f via a linear function that is tangent to f at the current guess θ, solving for where that linear function equals to zero, and letting the next guess for θ be where that linear function is zero. Here’s a picture of the Newton’s method in action: In the leftmost figure, we see the function f plotted along with the line y = 0. We’re trying to find θ so that f (θ) = 0; the value of θ that achieves this is about 1.3. Suppose we initialized the algorithm with θ = 4.5. Newton’s method then fits a straight line tangent to f at θ = 4.5, and solves for the where that line evaluates to 0. (Middle figure.) This give us the next guess for θ, which is about 2.8. The rightmost figure shows the result of running one more iteration, which the updates θ to about 1.8. After a few more iterations, we rapidly approach θ = 1.3. Newton’s method gives a way of getting to f (θ) = 0. What if we want to use it to maximize some function `? The maxima of ` correspond to points
+This method has a natural interpretation in which we can think of it as approximating the function f via a linear function that is tangent to f at the current guess θ, solving for where that linear function equals to zero, and letting the next guess for θ be where that linear function is zero. Here’s a picture of the Newton’s method in action: In the leftmost figure, we see the function f plotted along with the line y = 0. We’re trying to find θ so that f (θ) = 0; the value of θ that achieves this is about 1.3. Suppose we initialized the algorithm with θ = 4.5. Newton’s method then fits a straight line tangent to f at θ = 4.5, and solves for the where that line evaluates to 0. (Middle figure.) This give us the next guess for θ, which is about 2.8. The rightmost figure shows the result of running one more iteration, which the updates θ to about 1.8. After a few more iterations, we rapidly approach θ = 1.3. Newton’s method gives a way of getting to f (θ) = 0. What if we want to use it to maximize some function \`? The maxima of \` correspond to points
 
 ′ ′
 
-where its first derivative ` (θ) is zero. So, by letting f (θ) = ` (θ), we can use the same algorithm to maximize `, and we obtain update rule:
+where its first derivative \` (θ) is zero. So, by letting f (θ) = \` (θ), we can use the same algorithm to maximize \`, and we obtain update rule:
 
 ′
 
-` (θ) θ := θ − . `′′
+\` (θ) θ := θ − . \`′′
 
 (θ)
 
@@ -1045,15 +1045,15 @@ Lastly, in our logistic regression setting, θ is vector-valued, so we need to g
 
 −1
 
-θ := θ − H ∇θ`(θ).
+θ := θ − H ∇θ\`(θ).
 
-Here, ∇θ`(θ) is, as usual, the vector of partial derivatives of `(θ) with respect to the θi’s; and H is an d-by-d matrix (actually, d+1−by−d+1, assuming that we include the intercept term) called the **Hessian**, whose entries are given by
+Here, ∇θ\`(θ) is, as usual, the vector of partial derivatives of \`(θ) with respect to the θi’s; and H is an d-by-d matrix (actually, d+1−by−d+1, assuming that we include the intercept term) called the **Hessian**, whose entries are given by
 
 2
 
-∂ `(θ) Hij = . ∂θi∂θj
+∂ \`(θ) Hij = . ∂θi∂θj
 
-Newton’s method typically enjoys faster convergence than (batch) gradient descent, and requires many fewer iterations to get very close to the minimum. One iteration of Newton’s can, however, be more expensive than one iteration of gradient descent, since it requires finding and inverting an d-by-d Hessian; but so long as d is not too large, it is usually much faster overall. When Newton’s method is applied to maximize the logistic regression log likelihood function `(θ), the resulting method is also called **Fisher scoring**.
+Newton’s method typically enjoys faster convergence than (batch) gradient descent, and requires many fewer iterations to get very close to the minimum. One iteration of Newton’s can, however, be more expensive than one iteration of gradient descent, since it requires finding and inverting an d-by-d Hessian; but so long as d is not too large, it is usually much faster overall. When Newton’s method is applied to maximize the logistic regression log likelihood function \`(θ), the resulting method is also called **Fisher scoring**.
 
 # Chapter 3
 
@@ -1170,7 +1170,7 @@ There’re many other distributions that are members of the exponential family: 
 
 Suppose you would like to build a model to estimate the number y of customers arriving in your store (or number of page-views on your website) in any given hour, based on certain features x such as store promotions, recent advertising, weather, day-of-week, etc. We know that the Poisson distribution usually gives a good model for numbers of visitors. Knowing this, how can we come up with a model for our problem? Fortunately, the Poisson is an exponential family distribution, so we can apply a Generalized Linear Model (GLM). In this section, we will we will describe a method for constructing GLM models for problems such as these. More generally, consider a classification or regression problem where we would like to predict the value of some random variable y as a function of x. To derive a GLM for this problem, we will make the following three assumptions about the conditional distribution of y given x and about our model:
 
-1. y | x; θ ∼ ExponentialFamily(η). I.e., given x and θ, the distribution of y follows some exponential family distribution, with parameter η.
+1\. y | x; θ ∼ ExponentialFamily(η). I.e., given x and θ, the distribution of y follows some exponential family distribution, with parameter η.
 
 2. Given x, our goal is to predict the expected value of T (y) given x. In most of our examples, we will have T (y) = y, so this means we would like the prediction h(x) output by our learned hypothesis h to satisfy h(x) = E[y|x]. (Note that this assumption is satisfied in the choices for hθ(x) for both logistic regression and linear regression. For instance, in logistic regression, we had hθ(x) = p(y = 1|x; θ) = 0 · p(y = 0|x; θ) + 1 · p(y = 1|x; θ) = E[y|x; θ].)
 
@@ -1312,7 +1312,7 @@ i=1
 
 = exp((T (y))1 log(φ1) + (T (y))2 log(φ (
 
-2) + ∑ )
+2\) + ∑ )
 
 k−1
 
@@ -1466,7 +1466,7 @@ n examples {(x , y ); i = 1, . . . , n} and would like to learn the parameters �
 
 n (i) (i)
 
-`(θ) = log p(y |x ; θ)
+\`(θ) = log p(y |x ; θ)
 
 i=1 ( ∑ n ∏ k θT e l x(i)
 
@@ -1486,7 +1486,7 @@ i=1 l=1 j=1
 
 e
 
-To obtain the second line above, we used the definition for p(y|x; θ) given in Equation (3.3). We can now obtain the maximum likelihood estimate of the parameters by maximizing `(θ) in terms of θ, using a method such as gradient ascent or Newton’s method.
+To obtain the second line above, we used the definition for p(y|x; θ) given in Equation (3.3). We can now obtain the maximum likelihood estimate of the parameters by maximizing \`(θ) in terms of θ, using a method such as gradient ascent or Newton’s method.
 
 # Chapter 4
 
@@ -1669,7 +1669,7 @@ Here, the parameters of our model are φ, Σ, μ0 and μ1. (Note that while ther
 
 n (i) (i)
 
-`(φ, μ0, μ1, Σ) = log p(x , y ; φ, μ0, μ1, Σ)
+\`(φ, μ0, μ1, Σ) = log p(x , y ; φ, μ0, μ1, Σ)
 
 i=1
 
@@ -1679,7 +1679,7 @@ i=1
 
 i=1
 
-By maximizing ` with respect to the parameters, we find the maximum likelihood estimate of the parameters (see problem set 1) to be:
+By maximizing \` with respect to the parameters, we find the maximum likelihood estimate of the parameters (see problem set 1) to be:
 
 ∑ n
 
@@ -2299,7 +2299,7 @@ at every iteration, we still need to compute the values of 〈φ(x ), φ(x )〉 
 
 1. We can pre-compute the pairwise inner products 〈φ(x ), φ(x )〉 for all pairs of i, j before the loop starts.
 
-2. For the feature map φ defined in (5.5) (or many other interesting fea-
+2\. For the feature map φ defined in (5.5) (or many other interesting fea-
 
 (j) (i)
 
@@ -3050,7 +3050,7 @@ Moreover, if some w , α , β satisfy the KKT conditions, then it is also a solu
 
 **complementarity** condition. Specifically, it implies that if αi
 
-> 0, then
+\> 0, then
 
 ∗
 
@@ -3231,7 +3231,7 @@ Hence, if we’ve found the αi’s, in order to make a prediction, we have to c
 
 The derivation of the SVM as presented so far assumed that the data is linearly separable. While mapping data to a high dimensional feature space via φ does generally increase the likelihood that the data is separable, we can’t guarantee that it always will be so. Also, in some cases it is not clear that finding a separating hyperplane is exactly what we’d want to do, since that might be susceptible to outliers. For instance, the left figure below shows an optimal margin classifier, and when a single outlier is added in the upper-left region (right figure), it causes the decision boundary to make a dramatic swing, and the resulting classifier has a much smaller margin.
 
-To make the algorithm work for non-linearly separable datasets as well as be less sensitive to outliers, we reformulate our optimization (using `1
+To make the algorithm work for non-linearly separable datasets as well as be less sensitive to outliers, we reformulate our optimization (using \`1
 
 **regularization**) as follows:
 
@@ -3283,7 +3283,7 @@ n (i)
 
 i=1
 
-As before, we also have that w can be expressed in terms of the αi’s as given in Equation (6.10), so that after solving the dual problem, we can continue to use Equation (6.15) to make our predictions. Note that, somewhat surprisingly, in adding `1 regularization, the only change to the dual problem is that what was originally a constraint that 0 ≤ αi has now become
+As before, we also have that w can be expressed in terms of the αi’s as given in Equation (6.10), so that after solving the dual problem, we can continue to use Equation (6.15) to make our predictions. Note that, somewhat surprisingly, in adding \`1 regularization, the only change to the dual problem is that what was originally a constraint that 0 ≤ αi has now become
 
 ∗
 
@@ -3463,7 +3463,7 @@ Treating α3, . . . , αn as constants, you should be able to verify that this i
 
 form aα2
 
-+ bα2 + c for some appropriate a, b, and c. If we ignore the “box” constraints (6.20) (or, equivalently, that L ≤ α2 ≤ H), then we can easily maximize this quadratic function by setting its derivative to zero and solving.
+\+ bα2 + c for some appropriate a, b, and c. If we ignore the “box” constraints (6.20) (or, equivalently, that L ≤ α2 ≤ H), then we can easily maximize this quadratic function by setting its derivative to zero and solving.
 
 new,unclipped
 
@@ -3523,11 +3523,11 @@ We now begin our study of deep learning. In this set of notes, we give an overvi
 
 In the supervised learning setting (predicting y from the input x), suppose our model/hypothesis is hθ(x). In the past lectures, we have considered the
 
->
+\>
 
 cases when hθ(x) = θ x (in linear regression or logistic regression) or hθ(x) =
 
->
+\>
 
 θ φ(x) (where φ(x) is the feature map). A commonality of these two models is that they are linear in the parameters θ. Next we will consider learning general family of models that are **non-linear in both** the parameters θ and the inputs x. The most common non-linear models are neural networks, which we will define staring from the next section. For this section, it suffices
 
@@ -3656,7 +3656,7 @@ d
 
 When the input x ∈ R has multiple dimensions, a neural network with a single neuron can be written as
 
-> d
+\> d
 
 hθ(x) = ReLU(w x + b), where w ∈ R , b ∈ R, and θ = (w, b) (7.7)
 
@@ -3707,19 +3707,19 @@ where θ contains all the parameters (θ1, · · · , θ12). Now we represent th
 
 **Two-layer Fully-Connected Neural Networks**. We constructed the neural network in equation (7.8) using a significant amount of prior knowledge/belief about how the “family size”, “walkable”, and “school quality” are determined by the inputs. We implicitly assumed that we know the family size is an important quantity to look at and that it can be determined by only the “size” and “# bedrooms”. Such a prior knowledge might not be available for other applications. It would be more flexible and general to have a generic parameterization. A simple way would be to write the intermediate variable a1 as a function of all x1, . . . , x4:
 
-> 4
+\> 4
 
 a1 = ReLU(w1
 
 x + b1), where w1 ∈ R and b1 ∈ R (7.9)
 
-> 4
+\> 4
 
 a2 = ReLU(w2
 
 x + b2), where w2 ∈ R and b2 ∈ R
 
-> 4
+\> 4
 
 a3 = ReLU(w3
 
@@ -3769,7 +3769,7 @@ where wj
 
 aj = ReLU(zj ),
 
-> m
+\> m
 
 a = [a1, . . . , am] ∈ R
 
@@ -3823,7 +3823,7 @@ wj
 
 Now by the definition of matrix vector multiplication, we can write z =
 
-> m
+\> m
 
 [z1, . . . , zm] ∈ R as
 
@@ -3961,7 +3961,7 @@ z −z
 
 e − e σ(z) = (7.20) ez
 
-+ e−z
+\+ e−z
 
 (tanh)
 
@@ -3999,7 +3999,7 @@ Notice how W W collapsed into W ˜ . This is because applying a linear function 
 
 **Connection to the Kernel Method**. In the previous lectures, we covered the concept of feature maps. Recall that the main motivation for feature
 
->
+\>
 
 maps is to represent functions that are non-linear in the input x by θ φ(x), where θ are the parameters and φ(x), the feature map, is a handcrafted function non-linear in the raw input x. The performance of the learning algorithms can significantly depends on the choice of the feature map φ(x). Oftentimes people use domain knowledge to design the feature map φ(x) that suits the particular applications. The process of choosing the feature maps is often referred to as **feature engineering**. We can view deep learning as a way to automatically learn the right feature map (sometimes also referred to as “the representation”) as follows. Suppose we denote by β the collection of the parameters in a fully-connected neural networks (equation (7.17)) except those in the last layer. Then we
 
@@ -4039,7 +4039,7 @@ computes the gradient of the loss ∇J (θ) efficiently. We will start with an i
 
 **Theorem 7.3.1**: [*backpropagation or auto-differentiation, informally stated] Suppose a differentiable circuit of size* N *computes a real-valued function*
 
-`
+\`
 
 f : R → R. *Then, the gradient* ∇f *can be computed in time* O(N ), *by a*
 
@@ -4059,7 +4059,7 @@ suggests that we should be able to compute the ∇J (θ) in a similar time
 
 to that for computing J (θ) itself. This does not only apply to the fullyconnected neural network introduced in the Section 7.2, but also many other types of neural networks. In the rest of the section, we will showcase how to compute the gradient of the loss efficiently for fully-connected neural networks using backpropagation. Even though auto-differentiation or backpropagation is implemented in all the deep learning packages such as tensorflow and pytorch, understanding it is very helpful for gaining insights into the working of deep learning.
 
-4 We note if the output of the function f does not depend on some of the input coordinates, then we set by default the gradient w.r.t that coordinate to zero. Setting to zero does not count towards the total runtime here in our accounting scheme. This is why when N ≤ `, we can compute the gradient in O(N ) time, which might be potentially even less than `.
+4 We note if the output of the function f does not depend on some of the input coordinates, then we set by default the gradient w.r.t that coordinate to zero. Setting to zero does not count towards the total runtime here in our accounting scheme. This is why when N ≤ \`, we can compute the gradient in O(N ) time, which might be potentially even less than \`.
 
 ### 7.3.1 Preliminary: chain rule
 
@@ -4093,7 +4093,7 @@ slight abuse of notation, we use J =
 
 (y − o) to denote the loss function. (Note that this overrides the definition of J as the total loss in Section 7.1.) Our goal is to compute the derivative of J w.r.t the parameter θ. We first consider the neural network with one neuron defined in equation (7.7). Recall that we compute the loss function via the following sequential steps:
 
->
+\>
 
 z = w x + b (7.30) o = ReLU(z) (7.31) 1 2
 
@@ -4187,7 +4187,7 @@ where wj
 
 aj = ReLU(zj ),
 
-> m
+\> m
 
 a = [a1, . . . , am] ∈ R
 
@@ -4201,31 +4201,31 @@ J = (y − o) (7.34)
 
 - [2] [2] [1]
 
-We will use (w )` to denote the `-th coordinate of w , and (wj
+We will use (w )\` to denote the \`-th coordinate of w , and (wj
 
-)` to denote
+)\` to denote
 
 [1]
 
-the `-coordinate of wj
+the \`-coordinate of wj
 
 . (We will avoid using these cumbersome notations once we figure out how to write everything in matrix and vector forms.) By invoking chain rule with J as the output variable, o as intermediate
 
 [2]
 
-variable, and (w )` as the input variable, we have
+variable, and (w )\` as the input variable, we have
 
 ∂J ∂J ∂o = ∂(w[2]
 
-)` ∂o ∂(w[2]
+)\` ∂o ∂(w[2]
 
-)`
+)\`
 
 ∂o = (o − y) ∂(w[2]
 
-)`
+)\`
 
-= (o − y)a`
+= (o − y)a\`
 
 ∂J
 
@@ -4233,7 +4233,7 @@ It’s more challenging to compute [1]
 
 ## . Towards computing it, we first
 
-∂(wj )`
+∂(wj )\`
 
 invoke the chain rule with J as the output variable, zj as the intermediate
 
@@ -4241,7 +4241,7 @@ invoke the chain rule with J as the output variable, zj as the intermediate
 
 variable, and (wj
 
-)` as the input variable.
+)\` as the input variable.
 
 ∂J ∂J ∂zj [1]
 
@@ -4251,19 +4251,19 @@ variable, and (wj
 
 ∂(wj
 
-)`
+)\`
 
 ∂zj ∂(wj
 
-)`
+)\`
 
 ∂J ∂zj
 
-= · x` (becaues [1]
+= · x\` (becaues [1]
 
-= x`.) ∂zj ∂(w
+= x\`.) ∂zj ∂(w
 
-j )` ∂J
+j )\` ∂J
 
 Thus, it suffices to compute the
 
@@ -4295,27 +4295,27 @@ Now combining the equations above, we obtain
 
 ∂J [2] ′ [1]
 
-= (o − y) · (w )j ReLU (zj )x`
+= (o − y) · (w )j ReLU (zj )x\`
 
 ∂(wj
 
-)`
+)\`
 
 Next we gauge the runtime of computing these partial derivatives. Let p denotes the total number of parameters in the network. We note that p ≥ md where m is the number of hidden units and d is the input dimension. For
 
 ∂J
 
-every j and `, to compute [1]
+every j and \`, to compute [1]
 
 , apparently we need to compute at least
 
-∂(wj )`
+∂(wj )\`
 
 the output o, which takes at least p ≥ md operations. Therefore at the first glance computing a single gradient takes at least md time, and the total time
 
 2
 
-to compute the derivatives w.r.t to all the parameters is at least (md) , which is inefficient. However, the key of the backpropagation is that for different choices of `,
+to compute the derivatives w.r.t to all the parameters is at least (md) , which is inefficient. However, the key of the backpropagation is that for different choices of \`,
 
 ∂J
 
@@ -4323,7 +4323,7 @@ the formulas above for computing [1]
 
 share many terms, such as, (o − y),
 
-∂(wj )` [2] ′
+∂(wj )\` [2] ′
 
 (w )j and ReLU (zj ). This suggests that we can re-organize the computation to leverage the shared computation.
 
@@ -4379,7 +4379,7 @@ for j = 1, . . . , m by
 
 by ∂(wj
 
-)` ∂b ∂(w )j ∂b
+)\` ∂b ∂(w )j ∂b
 
 j
 
@@ -4389,15 +4389,15 @@ j
 | --- | --- |
 | [1] | [1] |
 
-= · x`
+= · x\`
 
 ∂(wj
 
-)`
+)\`
 
 ∂zj ∂(wj
 
-)`
+)\`
 
 ∂zj
 
@@ -4409,7 +4409,7 @@ j
 
 ∂z [1]
 
-=
+\=
 
 j ∂bj
 
@@ -4547,7 +4547,7 @@ We can verify the dimensionality is indeed compatible because
 
 ∈ R ,
 
-> d×m ∂J d ∂J m×d > 1×d
+\> d×m ∂J d ∂J m×d > 1×d
 
 W ∈ R ,
 
@@ -4715,15 +4715,15 @@ set with three examples x , x , x . The first-layer activations for each
 
 example are as follows:
 
-[1](1) [1] (1) [1]
+[1\](1) [1] (1) [1]
 
 z = W x + b
 
-[1](2) [1] (2) [1]
+[1\](2) [1] (2) [1]
 
 z = W x + b
 
-[1](3) [1] (3) [1]
+[1\](3) [1] (3) [1]
 
 z = W x + b
 
@@ -4733,9 +4733,9 @@ x x x  ∈ R (7.43) | | |
 
 Note that we are stacking training examples in columns and *not* rows. We can then combine this into a single unified formulation:   | | |
 
-- [1] [1](1) [1](2)
+- [1] [1\](1) [1\](2)
 
-Z =  [1](3)  [1] [1]
+Z =  [1\](3)  [1] [1]
 
 z z z = W X + b (7.44) | | |
 
@@ -4861,7 +4861,7 @@ training dataset test dataset
 
 1.5 1.5 training data test data
 
-* *
+\* \*
 
 ground truth h ground truth h
 
@@ -4939,9 +4939,9 @@ fitting linear models on a large dataset fitting linear models on a noiseless da
 
 1.5 1.5 training data training data
 
-*
+\*
 
-ground truth h *
+ground truth h \*
 
 ground truth h
 
@@ -4966,7 +4966,7 @@ Next, we fit a 5th-degree polynomial to the data. Figure 8.5 shows that it fails
 
 polynomial did a very good job predicting y ’s from x ’s for training examples, it does not work well on test examples (Figure 8.5). In other words, the model learnt from the training set does not *generalize* well to other test examples—the test error is high. Contrary to the behavior of linear models, the bias of the 5-th degree polynomials is small—if we were to fit a 5-th degree polynomial to an extremely large dataset, the resulting model would be close to a quadratic function and be accurate (Figure 8.6). This is because the family of 5-th degree polynomials contains all the quadratic functions (setting θ5 = θ4 = θ3 = 0 results in a quadratic function), and, therefore, 5-th degree polynomials are in principle capable of capturing the structure of the data.
 
-1.5 1.5 training data test data best fit 5-th degree model *
+1.5 1.5 training data test data best fit 5-th degree model \*
 
 ground truth h
 
@@ -4988,7 +4988,7 @@ fitting 5-th degree model on large dataset
 
 1.0
 
-*
+\*
 
 ground truth h
 
@@ -5044,7 +5044,7 @@ As we will see formally in Section 8.1.1, the test error can be decomposed as a 
 
 1.0 1.0
 
-*
+\*
 
 ground truth h
 
@@ -5188,7 +5188,7 @@ typically when # parameters is sufficient to fit the data
 
 test error
 
-# parameters
+\# parameters
 
 Figure 8.10: A typical model-wise double descent phenomenon. As the number of parameters increases, the test error first decreases when the number of parameters is smaller than the training data. Then in the overparameterized regime, the test error decreases again.
 
@@ -5214,7 +5214,7 @@ Num Samples
 
 Figure 8.11: **Left**: The sample-wise double descent phenomenon for linear models. **Right**: The sample-wise double descent with different regularization strength for linear models. Using the optimal regularization parameter λ (optimally tuned for each n, shown in green solid curve) mitigates double descent. **Setup**: The data distribution of (x, y) is x ∼ N (0, Id) and y ∼
 
-> 2 8
+\> 2 8
 
 x β + N (0, σ ) where d = 500, σ = 0.5 and ‖β‖2 = 1.
 
@@ -5246,7 +5246,7 @@ parameters
 
 10
 
-#
+\#
 
 0.2 0.2 200
 
@@ -5254,7 +5254,7 @@ parameters
 
 0 250 500 750 1000 0 200 400 600 800 1000 0 10 20 30 40
 
-# parameters # parameters norm
+\# parameters # parameters norm
 
 Figure 8.12: **Left**: The double descent phenomenon, where the number of parameters is used as the model complexity. **Middle**: The norm of the learned model is peaked around n ≈ d. **Right**: The test error against the norm of the learnt model. The color bar indicate the number of parameters and the arrows indicates the direction of increasing model size. Their relationship are closer to the convention wisdom than to a double descent. **Setup**: We consider a linear regression with a fixed dataset of size n = 500. The input
 
@@ -5563,7 +5563,7 @@ In other words, the number of training examples needed to learn “well” using
 
 ## 9.1 Regularization
 
-Recall that as discussed in Section 8.1, overftting is typically a result of using too complex models, and we need to choose a proper model complexity to achieve the optimal bias-variance tradeoff. When the model complexity is measured by the number of parameters, we can vary the size of the model (e.g., the width of a neural net). However, the correct, informative complexity measure of the models can be a function of the parameters (e.g., `2 norm of the parameters), which may not necessarily depend on the number of parameters. In such cases, we will use regularization, an important technique in machine learning, control the model complexity and prevent overfitting. Regularization typically involves adding an additional term, called a regularizer and denoted by R(θ) here, to the training loss/cost function:
+Recall that as discussed in Section 8.1, overftting is typically a result of using too complex models, and we need to choose a proper model complexity to achieve the optimal bias-variance tradeoff. When the model complexity is measured by the number of parameters, we can vary the size of the model (e.g., the width of a neural net). However, the correct, informative complexity measure of the models can be a function of the parameters (e.g., \`2 norm of the parameters), which may not necessarily depend on the number of parameters. In such cases, we will use regularization, an important technique in machine learning, control the model complexity and prevent overfitting. Regularization typically involves adding an additional term, called a regularizer and denoted by R(θ) here, to the training loss/cost function:
 
 Jλ(θ) = J(θ) + λR(θ) (9.1)
 
@@ -5575,7 +5575,7 @@ but some modern approach allows R(θ) to depend on the training dataset. The reg
 
 1 Here our notations generally omit the dependency on the training dataset for simplicity—we write J(θ) even though it obviously needs to depend on the training dataset.
 
-model complexity (a small R(θ)). The balance between the two objectives is controlled by the regularization parameter λ. When λ = 0, the regularized loss is equivalent to the original loss. When λ is a sufficiently small positive number, minimizing the regularized loss is effectively minimizing the original loss with the regularizer as the tie-breaker. When the regularizer is extremely large, then the original loss is not effective (and likely the model will have a large bias.) The most commonly used regularization is perhaps `2 regularization,
+model complexity (a small R(θ)). The balance between the two objectives is controlled by the regularization parameter λ. When λ = 0, the regularized loss is equivalent to the original loss. When λ is a sufficiently small positive number, minimizing the regularized loss is effectively minimizing the original loss with the regularizer as the tie-breaker. When the regularizer is extremely large, then the original loss is not effective (and likely the model will have a large bias.) The most commonly used regularization is perhaps \`2 regularization,
 
 1 2
 
@@ -5585,7 +5585,7 @@ where R(θ) =
 
 ‖θ‖2
 
-. It encourages the optimizer to find a model with small `2 norm. In deep learning, it’s oftentimes referred to as **weight decay**, because gradient descent with learning rate η on the regularized loss Rλ(θ) is equivalent to shrinking/decaying θ by a scalar factor of 1 − ηλ and then applying the standard gradient
+. It encourages the optimizer to find a model with small \`2 norm. In deep learning, it’s oftentimes referred to as **weight decay**, because gradient descent with learning rate η on the regularized loss Rλ(θ) is equivalent to shrinking/decaying θ by a scalar factor of 1 − ηλ and then applying the standard gradient
 
 θ ← θ − η∇Jλ(θ) = θ − ηλθ − η∇J(θ) = (1 − λη)θ −η∇J(θ) (9.2) ︸ ︷︷ ︸
 
@@ -5603,7 +5603,7 @@ common relaxation is to use R(θ) = ‖θ‖1 as a continuous surrogate.
 
 2 For linear models, this means the model just uses a few coordinates of the inputs to make an accurate prediction.
 
-3 There has been a rich line of theoretical work that explains why ‖θ‖1 is a good surrogate for encouraging sparsity, but it’s beyond the scope of this course. An intuition is: assuming the parameter is on the unit sphere, the parameter with smallest ` norm also
+3 There has been a rich line of theoretical work that explains why ‖θ‖1 is a good surrogate for encouraging sparsity, but it’s beyond the scope of this course. An intuition is: assuming the parameter is on the unit sphere, the parameter with smallest \` norm also
 
 1 2
 
@@ -5613,13 +5613,13 @@ The R(θ) = ‖θ‖1 (also called LASSO) and R(θ) =
 
 ‖θ‖2
 
-are perhaps among the most commonly used regularizers for linear models. Other norm and powers of norms are sometimes also used. The `2 norm regularization is much more commonly used with kernel methods because `1 regularization is typically not compatible with the kernel trick (the optimal solution cannot be written as functions of inner products of features.) In deep learning, the most commonly used regularizer is `2 regularization or weight decay. Other common ones include dropout, data augmentation, regularizing the spectral norm of the weight matrices, and regularizing the Lipschitzness of the model, etc. Regularization in deep learning is an active research area, and it’s known that there is another implicit source of regularization, as discussed in the next section.
+are perhaps among the most commonly used regularizers for linear models. Other norm and powers of norms are sometimes also used. The \`2 norm regularization is much more commonly used with kernel methods because \`1 regularization is typically not compatible with the kernel trick (the optimal solution cannot be written as functions of inner products of features.) In deep learning, the most commonly used regularizer is \`2 regularization or weight decay. Other common ones include dropout, data augmentation, regularizing the spectral norm of the weight matrices, and regularizing the Lipschitzness of the model, etc. Regularization in deep learning is an active research area, and it’s known that there is another implicit source of regularization, as discussed in the next section.
 
 ## 9.2 Implicit regularization effect
 
 The implicit regularization effect of optimizers, or implicit bias or algorithmic regularization, is a new concept/phenomenon observed in the deep learning era. It largely refers to that the optimizers can implicitly impose structures on parameters beyond what has been imposed by the regularized loss. In most classical settings, the loss or regularized loss has a unique global minimum, and thus any reasonable optimizer should converge to that global minimum and cannot impose any additional preferences. However, in deep learning, oftentimes the loss or regularized loss has more than one (approximate) global minima, and difference optimizers may converge to different global minima. Though these global minima have the same or similar training losses, they may be of different nature and have dramatically different generalization performance. See Figures 9.1 and 9.2 and its caption for an illustration and some experiment results. For example, it’s possible that one global minimum gives a much more Lipschitz or sparse model than others and thus has a better test error. It turns out that many commonly-used optimizers (or their components) prefer or bias towards finding global minima of certain properties, leading to a better test performance.
 
-happen to be the sparsest parameter with only 1 non-zero coordinate. Thus, sparsity and ` norm gives the same extremal points to some extent.
+happen to be the sparsest parameter with only 1 non-zero coordinate. Thus, sparsity and \` norm gives the same extremal points to some extent.
 
 loss
 
@@ -5649,7 +5649,7 @@ hθ(x) = g(θ0 + θ1x + θ2x + · · · + θkx ), and wish to decide if k should
 
 5
 
-a good tradeoff between the twin evils of bias and variance ? Alternatively, suppose we want to automatically choose the bandwidth parameter τ for locally weighted regression, or the parameter C for our `1-regularized SVM. How can we do that? For the sake of concreteness, in these notes we assume we have some finite set of models M = {M1, . . . , Md} that we’re trying to select among. For instance, in our first example above, the model Mi would be an i-th degree polynomial regression model. (The generalization to infinite M is
+a good tradeoff between the twin evils of bias and variance ? Alternatively, suppose we want to automatically choose the bandwidth parameter τ for locally weighted regression, or the parameter C for our \`1-regularized SVM. How can we do that? For the sake of concreteness, in these notes we assume we have some finite set of models M = {M1, . . . , Md} that we’re trying to select among. For instance, in our first example above, the model Mi would be an i-th degree polynomial regression model. (The generalization to infinite M is
 
 6
 
@@ -5659,7 +5659,7 @@ not hard. ) Alternatively, if we are trying to decide between using an SVM, a ne
 
 6 If we are trying to choose from an infinite set of models, say corresponding to the
 
-+
+\+
 
 possible values of the bandwidth τ ∈ R , we may discretize τ and consider only a finite number of possible values for it. More generally, most of the algorithms described here can all be viewed as performing optimization search in the space of models, and we can perform this search over infinite model classes as well.
 
@@ -5917,7 +5917,7 @@ z ’s are **latent** random variables, meaning that they’re hidden/unobserved
 
 ∑ n (i)
 
-`(φ, μ, Σ) = log p(x ; φ, μ, Σ)
+\`(φ, μ, Σ) = log p(x ; φ, μ, Σ)
 
 i=1
 
@@ -5945,7 +5945,7 @@ had come from. Note that if we knew what the z ’s were, the maximum likelihood
 
 ∑ n (i) (i) (i)
 
-`(φ, μ, Σ) = log p(x |z ; μ, Σ) + log p(z ; φ).
+\`(φ, μ, Σ) = log p(x |z ; μ, Σ) + log p(z ; φ).
 
 i=1
 
@@ -6155,7 +6155,7 @@ We wish to fit the parameters θ by maximizing the log-likelihood of the data, d
 
 n (i)
 
-`(θ) = log p(x ; θ) (11.2)
+\`(θ) = log p(x ; θ) (11.2)
 
 i=1
 
@@ -6163,7 +6163,7 @@ We can rewrite the objective in terms of the joint density p(x, z; θ) by
 
 ∑ n (i)
 
-`(θ) = log p(x ; θ) (11.3)
+\`(θ) = log p(x ; θ) (11.3)
 
 i=1 ∑ n ∑
 
@@ -6181,7 +6181,7 @@ lems. Here, the z ’s are the latent random variables; and it is often the case
 
 (i)
 
-that if the z ’s were observed, then maximum likelihood estimation would be easy. In such a setting, the EM algorithm gives an efficient method for maximum likelihood estimation. Maximizing `(θ) explicitly might be difficult, and our strategy will be to instead repeatedly construct a lower-bound on `
+that if the z ’s were observed, then maximum likelihood estimation would be easy. In such a setting, the EM algorithm gives an efficient method for maximum likelihood estimation. Maximizing \`(θ) explicitly might be difficult, and our strategy will be to instead repeatedly construct a lower-bound on \`
 
 4
 
@@ -6221,11 +6221,11 @@ f (x) = log x is a concave function, since f (x) = −1/x < 0 over its domain
 
 3 It’s mostly an empirical observation that the optimization problem is difficult to optimize.
 
-4 Empirically, the E-step and M-step can often be computed more efficiently than optimizing the function `(·) directly. However, it doesn’t necessarily mean that alternating the two steps can always converge to the global optimum of `(·). Even for mixture of Gaussians, the EM algorithm can either converge to a global optimum or get stuck, depending on the properties of the training data. Empirically, for real-world data, often EM can converge to a solution with relatively high likelihood (if not the optimum), and the theory behind it is still largely not understood.
+4 Empirically, the E-step and M-step can often be computed more efficiently than optimizing the function \`(·) directly. However, it doesn’t necessarily mean that alternating the two steps can always converge to the global optimum of \`(·). Even for mixture of Gaussians, the EM algorithm can either converge to a global optimum or get stuck, depending on the properties of the training data. Empirically, for real-world data, often EM can converge to a solution with relatively high likelihood (if not the optimum), and the theory behind it is still largely not understood.
 
 5 If z were continuous, then Q would be a density, and the summations over z in our discussion are replaced with integrals over z.
 
-+
+\+
 
 x ∈ R . Also, the term
 
@@ -6319,7 +6319,7 @@ Taking sum over all the examples, we obtain a lower bound for the loglikelihood 
 
 (i)
 
-`(θ) ≥ ELBO(x ; Qi, θ) (11.11)
+\`(θ) ≥ ELBO(x ; Qi, θ) (11.11)
 
 i
 
@@ -6331,7 +6331,7 @@ p(x , z ; θ) = Qi(z ) log
 
 Qi(z )
 
-For *any* set of distributions Q1, . . . , Qn, the formula (11.11) gives a lowerbound on `(θ), and analogous to the argument around equation (11.8), the Qi that attains equality satisfies
+For *any* set of distributions Q1, . . . , Qn, the formula (11.11) gives a lowerbound on \`(θ), and analogous to the argument around equation (11.8), the Qi that attains equality satisfies
 
 (i) (i) (i)
 
@@ -6343,7 +6343,7 @@ Thus, we simply set the Qi’s to be the posterior distribution of the z ’s
 
 (i)
 
-given x with the current setting of the parameters θ. Now, for this choice of the Qi’s, Equation (11.11) gives a lower-bound on the loglikelihood ` that we’re trying to maximize. This is the E-step. In the M-step of the algorithm, we then maximize our formula in Equation (11.11) with respect to the parameters to obtain a new setting of the θ’s. Repeatedly carrying out these two steps gives us the EM algorithm, which is as follows:
+given x with the current setting of the parameters θ. Now, for this choice of the Qi’s, Equation (11.11) gives a lower-bound on the loglikelihood \` that we’re trying to maximize. This is the E-step. In the M-step of the algorithm, we then maximize our formula in Equation (11.11) with respect to the parameters to obtain a new setting of the θ’s. Repeatedly carrying out these two steps gives us the EM algorithm, which is as follows:
 
 Repeat until convergence {
 
@@ -6387,7 +6387,7 @@ How do we know if this algorithm will converge? Well, suppose θ and
 
 (t) (t+1)
 
-prove that `(θ ) ≤ `(θ ), which shows EM always monotonically improves the log-likelihood. The key to showing this result lies in our choice of
+prove that \`(θ ) ≤ \`(θ ), which shows EM always monotonically improves the log-likelihood. The key to showing this result lies in our choice of
 
 the Qi’s. Specifically, on the iteration of EM in which the parameters had
 
@@ -6399,7 +6399,7 @@ started out as θ , we would have chosen Qi
 
 ∑ n (t) (i) (t) (t)
 
-`(θ ) = ELBO(x ; Qi
+\`(θ ) = ELBO(x ; Qi
 
 , θ ) (11.13)
 
@@ -6413,7 +6413,7 @@ The parameters θ are then obtained by maximizing the right hand side of the equ
 
 n (t+1) (i) (t) (t+1)
 
-`(θ ) ≥ ELBO(x ; Qi
+\`(θ ) ≥ ELBO(x ; Qi
 
 , θ )
 
@@ -6427,7 +6427,7 @@ i=1
 
 i=1 (t)
 
-= `(θ ) (by equation (11.13))
+= \`(θ ) (by equation (11.13))
 
 (t+1)
 
@@ -6443,7 +6443,7 @@ arg max ELBO(x ; Qi
 
 θ i=1
 
-Hence, EM causes the likelihood to converge monotonically. In our description of the EM algorithm, we said we’d run it until convergence. Given the result that we just showed, one reasonable convergence test would be to check if the increase in `(θ) between successive iterations is smaller than some tolerance parameter, and to declare convergence if EM is improving `(θ) too slowly.
+Hence, EM causes the likelihood to converge monotonically. In our description of the EM algorithm, we said we’d run it until convergence. Given the result that we just showed, one reasonable convergence test would be to check if the increase in \`(θ) between successive iterations is smaller than some tolerance parameter, and to declare convergence if EM is improving \`(θ) too slowly.
 
 **Remark**. If we define (by overloading ELBO(·))
 
@@ -6463,7 +6463,7 @@ z(i)
 
 (11.14)
 
-then we know `(θ) ≥ ELBO(Q, θ) from our previous derivation. The EM can also be viewed an alternating maximization algorithm on ELBO(Q, θ), in which the E-step maximizes it with respect to Q (check this yourself), and the M-step maximizes it with respect to θ.
+then we know \`(θ) ≥ ELBO(Q, θ) from our previous derivation. The EM can also be viewed an alternating maximization algorithm on ELBO(Q, θ), in which the E-step maximizes it with respect to Q (check this yourself), and the M-step maximizes it with respect to θ.
 
 ### 11.3.1 Other interpretation of ELBO
 
@@ -6703,7 +6703,7 @@ wj
 
 1 = n. (This used the fact that wj
 
-=
+\=
 
 (i)
 
@@ -7046,7 +7046,7 @@ xj
 
 and σj
 
-=
+\=
 
 n i=1
 
@@ -7444,7 +7444,7 @@ set {x ; i = 1, . . . , n}, the log likelihood is given by
 
 ( ) ∑ d ′ T (i)
 
-`(W ) = log g (wj
+\`(W ) = log g (wj
 
 x ) + log |W | .
 
@@ -7548,11 +7548,11 @@ an average of loss functions on all the examples: Lpre(θ) =
 
 n i=1
 
-`pre(θ, x ).
+\`pre(θ, x ).
 
 (i)
 
-Here `pre is a so-called self-supervised loss on a single datapoint x , because as shown later, e.g., in Section 14.3, the “supervision” comes from the data
+Here \`pre is a so-called self-supervised loss on a single datapoint x , because as shown later, e.g., in Section 14.3, the “supervision” comes from the data
 
 (i)
 
@@ -7572,7 +7572,7 @@ point x itself. It is also possible that the pretraining loss is not a sum of lo
 
 )} with ntask examples. The setting when ntask = 0 is called zero-shot learning—the downstream task doesn’t have any labeled examples. When ntask is relatively small (say, between 1 and 50), the setting is called few-shot learning. It’s also pretty common to have a larger ntask on the order of ranging from hundreds to tens of thousands. An adaptation algorithm generally takes in a downstream dataset and the pretrained model θ ˆ, and outputs a variant of θ ˆ that solves the downstream task. We will discuss below two popular and general adaptation methods, linear probe and finetuning. In addition, two other methods specific to language problems are introduced in 14.3.1. The linear probe approach uses a linear head on top of the representation to predict the downstream labels. Mathematically, the adapted model out-
 
-> m
+\> m
 
 puts w φθ ˆ(x), where w ∈ R is a parameter to be learned, and θ ˆ is exactly the pretrained model (fixed). We can use SGD (or other optimizers) to train
 
@@ -7584,7 +7584,7 @@ n
 
 1 (i) > (i)
 
-min `task(ytask
+min \`task(ytask
 
 ### , w φ
 
@@ -7594,11 +7594,11 @@ w∈Rm θ ˆ(xtask
 
 E.g., if the downstream task is a regression problem, we will have
 
-> > 2
+\> > 2
 
-`task(ytask, w φθ ˆ(xtask)) = (ytask − w φθ ˆ(xtask)) . The finetuning algorithm uses a similar structure for the downstream prediction model, but also further finetunes the pretrained model (instead
+\`task(ytask, w φθ ˆ(xtask)) = (ytask − w φθ ˆ(xtask)) . The finetuning algorithm uses a similar structure for the downstream prediction model, but also further finetunes the pretrained model (instead
 
->
+\>
 
 of keeping it fixed). Concretely, the prediction model is w φθ(x) with parameters w and θ. We optimize both w and θ to fit the downstream data, but initialize θ with the pretrained model θ ˆ. The linear head w is usually initialized randomly.
 
@@ -7608,7 +7608,7 @@ n
 
 1 (i) > (i)
 
-minimize `task(ytask
+minimize \`task(ytask
 
 , w φθ(xtask
 
@@ -7810,11 +7810,11 @@ For language models, there are many ways to adapt a pretrained model to downstre
 
 **Finetuning** is not very common for the autoregressive language models that we introduced in Section 14.3 but much more common for other variants such as masked language models which has similar input-output interfaces but are pretrained differently [Devlin et al., 2019]. The finetuning method is the same as introduced generally in Section 14.1—the only question is how we define the prediction task with an additional linear head. One option
 
->
+\>
 
 is to treat cT +1 = φθ(x1, · · · , xT ) as the representation and use w cT +1 =
 
->
+\>
 
 w φθ(x1, · · · , xT ) to predict task label. As described in Section 14.1, we initialize θ to the pretrained model θ ˆ and then optimize both w and θ.
 
@@ -8381,7 +8381,7 @@ T −1 ∥ ( )∥ 2
 
 − Ast
 
-+ Bat ∥ .
+\+ Bat ∥ .
 
 A,B 2 i=1 t=0
 
@@ -8964,7 +8964,7 @@ Now that we have defined the assumptions of our LQR model, let’s cover the 2 s
 
 − Ast
 
-+ Bat ∥ . Finally, use a technique seen in Gaussian Discriminant Analysis to learn Σ.
+\+ Bat ∥ . Finally, use a technique seen in Gaussian Discriminant Analysis to learn Σ.
 
 **step 2** assuming that the parameters of our model are known (given or estimated with step 1), we can derive the optimal policy using dynamic programming.
 
@@ -8998,7 +8998,7 @@ V T
 
 aT ∈A
 
-> >
+\> >
 
 = max −sT
 
@@ -9006,7 +9006,7 @@ UT sT − aT
 
 WtaT aT ∈A
 
->
+\>
 
 = −sT
 
@@ -9110,7 +9110,7 @@ the optimal action at
 
 where [
 
-> −1
+\> −1
 
 ] Lt := (Bt
 
@@ -9276,7 +9276,7 @@ R(st, at) ≈ R(st
 
 ) 1 ∗ > ∗ ∗ > ∗
 
-+ (st − st
+\+ (st − st
 
 ) Hss(st − st
 
@@ -9286,7 +9286,7 @@ R(st, at) ≈ R(st
 
 ) 2 1 ∗ > ∗
 
-+ (at − at
+\+ (at − at
 
 ) Haa(at − at
 
@@ -9302,7 +9302,7 @@ y evaluated in (st
 
 ) (omitted for readability). This expression can be re-written as
 
-> >
+\> >
 
 Rt(st, at) = −st
 
@@ -9450,7 +9450,7 @@ where
 
 with
 
-> > −1
+\> > −1
 
 Kt := Σt+1|tC (CΣt+1|tC + Σy)
 
@@ -9648,7 +9648,7 @@ Eτ ∼Pθ
 
 ∇θ log πθ(at|st) · γ R(sj , aj )
 
-0≤j<t
+0≤j\<t
 
 [ ( )] ∑
 
@@ -9656,7 +9656,7 @@ j
 
 = E E [∇θ log πθ(at|st)|s0, a0, . . . , st−1, at−1, st] · γ R(sj , aj )
 
-0≤j<t
+0≤j\<t
 
 = 0 (because E [∇θ log πθ(at|st)|s0, a0, . . . , st−1, at−1, st] = 0)
 

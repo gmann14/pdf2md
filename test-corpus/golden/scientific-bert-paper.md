@@ -115,7 +115,7 @@ as natural language inference (Conneau et al., the tensor2tensor library.
 
 Because the use
 
-2017) and machine translation (McCann et al., of Transformers has become common and our im-
+2017\) and machine translation (McCann et al., of Transformers has become common and our im-
 
 2017). Computer vision research has also demonplementation is almost identical to the original,
 
@@ -403,7 +403,7 @@ We recognize that it would also be possible to
 
 LTR & No NSP 82.1 84.3 77.5 92.1 77.8 train separate LTR and RTL models and represent
 
-+ BiLSTM 82.1 84.1 75.7 91.6 84.9
+\+ BiLSTM 82.1 84.1 75.7 91.6 84.9
 
 each token as the concatenation of the two models, as ELMo does. However: (a) this is twice as Table 5: Ablation over the pre-training tasks using the BERTBASE architecture. “No NSP” is trained without expensive as a single bidirectional model; (b) this
 
