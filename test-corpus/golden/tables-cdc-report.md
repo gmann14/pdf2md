@@ -92,7 +92,7 @@ Mandy K. Cohen, MD, MPH, Debra Houry, MD, MPH, *Chief Medical Officer and Deputy
 
 *MMWR* Editorial and Production Staff (Weekly)
 
-Charlotte K. Kent, PhD, MPH, *Editor in Chief* Phyllis H. Rachel Gorwitz, MD, MPH, *Acting Executive Editor Acting Lead Health Communication Specialist* Jacqueline Gindler, MD, *Editor* Alexander J. Gottardy, Maureen A. Leahy, Cynthia Ogden, PhD, MRP, *Guest Science Editor* Stephen R. Spriggs, Armina Velarde, Tong Yang, Paul Z. Siegel, MD, MPH, *Associate Editor Visual Information Specialists* Mary Dott, MD, MPH, *Online Editor* Quang M. Doan, MBA, Terisa F. Rutledge, *Managing Editor* Terraye M. Starr, Moua Yang, Teresa M. Hood, MS, *Lead Technical Writer-Editor Information Technology Specialists* Glenn Damon, Jacqueline Farley, MS, Tiana Garrett, PhD, MPH, Ashley Morici, Stacy Simon, MA, Morgan Thompson, Suzanne Webb, PhD, MA, *Technical Writer-Editors*
+Charlotte K. Kent, PhD, MPH, *Editor in Chief* Phyllis Rachel Gorwitz, MD, MPH, *Acting Executive Editor Acting Lead Health Communication Specialist* Jacqueline Gindler, MD, *Editor* Alexander J. Gottardy, Maureen A. Leahy, Cynthia Ogden, PhD, MRP, *Guest Science Editor* Stephen R. Spriggs, Armina Velarde, Tong Yang, Paul Z. Siegel, MD, MPH, *Associate Editor Visual Information Specialists* Mary Dott, MD, MPH, *Online Editor* Quang M. Doan, MBA, Terisa F. Rutledge, *Managing Editor* Terraye M. Starr, Moua Yang, Teresa M. Hood, MS, *Lead Technical Writer-Editor Information Technology Specialists* Glenn Damon, Jacqueline Farley, MS, Tiana Garrett, PhD, MPH, Ashley Morici, Stacy Simon, MA, Morgan Thompson, Suzanne Webb, PhD, MA, *Technical Writer-Editors*
 
 *MMWR* Editorial Board
 
@@ -106,7 +106,7 @@ Charlotte K. Kent, PhD, MPH, *Editor in Chief* Phyllis H. Rachel Gorwitz, MD, MP
 
 *Director*
 
-King, Symone Hairston, MPH, *Acting Lead Health Communication Specialist* Kiana Cohen, MPH, Leslie Hamlin, Lowery Johnson, *Health Communication Specialists* Dewin Jimenez, Will Yang, MA, *Visual Information Specialists*
+H. King, Symone Hairston, MPH, *Acting Lead Health Communication Specialist* Kiana Cohen, MPH, Leslie Hamlin, Lowery Johnson, *Health Communication Specialists* Dewin Jimenez, Will Yang, MA, *Visual Information Specialists*
 
 *Chairman* Patrick L. Remington, MD, MPH Carlos Roig, MS, MA William Schaffner, MD Morgan Bobb Swanson, MD, PhD
 

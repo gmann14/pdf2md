@@ -56,6 +56,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   figure or table). Pages that fail this are read as one column in documents of
   five or more pages. A page of a long paper or report that the old
   whole-document vote read straight across is now read down each column.
+- **Output change:** Two-column pages with gutters narrower than 20 points are
+  now read column by column. The gutter must be at least one body font size
+  wide (never under 6 points), each line counts its widest gap, and a
+  three-column page takes its most common gutter. Pages of conference papers
+  set in 9 or 10 point type that were read straight across now read down each
+  column.
 - `--help` prints to stdout.
 
 ### Fixed

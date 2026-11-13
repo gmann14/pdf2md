@@ -1011,7 +1011,10 @@ export interface ColumnLayout {
 }
 
 const COL_BIN_WIDTH = 8; // histogram bin width in PDF points
-const COL_MIN_GAP_PTS = 20; // minimum column gap in PDF points
+/** A gutter is at least this many body font sizes wide (about two characters)... */
+const COL_MIN_GAP_EMS = 1.0;
+/** ...and never narrower than this, in points. */
+const COL_MIN_GAP_FLOOR = 6;
 
 /** Group items into text lines by vertical proximity. */
 function groupIntoLines(items: DetectionItem[]): DetectionItem[][] {
@@ -1057,7 +1060,8 @@ function mergeIntervals(
  * Algorithm (per-line gap analysis):
  * 1. Group items into text lines.
  * 2. For each line, compute merged X-coverage intervals and find any gap
- *    in the central 35–65% of the page that is ≥ 20pt wide.
+ *    in the central 35–65% of the page that is at least one body font size
+ *    wide (never under 6pt). A line counts its widest such gap.
  * 3. Collect detected gap centers across lines.
  * 4. If a consistent gap center appears in ≥ 30% of lines → two-column.
  *
@@ -1096,6 +1100,7 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
 
   const searchMin = maxRight * 0.35;
   const searchMax = maxRight * 0.65;
+  const minGap = Math.max(COL_MIN_GAP_FLOOR, bodySize * COL_MIN_GAP_EMS);
   const lines = groupIntoLines(filteredItems);
   if (lines.length < 3) return { type: "single" };
 
@@ -1108,21 +1113,27 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
       .sort((a, b) => a[0] - b[0]);
     const merged = mergeIntervals(sorted);
 
+    // Each line contributes its widest qualifying gap, so a wide word space
+    // early in a line cannot win over the real gutter.
+    let bestWidth = 0;
+    let bestCenter = 0;
     for (let i = 0; i + 1 < merged.length; i++) {
       const gS = merged[i][1]; // gap start (right edge of left interval)
       const gE = merged[i + 1][0]; // gap end (left edge of right interval)
       const gW = gE - gS;
       const gC = (gS + gE) / 2;
-
-      if (gW >= COL_MIN_GAP_PTS && gC >= searchMin && gC <= searchMax) {
-        lineCenters.push(gC);
-        break; // only count one gap per line
+      if (gW >= minGap && gC >= searchMin && gC <= searchMax && gW > bestWidth) {
+        bestWidth = gW;
+        bestCenter = gC;
       }
     }
+    if (bestWidth > 0) lineCenters.push(bestCenter);
   }
 
   // Minimum column span for validation (used in both primary and fallback paths)
   const MIN_COLUMN_SPAN = 100;
+  // Slack (pt) when testing items against the averaged gap bounds.
+  const GAP_BOUND_TOLERANCE = 0.5;
 
   // Require gap in at least 40% of lines (raised from 30% to reduce false positives)
   // Fallback: if per-line gaps are sparse but items show bimodal X-distribution
@@ -1224,10 +1235,20 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
     return { type: "single" };
   }
 
-  // Find the consensus gap center (median, then filter within ±30pt)
+  // Find the consensus gap center: the centre with the most other centres
+  // within ±30pt. (The median is thrown off on a three-column page, where
+  // each line's widest gap is one of two gutters.)
   lineCenters.sort((a, b) => a - b);
-  const medianCenter = lineCenters[Math.floor(lineCenters.length / 2)];
-  const consistent = lineCenters.filter((c) => Math.abs(c - medianCenter) < 30);
+  let consensusCenter = lineCenters[0];
+  let densest = 0;
+  for (const center of lineCenters) {
+    const near = lineCenters.filter((c) => Math.abs(c - center) < 30).length;
+    if (near > densest) {
+      densest = near;
+      consensusCenter = center;
+    }
+  }
+  const consistent = lineCenters.filter((c) => Math.abs(c - consensusCenter) < 30);
 
   // Require consistent gap in at least 30% of lines (raised from 20%)
   if (consistent.length < lines.length * 0.3) return { type: "single" };
@@ -1269,11 +1290,13 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
   let leftMin = Infinity, leftMax = -Infinity, leftItemCount = 0;
   let rightMin = Infinity, rightMax = -Infinity, rightItemCount = 0;
   for (const item of filteredItems) {
-    if (item.x + item.width <= gapStart) {
+    // The gap bounds are averages, so items that end exactly at the gap's
+    // start (every line the same width) can miss by a rounding error.
+    if (item.x + item.width <= gapStart + GAP_BOUND_TOLERANCE) {
       leftMin = Math.min(leftMin, item.x);
       leftMax = Math.max(leftMax, item.x + item.width);
       leftItemCount++;
-    } else if (item.x >= gapEnd) {
+    } else if (item.x >= gapEnd - GAP_BOUND_TOLERANCE) {
       rightMin = Math.min(rightMin, item.x);
       rightMax = Math.max(rightMax, item.x + item.width);
       rightItemCount++;
@@ -1351,6 +1374,12 @@ function isSidebarLayout(lines: DetectionItem[][], gapCenter: number, bodySize: 
 const PROSE_FILL_SHARE = 0.3;
 /** One column this full is enough when the other is a figure or table. */
 const PROSE_FILL_SHARE_ONE_SIDE = 0.55;
+/** The other column of a one-sided page needs at least this fill... */
+const PROSE_OTHER_SIDE_MIN_FILL = 0.2;
+/** ...or lines that start at a common left edge (axis labels, a table's first column). */
+const PROSE_OTHER_SIDE_MIN_ALIGNED = 0.7;
+/** A line starts at the common left edge when within this many points of the median. */
+const ALIGNED_EDGE_TOLERANCE = 3;
 /** A line is "nearly full" at this share of its column's width. */
 const FULL_LINE_SHARE = 0.85;
 /** Fewest lines in each column, and the least balance between the two line counts. */
@@ -1374,6 +1403,14 @@ export function columnFill(extents: Array<[number, number]>): number {
   if (width <= 0) return 0;
   const full = extents.filter(([l, r]) => r - l >= width * FULL_LINE_SHARE).length;
   return full / extents.length;
+}
+
+/** Share of lines whose left edge is within ALIGNED_EDGE_TOLERANCE of the column's median left edge. */
+function edgeAlignment(extents: Array<[number, number]>): number {
+  if (extents.length === 0) return 0;
+  const lefts = extents.map(([l]) => l).sort((a, b) => a - b);
+  const median = lefts[Math.floor(lefts.length / 2)];
+  return extents.filter(([l]) => Math.abs(l - median) <= ALIGNED_EDGE_TOLERANCE).length / extents.length;
 }
 
 /**
@@ -1400,10 +1437,19 @@ export function isProseColumnPage(items: DetectionItem[], layout: ColumnLayout):
   const fewer = Math.min(left.length, right.length);
   const more = Math.max(left.length, right.length);
   if (fewer < PROSE_COLUMN_MIN_LINES || fewer / more < PROSE_COLUMN_BALANCE) return false;
-  const fills = [columnFill(left), columnFill(right)];
-  // Either both columns are prose, or one clearly is and the other holds a
-  // figure or a table (a prose column beside a chart still reads down).
-  return Math.min(...fills) >= PROSE_FILL_SHARE || Math.max(...fills) >= PROSE_FILL_SHARE_ONE_SIDE;
+  const leftFill = columnFill(left);
+  const rightFill = columnFill(right);
+  if (Math.min(leftFill, rightFill) >= PROSE_FILL_SHARE) return true;
+  // One column is prose and the other holds a figure or a table (a prose
+  // column beside a chart still reads down). The other column must look like
+  // a column: some full lines, or lines that start at one left edge. The cut
+  // ends of a code listing with a false gutter do neither.
+  const [strongFill, otherFill, otherExtents] =
+    leftFill >= rightFill ? [leftFill, rightFill, right] : [rightFill, leftFill, left];
+  return (
+    strongFill >= PROSE_FILL_SHARE_ONE_SIDE &&
+    (otherFill >= PROSE_OTHER_SIDE_MIN_FILL || edgeAlignment(otherExtents) >= PROSE_OTHER_SIDE_MIN_ALIGNED)
+  );
 }
 
 /**

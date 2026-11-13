@@ -57,6 +57,11 @@ describe("isProseColumnPage", () => {
     expect(isProseColumnPage(items, layout)).toBe(true);
   });
 
+  it("rejects a code listing cut by a false gutter (full left ends, ragged right tails)", () => {
+    const tails = Array.from({ length: 20 }, (_, i) => item(300 + (i % 7) * 11, 100 + i * 12, 20));
+    expect(isProseColumnPage([...column(50, 20, 200), ...tails], layout)).toBe(false);
+  });
+
   it("is false for a single-column layout or one without a gutter", () => {
     expect(isProseColumnPage(column(50, 20, 200), { type: "single" })).toBe(false);
     expect(isProseColumnPage(column(50, 20, 200), { type: "two-column" })).toBe(false);

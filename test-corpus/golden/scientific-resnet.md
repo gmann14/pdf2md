@@ -338,19 +338,22 @@ relu relu
 
 Table 3. Error rates (%, **10-crop** testing) on ImageNet validation. VGG-16 is based on our test. ResNet-50/101/152 are of option B that only uses projections for increasing dimensions.
 
-method top-1 err.
+method top-1 err. top-5 err.
 
-| VGG [41] (ILSVRC’14)       | -     |
-| -------------------------- | ----- |
-| GoogLeNet [44] (ILSVRC’14) | -     |
-| VGG [41] (v5)              | 24.4  |
-| PReLU-net [13]             | 21.59 |
-| BN-inception [16]          | 21.99 |
-| ResNet-34 B                | 21.84 |
-| ResNet-34 C                | 21.53 |
-| ResNet-50                  | 20.74 |
-| ResNet-101                 | 19.87 |
-| ResNet-152                 | 19.38 |
+#### VGG [41] (ILSVRC’14) - 8.43
+
+†
+
+| GoogLeNet [44] (ILSVRC’14) | -     | 7.89 |
+| -------------------------- | ----- | ---- |
+| VGG [41] (v5)              | 24.4  | 7.1  |
+| PReLU-net [13]             | 21.59 | 5.71 |
+| BN-inception [16]          | 21.99 | 5.81 |
+| ResNet-34 B                | 21.84 | 5.71 |
+| ResNet-34 C                | 21.53 | 5.60 |
+| ResNet-50                  | 20.74 | 5.25 |
+| ResNet-101                 | 19.87 | 4.60 |
+| ResNet-152                 | 19.38 | 4.49 |
 
 Table 4. Error rates (%) of **single-model** results on the ImageNet validation set (except
 
@@ -358,29 +361,30 @@ Table 4. Error rates (%) of **single-model** results on the ImageNet validation 
 
 reported on the test set).
 
-method top-5 err. ( VGG [41] (ILSVRC’14) GoogLeNet [44] (ILSVRC’14) VGG [41] (v5)
-
-PReLU-net [13] BN-inception [16] **ResNet (ILSVRC’15**)
+| method                     | top-5 err. (test) |
+| -------------------------- | ----------------- |
+| VGG [41] (ILSVRC’14)       | 7.32              |
+| GoogLeNet [44] (ILSVRC’14) | 6.66              |
+| VGG [41] (v5)              | 6.8               |
+| PReLU-net [13]             | 4.94              |
+| BN-inception [16]          | 4.82              |
+| ResNet (ILSVRC’15)         | 3.57              |
 
 Table 5. Error rates (%) of **ensembles**. The top-5 error is on the test set of ImageNet and reported by the test server.
 
-ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right left). This comparison verifies the effectiveness of residual learning on extremely deep systems. Last, we also note that the 18-layer plain/residual nets are comparably accurate (Table 2), but the 18-layer ResNet converges faster (Fig. 4 right *vs*. left). When the net is “not overly deep” (18 layers here), the current SGD solver is still able to find good solutions to the plain net. In this case, the ResNet eases the optimization by providing faster convergence at the early stage.
+ResNet reduces the top-1 error by 3.5% (Table 2), resulting from the successfully reduced training error (Fig. 4 right *vs*. left). This comparison verifies the effectiveness of residual learning on extremely deep systems. Last, we also note that the 18-layer plain/residual nets are comparably accurate (Table 2), but the 18-layer ResNet converges faster (Fig. 4 right *vs*. left). When the net is “not overly deep” (18 layers here), the current SGD solver is still able to find good solutions to the plain net. In this case, the ResNet eases the optimization by providing faster convergence at the early stage.
 
 **Identity *vs*. Projection Shortcuts**. We have shown that
 
 Figure 5. A deeper residual function F for ImageNet. Left: a building block (on 56×56 feature maps) as in Fig. 3 for ResNet- 34. Right: a “bottleneck” building block for ResNet-50/101/152.
 
-parameter-free, identity shortcuts help with training. Next we investigate projection shortcuts (Eqn.(2)). In Table 3 we compare three options: (A) zero-padding shortcuts are used for increasing dimensions, and all shortcuts are parameter-
+parameter-free, identity shortcuts help with training. Next we investigate projection shortcuts (Eqn.(2)). In Table 3 we compare three options: (A) zero-padding shortcuts are used for increasing dimensions, and all shortcuts are parameterfree (the same as Table 2 and Fig. 4 right); (B) projection shortcuts are used for increasing dimensions, and other shortcuts are identity; and (C) all shortcuts are projections. Table 3 shows that all three options are considerably better than the plain counterpart. B is slightly better than A. We argue that this is because the zero-padded dimensions in A indeed have no residual learning. C is marginally better than B, and we attribute this to the extra parameters introduced by many (thirteen) projection shortcuts. But the small differences among A/B/C indicate that projection shortcuts are not essential for addressing the degradation problem. So we do not use option C in the rest of this paper, to reduce memory/time complexity and model sizes. Identity shortcuts are particularly important for not increasing the complexity of the bottleneck architectures that are introduced below.
 
-top-5 err.
-
-free (the same as Table 2 and Fig. 4 right); (B) projec-
-
-† tion shortcuts are used for increasing dimensions, and other 8.43 shortcuts are identity; and (C) all shortcuts are projections. 7.89 Table 3 shows that all three options are considerably bet- 7.1 ter than the plain counterpart. B is slightly better than A. We 5.71 argue that this is because the zero-padded dimensions in A 5.81 indeed have no residual learning. C is marginally better than 5.71 B, and we attribute this to the extra parameters introduced 5.60 by many (thirteen) projection shortcuts. But the small dif- 5.25 ferences among A/B/C indicate that projection shortcuts are 4.60 not essential for addressing the degradation problem. So we 4.49 do not use option C in the rest of this paper, to reduce memory/time complexity and model sizes. Identity shortcuts are particularly important for not increasing the complexity of the bottleneck architectures that are introduced below. **test**) 7.32 **Deeper Bottleneck Architectures**. Next we describe our 6.66 deeper nets for ImageNet. Because of concerns on the train- 6.8 ing time that we can afford, we modify the building block 4.94 as a *bottleneck* design
+**Deeper Bottleneck Architectures**. Next we describe our deeper nets for ImageNet. Because of concerns on the training time that we can afford, we modify the building block as a *bottleneck* design
 
 4
 
-. For each residual function F, we 4.82 use a stack of 3 layers instead of 2 (Fig. 5). The three layers 3.57 are 1×1, 3×3, and 1×1 convolutions, where the 1×1 layers are responsible for reducing and then increasing (restoring) dimensions, leaving the 3×3 layer a bottleneck with smaller input/output dimensions. Fig. 5 shows an example, where both designs have similar time complexity. The parameter-free identity shortcuts are particularly im- *vs*. portant for the bottleneck architectures. If the identity shortcut in Fig. 5 (right) is replaced with projection, one can show that the time complexity and model size are doubled, as the shortcut is connected to the two high-dimensional ends. So identity shortcuts lead to more efficient models for the bottleneck designs. **50-layer ResNet**: We replace each 2-layer block in the
+. For each residual function F, we use a stack of 3 layers instead of 2 (Fig. 5). The three layers are 1×1, 3×3, and 1×1 convolutions, where the 1×1 layers are responsible for reducing and then increasing (restoring) dimensions, leaving the 3×3 layer a bottleneck with smaller input/output dimensions. Fig. 5 shows an example, where both designs have similar time complexity. The parameter-free identity shortcuts are particularly important for the bottleneck architectures. If the identity shortcut in Fig. 5 (right) is replaced with projection, one can show that the time complexity and model size are doubled, as the shortcut is connected to the two high-dimensional ends. So identity shortcuts lead to more efficient models for the bottleneck designs. **50-layer ResNet**: We replace each 2-layer block in the
 
 4Deeper *non*-bottleneck ResNets (*e.g*., Fig. 5 left) also gain accuracy from increased depth (as shown on CIFAR-10), but are not as economical as the bottleneck ResNets. So the usage of bottleneck designs is mainly due to practical considerations. We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs.
 
@@ -515,18 +519,9 @@ For completeness, we report the improvements made for the competitions. These im
 
 *Multi-scale testing*. In the above, all results are obtained by single-scale training/testing as in [32], where the image’s shorter side is s = 600 pixels. Multi-scale training/testing has been developed in [12, 7] by selecting a scale from a feature pyramid, and in [33] by using maxout layers. In our current implementation, we have performed multi-scale *testing* following [33]; we have not performed multi-scale training because of limited time. In addition, we have performed multi-scale testing only for the Fast R-CNN step (but not yet for the RPN step). With a trained model, we compute conv feature maps on an image pyramid, where the image’s shorter sides are s ∈ {200, 400, 600, 800, 1000}.
 
-| training data                      |      |
-| ---------------------------------- | ---- |
-| test data                          |      |
-| mAP                                | @.5  |
-| baseline Faster R-CNN (VGG-16)     | 41.5 |
-| baseline Faster R-CNN (ResNet-101) | 48.4 |
-| +box refinement                    | 49.9 |
-| +context                           | 51.1 |
-| +multi-scale testing               | 53.8 |
-| ensemble                           |      |
+training data test data mAP baseline Faster R-CNN (VGG-16) baseline Faster R-CNN (ResNet-101) +box refinement +context +multi-scale testing ensemble
 
-COCO train COCO trainval COCO val COCO test-dev @[.5, .95] @.5 @[.5, .95] 21.2 27.2 29.9 30.0 53.3 32.2 32.5 55.7 34.9 59.0 37.4
+COCO train COCO trainval COCO val COCO test-dev @.5 @[.5, .95] @.5 @[.5, .95] 41.5 21.2 48.4 27.2 49.9 29.9 51.1 30.0 53.3 32.2 53.8 32.5 55.7 34.9 59.0 37.4
 
 Table 9. Object detection improvements on MS COCO using Faster R-CNN and ResNet-101.
 

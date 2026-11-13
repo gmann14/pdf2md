@@ -28,12 +28,12 @@
     "structured": "9d4bf9996d67577eb6a3e9e60cb73a09c995a0a63edabf4b3402439959823e16"
   },
   "government-irs-w4.pdf": {
-    "markdown": "123c07a2116cb1551a29d8859f3aa2846b0b06eb1479c7f696b6d2236a2b8da2",
-    "structured": "f3c2b13811a133c9989b4e626431b465850478ffc79d025b5892625cbc2aa8e8"
+    "markdown": "5d4b0db317156994c4ee2a9a2a35861b4499c11ca561c891c8261ecdeb6ac398",
+    "structured": "a8c5694f305adcc911246927e5308ecd931575c1531afbb88dbe04c08b03c1b1"
   },
   "government-irs-w9.pdf": {
-    "markdown": "54ac7366c70f5f2778e8e6063bed790c17f21e0b09539ac9272e541986f83f22",
-    "structured": "9a0762f7911e852663198ff096805db1bc6200953ba10ea352d5ef4bfda124d8"
+    "markdown": "91fb1de6293de847dbc50b6eca14b137283a2eda133a3f2dfffcc088ccc11c2c",
+    "structured": "67645d4f41519c416757a6c679a416af41d9757062ef48817a3b8157a1e0ae78"
   },
   "government-nist-cybersecurity.pdf": {
     "markdown": "1d325010637608cf74473342d1f93511224ba366472838825ee59151001fb418",
@@ -72,8 +72,8 @@
     "structured": "562e018a8f34a9dbbd27aaa00571df6842e21ad520b8d4dc877c6dd0c4463f03"
   },
   "newsletter-imf-weo.pdf": {
-    "markdown": "35b7e04f69713e9322ef9c74348713784a5500aab5196e4f991da7f163139c95",
-    "structured": "4d76a2086802496c7d36924e2ad65bb5731bec1d03d0b5cf9213ac7649502c8b"
+    "markdown": "d5c6af29b888c753aba720a0ad28a315e3454d8b828b12497d9f428fe2dae50d",
+    "structured": "d04f787bc70fe59f5f2e2f1999a11aec5ddc2a8c7290d6780a608857940ff569"
   },
   "resume-sample.pdf": {
     "markdown": "c18c53af6a0298b0d874681a3f54a465efd4abbdf630e7716d03f473824ff749",
@@ -84,28 +84,28 @@
     "structured": "fefddb62baee1aa56ad82ed574931173e9add2aeec0a15217f9b3e6e3928a918"
   },
   "scientific-bert-paper.pdf": {
-    "markdown": "09909c312214b8c15067a834634d67a7a578da4d47d3ed3135bdebb3b9dee01b",
-    "structured": "1b6a92c5c49722b9e927fe757d53f0f3f8066628cf14a33150dec2047307dd69"
+    "markdown": "47706a4300341dd4d48ecd3a00b34fa5019943708c93811ed2c05e1cbff5f5b0",
+    "structured": "2aaa8a47269c0185b2ed7942c9ca1af0a4e5c39ac25559dcf46ab62fbb635538"
   },
   "scientific-resnet.pdf": {
-    "markdown": "7a39005a8772d1286e39a181881ed84849ee0829213cc9fc5a1c3aa992fc74e6",
-    "structured": "111382df7f869de43fcd034867027ee3e0ddce3d8907f618717bc897acd455b7"
+    "markdown": "563b9575178fee567747d002eb322bc12c2bb354bc0175c2591975006dc2d99c",
+    "structured": "448e2b668ce1ada5ea0377a433788c40cca95ef62d9ecd2f62179cdb1bed29b6"
   },
   "scientific-rl-survey.pdf": {
-    "markdown": "3577fce61357c374206275190e061a565b4f230692250c37c0364987877ac9cb",
-    "structured": "8a648951f7c7f14410d2a1245b519b0918259acf8f91966d97679b373d7614d0"
+    "markdown": "1a6ce98a2799ee6183d9a19f84b4aa5f01ab022c68a86632549cbe2a91832f61",
+    "structured": "9095f2f25f71b0e566c203f3b8dd983382d6ff4391a99e99d47732d568ad0480"
   },
   "slides-stanford-ml.pdf": {
     "markdown": "0fcbe695d83368e2fb729ff16ed71de51b9e7023bac2ea0b41485c3123c92f31",
     "structured": "5a846662a7beec9ae4660b18699f3b27803977ccdb00c0b79a867a3875e1ce11"
   },
   "tables-cdc-report.pdf": {
-    "markdown": "b5fd7d2d92af2ac0e5926b2936503d65c4954b820a65f1a9b9d7ca04c5ec3da0",
-    "structured": "0f9a3616eb661566d99df9e1d04679c9aa8956b528f37dc745f0ee2524fbcd87"
+    "markdown": "a4415f61be1d9abf304632c96dc6800337ed33adb0ea04ebf72b8e1cee1cd10c",
+    "structured": "523e4f09876f880968dc2f847f555e77bc1772a650ab7773b635f5777e7761c2"
   },
   "tables-census-poverty.pdf": {
-    "markdown": "a0122cbe8b628c522a1667d5f9f1c486e52e63e6751911211ee9ba6471e6501f",
-    "structured": "045c01e6f2c2dbd608be719cbc17b99200d45a1f7c79ee0f7a4f05cddacf973a"
+    "markdown": "eaf2c792cbaf24080889b2b1f42450e1913ff5e7373a99267de31229c884db39",
+    "structured": "12cb29fe854dce95282dce4e97cc7c03453eea5ee2b708214a79e34f387f39de"
   },
   "whitepaper-bitcoin.pdf": {
     "markdown": "4ebe73211e615f52b511f1222014b83e6eec0eb72f63ae6f270d4a2a41d1c2ef",
