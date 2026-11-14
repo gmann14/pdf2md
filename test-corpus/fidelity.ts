@@ -419,8 +419,50 @@ export function countCodeFences(markdown: string): number {
   return Math.floor(fences / 2);
 }
 
+/** Spaces before punctuation in prose. Fenced and inline code are skipped: code spacing is not prose spacing. */
 export function countSpaceBeforePunct(markdown: string): number {
-  return (markdown.match(/[a-z] [.,;:)]/g) ?? []).length;
+  let inFence = false;
+  let count = 0;
+  for (const line of markdown.split("\n")) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    count += (line.replace(/`[^`]*`/g, "").match(/[a-z] [.,;:)]/g) ?? []).length;
+  }
+  return count;
+}
+
+/**
+ * Characters PDF.js could not turn into text: control codes and U+FFFD
+ * (`unreadable`) and private-use characters (`privateUse`). The converter reads
+ * some of them from the font (digits, letters, symbols), so the output may hold
+ * up to one token for each.
+ */
+const UNREADABLE_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFFFD]/g;
+const PRIVATE_USE_GLYPH = /[\uE000-\uF8FF]/g;
+
+export function lostGlyphCounts(text: string): { unreadable: number; privateUse: number } {
+  return {
+    unreadable: (text.match(UNREADABLE_GLYPH) ?? []).length,
+    privateUse: (text.match(PRIVATE_USE_GLYPH) ?? []).length,
+  };
+}
+
+export function countLostGlyphs(text: string): number {
+  const { unreadable, privateUse } = lostGlyphCounts(text);
+  return unreadable + privateUse;
+}
+
+/** A token the converter can have read from a control code: digits only, or one or two characters. */
+function isReadFromUnreadable(token: string): boolean {
+  return /^\d+$/.test(token) || Array.from(token).length <= 2;
+}
+
+/** A token the converter can have read from a private-use character: one letter outside ASCII (a Greek or maths letter). */
+function isReadFromPrivateUse(token: string): boolean {
+  return /^[^\x00-\x7F]$/u.test(token) && /^\p{L}$/u.test(token);
 }
 
 // ---------------------------------------------------------------------------
@@ -434,6 +476,15 @@ export function countSpaceBeforePunct(markdown: string): number {
  */
 export function dehyphenateLineBreaks(text: string): string {
   return text.replace(/(\p{Ll})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2");
+}
+
+/** Validity counts, except that U+FFFD is not a problem when it stands for glyphs the text layer lost. */
+function validityExcusingLostGlyphs(markdown: string, lostGlyphs: number): Partial<Record<ValidityRule, number>> {
+  const counts = validityCounts(markdown);
+  if (counts["replacement-character"] !== undefined && (markdown.match(/\uFFFD/g) ?? []).length <= lostGlyphs) {
+    delete counts["replacement-character"];
+  }
+  return counts;
 }
 
 export function computeFidelity(layer: TextLayer, markdown: string): FidelityMetrics {
@@ -470,7 +521,22 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   );
   const linkScore = scoreLinks(layer.pages.flatMap((p) => p.links), outputLinks, sourceText);
 
-  const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
+  // Each glyph the text layer lost may have been read from the font: excuse that many short extra tokens, by kind.
+  const lost = lostGlyphCounts(sourceText);
+  const lostGlyphs = lost.unreadable + lost.privateUse;
+  let unreadableLeft = lost.unreadable;
+  let privateUseLeft = lost.privateUse;
+  const extra = unpairedTokens(sourceWordTokens, outputWordTokens).filter((token) => {
+    if (privateUseLeft > 0 && isReadFromPrivateUse(token)) {
+      privateUseLeft--;
+      return false;
+    }
+    if (unreadableLeft > 0 && isReadFromUnreadable(token)) {
+      unreadableLeft--;
+      return false;
+    }
+    return true;
+  });
   const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
   const fragments = extra.filter((t) => Array.from(t).length <= 2).length;
   const fragmentRatePer10k = outputWordTokens.length === 0 ? 0 : (fragments / outputWordTokens.length) * 10_000;
@@ -491,7 +557,7 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     linkTargetAccuracy: linkScore.linkTargetAccuracy,
     internalLinkAnnotations,
     sourceLinks: linkScore.sourceLinks,
-    validity: validityCounts(markdown),
+    validity: validityExcusingLostGlyphs(markdown, lostGlyphs),
     outputWords,
     spaceBeforePunct,
     spaceBeforePunctPer10k: outputWords === 0 ? 0 : (spaceBeforePunct / outputWords) * 10_000,
