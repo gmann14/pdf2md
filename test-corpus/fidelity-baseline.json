@@ -188,7 +188,7 @@
     "unsupportedLinks": 0
   },
   "multicolumn-ieee-paper.pdf": {
-    "wordRecall": 0.9954,
+    "wordRecall": 0.9955,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
     "wordPrecision": 0.9957,
@@ -301,10 +301,10 @@
     "unsupportedLinks": 0
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9817,
-    "numericRecall": 0.9846,
+    "wordRecall": 0.9824,
+    "numericRecall": 0.9853,
     "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9956,
+    "wordPrecision": 0.9957,
     "fragmentRatePer10k": 0,
     "linkPrecision": 0.6889,
     "linkRecall": 0.8158,
