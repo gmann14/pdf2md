@@ -56,7 +56,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   tables are no longer removed. Split words with a typesetter's hyphen are
   still joined. A hyphen at a line end is also kept when the document spells the
   same compound with a hyphen elsewhere. The repair now runs where lines are joined, not on the finished
-  Markdown, so `rejoinHyphenatedWords` is gone.
+  Markdown, so `rejoinHyphenatedWords` is gone. A break inside a compound whose
+  next piece has a hyphen of its own (`proof-` then `of-work`) keeps both
+  hyphens instead of giving `proofof-work`.
 
 ### Fixed
 

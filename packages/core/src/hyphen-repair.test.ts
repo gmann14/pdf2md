@@ -87,6 +87,9 @@ describe("lineEndHyphen", () => {
     ["a dash -", "and", null],
     ["controls PM-", "sector", keepNoSpace],
     ["the Q-", "learning step", keepNoSpace],
+    // The next piece has its own hyphen, so the break fell inside a compound ("proof-of-work").
+    ["need to use a proof-", "of-work system", keepNoSpace],
+    ["a two-", "by-four board", keepNoSpace],
   ];
   for (const [before, after, want] of cases) {
     it(`${before} | ${after}`, () => expect(lineEndHyphen(before, after)).toEqual(want));

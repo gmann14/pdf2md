@@ -1728,6 +1728,8 @@ export function lineEndHyphen(before: string, after: string, vocab?: HyphenVocab
   const nextWord = (after.match(/^\p{L}+/u)?.[0] ?? "").toLowerCase();
   // "to-German" after "English-" is a compound that broke early, not a suspended hyphen.
   const nextIsHyphenated = /^\p{L}+-\p{L}/u.test(after);
+  // A short word (2 or 3 letters) with a hyphen of its own ("of-work", "by-four"): the break fell inside a compound.
+  if (/^\p{L}{2,3}-\p{L}/u.test(after)) return { hyphen: true, space: false };
   if (SUSPENDED_HYPHEN_NEXT.has(nextWord) && !nextIsHyphenated) return { hyphen: true, space: true };
   if (SUSPENDED_HYPHEN_NEXT.has(nextWord)) return { hyphen: true, space: false };
   const stem = piece.slice(0, -1);
