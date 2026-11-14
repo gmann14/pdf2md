@@ -74,6 +74,8 @@ export interface FidelityMetrics {
   outputLinks: number;
   /** Fraction (0–1) of output links paired with a PDF link or a URL printed in the text. `undefined` when the output has no links. */
   linkPrecision: number | undefined;
+  /** Output links paired with no PDF link and whose URL is not printed in the text. */
+  unsupportedLinks: number;
   /** Fraction (0–1) of PDF link annotations (wrapped links merged) found in the output. `undefined` when the PDF has none. */
   linkRecall: number | undefined;
   /** Fraction (0–1) of found links whose URL equals the PDF link's URL. `undefined` when none were found. */
@@ -177,6 +179,8 @@ export interface LinkScore {
   linkRecall: number | undefined;
   linkTargetAccuracy: number | undefined;
   linkPrecision: number | undefined;
+  /** Output links with no support in the PDF (see `FidelityMetrics.unsupportedLinks`). */
+  unsupportedLinks: number;
 }
 
 /** Token F1 of two link texts: harmonic mean of the share of each side's words found in the other. */
@@ -249,6 +253,7 @@ export function scoreLinks(
     linkRecall: source.length === 0 ? undefined : found / source.length,
     linkTargetAccuracy: found === 0 ? undefined : sameTarget / found,
     linkPrecision: output.length === 0 ? undefined : acceptable / output.length,
+    unsupportedLinks: output.length - acceptable,
   };
 }
 
@@ -550,6 +555,7 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     bareUrls,
     outputLinks: outputLinks.length,
     linkPrecision: linkScore.linkPrecision,
+    unsupportedLinks: linkScore.unsupportedLinks,
     linkRecall: linkScore.linkRecall,
     linkTargetAccuracy: linkScore.linkTargetAccuracy,
     internalLinkAnnotations,
@@ -797,7 +803,7 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 export type FidelityBaseline = Record<
   string,
   Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy" | "validity">>
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "linkRecall" | "linkTargetAccuracy" | "validity">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -814,6 +820,7 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
       wordPrecision: round4(r.wordPrecision),
       fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
+      unsupportedLinks: r.unsupportedLinks,
       validity: { ...r.validity },
     };
     // JSON has no undefined: omit a link metric that has nothing to measure.
@@ -873,7 +880,7 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
 }
 
 const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision"] as const;
-const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k"] as const;
+const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k", "unsupportedLinks"] as const;
 
 /**
  * Merge a fresh run into the old baseline, keeping the better number for every metric.
@@ -963,7 +970,14 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
     const now = row[metric];
     if (was === undefined) continue;
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
-    else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+    else if (now < was - RATCHET_TOLERANCE[metric]) {
+      // Two good links merged into one lower the rate without any new bad link: judge the count.
+      const noNewBadLink = metric === "linkPrecision" && base.unsupportedLinks !== undefined && row.unsupportedLinks <= base.unsupportedLinks;
+      if (!noNewBadLink) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+    }
+  }
+  if (base.unsupportedLinks !== undefined && row.unsupportedLinks > base.unsupportedLinks) {
+    failures.push(`unsupported links ${row.unsupportedLinks} > baseline ${base.unsupportedLinks}`);
   }
   if (base.validity) {
     const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;
