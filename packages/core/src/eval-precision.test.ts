@@ -44,3 +44,27 @@ describe("word precision", () => {
     expect(ratchetFailures(row, base).join("\n")).toMatch(/word precision/);
   });
 });
+
+describe("link precision ratchet", () => {
+  const base = { wordRecall: 1, numericRecall: 1, spaceBeforePunctPer10k: 0, wordPrecision: 1, linkPrecision: 24 / 25, unsupportedLinks: 1 };
+  const row = (unsupportedLinks: number, linkPrecision: number): FidelityRow => ({
+    file: "x.pdf",
+    status: "success",
+    ...computeFidelity(layer(SOURCE), SOURCE),
+    linkPrecision,
+    unsupportedLinks,
+  });
+
+  it("accepts a lower rate when two good links merge into one and no new link is unsupported", () => {
+    expect(ratchetFailures(row(1, 23 / 24), base)).toEqual([]);
+  });
+
+  it("fails when a new unsupported link appears", () => {
+    expect(ratchetFailures(row(2, 24 / 26), base).join("\n")).toMatch(/unsupported link/);
+  });
+
+  it("still uses the rate when the baseline has no count", () => {
+    const { unsupportedLinks: _ignored, ...old } = base;
+    expect(ratchetFailures(row(1, 23 / 24), old).join("\n")).toMatch(/link precision/);
+  });
+});
