@@ -193,6 +193,7 @@ describe("fidelity ratchet", () => {
     linkTargetAccuracy: undefined,
     internalLinkAnnotations: 0,
     sourceLinks: 0,
+    unsupportedLinks: 0,
     validity: {},
     wordPrecision: 1,
     extraWords: 0,
