@@ -27,6 +27,20 @@ const parser = new MarkdownIt({ html: true });
 parser.core.ruler.disable("text_join");
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+// YAML front matter at the very start, as the converter writes it.
+const FRONT_MATTER = /^---\n[\s\S]*?\n---(?:\n|$)/;
+
+/** HTML that is only comments (the converter's page markers). A reader is not meant to see a comment. */
+function onlyComments(html: string): boolean {
+  let rest = html.trim();
+  if (rest === "") return false;
+  while (rest !== "") {
+    const end = rest.startsWith("<!--") ? rest.indexOf("-->", 4) : -1;
+    if (end === -1) return false;
+    rest = rest.slice(end + 3).trimStart();
+  }
+  return true;
+}
 
 function cellCount(row: string): number {
   const inner = row.trim().replace(/^\|/, "").replace(/\|$/, "");
@@ -35,10 +49,13 @@ function cellCount(row: string): number {
 
 export function validityProblems(markdown: string): ValidityProblem[] {
   const problems: ValidityProblem[] = [];
-  const lines = markdown.split("\n");
-  const add = (rule: ValidityRule, index: number) => problems.push({ rule, line: index + 1, text: (lines[index] ?? "").slice(0, 120) });
+  const rawLines = markdown.split("\n");
+  const add = (rule: ValidityRule, index: number) => problems.push({ rule, line: index + 1, text: (rawLines[index] ?? "").slice(0, 120) });
 
-  const tokens = parser.parse(markdown, {});
+  // Front matter is YAML, not Markdown: blank it before parsing, keeping the line count.
+  const body = markdown.replace(FRONT_MATTER, (block) => block.replace(/[^\n]/g, ""));
+  const lines = body.split("\n");
+  const tokens = parser.parse(body, {});
   const covered = new Uint8Array(lines.length); // 1 = table, 2 = code
   for (const token of tokens) {
     if (!token.map) continue;
@@ -81,13 +98,13 @@ export function validityProblems(markdown: string): ValidityProblem[] {
   for (let t = 0; t < tokens.length; t++) {
     const token = tokens[t];
     const at = token.map ? token.map[0] : 0;
-    if (token.type === "html_block") add("raw-html", at);
+    if (token.type === "html_block" && !onlyComments(token.content)) add("raw-html", at);
     if (token.type === "heading_open" && (tokens[t + 1]?.content ?? "").trim() === "") add("empty-heading", at);
     if (token.type !== "inline" || !token.children) continue;
     const kids = token.children;
     for (let k = 0; k < kids.length; k++) {
       const kid = kids[k];
-      if (kid.type === "html_inline") add("raw-html", at);
+      if (kid.type === "html_inline" && !onlyComments(kid.content)) add("raw-html", at);
       if (kid.type === "text" && kid.content.includes("*")) add("unpaired-asterisk", at);
       if (kid.type === "link_open") {
         const href = kid.attrGet("href") ?? "";
@@ -98,9 +115,9 @@ export function validityProblems(markdown: string): ValidityProblem[] {
     }
   }
 
-  for (let i = 0; i < lines.length; i++) {
-    if (CONTROL.test(lines[i])) add("control-character", i);
-    if (lines[i].includes("\uFFFD")) add("replacement-character", i);
+  for (let i = 0; i < rawLines.length; i++) {
+    if (CONTROL.test(rawLines[i])) add("control-character", i);
+    if (rawLines[i].includes("\uFFFD")) add("replacement-character", i);
   }
   return problems;
 }

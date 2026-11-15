@@ -44,6 +44,19 @@ describe("Markdown validity", () => {
     expect(found("a\u0001b �\n")).toEqual(["control-character@1", "replacement-character@1"]);
   });
 
+  // The fidelity gate passes the whole output, front matter included. A title is not Markdown.
+  it("does not parse YAML front matter as Markdown, and keeps line numbers", () => {
+    const frontMatter = '---\ntitle: "Report* <draft> 5 * 3"\nauthor: A | B\n---\n\n';
+    expect(found(`${frontMatter}Body text.\n`)).toEqual([]);
+    expect(found(`${frontMatter}Some **bold text\n`)).toEqual(["unpaired-asterisk@6"]);
+    expect(found('---\ntitle: "bad \uFFFD"\n---\n\nBody\n')).toEqual(["replacement-character@2"]);
+  });
+
+  it("accepts HTML comments, such as the converter's own page markers", () => {
+    expect(found("<!-- page 1 -->\n\nText <!-- note --> more.\n\n<!-- page 2 -->\n")).toEqual([]);
+    expect(found("<!-- page 1 --><div>x</div>\n")).toEqual(["raw-html@1"]);
+  });
+
   it("catches what the unbalanced-markers mutation adds", () => {
     expect(validityCounts("Body text.\n\n**Open bold\n| |\n")).toEqual({ "stray-pipe-line": 1, "unpaired-asterisk": 1 });
   });
