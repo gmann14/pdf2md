@@ -327,7 +327,7 @@
     "unsupportedLinks": 0
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9821,
+    "wordRecall": 0.9819,
     "numericRecall": 0.9847,
     "spaceBeforePunctPer10k": 2.6,
     "wordPrecision": 0.9956,
