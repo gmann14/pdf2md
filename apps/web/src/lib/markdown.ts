@@ -13,7 +13,8 @@ const defaultLinkOpen =
 
 md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   const href = tokens[idx].attrGet("href") ?? "";
-  if (/^https?:/i.test(href)) {
+  // A target that starts with // also names another site (it borrows the scheme of this page).
+  if (/^(https?:|\/\/)/i.test(href)) {
     tokens[idx].attrSet("target", "_blank");
     tokens[idx].attrSet("rel", "noopener noreferrer");
   }

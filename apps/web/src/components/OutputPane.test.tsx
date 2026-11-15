@@ -131,4 +131,13 @@ describe("OutputPane preview", () => {
     expect(links[1].hasAttribute("target")).toBe(false);
     expect(links[2].hasAttribute("target")).toBe(false);
   });
+
+  // A target that starts with // names another site, so it must not replace the app in this tab.
+  it("opens protocol-relative links in a new tab, like other links to another site", async () => {
+    const preview = await renderPreview("[other site](//example.com/page)");
+    const link = preview.querySelector("a");
+    expect(link?.getAttribute("href")).toBe("//example.com/page");
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
+  });
 });
