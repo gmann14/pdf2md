@@ -26,6 +26,12 @@ describe("page order NID in the ratchet", () => {
     expect(ratchetFailures(row([WORDS.join(" ")]), base)).toEqual([]);
   });
 
+  it("fails when the baseline has a page order score and the run has none", () => {
+    // No per-page Markdown must not switch the check off without a word.
+    const base = toBaseline([row([WORDS.join(" ")])])["a.pdf"];
+    expect(ratchetFailures(row(), base).join("\n")).toMatch(/page order NID: baseline 1\.0000, now not measured/);
+  });
+
   it("does not fail when the baseline has no page order score", () => {
     const base = toBaseline([row()])["a.pdf"];
     expect(ratchetFailures(row([[...WORDS].reverse().join(" ")]), base)).toEqual([]);

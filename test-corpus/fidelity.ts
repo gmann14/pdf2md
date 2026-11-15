@@ -928,8 +928,13 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
     else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
   }
-  if (base.pageOrderNid !== undefined && row.pageOrderNid !== undefined && row.pageOrderNid < base.pageOrderNid - RATCHET_TOLERANCE.pageOrderNid) {
-    failures.push(`page order NID ${row.pageOrderNid.toFixed(4)} < baseline ${base.pageOrderNid.toFixed(4)}`);
+  if (base.pageOrderNid !== undefined) {
+    // A run with no Markdown per page has no score. That is a failure, like a link metric with no links.
+    if (row.pageOrderNid === undefined) {
+      failures.push(`page order NID: baseline ${base.pageOrderNid.toFixed(4)}, now not measured (no Markdown for every page)`);
+    } else if (row.pageOrderNid < base.pageOrderNid - RATCHET_TOLERANCE.pageOrderNid) {
+      failures.push(`page order NID ${row.pageOrderNid.toFixed(4)} < baseline ${base.pageOrderNid.toFixed(4)}`);
+    }
   }
   if (base.validity) {
     const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;

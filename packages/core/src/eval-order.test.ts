@@ -44,6 +44,14 @@ describe("blockKendallTau", () => {
     expect(result.tau).toBeCloseTo(0.6667, 4);
   });
 
+  it("scores a document in the right order as 1 when a block is repeated", () => {
+    // Each repeat is found at its own place, not at the first one again.
+    const blocks = ["Notes", "Alpha paragraph about boats.", "Notes", "Beta paragraph about trains."];
+    expect(blockKendallTau(blocks, blocks.join("\n\n"))).toEqual({ tau: 1, found: 4, total: 4 });
+    // A repeat that the output holds only once is not found a second time.
+    expect(blockKendallTau(["Notes", "Alpha paragraph.", "Notes"], "Notes\n\nAlpha paragraph.")).toEqual({ tau: 1, found: 2, total: 3 });
+  });
+
   it("reports blocks it cannot find", () => {
     expect(blockKendallTau(["Alpha block text.", "Missing block."], "Alpha block text.")).toEqual({ tau: 1, found: 1, total: 2 });
   });

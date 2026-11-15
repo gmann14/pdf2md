@@ -60,10 +60,15 @@ export function blockKendallTau(
 ): { tau: number; found: number; total: number } {
   const haystack = normalizeText(output).toLowerCase();
   const positions: number[] = [];
+  // A block that repeats is looked for after the place where its last copy was found.
+  // Without this every copy lands on the first place and a document in the right order scores below 1.
+  const searchFrom = new Map<string, number>();
   for (const block of referenceBlocks) {
     const needle = normalizeText(block).toLowerCase().slice(0, 40);
-    const at = needle.length === 0 ? -1 : haystack.indexOf(needle);
-    if (at >= 0) positions.push(at);
+    const at = needle.length === 0 ? -1 : haystack.indexOf(needle, searchFrom.get(needle) ?? 0);
+    if (at < 0) continue;
+    positions.push(at);
+    searchFrom.set(needle, at + needle.length);
   }
   return { tau: kendallTau(positions), found: positions.length, total: referenceBlocks.length };
 }
