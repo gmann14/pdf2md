@@ -188,7 +188,9 @@
     "linkTargetAccuracy": 0.8571,
     "validity": {
       "unpaired-asterisk": 3
-    }
+    },
+    "unsupportedLinks": 1,
+    "supportedLinkUrls": 9
   },
   "multicolumn-gan-paper.pdf": {
     "wordRecall": 0.9926,
