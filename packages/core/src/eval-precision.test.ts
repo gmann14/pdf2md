@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 import { describe, expect, it } from "vitest";
-import { computeFidelity, ratchetFailures, type FidelityRow, type TextLayer } from "../../../test-corpus/fidelity";
+import { computeFidelity, mergeBaseline, ratchetFailures, toBaseline, type FidelityRow, type TextLayer } from "../../../test-corpus/fidelity";
 
 const layer = (text: string): TextLayer => ({ pages: [{ text, bandNumbers: [], annotationUrls: [], links: [], internalLinkAnnotations: 0 }] });
 const SOURCE = "one two three four five six seven eight nine ten";
@@ -66,5 +66,22 @@ describe("link precision ratchet", () => {
   it("still uses the rate when the baseline has no count", () => {
     const { unsupportedLinks: _ignored, ...old } = base;
     expect(ratchetFailures(row(1, 23 / 24), old).join("\n")).toMatch(/link precision/);
+  });
+
+  it("keeps a refused drop in link precision failing after a baseline with no count is updated", () => {
+    // The old baseline has no count. The update refuses the lower rate, so it must not
+    // write the count either: the count would excuse that same lower rate from then on.
+    const { unsupportedLinks: _ignored, ...old } = base;
+    const worse = row(1, 20 / 21);
+    const { baseline: merged, refused } = mergeBaseline({ "x.pdf": old }, toBaseline([worse]), new Map());
+    expect(refused.join("\n")).toMatch(/linkPrecision/);
+    expect(ratchetFailures(worse, merged["x.pdf"]).join("\n")).toMatch(/link precision/);
+  });
+
+  it("adds the count to a baseline with no count when the rate did not fall", () => {
+    const { unsupportedLinks: _ignored, ...old } = base;
+    const { baseline: merged, refused } = mergeBaseline({ "x.pdf": old }, toBaseline([row(1, 24 / 25)]), new Map());
+    expect(refused).toEqual([]);
+    expect(merged["x.pdf"].unsupportedLinks).toBe(1);
   });
 });

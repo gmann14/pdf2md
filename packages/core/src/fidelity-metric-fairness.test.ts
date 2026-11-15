@@ -39,6 +39,15 @@ describe("glyphs the text layer could not read", () => {
     expect(m.extraWords).toBe(2);
   });
 
+  it("charges a recovered number one unreadable glyph per digit", () => {
+    // One lost glyph cannot have been a six-digit number: the number is invented.
+    expect(computeFidelity(layer("Year \u0001 total"), "Year 123456 total").extraWords).toBe(1);
+    // Six lost glyphs can.
+    expect(computeFidelity(layer("Year \u0001\u0002\u0003\u0004\u0005\u0006 total"), "Year 123456 total").extraWords).toBe(0);
+    // Four lost glyphs pay for one four-digit number, not for two.
+    expect(computeFidelity(layer("Year \u0001\u0002\u0003\u0004 total"), "Year 2013 2014 total").extraWords).toBe(1);
+  });
+
   it("excuses a Greek letter for a private-use character", () => {
     expect(computeFidelity(layer("Rate \uE001 value"), "Rate λ value").extraWords).toBe(0);
   });

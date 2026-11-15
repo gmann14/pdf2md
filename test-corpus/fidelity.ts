@@ -440,7 +440,7 @@ export function countSpaceBeforePunct(markdown: string): number {
  * Characters PDF.js could not turn into text: control codes and U+FFFD
  * (`unreadable`) and private-use characters (`privateUse`). The converter reads
  * some of them from the font (digits, letters, symbols), so the output may hold
- * up to one token for each.
+ * text for them that the text layer does not (see `unreadableGlyphCost`).
  */
 const UNREADABLE_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFFFD]/g;
 const PRIVATE_USE_GLYPH = /[\uE000-\uF8FF]/g;
@@ -457,9 +457,15 @@ export function countLostGlyphs(text: string): number {
   return unreadable + privateUse;
 }
 
-/** A token the converter can have read from a control code: digits only, or one or two characters. */
-function isReadFromUnreadable(token: string): boolean {
-  return /^\d+$/.test(token) || Array.from(token).length <= 2;
+/**
+ * Unreadable glyphs a token uses up if the converter read it from control codes:
+ * one for a token of one or two characters, one per digit for a longer number.
+ * `undefined` for any other token: it cannot be excused.
+ */
+function unreadableGlyphCost(token: string): number | undefined {
+  const length = Array.from(token).length;
+  if (length <= 2) return 1;
+  return /^\d+$/.test(token) ? length : undefined;
 }
 
 /** A token the converter can have read from a private-use character: one letter outside ASCII (a Greek or maths letter). */
@@ -533,8 +539,9 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
       privateUseLeft--;
       return false;
     }
-    if (unreadableLeft > 0 && isReadFromUnreadable(token)) {
-      unreadableLeft--;
+    const cost = unreadableGlyphCost(token);
+    if (cost !== undefined && cost <= unreadableLeft) {
+      unreadableLeft -= cost;
       return false;
     }
     return true;
@@ -902,6 +909,7 @@ export function mergeBaseline(
       continue;
     }
     const merged: Record<string, unknown> = { ...prev };
+    let linkPrecisionRefused = false;
     for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
       for (const metric of metrics) {
         const was = (prev as unknown as Record<string, number | undefined>)[metric];
@@ -914,9 +922,13 @@ export function mergeBaseline(
           allowed.push(`${file} ${metric} ${was} -> ${now}`);
         } else {
           refused.push(`${file} ${metric} ${now} ${higher ? "<" : ">"} ${was}`);
+          if (metric === "linkPrecision") linkPrecisionRefused = true;
         }
       }
     }
+    // A baseline with no count judges link precision by the rate alone. When the lower rate
+    // was refused, the count is not added: it would excuse that same rate at the next run.
+    if (prev.unsupportedLinks === undefined && linkPrecisionRefused) delete merged.unsupportedLinks;
     // Validity counts: lower is better, per rule. A rule missing from the baseline counts as 0.
     if (next.validity) {
       const rules = new Set([...Object.keys(prev.validity ?? {}), ...Object.keys(next.validity)]) as Set<ValidityRule>;
