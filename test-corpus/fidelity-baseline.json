@@ -329,15 +329,17 @@
   "tables-census-poverty.pdf": {
     "wordRecall": 0.9822,
     "numericRecall": 0.9846,
-    "spaceBeforePunctPer10k": 2.1,
+    "spaceBeforePunctPer10k": 2.4,
     "wordPrecision": 0.996,
     "fragmentRatePer10k": 0,
     "linkPrecision": 0.6889,
-    "linkRecall": 0.9079,
+    "linkRecall": 0.9211,
     "linkTargetAccuracy": 0.9855,
     "validity": {
       "unpaired-asterisk": 190
-    }
+    },
+    "supportedLinkUrls": 32,
+    "unsupportedLinks": 42
   },
   "whitepaper-bitcoin.pdf": {
     "wordRecall": 0.9973,
