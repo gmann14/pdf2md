@@ -73,3 +73,22 @@ describe("glyphs the text layer could not read", () => {
     expect(m.validity["replacement-character"]).toBe(1);
   });
 });
+
+describe("lost glyphs excuse only what a font can give back", () => {
+  it("does not excuse invented two-letter words", () => {
+    const source = "Total \u0001\u0002\u0003\u0004\u0005\u0006 units";
+    const m = computeFidelity(layer(source), "Total xj qz ab units");
+    expect(m.extraWords).toBe(3);
+    expect(m.fragmentRatePer10k).toBeGreaterThan(0);
+  });
+
+  it("does not excuse a single ASCII letter", () => {
+    const m = computeFidelity(layer("Total \u0001 units"), "Total x units");
+    expect(m.extraWords).toBe(1);
+  });
+
+  it("still excuses a recovered number, one glyph per digit", () => {
+    const m = computeFidelity(layer("Total \u0001\u0002 units"), "Total 42 units");
+    expect(m.extraWords).toBe(0);
+  });
+});

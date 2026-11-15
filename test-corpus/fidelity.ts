@@ -467,13 +467,13 @@ export function countLostGlyphs(text: string): number {
 
 /**
  * Unreadable glyphs a token uses up if the converter read it from control codes:
- * one for a token of one or two characters, one per digit for a longer number.
- * `undefined` for any other token: it cannot be excused.
+ * one per digit for a number, one for a single letter outside ASCII (a Greek or
+ * maths letter). `undefined` for any other token: it cannot be excused, so
+ * invented short words and split-word debris still count.
  */
 function unreadableGlyphCost(token: string): number | undefined {
-  const length = Array.from(token).length;
-  if (length <= 2) return 1;
-  return /^\d+$/.test(token) ? length : undefined;
+  if (/^\d+$/.test(token)) return token.length;
+  return isReadFromPrivateUse(token) ? 1 : undefined;
 }
 
 /** A token the converter can have read from a private-use character: one letter outside ASCII (a Greek or maths letter). */
