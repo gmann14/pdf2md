@@ -1432,6 +1432,32 @@ function edgeAlignment(extents: Array<[number, number]>): number {
   return extents.filter(([l]) => Math.abs(l - median) <= ALIGNED_EDGE_TOLERANCE).length / extents.length;
 }
 
+/** A piece of text that is only a number: digits with the usual signs, separators and units. */
+const NUMERIC_PIECE = /^[\s\d.,:%$€£()+\-\u2212\u2013\u2014/*]*\d[\s\d.,:%$€£()+\-\u2212\u2013\u2014/*]*$/;
+/** A column with this share of its lines made of two or more numbers and nothing else is the number columns of a table. */
+const NUMERIC_COLUMN_SHARE = 0.5;
+
+/** Share of a column's lines that are rows of numbers: two or more number-only pieces and no other text. */
+function numericRowShare(items: DetectionItem[]): number {
+  const lines = groupIntoLines(items);
+  if (lines.length === 0) return 0;
+  let rows = 0;
+  for (const line of lines) {
+    let numbers = 0;
+    let onlyNumbers = true;
+    for (const it of line) {
+      if (it.str.trim() === "") continue;
+      if (!NUMERIC_PIECE.test(it.str)) {
+        onlyNumbers = false;
+        break;
+      }
+      numbers++;
+    }
+    if (onlyNumbers && numbers >= 2) rows++;
+  }
+  return rows / lines.length;
+}
+
 /**
  * True when both columns of a detected two-column page are mostly full
  * lines of text, which tables, code listings and contents pages are not.
@@ -1444,6 +1470,15 @@ export function isProseColumnPage(items: DetectionItem[], layout: ColumnLayout):
   );
   const rightItems = below.filter((it) => it.x >= gap);
   const leftItems = below.filter((it) => it.x < gap);
+  // A table's rows of numbers run the full width of their side, so they pass
+  // the fill test below; but a side that is mostly rows of bare numbers is
+  // the number columns of a table (its labels are on the other side), not prose.
+  if (
+    numericRowShare(leftItems) >= NUMERIC_COLUMN_SHARE ||
+    numericRowShare(rightItems) >= NUMERIC_COLUMN_SHARE
+  ) {
+    return false;
+  }
   const right = columnLineExtents(rightItems);
   // A left-hand line that runs into the right column is a full-width element
   // (a heading, a table row), not a line of the column. It would stretch the

@@ -304,7 +304,9 @@ have not yet fully recovered from the March 2023 turmoil.
 
 This box was prepared by the Monetary and Capital Markets Department’s Global Markets Analysis division. The box provides an update on market developments since the October 2023 *Global Financial Stability Report*.
 
-# JAN WORLD ECONOMIC OUTLOOK UPDATE: ANNEX 2024
+# JAN
+
+## 2024 WORLD ECONOMIC OUTLOOK UPDATE: ANNEX
 
 Selected Economies Real GDP Growth
 
@@ -344,6 +346,4 @@ Selected Economies Real GDP Growth
 | United Kingdom | 4.3  | 0.5  | 0.6  | 1.6 | 0.0  | –0.4 |
 | United States  | 1.9  | 2.5  | 2.1  | 1.7 | 0.6  | –0.1 |
 
-Source: International Monetary Fund, World Economic Outlook, January 2024 *Update* Note: The selected economies account for approximately 83 percent of world output. 1/ Difference based on rounded figures for the current and October 2023 WEO forecasts. 2/ Data and forecasts are presented on a fiscal year basis.
-
-.
+Source: International Monetary Fund, World Economic Outlook, January 2024 *Update* . Note: The selected economies account for approximately 83 percent of world output. 1/ Difference based on rounded figures for the current and October 2023 WEO forecasts. 2/ Data and forecasts are presented on a fiscal year basis.
