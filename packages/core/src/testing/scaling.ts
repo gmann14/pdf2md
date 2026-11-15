@@ -26,27 +26,51 @@ export function medianMs(run: () => void | Promise<void>, repeats = 5): number |
   return step(0);
 }
 
+/** One timing must use at least this much CPU, or the ratio of two timings is mostly noise. */
+const MIN_TIMED_MS = 1;
+const MAX_BATCH = 2 ** 16;
+
 /**
  * time(4n) / time(n) for synchronous work. About 4 for linear work, about 16
  * for quadratic work, about 1 for work that does not depend on n.
- * The 0.25 ms floor stops a near-zero time at n from producing a huge ratio.
+ * Work that is too quick to time once is run in a batch (the same number of runs at both sizes), so the
+ * ratio stays true at small n. A floor on the time at n would not: it reports quadratic work as linear.
  */
 export function scalingRatio(work: (n: number) => void, n: number, repeats = 5): number {
   work(n); // warm up
-  const small = medianMs(() => work(n), repeats) as number;
-  const large = medianMs(() => work(n * 4), repeats) as number;
+  const batched = (size: number, batch: number) => () => {
+    for (let i = 0; i < batch; i++) work(size);
+  };
+  // Double the batch until the time at n is long enough to trust. The time that passes this test is the
+  // one used, so code that gets faster as it warms up cannot slip back under the limit.
+  let batch = 1;
+  let small = medianMs(batched(n, batch), repeats) as number;
+  while (small < MIN_TIMED_MS && batch < MAX_BATCH) {
+    batch *= 2;
+    small = medianMs(batched(n, batch), repeats) as number;
+  }
+  const large = medianMs(batched(n * 4, batch), repeats) as number;
+  // The floor only matters for work that is still under a quarter of a millisecond after 65,536 runs.
   return large / Math.max(small, 0.25);
 }
 
 /** The same for async work such as convert(). */
 export async function scalingRatioAsync(work: (n: number) => Promise<void>, n: number, repeats = 3): Promise<number> {
   await work(n);
-  const small = await medianMs(() => work(n), repeats);
-  const large = await medianMs(() => work(n * 4), repeats);
+  const batched = (size: number, batch: number) => async () => {
+    for (let i = 0; i < batch; i++) await work(size);
+  };
+  let batch = 1;
+  let small = await medianMs(batched(n, batch), repeats);
+  while (small < MIN_TIMED_MS && batch < MAX_BATCH) {
+    batch *= 2;
+    small = await medianMs(batched(n, batch), repeats);
+  }
+  const large = await medianMs(batched(n * 4, batch), repeats);
   return large / Math.max(small, 0.25);
 }
 
-/** Best of three attempts, so one noisy run cannot fail a test. */
+/** Best of up to `attempts` measurements (it stops at the first one under `limit`), so one noisy run cannot fail a test. */
 export function bestRatio(measure: () => number, limit = 6, attempts = 5): number {
   let best = Infinity;
   for (let i = 0; i < attempts && best >= limit; i++) best = Math.min(best, measure());
