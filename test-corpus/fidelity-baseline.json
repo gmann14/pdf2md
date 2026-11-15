@@ -189,8 +189,8 @@
     "validity": {
       "unpaired-asterisk": 3
     },
-    "unsupportedLinks": 1,
-    "supportedLinkUrls": 9
+    "supportedLinkUrls": 9,
+    "unsupportedLinks": 1
   },
   "multicolumn-gan-paper.pdf": {
     "wordRecall": 0.9926,
