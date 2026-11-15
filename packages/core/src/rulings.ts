@@ -695,8 +695,9 @@ function baselines(items: GridText[]): Baseline[] {
     const line = grouped[i];
     const below = grouped[i + 1];
     const above = lines[lines.length - 1];
-    if (below && isScriptOf(line, below, SUPERSCRIPT_RISE)) below.items.push(...line.items);
-    else if (above && isScriptOf(line, above, SUBSCRIPT_DROP)) above.items.push(...line.items);
+    // A loop, not push(...items): a spread of a very long line overflows the call stack.
+    if (below && isScriptOf(line, below, SUPERSCRIPT_RISE)) for (const item of line.items) below.items.push(item);
+    else if (above && isScriptOf(line, above, SUBSCRIPT_DROP)) for (const item of line.items) above.items.push(item);
     else lines.push(line);
   }
   for (const line of lines) line.items.sort((a, b) => a.x - b.x);

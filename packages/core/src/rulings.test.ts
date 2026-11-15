@@ -357,3 +357,18 @@ describe("buildGrids and fillGrid scale with the size of the table (TB-9, TB-10)
     expect(bestRatio(() => scalingRatio(work, 1500, 3))).toBeLessThan(6);
   });
 });
+
+describe("fillGrid with a very long run of raised marks", () => {
+  it("does not throw on 200,000 marks above one line", () => {
+    const [grid] = buildGrids([...XS.map((x) => v(x, 100, 190)), ...YS.map((y) => h(y, 72, 472))]);
+    const marks: GridText[] = [];
+    for (let i = 0; i < 200_000; i++) marks.push({ str: "1", x: 80 + (i % 80), y: 109.5, width: 0.5, height: 6 });
+    const items = [
+      text("Feature", 76, 114), text("Description", 176, 114), text("Status", 376, 114),
+      text("Login", 76, 134), text("Sign in", 176, 134), text("Done", 376, 134),
+      text("Search", 76, 164), text("Find", 176, 164), text("Done", 376, 164),
+      ...marks,
+    ];
+    expect(() => fillGrid(grid, items)).not.toThrow();
+  });
+});
