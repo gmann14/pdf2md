@@ -103,7 +103,7 @@ describe("makePdf, new features", () => {
   it("writes document information", async () => {
     const data = makePdf({ pages: [BODY], info: { Title: "Annual (draft) report", Author: "A. Writer" } });
     const { doc } = await open(data);
-    const { info } = (await doc.getMetadata()) as { info: Record<string, unknown> };
+    const { info } = (await doc.getMetadata()) as unknown as { info: Record<string, unknown> };
     expect(info.Title).toBe("Annual (draft) report");
     expect(info.Author).toBe("A. Writer");
   });
@@ -115,6 +115,34 @@ describe("makePdf, new features", () => {
     expect(fnArray).toContain(OPS.setTextRise);
     expect(fnArray).toContain(OPS.setCharSpacing);
     expect(fnArray).toContain(OPS.setWordSpacing);
+  });
+
+  it("writes curly quotes, dashes and the euro sign as themselves", async () => {
+    const line = "It\u2019s \u201Cquoted\u201D \u2013 caf\u00E9 \u20AC na\u00EFve \u2014 done\u2026";
+    const { doc } = await open(makePdf({ pages: [[{ text: line, x: 72, y: 700 }]] }));
+    const text = await (await doc.getPage(1)).getTextContent();
+    expect(text.items.map((item) => ("str" in item ? item.str : "")).join("")).toBe(line);
+  });
+
+  it("refuses text that a standard font cannot write, instead of writing another character", () => {
+    expect(() => makePdf({ pages: [[{ text: "arrow \u2192 here", x: 72, y: 700 }]] })).toThrow(/U\+2192/);
+    expect(() => makePdf({ pages: [[{ text: "\u65E5\u672C", x: 72, y: 700 }]] })).toThrow(/U\+65E5/);
+  });
+
+  it("writes titles outside Latin-1 in the information dictionary and the outline", async () => {
+    const title = "Dash \u2014 caf\u00E9 \u65E5\u672C (1)";
+    const data = makePdf({ pages: [BODY], info: { Title: title }, outline: [{ title, page: 1 }] });
+    const { doc } = await open(data);
+    const { info } = (await doc.getMetadata()) as unknown as { info: Record<string, unknown> };
+    expect(info.Title).toBe(title);
+    expect((await doc.getOutline())[0].title).toBe(title);
+  });
+
+  it("refuses a page number that does not exist, instead of dropping the item", () => {
+    // Pages are 1-based. A link on "page 0" used to be left out without a word.
+    expect(() => makePdf({ pages: [BODY], links: [{ page: 0, rect: [72, 696, 200, 711], url: "https://example.com/" }] })).toThrow(/links.*page 0/);
+    expect(() => makePdf({ pages: [BODY], rules: [{ page: 2, x1: 0, y1: 0, x2: 9, y2: 9 }] })).toThrow(/rules.*page 2/);
+    expect(() => makePdf({ pages: [BODY], rotate: { 3: 90 } })).toThrow(/rotate.*page 3/);
   });
 
   it("keeps the text readable with every feature on one page", async () => {
