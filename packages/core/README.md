@@ -118,6 +118,8 @@ Prints to stdout unless `--out` is given. Warnings and errors go to stderr.
 The tool refuses to overwrite an input file, including through a symlink or a
 hard link, and writes each output file through a temporary file and a rename, so
 a crash never leaves a half-written file.
+A symlink at an output path is replaced by the new file; the file it pointed at
+is not touched.
 Exit codes: `0` success, `2` partial (converted with warnings), `1` failure.
 
 ## Conversion Pipeline

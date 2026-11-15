@@ -363,16 +363,92 @@ describe("pdf2md CLI (built binary)", () => {
     expect(code).toBe(0);
   });
 
-  it.skipIf(!posix)("writes through a symlinked output and keeps the link (AP-1)", () => {
-    const real = join(dir, "ap1-notes-real.md");
+  // A link at the output path may have been planted by someone else in a shared folder.
+  // The CLI replaces the link with the new file and never writes to the file it points at.
+  it.skipIf(!posix)("replaces a symlinked output and leaves the file it points at alone (AP-1)", () => {
+    const other = join(dir, "ap1-notes-real.md");
     const link = join(dir, "ap1-notes-link.md");
-    writeFileSync(real, "old\n");
-    symlinkSync(real, link);
+    writeFileSync(other, "old\n");
+    symlinkSync(other, link);
 
     expect(cli([simple, "-o", link]).code).toBe(0);
 
-    expect(lstatSync(link).isSymbolicLink()).toBe(true);
-    expect(readFileSync(real, "utf8")).toContain("# Annual Report 2025");
+    expect(readFileSync(other, "utf8")).toBe("old\n");
+    expect(lstatSync(link).isFile()).toBe(true);
+    expect(readFileSync(link, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("never follows a link planted under a batch output name (AP-1)", () => {
+    const folder = join(dir, "ap1-planted-in");
+    const outDir = join(dir, "ap1-planted-out");
+    const victim = join(dir, "ap1-victim.txt");
+    mkdirSync(folder);
+    mkdirSync(outDir);
+    copyFileSync(simple, join(folder, "a.pdf"));
+    copyFileSync(simple, join(folder, "b.pdf"));
+    copyFileSync(simple, join(folder, "c.pdf"));
+    writeFileSync(victim, "keep me\n");
+    symlinkSync(victim, join(outDir, "a.md")); // to a file
+    symlinkSync("/dev/null", join(outDir, "b.md")); // to a device
+    symlinkSync(join(dir, "ap1-not-there.txt"), join(outDir, "c.md")); // dangling
+
+    const { code } = cli([folder, "--out", outDir, "-q"]);
+
+    expect(code).toBe(0);
+    expect(readFileSync(victim, "utf8")).toBe("keep me\n");
+    expect(existsSync(join(dir, "ap1-not-there.txt"))).toBe(false);
+    for (const name of ["a.md", "b.md", "c.md"]) {
+      expect(lstatSync(join(outDir, name)).isFile(), name).toBe(true);
+      expect(readFileSync(join(outDir, name), "utf8"), name).toContain("# Annual Report 2025");
+    }
+    expect(readdirSync(outDir).sort()).toEqual(["a.md", "b.md", "c.md"]);
+  });
+
+  it.skipIf(!posix)("replaces a dangling symlink and does not create the file it names (AP-1)", () => {
+    const missing = join(dir, "ap1-dangling-target.md");
+    const link = join(dir, "ap1-dangling-link.md");
+    symlinkSync(missing, link);
+
+    expect(cli([simple, "-o", link]).code).toBe(0);
+
+    expect(existsSync(missing)).toBe(false);
+    expect(lstatSync(link).isFile()).toBe(true);
+    expect(readFileSync(link, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("writes to /dev/stdout whether stdout is a pipe or a file (AP-1)", () => {
+    const piped = cli([simple, "-o", "/dev/stdout"]);
+    expect(piped.code).toBe(0);
+    expect(piped.stdout).toContain("# Annual Report 2025");
+
+    const captured = join(dir, "ap1-stdout.md");
+    const fd = openSync(captured, "w");
+    let res;
+    try {
+      res = spawnSync(process.execPath, [bin, simple, "-o", "/dev/stdout"], { cwd: dir, stdio: ["ignore", fd, "pipe"], encoding: "utf8" });
+    } finally {
+      closeSync(fd);
+    }
+    expect(res.stderr).toBe("");
+    expect(res.status).toBe(0);
+    expect(readFileSync(captured, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("removes its temporary file when the write fails (AP-1)", () => {
+    const folder = join(dir, "ap1-failed-in");
+    const outDir = join(dir, "ap1-failed-out");
+    mkdirSync(folder);
+    copyFileSync(simple, join(folder, "a.pdf"));
+    // A folder with something in it sits where a.md should go, so the rename fails.
+    mkdirSync(join(outDir, "a.md"), { recursive: true });
+    writeFileSync(join(outDir, "a.md", "keep.txt"), "x");
+
+    const { code, stderr } = cli([folder, "--out", outDir, "-q"]);
+
+    expect(code).toBe(1);
+    expect(stderr).toMatch(/^Error: /);
+    expect(readdirSync(outDir)).toEqual(["a.md"]);
+    expect(readdirSync(join(outDir, "a.md"))).toEqual(["keep.txt"]);
   });
 
   it.skipIf(!posix)("keeps the permission bits of an output file it replaces (AP-1)", () => {

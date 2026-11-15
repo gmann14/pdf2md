@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
-import { fstatSync } from "node:fs";
-import { chmod, mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { constants, fstatSync } from "node:fs";
+import { lstat, mkdir, open, readFile, readdir, readlink, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { convert, oversizedResult } from "../converter.js";
 import { validatePageRange } from "../pages.js";
@@ -247,29 +248,88 @@ function hasCode(err: unknown, ...codes: string[]): boolean {
   return err instanceof Error && codes.includes((err as NodeJS.ErrnoException).code ?? "");
 }
 
-/** Writes to a temporary file in the same folder, then renames it, so a crash never leaves half a file. */
-async function writeOutput(path: string, text: string): Promise<void> {
-  await mkdir(dirname(path), { recursive: true });
-  // Write through a symlink to the file it names, as a plain write does, so the link is kept.
-  const final = await realpath(path).catch(() => path);
-  const existing = await stat(final).catch(() => undefined);
-  // A device or a pipe (/dev/null, /dev/stdout) cannot be replaced by a rename: write straight to it.
-  if (existing !== undefined && !existing.isFile()) {
-    await writeFile(final, text);
-    return;
-  }
-  // A short name of its own: the output name plus a suffix can pass the file-name length limit.
-  const tmp = join(dirname(final), `.pdf2md-${process.pid}.tmp`);
+/**
+ * Standard output or standard error, when `path` is that stream under another
+ * name: /dev/stdout, /dev/stderr or /dev/fd/1 while the stream is sent to a file.
+ * The name is checked first (/dev/stdout is a link to fd/1 on macOS and to
+ * /proc/self/fd/1 on Linux), because macOS reports its own device number for
+ * files reached through /dev/fd, so comparing device and inode is not enough there.
+ */
+async function standardStream(path: string): Promise<NodeJS.WriteStream | undefined> {
+  const names = [resolve(path)];
   try {
-    await writeFile(tmp, text);
-    // The new file takes the place of the old one, so it keeps the old permission bits.
-    if (existing !== undefined) await chmod(tmp, existing.mode & 0o7777);
-    await rename(tmp, final);
+    names.push(resolve(dirname(path), await readlink(path)));
+  } catch {
+    // Not a link.
+  }
+  const target = await stat(path, { bigint: true }).catch(() => undefined);
+  for (const stream of [process.stdout, process.stderr]) {
+    if (names.includes(`/dev/fd/${stream.fd}`) || names.includes(`/proc/self/fd/${stream.fd}`)) return stream;
+    try {
+      const own = fstatSync(stream.fd, { bigint: true });
+      if (target !== undefined && own.dev === target.dev && own.ino === target.ino) return stream;
+    } catch {
+      // A closed stream cannot be the target.
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Writes to a new temporary file in the same folder, then renames it into place,
+ * so a crash never leaves half a file.
+ *
+ * It never writes through a symlink to another file. A link at the output path
+ * may have been planted by someone else in a shared folder, so the rename
+ * replaces the link itself and the file it points at is left alone.
+ *
+ * `named` is true when the user typed this exact path (`--out file`), false when
+ * the name was made from an input file name. Only a named path may be a device
+ * or a pipe such as /dev/null or /dev/stdout, which is written to directly.
+ */
+async function writeOutput(path: string, text: string, named: boolean): Promise<void> {
+  await mkdir(dirname(path), { recursive: true });
+  const existing = await lstat(path).catch(() => undefined);
+  if (named && existing !== undefined) {
+    const target = existing.isSymbolicLink() ? await stat(path).catch(() => undefined) : existing;
+    if (target !== undefined && !target.isFile() && !target.isDirectory()) {
+      await writeFile(path, text);
+      return;
+    }
+    const stream = await standardStream(path);
+    if (stream !== undefined) {
+      await new Promise<void>((done, fail) => stream.write(text, (err) => (err ? fail(err) : done())));
+      return;
+    }
+  }
+  // A short name of its own: the output name plus a suffix can pass the file-name length
+  // limit. The random part means nobody can put a file or a link there first.
+  const tmp = join(dirname(path), `.pdf2md-${process.pid}-${randomBytes(8).toString("hex")}.tmp`);
+  let created = false;
+  try {
+    // "wx" fails when the name exists, so the temporary file is always a new file of ours.
+    const handle = await open(tmp, "wx");
+    created = true;
+    try {
+      await handle.writeFile(text);
+      // The new file takes the place of the old one, so it keeps the old permission bits.
+      if (existing?.isFile()) await handle.chmod(existing.mode & 0o7777);
+    } finally {
+      await handle.close();
+    }
+    await rename(tmp, path);
   } catch (err) {
-    await rm(tmp, { force: true });
+    if (created) await rm(tmp, { force: true });
     // No right to add a file to the folder, but the output file itself may be writable.
-    if (existing !== undefined && hasCode(err, "EACCES", "EPERM")) {
-      await writeFile(final, text);
+    // O_NOFOLLOW refuses a link swapped in after the check; a file with a second hard
+    // link is left alone, because writing in place would change it under its other name.
+    if (!created && existing?.isFile() && existing.nlink === 1 && hasCode(err, "EACCES", "EPERM")) {
+      const handle = await open(path, constants.O_WRONLY | constants.O_TRUNC | (constants.O_NOFOLLOW ?? 0));
+      try {
+        await handle.writeFile(text);
+      } finally {
+        await handle.close();
+      }
       return;
     }
     throw err;
@@ -334,7 +394,8 @@ async function run(config: CliConfig): Promise<number> {
     if (target === undefined) {
       process.stdout.write(text);
     } else {
-      await writeOutput(target, text);
+      // A name made from the input name inside --out <dir> was not typed by the user.
+      await writeOutput(target, text, target === config.out);
     }
     return exitCodeFor(result);
   }
@@ -370,7 +431,7 @@ async function run(config: CliConfig): Promise<number> {
       exitCode = EXIT_FAILURE;
       continue;
     }
-    await writeOutput(target, render(result, config.options));
+    await writeOutput(target, render(result, config.options), false);
     if (!config.quiet) console.error(`${file} -> ${target}`);
   }
   return exitCode;

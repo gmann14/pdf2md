@@ -59,8 +59,11 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   Output files are written to a temporary file and renamed into place, so a crash
   leaves the old file or the new one, never half of one.
   A PDF redirected into stdin (`pdf2md - -o in.pdf < in.pdf`) is protected too.
-  The rename keeps the old file's permission bits and writes through a symlinked
-  output; devices such as `/dev/null` and `/dev/stdout` are written directly.
+  The rename keeps the old file's permission bits. Devices such as `/dev/null`
+  and `/dev/stdout` are written directly when named with `--out`.
+- **CLI never writes through a symlink.** A link at the output path, for example
+  one planted in a shared `--out` folder, is replaced by the new file. The file it
+  pointed at is left alone. Before, the Markdown was written into that file.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold
