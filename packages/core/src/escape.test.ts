@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
-import { escapeMarkdownText, findBareUrls, type EscapeContext } from "./escape.js";
+import { escapeLineStart, escapeMarkdownText, findBareUrls, type EscapeContext } from "./escape.js";
 import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 const R = String.raw;
 
@@ -131,5 +132,56 @@ describe("convert escapes Markdown characters in PDF text", () => {
     expect(md).toContain(R`Wrap it in \<div> or \<script>alert(1)\</script> tags`);
     expect(md).toContain(R`\+ 5% growth was reported for the year`);
     expect(md).toContain(R`Costs were \~\~struck\~\~ and a \`tick\` was shown`);
+  });
+});
+
+describe("escapeLineStart after a list marker has been removed", () => {
+  it.each([
+    ["* marks a required field", R`\* marks a required field`],
+    ["* * *", R`\* * *`],
+    ["*", R`\*`],
+    ["*emphasis* written by the converter", "*emphasis* written by the converter"],
+    ["**bold** written by the converter", "**bold** written by the converter"],
+    [R`\* already escaped`, R`\* already escaped`],
+  ])("%j becomes %j", (input, expected) => {
+    expect(escapeLineStart(input)).toBe(expected);
+  });
+
+  it("keeps a star that opens the text of a numbered item", async () => {
+    const lines: TestPdfLine[] = [
+      { text: "Plain body prose sets the body font for this page of the document here.", x: 72, y: 740, size: 11 },
+      { text: "1. * marks a field that every applicant has to fill in before sending.", x: 72, y: 690, size: 11 },
+    ];
+    const result = await convert(makePdf({ pages: [lines] }));
+    expect(result.markdown).toContain(R`1. \* marks a field that every applicant has to fill in before sending.`);
+  });
+});
+
+describe("a bare URL next to an escaped character", () => {
+  it("is linked without the backslash of the escape that follows it", async () => {
+    const texts = [
+      "GET https://api.example.com/users/<id>/posts returns the posts of one user.",
+      "The data are at https://example.com/data* and were checked by the authors.",
+    ];
+    const lines: TestPdfLine[] = texts.map((text, i) => ({ text, x: 72, y: 700 - i * 40, size: 11 }));
+    const md = (await convert(makePdf({ pages: [lines] }))).markdown;
+    expect(md).toContain(R`[https://api.example.com/users/](https://api.example.com/users/)\<id>/posts`);
+    expect(md).toContain(R`[https://example.com/data](https://example.com/data)\* and`);
+  });
+});
+
+describe("line breaks in heading, table cell and link text", () => {
+  it.each([
+    ["a \n \n b", "heading", "a b"],
+    ["a\r\n  b\n\nc", "table-cell", "a b c"],
+    ["\nabc\n", "link-text", " abc "],
+    ["no break   here", "table-cell", "no break   here"],
+  ] as [string, EscapeContext, string][])("%j in %s becomes %j", (input, context, expected) => {
+    expect(escapeMarkdownText(input, context)).toBe(expected);
+  });
+
+  it("takes linear time on a long run of spaces", () => {
+    const ratio = bestRatio(() => scalingRatio((n) => void escapeMarkdownText(`a${" ".repeat(n)}b`, "heading"), 5_000));
+    expect(ratio).toBeLessThan(6);
   });
 });

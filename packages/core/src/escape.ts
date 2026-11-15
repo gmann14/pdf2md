@@ -97,7 +97,9 @@ function escapeInline(text: string, context: EscapeContext, allStars: boolean): 
 export function escapeLineStart(markdown: string): string {
   if (/^#{1,6}(?=\s|$)/.test(markdown)) return "\\" + markdown;
   if (/^>/.test(markdown)) return "\\" + markdown;
-  if (/^[-+](?=\s|$)/.test(markdown)) return "\\" + markdown;
+  // A `*` between spaces is left alone inside a line, so it can open the text
+  // once a list marker has been taken off ("1. * marks a required field").
+  if (/^[-+*](?=\s|$)/.test(markdown)) return "\\" + markdown;
   if (/^(?:-[ \t]*){3,}$/.test(markdown) || /^(?:_[ \t]*){3,}$/.test(markdown) || /^=+$/.test(markdown)) {
     return "\\" + markdown;
   }
@@ -119,10 +121,24 @@ function escapeUrl(url: string): string {
   return /\s/.test(clean) || !balanced || depth !== 0 ? `<${clean}>` : clean;
 }
 
+/**
+ * Line breaks, with the white space around them, become one space. Written
+ * without `\s*[\r\n]+\s*`: that pattern rescans a long run of spaces from
+ * every start position (quadratic).
+ */
+function joinLines(text: string): string {
+  if (!/[\r\n]/.test(text)) return text;
+  const parts = text.split(/[\r\n]+/);
+  const last = parts.length - 1;
+  return parts
+    .map((part, index) => (index === 0 ? part.trimEnd() : index === last ? part.trimStart() : part.trim()))
+    .filter((part, index) => index === 0 || index === last || part.length > 0)
+    .join(" ");
+}
+
 export function escapeMarkdownText(text: string, context: EscapeContext): string {
   if (context === "link-url") return escapeUrl(text);
-  const oneLine =
-    context === "inline" || context === "paragraph-start" ? text : text.replace(/\s*[\r\n]+\s*/g, " ");
+  const oneLine = context === "inline" || context === "paragraph-start" ? text : joinLines(text);
   let first = escapeInline(oneLine, context, false);
   // Where one `*` had to be escaped (a footnote sign, a separator row such as
   // "* * *", code with `*=`), a lone `*` between spaces is escaped too: it

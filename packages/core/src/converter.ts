@@ -3156,13 +3156,16 @@ export function autoLinkUrls(markdown: string): string {
 
       // Link bare URLs only outside existing Markdown links, so a URL inside
       // link text (`[see https://x](https://x)`) is not wrapped a second time.
+      // A URL stops at a backslash: it is the escape of the character after
+      // the URL (`https://x.org/<id>` is written `https://x.org/\<id>`), and
+      // inside the link it would escape the closing `]` instead.
       return line
         .split(MARKDOWN_LINK_SPLIT)
         .map((segment, index) =>
           index % 2 === 1
             ? segment
             : segment.replace(
-                /(?<!\]\()(?<!\[)(https?:\/\/[^\s\])<>*]+)/g,
+                /(?<!\]\()(?<!\[)(https?:\/\/[^\s\])<>*\\]+)/g,
                 (match) => `[${match}](${match})`,
               ),
         )
