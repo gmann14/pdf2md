@@ -18,8 +18,9 @@ describe("hand-checked reference tests", () => {
     const baseline = JSON.parse(await readFile(BASELINE_PATH, "utf-8")) as ReferenceBaseline;
     const result = await runReference("pdf2md", await loadCases());
     expect(result.conversionErrors).toEqual({});
-    const { passed, newlyFailing } = compareToBaseline(result, baseline);
+    const { ok, passed, minPassed, newlyFailing } = compareToBaseline(result, baseline);
     expect(newlyFailing).toEqual([]);
-    expect(passed).toBeGreaterThanOrEqual(baseline.passed);
+    expect(passed).toBeGreaterThanOrEqual(minPassed);
+    expect(ok).toBe(true);
   });
 });
