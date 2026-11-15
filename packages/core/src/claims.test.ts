@@ -67,7 +67,16 @@ const publicFiles = [
   path.join(rootDir, "packages/core/README.md"),
   path.join(rootDir, "packages/mcp/README.md"),
   ...walk(path.join(rootDir, "apps/web/src")),
+  // The blog posts: Markdown files that the site publishes at /blog/<slug>.
+  ...walk(path.join(rootDir, "apps/web/content")),
 ];
+
+/**
+ * Claims that were already on a public page when the blog folder was added to the scan.
+ * Each one needs a decision from the owner: reword the page, or prove the claim.
+ * Never add a line here to make a new claim pass.
+ */
+const KNOWN_UNPROVED = ['apps/web/content/blog/how-to-convert-pdf-to-markdown.md: "fastest"'];
 
 describe("claim scanner", () => {
   it("flags superlatives and comparisons", () => {
@@ -75,6 +84,17 @@ describe("claim scanner", () => {
       "fastest",
       "better than",
     ]);
+  });
+
+  it("flags a phrase split over a line break or wider white space", () => {
+    // Wrapped Markdown and JSX text put a line break inside a phrase; the page still shows it.
+    const text = "It is faster\nthan every other tool, the\n  only one with state of the\nart tables, and more  accurate than most.";
+    expect(findClaims(text)).toEqual(["faster than", "the only", "state of the art", "more accurate than"]);
+  });
+
+  it("flags 'the best for', and still ignores a 'Best for' column heading", () => {
+    expect(findClaims("pdf2md is the best for agents.")).toEqual(["best"]);
+    expect(findClaims("| Tool | Best for | Browser |")).toEqual([]);
   });
 
   it("ignores harmless uses of the word best", () => {
@@ -124,6 +144,13 @@ describe("public copy", () => {
         .filter((phrase) => !allowed.has(phrase))
         .map((phrase) => `${path.relative(rootDir, file)}: "${phrase}"`),
     );
-    expect(unproved).toEqual([]);
+    expect(unproved).toEqual(KNOWN_UNPROVED);
+  });
+
+  it("reads the blog posts as well as the pages", () => {
+    const names = publicFiles.map((file) => path.relative(rootDir, file));
+    expect(names).toContain("README.md");
+    expect(names.some((name) => name.startsWith(path.join("apps/web/src", "app")))).toBe(true);
+    expect(names.filter((name) => name.startsWith(path.join("apps/web/content", "blog"))).length).toBeGreaterThan(0);
   });
 });
