@@ -18,7 +18,7 @@ const row = (over: Partial<FidelityRow>): FidelityRow => ({
   linkAnnotations: 0, bareUrls: 0, outputLinks: 0, linkPrecision: 1, outputWords: 10_000, spaceBeforePunct: 0,
   spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
   wordPrecision: 0.999, extraWords: 10, fragmentRatePer10k: 0, linkRecall: undefined, linkTargetAccuracy: undefined,
-  internalLinkAnnotations: 0, sourceLinks: 0, ...over,
+  internalLinkAnnotations: 0, sourceLinks: 0, validity: {}, ...over,
 } as FidelityRow);
 const base = { wordRecall: 0.995, numericRecall: 1, linkPrecision: 1, spaceBeforePunctPer10k: 0, wordPrecision: 0.999 };
 
@@ -52,6 +52,45 @@ describe("fidelity ratchet rules", () => {
     const allowed = mergeBaseline(old, fresh, new Map([["x.pdf", "table now emitted as a table; header row words no longer doubled"]]));
     expect(allowed.baseline["x.pdf"].wordRecall).toBe(0.98);
     expect(allowed.refused).toEqual([]);
+  });
+
+  it("fails when a baseline entry lacks a number, instead of comparing with NaN and passing", () => {
+    const bad = row({ wordRecall: 0.1, numericRecall: 0, spaceBeforePunctPer10k: 900 });
+    expect(ratchetFailures(bad, {} as FidelityBaseline[string]).join("\n")).toMatch(/baseline has no wordRecall/);
+    const typo = { ...base, numericRecall: undefined } as unknown as FidelityBaseline[string];
+    expect(ratchetFailures(bad, typo).join("\n")).toMatch(/baseline has no numericRecall/);
+    const nulled = { ...base, wordPrecision: null } as unknown as FidelityBaseline[string];
+    expect(ratchetFailures(row({ wordPrecision: 0.5 }), nulled).join("\n")).toMatch(/baseline has no wordPrecision/);
+  });
+
+  it("fails when a PDF whose baseline output had no links now outputs links the PDF does not have", () => {
+    const noLinks = { wordRecall: 0.995, numericRecall: 1, spaceBeforePunctPer10k: 0, wordPrecision: 0.999 };
+    expect(ratchetFailures(row({ outputLinks: 5, linkPrecision: 0 }), noLinks).join("\n")).toMatch(/link precision 0\.0%/);
+    expect(ratchetFailures(row({ outputLinks: 5, linkPrecision: 1 }), noLinks)).toEqual([]);
+    expect(ratchetFailures(row({ outputLinks: 0, linkPrecision: undefined }), noLinks)).toEqual([]);
+  });
+
+  it("refuses a link metric that has nothing left to measure, and lets an allowed one go", () => {
+    const linked = { ...base, linkRecall: 0.9, linkTargetAccuracy: 1 };
+    const old: FidelityBaseline = { "x.pdf": linked };
+    // Every link dropped: recall 0, and no precision or target accuracy to report.
+    const fresh: FidelityBaseline = { "x.pdf": { wordRecall: 0.995, numericRecall: 1, spaceBeforePunctPer10k: 0, wordPrecision: 0.999, linkRecall: 0 } };
+    const kept = mergeBaseline(old, fresh, new Map());
+    expect(kept.baseline["x.pdf"]).toEqual(linked);
+    expect(kept.refused).toEqual(["x.pdf linkPrecision none < 1", "x.pdf linkRecall 0 < 0.9", "x.pdf linkTargetAccuracy none < 1"]);
+    const allowed = mergeBaseline(old, fresh, new Map([["x.pdf", "links removed on purpose in this test"]]));
+    expect(allowed.baseline["x.pdf"]).toEqual(fresh["x.pdf"]);
+    // The gate must be green on the merged baseline, or an allowed regression could never be accepted.
+    const now = row({ sourceLinks: 3, linkRecall: 0, linkPrecision: undefined, linkTargetAccuracy: undefined });
+    expect(ratchetFailures(now, allowed.baseline["x.pdf"])).toEqual([]);
+  });
+
+  it("refuses to write a first link precision below 1 into a baseline that had no links", () => {
+    const noLinks = { wordRecall: 0.995, numericRecall: 1, spaceBeforePunctPer10k: 0 };
+    const merged = mergeBaseline({ "x.pdf": noLinks }, { "x.pdf": { ...noLinks, linkPrecision: 0.4 } }, new Map());
+    expect(merged.refused).toEqual(["x.pdf linkPrecision 0.4 < 1"]);
+    expect(merged.baseline["x.pdf"].linkPrecision).toBeUndefined();
+    expect(mergeBaseline({ "x.pdf": noLinks }, { "x.pdf": { ...noLinks, linkPrecision: 1 } }, new Map()).baseline["x.pdf"].linkPrecision).toBe(1);
   });
 });
 
