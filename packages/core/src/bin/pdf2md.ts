@@ -2,7 +2,7 @@
 
 import { randomBytes } from "node:crypto";
 import { constants, fstatSync } from "node:fs";
-import { lstat, mkdir, open, readFile, readdir, readlink, rename, rm, stat, writeFile } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, readdir, readlink, rename, rm, stat, type FileHandle } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { convert, oversizedResult } from "../converter.js";
 import { validatePageRange } from "../pages.js";
@@ -276,29 +276,56 @@ async function standardStream(path: string): Promise<NodeJS.WriteStream | undefi
 }
 
 /**
+ * Opens a path the user named and returns the handle when it is a character
+ * device such as /dev/null. The check is made on the open handle, never on the
+ * name, so the path cannot be swapped for another file between the check and the
+ * write. The open creates nothing, truncates nothing and does not wait.
+ */
+async function openCharacterDevice(path: string, isLink: boolean): Promise<FileHandle | undefined> {
+  const noFollow = isLink ? 0 : (constants.O_NOFOLLOW ?? 0);
+  let handle: FileHandle;
+  try {
+    handle = await open(path, constants.O_WRONLY | (constants.O_NONBLOCK ?? 0) | noFollow);
+  } catch {
+    return undefined;
+  }
+  if ((await handle.stat()).isCharacterDevice()) return handle;
+  await handle.close();
+  return undefined;
+}
+
+/**
  * Writes to a new temporary file in the same folder, then renames it into place,
  * so a crash never leaves half a file.
  *
- * It never writes through a symlink to another file. A link at the output path
- * may have been planted by someone else in a shared folder, so the rename
- * replaces the link itself and the file it points at is left alone.
+ * It never writes through a symlink to another file, and never writes into an
+ * existing file in place. A link at the output path may have been planted by
+ * someone else in a shared folder, so the rename replaces the link itself and the
+ * file it points at is left alone.
  *
  * `named` is true when the user typed this exact path (`--out file`), false when
- * the name was made from an input file name. Only a named path may be a device
- * or a pipe such as /dev/null or /dev/stdout, which is written to directly.
+ * the name was made from an input file name. Only a named path may be standard
+ * output or a character device (/dev/stdout, /dev/null), which cannot be replaced
+ * by a rename and is written to directly.
  */
 async function writeOutput(path: string, text: string, named: boolean): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   const existing = await lstat(path).catch(() => undefined);
   if (named && existing !== undefined) {
-    const target = existing.isSymbolicLink() ? await stat(path).catch(() => undefined) : existing;
-    if (target !== undefined && !target.isFile() && !target.isDirectory()) {
-      await writeFile(path, text);
-      return;
-    }
     const stream = await standardStream(path);
     if (stream !== undefined) {
       await new Promise<void>((done, fail) => stream.write(text, (err) => (err ? fail(err) : done())));
+      return;
+    }
+    // This look at the name only saves opening ordinary files. The check that counts is on the handle.
+    const target = existing.isSymbolicLink() ? await stat(path).catch(() => undefined) : existing;
+    const device = target?.isCharacterDevice() ? await openCharacterDevice(path, existing.isSymbolicLink()) : undefined;
+    if (device !== undefined) {
+      try {
+        await device.writeFile(text);
+      } finally {
+        await device.close();
+      }
       return;
     }
   }
@@ -320,17 +347,8 @@ async function writeOutput(path: string, text: string, named: boolean): Promise<
     await rename(tmp, path);
   } catch (err) {
     if (created) await rm(tmp, { force: true });
-    // No right to add a file to the folder, but the output file itself may be writable.
-    // O_NOFOLLOW refuses a link swapped in after the check; a file with a second hard
-    // link is left alone, because writing in place would change it under its other name.
-    if (!created && existing?.isFile() && existing.nlink === 1 && hasCode(err, "EACCES", "EPERM")) {
-      const handle = await open(path, constants.O_WRONLY | constants.O_TRUNC | (constants.O_NOFOLLOW ?? 0));
-      try {
-        await handle.writeFile(text);
-      } finally {
-        await handle.close();
-      }
-      return;
+    if (!created && hasCode(err, "EACCES", "EPERM")) {
+      throw new Error(`Cannot write ${path}: no permission to create a file in ${dirname(path)}`);
     }
     throw err;
   }

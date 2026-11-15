@@ -361,6 +361,13 @@ describe("pdf2md CLI (built binary)", () => {
     const { code, stderr } = cli([simple, "-o", "/dev/null"]);
     expect(stderr).toBe("");
     expect(code).toBe(0);
+
+    // A link the user names that points at a device is written through and kept.
+    const link = join(dir, "ap1-null-link");
+    symlinkSync("/dev/null", link);
+    expect(cli([simple, "-o", link]).code).toBe(0);
+    expect(lstatSync(link).isSymbolicLink()).toBe(true);
+    expect(readdirSync(dir).filter((name) => name.endsWith(".tmp"))).toEqual([]);
   });
 
   // A link at the output path may have been planted by someone else in a shared folder.
@@ -477,15 +484,19 @@ describe("pdf2md CLI (built binary)", () => {
     expect(readdirSync(outDir).sort()).toEqual([`${stem}.md`, "b.md"]);
   });
 
-  it.skipIf(!posix || process.getuid?.() === 0)("replaces a writable file in a folder it cannot add files to (AP-1)", () => {
+  // Writing into the old file in place would break the promise that a crash never leaves
+  // half a file, so the CLI stops with a clear message and leaves the file as it was.
+  it.skipIf(!posix || process.getuid?.() === 0)("leaves the old file alone when it cannot add a file to the folder (AP-1)", () => {
     const folder = join(dir, "ap1-locked");
     mkdirSync(folder);
     const target = join(folder, "report.md");
     writeFileSync(target, "old\n");
     chmodSync(folder, 0o555);
     try {
-      expect(cli([simple, "-o", target]).code).toBe(0);
-      expect(readFileSync(target, "utf8")).toContain("# Annual Report 2025");
+      const { code, stderr } = cli([simple, "-o", target]);
+      expect(code).toBe(1);
+      expect(stderr).toMatch(/Cannot write .*report\.md: no permission to create a file in /);
+      expect(readFileSync(target, "utf8")).toBe("old\n");
     } finally {
       chmodSync(folder, 0o755);
     }

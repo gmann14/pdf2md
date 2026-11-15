@@ -59,8 +59,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   Output files are written to a temporary file and renamed into place, so a crash
   leaves the old file or the new one, never half of one.
   A PDF redirected into stdin (`pdf2md - -o in.pdf < in.pdf`) is protected too.
-  The rename keeps the old file's permission bits. Devices such as `/dev/null`
-  and `/dev/stdout` are written directly when named with `--out`.
+  The rename keeps the old file's permission bits. `/dev/stdout`, `/dev/stderr`
+  and character devices such as `/dev/null` are written directly when named
+  with `--out`.
 - **CLI never writes through a symlink.** A link at the output path, for example
   one planted in a shared `--out` folder, is replaced by the new file. The file it
   pointed at is left alone. Before, the Markdown was written into that file.
