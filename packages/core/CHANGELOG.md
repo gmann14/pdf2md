@@ -40,7 +40,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 - **Output change: running-head stripping is per copy.** Text that matches a running head or footer
   but sits elsewhere on the page (a byline under the title, a masthead on page 1) is kept; only copies
-  at the same place on at least three pages are stripped. On the tracked corpus this restores the
+  at the same place on at least three pages (two in a document of up to five pages) are stripped. The
+  count is not a share of the pages, so the footer of a few landscape pages in a long report still goes.
+  On the tracked corpus this restores the
   title-page text of two PDFs and a Chinese text that a one-character running head had been deleting.
 - **No file-size limit in Node.** It was 15 MB everywhere. Browsers still
   default to 15 MB, and the web app passes it explicitly.

@@ -1101,6 +1101,12 @@ interface RepeatedPlacement {
   bottomPoints: RepeatedPoint[];
   /** Pages that must share a copy's position before a letterless copy is stripped. */
   minPagesAtPosition: number;
+  /**
+   * Pages that must share a copy's position before a copy with letters is stripped: three, or two
+   * in a document of up to five pages. Not a share of the pages: the footer of a few landscape
+   * pages sits at its own place on those pages only, and is still a footer.
+   */
+  minPagesAtTextPosition: number;
 }
 
 /** Share of a page's text extent treated as its header band and its footer band. */
@@ -1273,6 +1279,7 @@ function detectRepeatedText(
     minSameHeight,
     Math.ceil(totalPages * HEADER_FOOTER_LETTERLESS_PAGE_SHARE),
   );
+  const minPagesAtTextPosition = Math.max(2, Math.min(HEADER_FOOTER_MIN_SAME_HEIGHT, Math.floor(threshold)));
   for (const [band, seen] of [["top", topSeen], ["bottom", bottomSeen]] as const) {
     for (const [text, entry] of seen) {
       if (entry.ys.length < threshold) continue;
@@ -1284,6 +1291,7 @@ function detectRepeatedText(
         topPoints: [],
         bottomPoints: [],
         minPagesAtPosition,
+        minPagesAtTextPosition,
       };
       placement[band] = [...new Set(entry.xs.map((x) => Math.round(x)))];
       placement[band === "top" ? "topPoints" : "bottomPoints"] = entry.points;
@@ -1569,8 +1577,8 @@ function filterHeadersFooters(
       // words elsewhere in the band (a byline under the title, a chapter title lower down) are content.
       const copies = band === "top" ? placement.topPoints : placement.bottomPoints;
       return (
-        pagesAtPosition(copies, item, placement.minPagesAtPosition, HEADER_FOOTER_TEXT_Y_TOLERANCE) >=
-        placement.minPagesAtPosition
+        pagesAtPosition(copies, item, placement.minPagesAtTextPosition, HEADER_FOOTER_TEXT_Y_TOLERANCE) >=
+        placement.minPagesAtTextPosition
       );
     }
     if (onOutermostLine(item, band)) {
