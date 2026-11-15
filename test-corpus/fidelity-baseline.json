@@ -277,7 +277,7 @@
     "wordRecall": 0.9969,
     "numericRecall": 0.9957,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9955,
+    "wordPrecision": 0.9956,
     "fragmentRatePer10k": 14.3,
     "linkPrecision": 0.8,
     "linkRecall": 1,
