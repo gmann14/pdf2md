@@ -63,6 +63,47 @@ describe("glyphs with no Unicode mapping (TX-2)", () => {
   });
 });
 
+describe("glyphs at codes that PDF.js reads as white space (TX-2)", () => {
+  // Codes 9 to 13 are tab, line feed, vertical tab, form feed and carriage return. PDF.js
+  // treats a glyph there as a space, so the text layer never holds it and no U+FFFD can mark it.
+  const pdf = type3Pdf({ 13: "three.tab", 24: "period.tab", 25: "one.tab" }, "\\031\\015\\030\\015\\031");
+
+  it("warns, with the count, the page and what the glyphs are", async () => {
+    const result = await convert(pdf);
+
+    expect(result.markdown).not.toContain("13.31"); // the two 3s are lost
+    const warning = result.messages.find((m) => m.code === "garbled_text");
+    expect(warning?.severity).toBe("warning");
+    expect(warning?.message).toMatch(/2 characters/);
+    expect(warning?.message).toMatch(/page 1\b/);
+    expect(warning?.message).toMatch(/white space/);
+    expect(warning?.message).toMatch(/\(3\)/);
+    expect(result.status).toBe("partial");
+  });
+
+  // Putting them back needs the text items matched to the page's drawing operations. Not built yet.
+  it.fails("puts the lost digits back", async () => {
+    expect((await convert(pdf)).markdown).toContain("13.31");
+  });
+
+  it("does not warn when a white-space code holds a space glyph", async () => {
+    const result = await convert(type3Pdf({ 13: "space", 25: "one.tab" }, "\\031\\015\\031"));
+    expect(result.messages.some((m) => m.code === "garbled_text")).toBe(false);
+  });
+
+  it("counts them on a real page (tables-census-poverty.pdf, page 18)", async () => {
+    // Figure 9: "2.00 to 3.99" comes out as ".00 to .99". The digits 2, 3, 5, 6 and 8 sit at codes 9 to 13.
+    const bytes = new Uint8Array(readFileSync(resolve(corpus, "tables-census-poverty.pdf")));
+    const result = await convert(bytes, { pages: "18" });
+
+    const warning = result.messages.find((m) => /white space/.test(m.message));
+    expect(warning?.code).toBe("garbled_text");
+    expect(warning?.message).toMatch(/106 characters/);
+    expect(warning?.message).toMatch(/page 18\b/);
+    expect(warning?.message).toMatch(/Gotham-Book/);
+  });
+});
+
 describe("selected pages only (TX-2)", () => {
   // Page 1 is set in a Type 3 font whose code 1 has no meaning. Page 2 is plain Helvetica.
   const stream = (data: string) => `<< /Length ${data.length} >>\nstream\n${data}\nendstream`;

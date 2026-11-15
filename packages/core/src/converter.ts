@@ -48,6 +48,7 @@ import {
   markPrivateUse,
   NEEDS_FONT_LOOKUP,
   replaceByGlyphNames,
+  glyphNameToText,
 } from "./detection.js";
 
 /**
@@ -133,6 +134,8 @@ interface ExtractedPage {
   lostGlyphs: number;
   /** Where they were lost, by real font name (only fonts whose name could be read). */
   lostByFont: Map<string, number>;
+  /** Glyphs the text layer does not hold at all (see `HiddenGlyphs`). */
+  hidden: HiddenGlyphs;
 }
 
 // ---------------------------------------------------------------------------
@@ -344,34 +347,96 @@ interface PageFont {
 }
 
 /**
- * Read the real names and glyph-name lists of the given fonts of a page. The
- * font objects are only on `commonObjs` once the page's operator list is
- * built, so this costs one operator list; callers ask only for pages that have
- * suspect characters. Returns an empty map when there is nothing to ask or the
- * operator list fails (the characters are then reported without names).
+ * Glyphs a page draws at a code that PDF.js reads as white space (tab, line
+ * feed, vertical tab, form feed, carriage return), where the font's glyph name
+ * says it is printable ("three.tab" at code 13). PDF.js turns each into a space
+ * or drops it, so the text layer never holds it and it cannot be marked there.
+ */
+interface HiddenGlyphs {
+  count: number;
+  /** By real font name (only fonts whose name could be read). */
+  byFont: Map<string, number>;
+  /** What the glyphs are: "3", "9". */
+  texts: Set<string>;
+}
+
+const noHiddenGlyphs = (): HiddenGlyphs => ({ count: 0, byFont: new Map(), texts: new Set() });
+
+/** The font fields glyph recovery reads, from a PDF.js font object. */
+function pageFontOf(page: PDFPageProxy, id: string): PageFont | undefined {
+  if (!page.commonObjs.has(id)) return undefined;
+  const font: unknown = page.commonObjs.get(id);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name, differences } = font as { name?: unknown; differences?: unknown };
+  return {
+    name: typeof name === "string" ? name.replace(/^[A-Z]{6}\+/, "") : "",
+    differences: Array.isArray(differences) ? differences : [],
+  };
+}
+
+/** Count the hidden glyphs among the text-drawing operations of a page. */
+function countHiddenGlyphs(
+  page: PDFPageProxy,
+  ops: { fnArray: ArrayLike<number>; argsArray: ArrayLike<unknown> },
+  codes: { setFont: number; showText: number },
+): HiddenGlyphs {
+  const hidden = noHiddenGlyphs();
+  const fonts = new Map<string, PageFont | undefined>();
+  let font: PageFont | undefined;
+  for (let i = 0; i < ops.fnArray.length; i++) {
+    const args: unknown = ops.argsArray[i];
+    if (!Array.isArray(args)) continue;
+    if (ops.fnArray[i] === codes.setFont) {
+      const id: unknown = args[0];
+      if (typeof id !== "string") font = undefined;
+      else {
+        if (!fonts.has(id)) fonts.set(id, pageFontOf(page, id));
+        font = fonts.get(id);
+      }
+    } else if (ops.fnArray[i] === codes.showText && font && font.differences.length > 0 && Array.isArray(args[0])) {
+      for (const glyph of args[0] as unknown[]) {
+        if (typeof glyph !== "object" || glyph === null) continue;
+        const { unicode, originalCharCode } = glyph as { unicode?: unknown; originalCharCode?: unknown };
+        if (typeof unicode !== "string" || typeof originalCharCode !== "number" || !/^\s$/.test(unicode)) continue;
+        const name = font.differences[originalCharCode];
+        const text = typeof name === "string" ? glyphNameToText(name) : undefined;
+        if (text === undefined || text.trim() === "") continue;
+        hidden.count++;
+        hidden.texts.add(text);
+        if (font.name) hidden.byFont.set(font.name, (hidden.byFont.get(font.name) ?? 0) + 1);
+      }
+    }
+  }
+  return hidden;
+}
+
+/**
+ * Read the real names and glyph-name lists of the given fonts of a page, and
+ * count the glyphs the text layer does not hold. The font objects are only on
+ * `commonObjs` once the page's operator list is built, so this costs one
+ * operator list; callers ask only for pages that have suspect characters.
+ * Returns nothing when there is nothing to ask or the operator list fails (the
+ * characters are then reported without names).
  */
 async function readPageFonts(
   page: PDFPageProxy,
   fontIds: ReadonlySet<string>,
-): Promise<Map<string, PageFont>> {
+): Promise<{ fonts: Map<string, PageFont>; hidden: HiddenGlyphs }> {
   const fonts = new Map<string, PageFont>();
-  if (fontIds.size === 0) return fonts;
+  if (fontIds.size === 0) return { fonts, hidden: noHiddenGlyphs() };
+  let hidden = noHiddenGlyphs();
   try {
-    await page.getOperatorList();
+    const ops = await page.getOperatorList();
+    const { OPS } = await getPdfjs();
+    hidden = countHiddenGlyphs(page, ops, { setFont: OPS.setFont, showText: OPS.showText });
   } catch {
-    return fonts;
+    return { fonts, hidden: noHiddenGlyphs() };
   }
   for (const id of fontIds) {
-    if (!page.commonObjs.has(id)) continue;
-    const font: unknown = page.commonObjs.get(id);
-    if (typeof font !== "object" || font === null) continue;
-    const { name, differences } = font as { name?: unknown; differences?: unknown };
-    fonts.set(id, {
-      name: typeof name === "string" ? name.replace(/^[A-Z]{6}\+/, "") : "",
-      differences: Array.isArray(differences) ? differences : [],
-    });
+    const font = pageFontOf(page, id);
+    if (font) fonts.set(id, font);
   }
-  return fonts;
+  return { fonts, hidden };
 }
 
 async function extractPageItems(
@@ -393,7 +458,7 @@ async function extractPageItems(
   for (const item of textContent.items) {
     if (isTextItem(item) && NEEDS_FONT_LOOKUP.test(item.str)) suspectFonts.add(item.fontName);
   }
-  const pageFonts = await readPageFonts(page, suspectFonts);
+  const { fonts: pageFonts, hidden } = await readPageFonts(page, suspectFonts);
 
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
@@ -475,7 +540,7 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont };
+  return { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont, hidden };
 }
 
 /**
@@ -3657,6 +3722,9 @@ async function convertDocument(
   // Glyphs with no Unicode mapping, per selected page that lost any.
   const lostOnPage = new Map<number, number>();
   const lostByFont = new Map<string, number>();
+  // Glyphs at white-space codes, which the text layer does not hold, per selected page.
+  const hiddenOnPage = new Map<number, number>();
+  const hiddenTotals = noHiddenGlyphs();
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3669,7 +3737,7 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont: pageLost } =
+      const { items, links, structTree, charCount, badCharCount, lostGlyphs, lostByFont: pageLost, hidden } =
         await abortable(
           extractPageItems(page, i),
           signal,
@@ -3684,6 +3752,11 @@ async function convertDocument(
         if (lostGlyphs > 0) {
           lostOnPage.set(i, lostGlyphs);
           for (const [name, n] of pageLost) lostByFont.set(name, (lostByFont.get(name) ?? 0) + n);
+        }
+        if (hidden.count > 0) {
+          hiddenOnPage.set(i, hidden.count);
+          for (const [name, n] of hidden.byFont) hiddenTotals.byFont.set(name, (hiddenTotals.byFont.get(name) ?? 0) + n);
+          for (const text of hidden.texts) hiddenTotals.texts.add(text);
         }
       }
     } catch (err) {
@@ -3751,6 +3824,21 @@ async function convertDocument(
       code: "garbled_text",
       severity: "warning",
       message: `${n} character${n === 1 ? "" : "s"} on ${describePages(lostPages)} ${n === 1 ? "has" : "have"} no Unicode mapping in the PDF's font${fontNote} and ${n === 1 ? "is" : "are"} shown as U+FFFD (\uFFFD). The PDF does not say what they are; only OCR (reading the page as an image) can recover them.`,
+    });
+  }
+
+  // Glyphs at codes PDF.js reads as white space (TX-2): they are not in the
+  // text at all, so say how many and where.
+  if (hiddenOnPage.size > 0) {
+    const pages = [...hiddenOnPage.keys()];
+    const n = [...hiddenOnPage.values()].reduce((sum, count) => sum + count, 0);
+    const fonts = [...hiddenTotals.byFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    const texts = [...hiddenTotals.texts].sort().slice(0, 12).join(" ");
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} (${texts}) on ${describePages(pages)} ${n === 1 ? "is" : "are"} missing from the output. The PDF's font${fontNote} keeps ${n === 1 ? "it" : "them"} at a code that is read as white space, so ${n === 1 ? "it" : "each"} came out as a space or as nothing. Check the numbers on ${pages.length === 1 ? "this page" : "these pages"} against the PDF.`,
     });
   }
 

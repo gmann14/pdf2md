@@ -50,6 +50,13 @@ describe("glyphNameToText (TX-2)", () => {
     expect(glyphNameToText("")).toBeUndefined();
     expect(glyphNameToText("constructor")).toBeUndefined();
   });
+
+  it("does not make half of a surrogate pair from a uniXXXX name", () => {
+    // uniD83D alone is not a character; written out it would be invalid UTF-16 in the Markdown.
+    expect(glyphNameToText("uniD83D")).toBeUndefined();
+    expect(glyphNameToText("uniDFFF")).toBeUndefined();
+    expect(glyphNameToText("uniD7FF")).toBe("\uD7FF");
+  });
 });
 
 describe("replaceByGlyphNames (TX-2)", () => {

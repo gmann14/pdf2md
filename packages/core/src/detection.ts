@@ -941,7 +941,8 @@ export function glyphNameToText(name: string): string | undefined {
   const base = name.split(".")[0];
   if (/^[A-Za-z]$/.test(base)) return base;
   const uni = /^uni([0-9A-F]{4})$/.exec(base);
-  if (uni) return String.fromCodePoint(parseInt(uni[1], 16));
+  // A surrogate code point alone is not a character.
+  if (uni) return /^D[89A-F]/.test(uni[1]) ? undefined : String.fromCodePoint(parseInt(uni[1], 16));
   return Object.prototype.hasOwnProperty.call(GLYPH_NAME_TEXT, base) ? GLYPH_NAME_TEXT[base] : undefined;
 }
 
