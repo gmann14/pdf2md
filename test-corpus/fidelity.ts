@@ -74,6 +74,10 @@ export interface FidelityMetrics {
   outputLinks: number;
   /** Fraction (0–1) of output links paired with a PDF link or a URL printed in the text. `undefined` when the output has no links. */
   linkPrecision: number | undefined;
+  /** Output links paired with no PDF link and whose URL is not printed in the text. */
+  unsupportedLinks: number;
+  /** Distinct addresses among the supported output links. Two links merged into one keep it; a dropped link lowers it. */
+  supportedLinkUrls: number;
   /** Fraction (0–1) of PDF link annotations (wrapped links merged) found in the output. `undefined` when the PDF has none. */
   linkRecall: number | undefined;
   /** Fraction (0–1) of found links whose URL equals the PDF link's URL. `undefined` when none were found. */
@@ -177,6 +181,10 @@ export interface LinkScore {
   linkRecall: number | undefined;
   linkTargetAccuracy: number | undefined;
   linkPrecision: number | undefined;
+  /** Output links with no support in the PDF (see `FidelityMetrics.unsupportedLinks`). */
+  unsupportedLinks: number;
+  /** Distinct addresses among the supported output links (see `FidelityMetrics.supportedLinkUrls`). */
+  supportedLinkUrls: number;
 }
 
 /** Token F1 of two link texts: harmonic mean of the share of each side's words found in the other. */
@@ -239,8 +247,11 @@ export function scoreLinks(
   }
   const printed = new Set((sourceText.match(URL_RE) ?? []).map(normalizeUrl));
   let acceptable = used.size;
+  const supportedUrls = new Set<string>();
   output.forEach((out, i) => {
-    if (!used.has(i) && printed.has(normalizeUrl(out.url))) acceptable++;
+    const paired = used.has(i);
+    if (!paired && printed.has(normalizeUrl(out.url))) acceptable++;
+    if (paired || printed.has(normalizeUrl(out.url))) supportedUrls.add(normalizeUrl(out.url));
   });
   return {
     sourceLinks: source.length,
@@ -249,6 +260,8 @@ export function scoreLinks(
     linkRecall: source.length === 0 ? undefined : found / source.length,
     linkTargetAccuracy: found === 0 ? undefined : sameTarget / found,
     linkPrecision: output.length === 0 ? undefined : acceptable / output.length,
+    unsupportedLinks: output.length - acceptable,
+    supportedLinkUrls: supportedUrls.size,
   };
 }
 
@@ -418,8 +431,56 @@ export function countCodeFences(markdown: string): number {
   return Math.floor(fences / 2);
 }
 
+/** Spaces before punctuation in prose. Fenced and inline code are skipped: code spacing is not prose spacing. */
 export function countSpaceBeforePunct(markdown: string): number {
-  return (markdown.match(/[a-z] [.,;:)]/g) ?? []).length;
+  let inFence = false;
+  let count = 0;
+  for (const line of markdown.split("\n")) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    count += (line.replace(/`[^`]*`/g, "").match(/[a-z] [.,;:)]/g) ?? []).length;
+  }
+  return count;
+}
+
+/**
+ * Characters PDF.js could not turn into text: control codes and U+FFFD
+ * (`unreadable`) and private-use characters (`privateUse`). The converter reads
+ * some of them from the font (digits, letters, symbols), so the output may hold
+ * text for them that the text layer does not (see `unreadableGlyphCost`).
+ */
+const UNREADABLE_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFFFD]/g;
+const PRIVATE_USE_GLYPH = /[\uE000-\uF8FF]/g;
+
+export function lostGlyphCounts(text: string): { unreadable: number; privateUse: number } {
+  return {
+    unreadable: (text.match(UNREADABLE_GLYPH) ?? []).length,
+    privateUse: (text.match(PRIVATE_USE_GLYPH) ?? []).length,
+  };
+}
+
+export function countLostGlyphs(text: string): number {
+  const { unreadable, privateUse } = lostGlyphCounts(text);
+  return unreadable + privateUse;
+}
+
+/**
+ * Unreadable glyphs a token uses up if the converter read it from control codes:
+ * one per digit for a number, one for a single letter outside ASCII (a Greek or
+ * maths letter). `undefined` for any other token: it cannot be excused, so
+ * invented short words and split-word debris still count.
+ */
+function unreadableGlyphCost(token: string): number | undefined {
+  if (/^\d+$/.test(token)) return token.length;
+  return isReadFromPrivateUse(token) ? 1 : undefined;
+}
+
+/** A token the converter can have read from a private-use character: one letter outside ASCII (a Greek or maths letter). */
+function isReadFromPrivateUse(token: string): boolean {
+  return /^[^\x00-\x7F]$/u.test(token) && /^\p{L}$/u.test(token);
 }
 
 // ---------------------------------------------------------------------------
@@ -433,6 +494,15 @@ export function countSpaceBeforePunct(markdown: string): number {
  */
 export function dehyphenateLineBreaks(text: string): string {
   return text.replace(/(\p{Ll})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2");
+}
+
+/** Validity counts, except that U+FFFD is not a problem when it stands for glyphs the text layer lost. */
+function validityExcusingLostGlyphs(markdown: string, lostGlyphs: number): Partial<Record<ValidityRule, number>> {
+  const counts = validityCounts(markdown);
+  if (counts["replacement-character"] !== undefined && (markdown.match(/\uFFFD/g) ?? []).length <= lostGlyphs) {
+    delete counts["replacement-character"];
+  }
+  return counts;
 }
 
 export function computeFidelity(layer: TextLayer, markdown: string): FidelityMetrics {
@@ -469,7 +539,23 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   );
   const linkScore = scoreLinks(layer.pages.flatMap((p) => p.links), outputLinks, sourceText);
 
-  const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
+  // Each glyph the text layer lost may have been read from the font: excuse that many short extra tokens, by kind.
+  const lost = lostGlyphCounts(sourceText);
+  const lostGlyphs = lost.unreadable + lost.privateUse;
+  let unreadableLeft = lost.unreadable;
+  let privateUseLeft = lost.privateUse;
+  const extra = unpairedTokens(sourceWordTokens, outputWordTokens).filter((token) => {
+    if (privateUseLeft > 0 && isReadFromPrivateUse(token)) {
+      privateUseLeft--;
+      return false;
+    }
+    const cost = unreadableGlyphCost(token);
+    if (cost !== undefined && cost <= unreadableLeft) {
+      unreadableLeft -= cost;
+      return false;
+    }
+    return true;
+  });
   const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
   const fragments = extra.filter((t) => Array.from(t).length <= 2).length;
   const fragmentRatePer10k = outputWordTokens.length === 0 ? 0 : (fragments / outputWordTokens.length) * 10_000;
@@ -486,11 +572,13 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     bareUrls,
     outputLinks: outputLinks.length,
     linkPrecision: linkScore.linkPrecision,
+    unsupportedLinks: linkScore.unsupportedLinks,
+    supportedLinkUrls: linkScore.supportedLinkUrls,
     linkRecall: linkScore.linkRecall,
     linkTargetAccuracy: linkScore.linkTargetAccuracy,
     internalLinkAnnotations,
     sourceLinks: linkScore.sourceLinks,
-    validity: validityCounts(markdown),
+    validity: validityExcusingLostGlyphs(markdown, lostGlyphs),
     outputWords,
     spaceBeforePunct,
     spaceBeforePunctPer10k: outputWords === 0 ? 0 : (spaceBeforePunct / outputWords) * 10_000,
@@ -555,9 +643,18 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
       ]);
       const viewport = page.getViewport({ scale: 1 });
       const items: RawItem[] = [];
+      // Centre of each item in PDF user space, the space annotation rectangles are in.
+      const centres: Array<[number, number]> = [];
       for (const raw of content.items) {
         if (!("str" in raw)) continue;
         if (raw.str.length === 0 && !raw.hasEOL) continue;
+        const [a = 1, b = 0, c = 0, d = 1, e = 0, f = 0] = raw.transform as number[];
+        const along = Math.hypot(a, b) || 1;
+        const up = Math.hypot(c, d) || 1;
+        // Half the width along the baseline, then 0.3 of the font height up from it.
+        const half = raw.width / 2;
+        const rise = (Math.abs(d) || raw.height || 1) * 0.3;
+        centres.push([e + (a / along) * half + (c / up) * rise, f + (b / along) * half + (d / up) * rise]);
         items.push({
           str: raw.str,
           x: raw.transform[4],
@@ -586,20 +683,27 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
         if (typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
           annotationUrls.push(ann.url);
           if (!ann.rect || ann.rect.length < 4) continue;
-          // Rectangle in viewport space (rotation applied, origin top-left), like the items above.
+          // The text under the link is found in PDF user space: the rectangle and the text matrices are
+          // both in it, whatever the page rotation or crop box. (The item positions above are not viewport
+          // positions on a rotated page or a page whose crop box does not start at 0 0.)
+          const [rx1 = 0, ry1 = 0, rx2 = 0, ry2 = 0] = ann.rect;
+          const anchor = items
+            .filter((item, index) => {
+              const [cx, cy] = centres[index] ?? [NaN, NaN];
+              return (
+                item.str.trim() !== "" &&
+                cx >= Math.min(rx1, rx2) && cx <= Math.max(rx1, rx2) &&
+                cy >= Math.min(ry1, ry2) && cy <= Math.max(ry1, ry2)
+              );
+            })
+            .map((item) => item.str.trim())
+            .join(" ");
+          // Rectangle in viewport space (rotation applied, origin top-left, y down), for merging wrapped links.
           const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(ann.rect) as number[];
           const minX = Math.min(x1 ?? 0, x2 ?? 0);
           const maxX = Math.max(x1 ?? 0, x2 ?? 0);
           const minY = Math.min(y1 ?? 0, y2 ?? 0);
           const maxY = Math.max(y1 ?? 0, y2 ?? 0);
-          const anchor = items
-            .filter((item) => {
-              const cx = item.x + item.width / 2;
-              const cy = item.y - item.fontSize * 0.3;
-              return item.str.trim() !== "" && cx >= minX && cx <= maxX && cy >= minY && cy <= maxY;
-            })
-            .map((item) => item.str.trim())
-            .join(" ");
           rawLinks.push({ url: ann.url, anchor, minX, maxX, minY, maxY });
         } else if (ann.dest !== undefined && ann.dest !== null) {
           internalLinkAnnotations++;
@@ -733,7 +837,7 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 export type FidelityBaseline = Record<
   string,
   Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "linkRecall" | "linkTargetAccuracy" | "validity">>
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "supportedLinkUrls" | "linkRecall" | "linkTargetAccuracy" | "validity">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -750,6 +854,8 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
       spaceBeforePunctPer10k: Math.round(r.spaceBeforePunctPer10k * 10) / 10,
       wordPrecision: round4(r.wordPrecision),
       fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
+      unsupportedLinks: r.unsupportedLinks,
+      supportedLinkUrls: r.supportedLinkUrls,
       validity: { ...r.validity },
     };
     // JSON has no undefined: omit a link metric that has nothing to measure.
@@ -808,8 +914,10 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
   return failures;
 }
 
-const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision"] as const;
-const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k"] as const;
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision", "supportedLinkUrls"] as const;
+const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k", "unsupportedLinks"] as const;
+const LINK_METRICS = ["linkPrecision", "linkRecall", "linkTargetAccuracy"] as const;
+const REQUIRED_IN_BASELINE = ["wordRecall", "numericRecall", "spaceBeforePunctPer10k"] as const;
 
 /**
  * Merge a fresh run into the old baseline, keeping the better number for every metric.
@@ -831,11 +939,26 @@ export function mergeBaseline(
       continue;
     }
     const merged: Record<string, unknown> = { ...prev };
+    let linkPrecisionRefused = false;
     for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
       for (const metric of metrics) {
-        const was = (prev as unknown as Record<string, number | undefined>)[metric];
+        const recorded = (prev as unknown as Record<string, number | undefined>)[metric];
         const now = (next as unknown as Record<string, number | undefined>)[metric];
-        if (now === undefined) continue;
+        const isLinkMetric = (LINK_METRICS as readonly string[]).includes(metric);
+        if (now === undefined) {
+          // A link metric with nothing left to measure (every link gone) is worse than any number:
+          // the ratchet fails on it, so the baseline may only drop it when the regression is allowed.
+          if (!isLinkMetric || recorded === undefined) continue;
+          if (allow.has(file)) {
+            delete merged[metric];
+            allowed.push(`${file} ${metric} ${recorded} -> none`);
+          } else {
+            refused.push(`${file} ${metric} none < ${recorded}`);
+          }
+          continue;
+        }
+        // No link precision in the old baseline means its output had no links: nothing was wrong, so 1.
+        const was = recorded ?? (metric === "linkPrecision" ? 1 : undefined);
         if (was === undefined || (higher ? now >= was : now <= was)) {
           merged[metric] = now;
         } else if (allow.has(file)) {
@@ -843,9 +966,14 @@ export function mergeBaseline(
           allowed.push(`${file} ${metric} ${was} -> ${now}`);
         } else {
           refused.push(`${file} ${metric} ${now} ${higher ? "<" : ">"} ${was}`);
+          if (metric === "linkPrecision") linkPrecisionRefused = true;
         }
       }
     }
+    // A baseline with no count judges link precision by the rate alone. When the lower rate
+    // was refused, the count is not added: it would excuse that same rate at the next run.
+    if (prev.unsupportedLinks === undefined && linkPrecisionRefused) delete merged.unsupportedLinks;
+    if (prev.supportedLinkUrls === undefined && linkPrecisionRefused) delete merged.supportedLinkUrls;
     // Validity counts: lower is better, per rule. A rule missing from the baseline counts as 0.
     if (next.validity) {
       const rules = new Set([...Object.keys(prev.validity ?? {}), ...Object.keys(next.validity)]) as Set<ValidityRule>;
@@ -872,6 +1000,16 @@ export function mergeBaseline(
 
 export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]): string[] {
   const failures: string[] = [];
+  // The baseline is hand-editable JSON. A missing or non-numeric value would make every comparison
+  // below false (NaN), so the PDF would pass whatever its output.
+  for (const metric of [...HIGHER_IS_BETTER, ...LOWER_IS_BETTER]) {
+    const value: unknown = (base as Record<string, unknown> | undefined)?.[metric];
+    const required = (REQUIRED_IN_BASELINE as readonly string[]).includes(metric);
+    if (typeof value === "number" ? !Number.isFinite(value) : value !== undefined || required) {
+      failures.push(`baseline has no ${metric} (found ${JSON.stringify(value)}): refresh fidelity-baseline.json`);
+    }
+  }
+  if (failures.length > 0) return failures;
   const lostWords = Math.round((base.wordRecall - row.wordRecall) * row.sourceWords);
   if (lostWords > allowedWords(row.sourceWords)) {
     failures.push(
@@ -897,9 +1035,28 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
   ] as const) {
     const was = base[metric];
     const now = row[metric];
-    if (was === undefined) continue;
+    if (was === undefined) {
+      // The baseline output had no links. A first link that the PDF does not have is new damage.
+      if (metric === "linkPrecision" && now !== undefined && now < 1 - RATCHET_TOLERANCE.linkPrecision) {
+        failures.push(`${label} ${pct(now)}% < 100.0% (the baseline output had no links)`);
+      }
+      continue;
+    }
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
-    else if (now < was - RATCHET_TOLERANCE[metric]) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+    else if (now < was - RATCHET_TOLERANCE[metric]) {
+      // Two good links merged into one lower the rate with no new bad link and no address lost:
+      // judge the counts. Dropped links lose addresses, so they still fail.
+      const noNewBadLink =
+        metric === "linkPrecision" &&
+        base.unsupportedLinks !== undefined &&
+        base.supportedLinkUrls !== undefined &&
+        row.unsupportedLinks <= base.unsupportedLinks &&
+        row.supportedLinkUrls >= base.supportedLinkUrls;
+      if (!noNewBadLink) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
+    }
+  }
+  if (base.unsupportedLinks !== undefined && row.unsupportedLinks > base.unsupportedLinks) {
+    failures.push(`unsupported links ${row.unsupportedLinks} > baseline ${base.unsupportedLinks}`);
   }
   if (base.validity) {
     const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;
