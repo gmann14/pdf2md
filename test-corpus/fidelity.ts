@@ -467,22 +467,6 @@ export function countLostGlyphs(text: string): number {
   return unreadable + privateUse;
 }
 
-/**
- * Unreadable glyphs a token uses up if the converter read it from control codes:
- * one per digit for a number, one for a single letter outside ASCII (a Greek or
- * maths letter). `undefined` for any other token: it cannot be excused, so
- * invented short words and split-word debris still count.
- */
-function unreadableGlyphCost(token: string): number | undefined {
-  if (/^\d+$/.test(token)) return token.length;
-  return isReadFromPrivateUse(token) ? 1 : undefined;
-}
-
-/** A token the converter can have read from a private-use character: one letter outside ASCII (a Greek or maths letter). */
-function isReadFromPrivateUse(token: string): boolean {
-  return /^[^\x00-\x7F]$/u.test(token) && /^\p{L}$/u.test(token);
-}
-
 // ---------------------------------------------------------------------------
 // Metrics
 // ---------------------------------------------------------------------------
@@ -540,22 +524,9 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   const linkScore = scoreLinks(layer.pages.flatMap((p) => p.links), outputLinks, sourceText);
 
   // Each glyph the text layer lost may have been read from the font: excuse that many short extra tokens, by kind.
-  const lost = lostGlyphCounts(sourceText);
-  const lostGlyphs = lost.unreadable + lost.privateUse;
-  let unreadableLeft = lost.unreadable;
-  let privateUseLeft = lost.privateUse;
-  const extra = unpairedTokens(sourceWordTokens, outputWordTokens).filter((token) => {
-    if (privateUseLeft > 0 && isReadFromPrivateUse(token)) {
-      privateUseLeft--;
-      return false;
-    }
-    const cost = unreadableGlyphCost(token);
-    if (cost !== undefined && cost <= unreadableLeft) {
-      unreadableLeft -= cost;
-      return false;
-    }
-    return true;
-  });
+  // Lost glyphs excuse U+FFFD in the output (below), never extra words: see the tests.
+  const lostGlyphs = countLostGlyphs(sourceText);
+  const extra = unpairedTokens(sourceWordTokens, outputWordTokens);
   const wordPrecision = outputWordTokens.length === 0 ? 1 : 1 - extra.length / outputWordTokens.length;
   const fragments = extra.filter((t) => Array.from(t).length <= 2).length;
   const fragmentRatePer10k = outputWordTokens.length === 0 ? 0 : (fragments / outputWordTokens.length) * 10_000;
