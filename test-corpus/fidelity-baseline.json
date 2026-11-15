@@ -289,8 +289,8 @@
     "wordRecall": 0.9723,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9825,
-    "fragmentRatePer10k": 46.2,
+    "wordPrecision": 0.9826,
+    "fragmentRatePer10k": 45.6,
     "validity": {},
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0
