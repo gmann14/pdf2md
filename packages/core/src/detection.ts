@@ -309,9 +309,18 @@ const WORD_LIST_DISTINCT = 0.8;
  * vocabulary): at least 6 rows, no digit anywhere, every entry one or two
  * words, and each column in alphabetical order with mostly different entries.
  * A table sorted by one column has other columns that are not in order.
+ * The list also runs on from the foot of one column to the head of the next;
+ * a table of abbreviations beside their words ("cm centimetre", "mm
+ * millimetre") has both columns in order but does not.
  */
 function isWordList(columns: string[][]): boolean {
   if (columns.length < 2) return false;
+  const firstWord = (cell: string | undefined) => ((cell ?? "").trim().split(/\s+/)[0] ?? "").toLowerCase();
+  const runsOn = columns.every((column, col) => {
+    const next = columns[col + 1];
+    return !next || firstWord(column[column.length - 1]).localeCompare(firstWord(next[0])) <= 0;
+  });
+  if (!runsOn) return false;
   return columns.every((column) => {
     const cells = column.map((cell) => cell.trim());
     if (cells.length < WORD_LIST_MIN_ROWS) return false;
@@ -364,9 +373,12 @@ function isNumberColumn(cells: string[]): boolean {
  */
 function isProseColumns(columns: string[][]): boolean {
   if (columns.length < 2) return false;
+  // A column of numbers is a table's, whatever its labels look like: a label
+  // hyphenated at the line end, or a rating such as "bbb-", is not running text.
+  if (columns.some(isNumberColumn)) return false;
   if (columns.every(isTextColumn)) return true;
   if (columns.some((column) => column.some((cell) => BROKEN_WORD_END.test(cell.trim())))) return true;
-  return columns.filter(isSentenceColumn).length >= 2 && !columns.some(isNumberColumn);
+  return columns.filter(isSentenceColumn).length >= 2;
 }
 
 /** A cell that is only a list bullet. */

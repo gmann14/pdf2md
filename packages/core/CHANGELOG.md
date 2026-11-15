@@ -53,7 +53,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Output change:** Running text set in columns is no longer written as a
   table, and alphabetical word lists set in columns are not either. Each
   column is read down as its own paragraph, one after the other, so two-column
-  papers no longer have their lines interleaved.
+  papers no longer have their lines interleaved. A table with a column of
+  numbers stays a table even when a label is hyphenated at the line end, and
+  so does a table whose columns are each in alphabetical order but do not run
+  on from one to the next (abbreviations beside their words).
 - `--help` prints to stdout.
 
 ### Fixed

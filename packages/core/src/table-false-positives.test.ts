@@ -108,6 +108,52 @@ describe("prose in columns", () => {
   });
 });
 
+describe("tables that hold a broken word", () => {
+  it("keeps a table of numbers whose row label is hyphenated at the line end", async () => {
+    const xs = [72, 300, 380];
+    const { markdown } = await convert(
+      makePdf({
+        pages: [
+          [
+            ...para(740),
+            ...row(700, ["Category", "2022", "2023"], xs),
+            ...row(686, ["Housing and utilities", "1,204", "1,310"], xs),
+            ...row(672, ["Local govern-", "880", "905"], xs),
+            ...row(658, ["ment services"], xs),
+            ...row(644, ["Transport", "410", "433"], xs),
+            ...row(630, ["Health", "275", "301"], xs),
+            ...para(590),
+          ],
+        ],
+      }),
+    );
+    // Each value stays on the line of its label, not in a paragraph of its column.
+    expect(markdown).toMatch(/Transport[^\n]*410[^\n]*433/);
+    expect(markdown).toMatch(/Local govern[^\n]*880[^\n]*905/);
+    expect(markdown).not.toContain("2022 1,204 880");
+  });
+
+  it("keeps a table whose cells end in a lower-case letter and a minus sign", async () => {
+    const xs = [72, 200, 280];
+    const { markdown } = await convert(
+      makePdf({
+        pages: [
+          [
+            ...para(740),
+            ...row(700, ["Region", "Units", "Rating"], xs),
+            ...row(686, ["East", "10", "bbb-"], xs),
+            ...row(672, ["West", "15", "a-"], xs),
+            ...row(658, ["North", "0", "bb"], xs),
+            ...para(620),
+          ],
+        ],
+      }),
+    );
+    expect(markdown).toMatch(/\| East\s*\| 10\s*\| bbb-\s*\|/);
+    expect(markdown).toMatch(/\| West\s*\| 15\s*\| a-\s*\|/);
+  });
+});
+
 describe("word lists in columns", () => {
   const words = [
     "abbey", "acorn", "adder", "aisle", "alder", "amber", "anvil", "apple",
@@ -123,6 +169,19 @@ describe("word lists in columns", () => {
     for (const word of words) expect(markdown).toContain(word);
     expect(markdown.indexOf("apple")).toBeLessThan(markdown.indexOf("bacon"));
     expect(markdown.indexOf("bloom")).toBeLessThan(markdown.indexOf("cabin"));
+  });
+
+  it("a table of abbreviations and their words, both in order, is still a table", async () => {
+    // Each column is alphabetical, but the second does not carry on from the foot of the first
+    // ("mm" then "centimetre"), so this is not one list set in columns.
+    const rows = [
+      ["cm", "centimetre"], ["ft", "foot"], ["g", "gram"], ["in", "inch"], ["kg", "kilogram"],
+      ["km", "kilometre"], ["l", "litre"], ["m", "metre"], ["mm", "millimetre"],
+    ];
+    const page = [...para(740), ...rows.flatMap((cells, i) => row(700 - i * 14, cells, [72, 200])), ...para(540)];
+    const { markdown } = await convert(makePdf({ pages: [page] }));
+    expect(markdown).toMatch(/\| cm\s*\| centimetre\s*\|/);
+    expect(markdown).toMatch(/\| mm\s*\| millimetre\s*\|/);
   });
 
   it("a table sorted by its first column only is still a table", async () => {
