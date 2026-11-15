@@ -3,15 +3,17 @@
     "wordRecall": 0.9938,
     "numericRecall": 0.9709,
     "spaceBeforePunctPer10k": 22.7,
-    "wordPrecision": 0.9912,
-    "fragmentRatePer10k": 74.4,
+    "wordPrecision": 0.9915,
+    "fragmentRatePer10k": 71.3,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
       "raw-html": 30
     },
-    "pageOrderNid": 0.8703
+    "pageOrderNid": 0.8703,
+    "supportedLinkUrls": 17,
+    "unsupportedLinks": 0
   },
   "academic-footnotes-philosophy.pdf": {
     "wordRecall": 0.9977,
@@ -23,7 +25,9 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.9955
+    "pageOrderNid": 0.9955,
+    "supportedLinkUrls": 4,
+    "unsupportedLinks": 0
   },
   "code-book-think-python.pdf": {
     "wordRecall": 0.9968,
@@ -38,7 +42,9 @@
       "unpaired-asterisk": 43,
       "raw-html": 7
     },
-    "pageOrderNid": 0.9687
+    "pageOrderNid": 0.9687,
+    "supportedLinkUrls": 97,
+    "unsupportedLinks": 1
   },
   "code-git-cheatsheet.pdf": {
     "wordRecall": 1,
@@ -50,14 +56,16 @@
     "validity": {
       "unpaired-asterisk": 1
     },
-    "pageOrderNid": 0.4519
+    "pageOrderNid": 0.4519,
+    "supportedLinkUrls": 3,
+    "unsupportedLinks": 0
   },
   "code-haskell-report.pdf": {
     "wordRecall": 0.9964,
     "numericRecall": 0.9562,
-    "spaceBeforePunctPer10k": 114.8,
+    "spaceBeforePunctPer10k": 77.3,
     "wordPrecision": 0.9992,
-    "fragmentRatePer10k": 5,
+    "fragmentRatePer10k": 4.8,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -66,7 +74,9 @@
       "unpaired-asterisk": 42,
       "raw-html": 2
     },
-    "pageOrderNid": 0.98
+    "pageOrderNid": 0.98,
+    "supportedLinkUrls": 3,
+    "unsupportedLinks": 0
   },
   "financial-berkshire-letter.pdf": {
     "wordRecall": 0.9977,
@@ -75,16 +85,20 @@
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
     "validity": {},
-    "pageOrderNid": 0.9978
+    "pageOrderNid": 0.9978,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "form-filled-1040.pdf": {
     "wordRecall": 0.9819,
     "numericRecall": 0.9784,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9637,
-    "fragmentRatePer10k": 92.6,
+    "wordPrecision": 0.9691,
+    "fragmentRatePer10k": 38.6,
     "validity": {},
-    "pageOrderNid": 0.5012
+    "pageOrderNid": 0.5012,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "government-irs-w4.pdf": {
     "wordRecall": 0.9952,
@@ -93,7 +107,9 @@
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
     "validity": {},
-    "pageOrderNid": 0.8558
+    "pageOrderNid": 0.8558,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "government-irs-w9.pdf": {
     "wordRecall": 0.9934,
@@ -104,7 +120,9 @@
     "validity": {
       "unpaired-asterisk": 3
     },
-    "pageOrderNid": 0.8858
+    "pageOrderNid": 0.8858,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "government-nist-cybersecurity.pdf": {
     "wordRecall": 0.9355,
@@ -116,7 +134,9 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.898
+    "pageOrderNid": 0.898,
+    "supportedLinkUrls": 26,
+    "unsupportedLinks": 0
   },
   "infographic-cdc-diseases.pdf": {
     "wordRecall": 1,
@@ -128,7 +148,9 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.7915
+    "pageOrderNid": 0.7915,
+    "supportedLinkUrls": 2,
+    "unsupportedLinks": 0
   },
   "landscape-gantt-chart.pdf": {
     "wordRecall": 1,
@@ -136,10 +158,10 @@
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
-    "validity": {
-      "replacement-character": 1
-    },
-    "pageOrderNid": 0.5963
+    "validity": {},
+    "pageOrderNid": 0.5963,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "legal-contract-clauses.pdf": {
     "wordRecall": 0.9779,
@@ -151,7 +173,9 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.9822
+    "pageOrderNid": 0.9822,
+    "supportedLinkUrls": 4,
+    "unsupportedLinks": 0
   },
   "legal-us-copyright-circular.pdf": {
     "wordRecall": 0.9937,
@@ -163,7 +187,9 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.9471
+    "pageOrderNid": 0.9471,
+    "supportedLinkUrls": 16,
+    "unsupportedLinks": 0
   },
   "manual-arduino-guide.pdf": {
     "wordRecall": 0.9167,
@@ -177,7 +203,9 @@
     "validity": {
       "unpaired-asterisk": 3
     },
-    "pageOrderNid": 0.9291
+    "pageOrderNid": 0.9291,
+    "supportedLinkUrls": 9,
+    "unsupportedLinks": 1
   },
   "multicolumn-gan-paper.pdf": {
     "wordRecall": 0.9926,
@@ -187,21 +215,25 @@
     "fragmentRatePer10k": 38.3,
     "linkPrecision": 1,
     "validity": {},
-    "pageOrderNid": 0.9603
+    "pageOrderNid": 0.9603,
+    "supportedLinkUrls": 1,
+    "unsupportedLinks": 0
   },
   "multicolumn-ieee-paper.pdf": {
     "wordRecall": 0.9954,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
-    "wordPrecision": 0.9953,
-    "fragmentRatePer10k": 18,
+    "wordPrecision": 0.9955,
+    "fragmentRatePer10k": 15.8,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
       "raw-html": 14
     },
-    "pageOrderNid": 0.9541
+    "pageOrderNid": 0.9541,
+    "supportedLinkUrls": 41,
+    "unsupportedLinks": 0
   },
   "multilingual-udhr-chinese.pdf": {
     "wordRecall": 0.9702,
@@ -210,7 +242,9 @@
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
     "validity": {},
-    "pageOrderNid": 0.9838
+    "pageOrderNid": 0.9838,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "newsletter-imf-weo.pdf": {
     "wordRecall": 0.9839,
@@ -219,7 +253,9 @@
     "wordPrecision": 0.9994,
     "fragmentRatePer10k": 1.4,
     "validity": {},
-    "pageOrderNid": 0.9388
+    "pageOrderNid": 0.9388,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "resume-sample.pdf": {
     "wordRecall": 1,
@@ -228,7 +264,9 @@
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
     "validity": {},
-    "pageOrderNid": 1
+    "pageOrderNid": 1,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "scanned-declaration.pdf": {
     "wordRecall": 0.9121,
@@ -237,7 +275,9 @@
     "wordPrecision": 1,
     "fragmentRatePer10k": 0,
     "validity": {},
-    "pageOrderNid": 0.9509
+    "pageOrderNid": 0.9509,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "scientific-bert-paper.pdf": {
     "wordRecall": 0.9576,
@@ -251,42 +291,50 @@
     "validity": {
       "unpaired-asterisk": 2
     },
-    "pageOrderNid": 0.5424
+    "pageOrderNid": 0.5424,
+    "supportedLinkUrls": 16,
+    "unsupportedLinks": 11
   },
   "scientific-resnet.pdf": {
     "wordRecall": 0.9969,
     "numericRecall": 0.9957,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9955,
-    "fragmentRatePer10k": 15.2,
+    "wordPrecision": 0.9956,
+    "fragmentRatePer10k": 14.3,
     "linkPrecision": 0.8,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
-    "pageOrderNid": 0.8903
+    "pageOrderNid": 0.8903,
+    "supportedLinkUrls": 4,
+    "unsupportedLinks": 1
   },
   "scientific-rl-survey.pdf": {
     "wordRecall": 0.9722,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9824,
-    "fragmentRatePer10k": 47.4,
+    "wordPrecision": 0.9826,
+    "fragmentRatePer10k": 45.6,
     "validity": {},
-    "pageOrderNid": 0.5469
+    "pageOrderNid": 0.5469,
+    "supportedLinkUrls": 0,
+    "unsupportedLinks": 0
   },
   "slides-stanford-ml.pdf": {
     "wordRecall": 0.9836,
     "numericRecall": 0.9518,
     "spaceBeforePunctPer10k": 86.9,
-    "wordPrecision": 0.9811,
-    "fragmentRatePer10k": 168.4,
+    "wordPrecision": 0.9875,
+    "fragmentRatePer10k": 104.8,
     "linkPrecision": 1,
     "validity": {
       "stray-pipe-line": 12,
       "unpaired-asterisk": 2,
       "empty-heading": 1
     },
-    "pageOrderNid": 0.9218
+    "pageOrderNid": 0.9218,
+    "supportedLinkUrls": 1,
+    "unsupportedLinks": 0
   },
   "tables-cdc-report.pdf": {
     "wordRecall": 0.9703,
@@ -300,21 +348,25 @@
     "validity": {
       "unpaired-asterisk": 8
     },
-    "pageOrderNid": 0.8398
+    "pageOrderNid": 0.8398,
+    "supportedLinkUrls": 31,
+    "unsupportedLinks": 0
   },
   "tables-census-poverty.pdf": {
     "wordRecall": 0.9817,
     "numericRecall": 0.9846,
     "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9887,
-    "fragmentRatePer10k": 32.9,
+    "wordPrecision": 0.9956,
+    "fragmentRatePer10k": 0,
     "linkPrecision": 0.6889,
-    "linkRecall": 0.8158,
-    "linkTargetAccuracy": 0.9677,
+    "linkRecall": 0.9211,
+    "linkTargetAccuracy": 0.9714,
     "validity": {
       "unpaired-asterisk": 190
     },
-    "pageOrderNid": 0.8068
+    "pageOrderNid": 0.8068,
+    "supportedLinkUrls": 31,
+    "unsupportedLinks": 42
   },
   "whitepaper-bitcoin.pdf": {
     "wordRecall": 0.9973,
@@ -326,6 +378,8 @@
     "validity": {
       "unpaired-asterisk": 2
     },
-    "pageOrderNid": 0.9521
+    "pageOrderNid": 0.9521,
+    "supportedLinkUrls": 2,
+    "unsupportedLinks": 0
   }
 }
