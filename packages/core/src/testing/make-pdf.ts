@@ -19,6 +19,7 @@
  * - `password`     RC4 40-bit encryption (not combinable with `links`, `outline`, `info` or `fields`)
  *
  * Line fields (`TestPdfLine`): `text x y size font turn` and `rise` (Ts), `charSpacing` (Tc), `wordSpacing` (Tw).
+ * `text` may use any character of WinAnsiEncoding (Latin-1, curly quotes, dashes, the euro sign); others throw.
  * `makeRawPdf(objects, trailerExtra?)` writes hand-written objects; `makePdf` ends by calling it.
  */
 import { createHash } from "node:crypto";
@@ -86,6 +87,38 @@ const TURNS: Record<number, string> = { 0: "1 0 0 1", 1: "0 1 -1 0", 2: "-1 0 0 
 
 function escapePdfText(text: string): string {
   return text.replace(/[\\()]/g, (ch) => `\\${ch}`);
+}
+
+/** Windows-1252 characters at bytes 0x80 to 0x9F, the part of WinAnsiEncoding that is not Latin-1. "\0" is an unused byte. */
+const CP1252_HIGH =
+  "\u20AC\0\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\0\u017D\0" +
+  "\0\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\0\u017E\u0178";
+
+/**
+ * Page text as the bytes of WinAnsiEncoding, escaped for a literal string. A character the encoding does
+ * not have is an error: writing only its low byte would put a different character on the page.
+ */
+function pageText(text: string): string {
+  let bytes = "";
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    const high = code > 0xff ? CP1252_HIGH.indexOf(ch) : -1;
+    if (code <= 0xff) bytes += ch;
+    else if (high >= 0) bytes += String.fromCharCode(0x80 + high);
+    else {
+      const hex = code.toString(16).toUpperCase().padStart(4, "0");
+      throw new Error(`makePdf: cannot write "${ch}" (U+${hex}) with a standard font; use makeRawPdf with an embedded font`);
+    }
+  }
+  return escapePdfText(bytes);
+}
+
+/** A text string object (a title or a bookmark): a literal string for plain ASCII, otherwise UTF-16BE in hex. */
+function textString(text: string): string {
+  if (/^[\x20-\x7E]*$/.test(text)) return `(${escapePdfText(text)})`;
+  let hex = "FEFF";
+  for (let i = 0; i < text.length; i++) hex += text.charCodeAt(i).toString(16).toUpperCase().padStart(4, "0");
+  return `<${hex}>`;
 }
 
 /** Pages with a running header, a page-number footer and two body lines. */
@@ -209,6 +242,20 @@ export function makePdf({
   if (password !== undefined && (links.length > 0 || outline.length > 0 || info || fields.length > 0)) {
     throw new Error("makePdf: `password` cannot be combined with `links`, `outline`, `info` or `fields` (only streams are encrypted)");
   }
+  // Pages are 1-based. An item on a page that does not exist would be left out silently.
+  const placedOn: Record<string, number[]> = {
+    links: links.map((l) => l.page),
+    rules: rules.map((r) => r.page),
+    rects: rects.map((r) => r.page),
+    images: images.map((im) => im.page),
+    rotate: Object.keys(rotate).map(Number),
+    cropBox: Object.keys(cropBox).map(Number),
+    brokenPages,
+  };
+  for (const [option, numbers] of Object.entries(placedOn)) {
+    const bad = numbers.find((n) => !Number.isInteger(n) || n < 1 || n > pages.length);
+    if (bad !== undefined) throw new Error(`makePdf: \`${option}\` names page ${bad}, but the pages are 1 to ${pages.length}`);
+  }
   const encryption = password !== undefined ? makeEncryption(password) : undefined;
 
   // Object allocator: reserve() hands out the next number, set() fills the body in.
@@ -260,7 +307,7 @@ export function makePdf({
       const page = pageIds[p.entry.page - 1];
       if (page === undefined) throw new Error(`makePdf: outline entry "${p.entry.title}" points at page ${p.entry.page}, which does not exist`);
       const parts = [
-        `/Title (${escapePdfText(p.entry.title)})`,
+        `/Title ${textString(p.entry.title)}`,
         `/Parent ${parentId} 0 R`,
         `/Dest [${page} 0 R /Fit]`,
         list[i - 1] ? `/Prev ${list[i - 1].id} 0 R` : "",
@@ -314,7 +361,7 @@ export function makePdf({
         l.wordSpacing !== undefined ? "0 Tw" : "",
         l.rise !== undefined ? "0 Ts" : "",
       ].filter(Boolean);
-      const body = `/F${fonts.indexOf(l.font ?? "Helvetica") + 1} ${l.size ?? 11} Tf ${state.length > 0 ? `${state.join(" ")} ` : ""}${TURNS[l.turn ?? 0]} ${l.x} ${l.y} Tm (${escapePdfText(l.text)}) Tj${reset.length > 0 ? ` ${reset.join(" ")}` : ""}`;
+      const body = `/F${fonts.indexOf(l.font ?? "Helvetica") + 1} ${l.size ?? 11} Tf ${state.length > 0 ? `${state.join(" ")} ` : ""}${TURNS[l.turn ?? 0]} ${l.x} ${l.y} Tm (${pageText(l.text)}) Tj${reset.length > 0 ? ` ${reset.join(" ")}` : ""}`;
       return `BT ${body} ET`;
     });
     const content = [...drawing, ...text].join("\n");
@@ -368,7 +415,7 @@ export function makePdf({
     writeOutline(placed, outlineRootId);
   }
   if (infoId && info) {
-    set(infoId, `<< ${Object.entries(info).map(([k, v]) => `/${k} (${escapePdfText(v)})`).join(" ")} >>`);
+    set(infoId, `<< ${Object.entries(info).map(([k, v]) => `/${k} ${textString(v)}`).join(" ")} >>`);
   }
   if (encryption) set(encryptId, encryption.encryptBody);
 
