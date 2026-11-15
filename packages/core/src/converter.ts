@@ -3536,10 +3536,16 @@ function takeCheckboxes(
  * that starts above `y`; failing that before the first block of the page;
  * failing that after the last block of an earlier page.
  */
-function insertBlockGroup(blocks: Block[], group: Block[], page: number, y: number): void {
+function insertBlockGroup(blocks: Block[], group: Block[], page: number, y: number, x: number): void {
   let after = -1;
   let firstOnPage = -1;
   let lastEarlier = -1;
+  // A page set in columns: its blocks are not in top to bottom order, so the
+  // group goes after the block that holds the nearest text above it in its
+  // own column (text whose width covers the group's left edge), and after
+  // the groups already put there (they are above it or level and to its left).
+  let columnAfter = -1;
+  let columnY = -Infinity;
   blocks.forEach((other, i) => {
     const first = other.items[0];
     if (!first) return;
@@ -3548,7 +3554,24 @@ function insertBlockGroup(blocks: Block[], group: Block[], page: number, y: numb
     if (firstOnPage < 0) firstOnPage = i;
     // Level with `y` counts as above: boxes on one line keep their left to right order.
     if (first.y <= y + 0.5) after = i;
+    // Only text that went through the column ordering carries `columnOrder`.
+    if (first.columnOrder === undefined) return;
+    for (const item of other.items) {
+      if (item.page === page && item.y <= y + 0.5 && item.y >= columnY && item.x <= x + 1 && item.x + item.width >= x) {
+        columnY = item.y;
+        columnAfter = i;
+      }
+    }
   });
+  if (columnAfter >= 0) {
+    let at = columnAfter + 1;
+    for (; at < blocks.length; at++) {
+      const first = blocks[at]?.items[0];
+      if (!first || first.page !== page || first.columnOrder !== undefined || first.y > y + 0.5) break;
+    }
+    blocks.splice(at, 0, ...group);
+    return;
+  }
   blocks.splice(after >= 0 ? after + 1 : firstOnPage >= 0 ? firstOnPage : lastEarlier + 1, 0, ...group);
 }
 
@@ -3564,7 +3587,7 @@ interface PlacedGroup {
 /** Inserts the groups top to bottom, page by page, so that each lands after the earlier ones above it. */
 function insertPlacedGroups(blocks: Block[], groups: PlacedGroup[]): void {
   for (const group of [...groups].sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x)) {
-    insertBlockGroup(blocks, group.blocks, group.page, group.y);
+    insertBlockGroup(blocks, group.blocks, group.page, group.y, group.x);
   }
 }
 

@@ -45,7 +45,7 @@ export interface CheckboxHit<T extends FormText> {
 }
 
 /** One-character ticks and crosses drawn as text. */
-const TICK_CHARACTERS = new Set(["X", "x", "✓", "✔", "✗", "✘", "☒", "☑", "√"]);
+const TICK_CHARACTERS = new Set(["X", "x", "×", "✓", "✔", "✕", "✖", "✗", "✘", "☒", "☑", "√"]);
 
 /** pt; how far a label may start to the right of its square. */
 const LABEL_REACH = 14;
@@ -141,6 +141,7 @@ export function findCheckboxes<T extends FormText>(
     }
   }
 
+  const hits = new Map<Box, CheckboxHit<T>>();
   for (const square of usable) {
     const half = (square.y2 - square.y1) / 2;
     const mid = squareMiddleY(square);
@@ -165,9 +166,46 @@ export function findCheckboxes<T extends FormText>(
       label.push(next);
     }
     const tick = ticks.get(square);
-    boxes.push({ square, checked: tick !== undefined, label, ...(tick ? { tick } : {}) });
+    hits.set(square, { square, checked: tick !== undefined, label, ...(tick ? { tick } : {}) });
     for (const item of label) taken.add(item);
-    if (tick) consumed.push(tick);
+  }
+
+  // Labels on the left ("Yes [ ] No [ ]") are not handled, and must not be
+  // read as labels on the right: the tick of Yes would be written on No. The
+  // last box of such a row has no label after it, and the label before it is
+  // nearer to it than to the box on the label's other side. That label was
+  // given to the box before: take it back, and go on leftwards along the row.
+  for (const last of usable) {
+    if (hits.has(last)) continue;
+    let current = last;
+    for (;;) {
+      const half = (current.y2 - current.y1) / 2;
+      const mid = squareMiddleY(current);
+      let label: T | undefined;
+      for (const item of inRows(itemRows, mid - half, mid + half)) {
+        const end = item.x + item.width;
+        if (Math.abs(middleY(item) - mid) > half || end > current.x1 + 1 || current.x1 - end > LABEL_REACH) continue;
+        if (!label || end > label.x + label.width) label = item;
+      }
+      let before: Box | undefined;
+      for (const other of inRows(squareRows, mid - half, mid + half)) {
+        if (other === current || other.x2 > current.x1 || Math.abs(squareMiddleY(other) - mid) > half) continue;
+        if (!before || other.x2 > before.x2) before = other;
+      }
+      const hit = before ? hits.get(before) : undefined;
+      const first = hit?.label[0];
+      if (!label || !before || !hit || !first || !hit.label.includes(label)) break;
+      if (current.x1 - (label.x + label.width) >= first.x - before.x2) break;
+      hits.delete(before);
+      current = before;
+    }
+  }
+
+  for (const square of usable) {
+    const hit = hits.get(square);
+    if (!hit) continue;
+    boxes.push(hit);
+    if (hit.tick) consumed.push(hit.tick);
   }
   // A tick whose square found no label stays in the text.
   return { boxes, consumed };

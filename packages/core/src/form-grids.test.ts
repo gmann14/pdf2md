@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
 import { checkboxMark, fillForm, findCheckboxes, FORM_MARK_FONT, type FormText } from "./form-grids.js";
 import { buildGrids, type Box, type Segment } from "./rulings.js";
-import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
+import { makePdf, makeRawPdf, type TestPdfLine } from "./testing/make-pdf.js";
 
 const corpus = resolve(dirname(fileURLToPath(import.meta.url)), "../../../test-corpus/real-pdfs");
 const pdf = (name: string) => new Uint8Array(readFileSync(resolve(corpus, name)));
@@ -278,5 +278,116 @@ describe("flat forms through convert (more cases)", () => {
       rects: [{ page: 1, x: 80, y: 636, w: 8, h: 8, fill: 0 }],
     }));
     expect(result.markdown).not.toContain("[ ]");
+  });
+});
+
+// --- review fixes ---
+
+describe("drawn checkboxes: review fixes", () => {
+  const prose = (y: number): TestPdfLine => ({ text: "This is an ordinary sentence of body text for the page.", x: 72, y, size: 10 });
+  const sq = (x: number, y: number) => ({ page: 1, x, y, w: 8, h: 8, fill: false as const });
+
+  it("does not give a box the label of the next box when the labels are on the left", () => {
+    // Yes [X]  No [ ]: each label ends 4 pt before its own box.
+    const yes = text("Yes", 199, 144);
+    const tick = text("X", 219.5, 143.5, 8);
+    const no = text("No", 236, 144);
+    const squares = [square(218, 136), square(250, 136)];
+    expect(findCheckboxes(squares, [yes, tick, no])).toEqual({ boxes: [], consumed: [] });
+    // The other order of the squares in the file gives the same.
+    expect(findCheckboxes([...squares].reverse(), [yes, tick, no])).toEqual({ boxes: [], consumed: [] });
+    // Three in a row.
+    const maybe = text("Maybe", 268, 144);
+    expect(findCheckboxes([...squares, square(302, 136)], [yes, tick, no, maybe]).boxes).toEqual([]);
+    // Labels on the right, and a last box with nothing after it: the labels stay.
+    const a = text("A", 91, 144);
+    const b = text("B", 121, 144);
+    const right = findCheckboxes([square(80, 136), square(110, 136), square(140, 136)], [a, b]);
+    expect(right.boxes.map((hit) => hit.label)).toEqual([[a], [b]]);
+  });
+
+  it("does not write the tick of Yes on No (labels on the left)", async () => {
+    const { markdown } = await convert(makePdf({
+      pages: [[
+        prose(700),
+        { text: "Are you a citizen?", x: 72, y: 660, size: 10 },
+        { text: "Yes", x: 198, y: 660, size: 10 },
+        { text: "X", x: 219.5, y: 660.8, size: 8 },
+        { text: "No", x: 234, y: 660, size: 10 },
+        prose(620),
+      ]],
+      rects: [sq(218, 659), sq(250, 659)],
+    }));
+    expect(markdown).not.toContain("[x] No");
+    expect(markdown).not.toContain("[ ] No");
+    expect(markdown).toContain("Yes X No");
+  });
+
+  it("reads a multiplication sign and the heavy crosses in a box as ticks", () => {
+    const label = text("Married", 96, 144);
+    for (const mark of ["×", "✕", "✖"]) {
+      const tick = text(mark, 81.5, 143.5, 8);
+      expect(findCheckboxes([square(80, 136)], [tick, label])).toMatchObject({ boxes: [{ checked: true }], consumed: [tick] });
+    }
+    // The same sign in running text, outside any square, is left alone.
+    const times = text("×", 150, 144);
+    expect(findCheckboxes([square(80, 136)], [label, times])).toMatchObject({ boxes: [{ checked: false }], consumed: [] });
+  });
+
+  it("keeps the checkboxes of the left column in the left column", async () => {
+    const lines: TestPdfLine[] = [];
+    const rects = [];
+    for (let i = 0; i < 30; i++) {
+      const y = 740 - i * 14;
+      if (i >= 10 && i < 13) {
+        lines.push({ text: `Left option ${i}`, x: 88, y, size: 10 });
+        rects.push(sq(74, y - 1));
+      } else if (i === 13) {
+        // Two boxes on one line.
+        lines.push({ text: "Yes", x: 88, y, size: 10 }, { text: "No", x: 174, y, size: 10 });
+        rects.push(sq(74, y - 1), sq(160, y - 1));
+      } else lines.push({ text: `Left column prose line ${i} runs on for a while yes`, x: 72, y, size: 10 });
+      if (i >= 20 && i < 23) {
+        lines.push({ text: `Right option ${i}`, x: 346, y, size: 10 });
+        rects.push(sq(332, y - 1));
+      } else lines.push({ text: `Right column prose line ${i} runs on for a while ok`, x: 330, y, size: 10 });
+    }
+    const { markdown } = await convert(makePdf({ pages: [lines], rects }));
+    const at = (needle: string) => {
+      const index = markdown.indexOf(needle);
+      expect(index, needle).toBeGreaterThanOrEqual(0);
+      return index;
+    };
+    const order = [
+      "Left column prose line 9 ", "- [ ] Left option 10", "- [ ] Left option 11", "- [ ] Left option 12",
+      "- [ ] Yes", "- [ ] No", "Left column prose line 14 ", "Right column prose line 0 ", "Right column prose line 19 ",
+      "- [ ] Right option 20", "- [ ] Right option 21", "- [ ] Right option 22", "Right column prose line 23 ",
+    ].map(at);
+    expect(order).toEqual([...order].sort((p, q) => p - q));
+  });
+
+  // Not fixed: the square reader does not know the fill colour, so a black
+  // bullet or a legend swatch that is filled and stroked reads as an empty
+  // checkbox. The fix is to follow the fill colour in `walkPaths` and to count
+  // a filled-and-stroked square only when its fill is white or pale.
+  it.fails("does not read a filled-and-stroked black bullet or a legend swatch as a checkbox", async () => {
+    const content = [
+      "BT /F1 10 Tf 72 700 Td (This is an ordinary sentence of body text for the page.) Tj ET",
+      "0 0 0 rg 0 0 0 RG",
+      "74 659 6 6 re B", "BT /F1 10 Tf 88 660 Td (First bullet point of the list) Tj ET",
+      "74 645 6 6 re B", "BT /F1 10 Tf 88 646 Td (Second bullet point of the list) Tj ET",
+      "1 0 0 rg 74 600 7 7 re B", "0 g BT /F1 10 Tf 88 601 Td (Revenue) Tj ET",
+      "0 0 1 rg 174 600 7 7 re B", "0 g BT /F1 10 Tf 188 601 Td (Costs) Tj ET",
+      "BT /F1 10 Tf 72 560 Td (This is an ordinary sentence of body text for the page.) Tj ET",
+    ].join("\n");
+    const { markdown } = await convert(makeRawPdf([
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+      `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    ]));
+    expect(markdown).toContain("First bullet point of the list");
+    expect(markdown).not.toContain("[ ]");
   });
 });
