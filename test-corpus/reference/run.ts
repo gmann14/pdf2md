@@ -171,12 +171,20 @@ export function toBaseline(result: ReferenceResult, previous?: ReferenceBaseline
  * Ratchet by test id: every id in the baseline's `passingIds` must still pass, unless it is listed in
  * `knownFailing`. An id that no longer exists in the cases (renamed or deleted) counts as failing.
  * The pass count alone is not enough: breaking one test and fixing another keeps the count the same.
+ * `ok` is the whole verdict: no newly failing id, and at least `minPassed` tests pass.
  */
-export function compareToBaseline(result: ReferenceResult, baseline: ReferenceBaseline): { ok: boolean; passed: number; newlyFailing: string[] } {
+export function compareToBaseline(
+  result: ReferenceResult,
+  baseline: ReferenceBaseline,
+): { ok: boolean; passed: number; minPassed: number; newlyFailing: string[] } {
   const now = new Set(result.outcomes.filter((o) => o.pass).map((o) => o.test.id));
   const allowed = new Set((baseline.knownFailing ?? []).map((k) => k.id));
   const newlyFailing = baseline.passingIds.filter((id) => !now.has(id) && !allowed.has(id));
-  return { ok: newlyFailing.length === 0, passed: now.size, newlyFailing };
+  // The count still may not drop (it catches an id taken out of `passingIds` by hand), but a
+  // known-failing test that fails is not held against it.
+  const excused = baseline.passingIds.filter((id) => !now.has(id) && allowed.has(id)).length;
+  const minPassed = baseline.passed - excused;
+  return { ok: newlyFailing.length === 0 && now.size >= minPassed, passed: now.size, minPassed, newlyFailing };
 }
 
 /** Section for `pnpm compare:opendocsg` (test-corpus/compare-converters.ts). */
