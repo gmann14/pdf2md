@@ -76,6 +76,8 @@ export interface FidelityMetrics {
   linkPrecision: number | undefined;
   /** Output links paired with no PDF link and whose URL is not printed in the text. */
   unsupportedLinks: number;
+  /** Distinct addresses among the supported output links. Two links merged into one keep it; a dropped link lowers it. */
+  supportedLinkUrls: number;
   /** Fraction (0–1) of PDF link annotations (wrapped links merged) found in the output. `undefined` when the PDF has none. */
   linkRecall: number | undefined;
   /** Fraction (0–1) of found links whose URL equals the PDF link's URL. `undefined` when none were found. */
@@ -181,6 +183,8 @@ export interface LinkScore {
   linkPrecision: number | undefined;
   /** Output links with no support in the PDF (see `FidelityMetrics.unsupportedLinks`). */
   unsupportedLinks: number;
+  /** Distinct addresses among the supported output links (see `FidelityMetrics.supportedLinkUrls`). */
+  supportedLinkUrls: number;
 }
 
 /** Token F1 of two link texts: harmonic mean of the share of each side's words found in the other. */
@@ -243,8 +247,11 @@ export function scoreLinks(
   }
   const printed = new Set((sourceText.match(URL_RE) ?? []).map(normalizeUrl));
   let acceptable = used.size;
+  const supportedUrls = new Set<string>();
   output.forEach((out, i) => {
-    if (!used.has(i) && printed.has(normalizeUrl(out.url))) acceptable++;
+    const paired = used.has(i);
+    if (!paired && printed.has(normalizeUrl(out.url))) acceptable++;
+    if (paired || printed.has(normalizeUrl(out.url))) supportedUrls.add(normalizeUrl(out.url));
   });
   return {
     sourceLinks: source.length,
@@ -254,6 +261,7 @@ export function scoreLinks(
     linkTargetAccuracy: found === 0 ? undefined : sameTarget / found,
     linkPrecision: output.length === 0 ? undefined : acceptable / output.length,
     unsupportedLinks: output.length - acceptable,
+    supportedLinkUrls: supportedUrls.size,
   };
 }
 
@@ -563,6 +571,7 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     outputLinks: outputLinks.length,
     linkPrecision: linkScore.linkPrecision,
     unsupportedLinks: linkScore.unsupportedLinks,
+    supportedLinkUrls: linkScore.supportedLinkUrls,
     linkRecall: linkScore.linkRecall,
     linkTargetAccuracy: linkScore.linkTargetAccuracy,
     internalLinkAnnotations,
@@ -810,7 +819,7 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 export type FidelityBaseline = Record<
   string,
   Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "linkRecall" | "linkTargetAccuracy" | "validity">>
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "supportedLinkUrls" | "linkRecall" | "linkTargetAccuracy" | "validity">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -828,6 +837,7 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
       wordPrecision: round4(r.wordPrecision),
       fragmentRatePer10k: Math.round(r.fragmentRatePer10k * 10) / 10,
       unsupportedLinks: r.unsupportedLinks,
+      supportedLinkUrls: r.supportedLinkUrls,
       validity: { ...r.validity },
     };
     // JSON has no undefined: omit a link metric that has nothing to measure.
@@ -886,7 +896,7 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
   return failures;
 }
 
-const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision"] as const;
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision", "supportedLinkUrls"] as const;
 const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k", "unsupportedLinks"] as const;
 
 /**
@@ -929,6 +939,7 @@ export function mergeBaseline(
     // A baseline with no count judges link precision by the rate alone. When the lower rate
     // was refused, the count is not added: it would excuse that same rate at the next run.
     if (prev.unsupportedLinks === undefined && linkPrecisionRefused) delete merged.unsupportedLinks;
+    if (prev.supportedLinkUrls === undefined && linkPrecisionRefused) delete merged.supportedLinkUrls;
     // Validity counts: lower is better, per rule. A rule missing from the baseline counts as 0.
     if (next.validity) {
       const rules = new Set([...Object.keys(prev.validity ?? {}), ...Object.keys(next.validity)]) as Set<ValidityRule>;
@@ -983,8 +994,14 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
     if (was === undefined) continue;
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
     else if (now < was - RATCHET_TOLERANCE[metric]) {
-      // Two good links merged into one lower the rate without any new bad link: judge the count.
-      const noNewBadLink = metric === "linkPrecision" && base.unsupportedLinks !== undefined && row.unsupportedLinks <= base.unsupportedLinks;
+      // Two good links merged into one lower the rate with no new bad link and no address lost:
+      // judge the counts. Dropped links lose addresses, so they still fail.
+      const noNewBadLink =
+        metric === "linkPrecision" &&
+        base.unsupportedLinks !== undefined &&
+        base.supportedLinkUrls !== undefined &&
+        row.unsupportedLinks <= base.unsupportedLinks &&
+        row.supportedLinkUrls >= base.supportedLinkUrls;
       if (!noNewBadLink) failures.push(`${label} ${pct(now)}% < baseline ${pct(was)}%`);
     }
   }

@@ -52,7 +52,7 @@ describe("fidelity table stays readable by the report parser", () => {
     const { parseFidelitySection } = await import("../../../autoresearch/compare-results");
     const row = {
       file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 0.9, sourceNumbers: 10, numericRecall: 0.8,
-      linkAnnotations: 2, bareUrls: 0, outputLinks: 2, linkPrecision: 0.5, linkRecall: 1, linkTargetAccuracy: 1, internalLinkAnnotations: 0, sourceLinks: 2, unsupportedLinks: 0, validity: {},
+      linkAnnotations: 2, bareUrls: 0, outputLinks: 2, linkPrecision: 0.5, linkRecall: 1, linkTargetAccuracy: 1, internalLinkAnnotations: 0, sourceLinks: 2, unsupportedLinks: 0, supportedLinkUrls: 0, validity: {},
       outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
       wordPrecision: 0.95, extraWords: 5, fragmentRatePer10k: 0,
     };
@@ -68,7 +68,7 @@ describe("link ratchet and merging", () => {
     const { ratchetFailures } = await import("../../../test-corpus/fidelity");
     const row = {
       file: "x.pdf", status: "success", sourceWords: 100, wordRecall: 1, sourceNumbers: 0, numericRecall: 1, linkAnnotations: 3, bareUrls: 0,
-      outputLinks: 0, linkPrecision: undefined, linkRecall: 0, linkTargetAccuracy: undefined, internalLinkAnnotations: 0, sourceLinks: 3, unsupportedLinks: 0, validity: {},
+      outputLinks: 0, linkPrecision: undefined, linkRecall: 0, linkTargetAccuracy: undefined, internalLinkAnnotations: 0, sourceLinks: 3, unsupportedLinks: 0, supportedLinkUrls: 0, validity: {},
       outputWords: 100, spaceBeforePunct: 0, spaceBeforePunctPer10k: 0, boldSpans: 0, italicSpans: 0, codeFences: 0,
       wordPrecision: 1, extraWords: 0, fragmentRatePer10k: 0,
     };
@@ -100,5 +100,20 @@ describe("unsupported links", () => {
 
   it("is 0 when there are no output links", () => {
     expect(scoreLinks(SOURCE, [], "").unsupportedLinks).toBe(0);
+  });
+
+  it("counts the distinct addresses of supported links, so a merged link is not a lost link", () => {
+    const twoLinks = scoreLinks([], [
+      { text: "Arduino", url: "https://x.example/" },
+      { text: "site", url: "https://x.example/" },
+      { text: "other", url: "https://y.example/" },
+    ], "See https://x.example/ and https://y.example/ for details.");
+    const merged = scoreLinks([], [
+      { text: "Arduino site", url: "https://x.example/" },
+      { text: "other", url: "https://y.example/" },
+    ], "See https://x.example/ and https://y.example/ for details.");
+    expect(twoLinks.supportedLinkUrls).toBe(2);
+    expect(merged.supportedLinkUrls).toBe(2);
+    expect(scoreLinks([], [{ text: "other", url: "https://y.example/" }], "See https://x.example/ and https://y.example/.").supportedLinkUrls).toBe(1);
   });
 });

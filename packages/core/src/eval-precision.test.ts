@@ -46,17 +46,28 @@ describe("word precision", () => {
 });
 
 describe("link precision ratchet", () => {
-  const base = { wordRecall: 1, numericRecall: 1, spaceBeforePunctPer10k: 0, wordPrecision: 1, linkPrecision: 24 / 25, unsupportedLinks: 1 };
-  const row = (unsupportedLinks: number, linkPrecision: number): FidelityRow => ({
+  const base = { wordRecall: 1, numericRecall: 1, spaceBeforePunctPer10k: 0, wordPrecision: 1, linkPrecision: 24 / 25, unsupportedLinks: 1, supportedLinkUrls: 20 };
+  const row = (unsupportedLinks: number, linkPrecision: number, supportedLinkUrls = 20): FidelityRow => ({
     file: "x.pdf",
     status: "success",
     ...computeFidelity(layer(SOURCE), SOURCE),
     linkPrecision,
     unsupportedLinks,
+    supportedLinkUrls,
   });
 
   it("accepts a lower rate when two good links merge into one and no new link is unsupported", () => {
     expect(ratchetFailures(row(1, 23 / 24), base)).toEqual([]);
+  });
+
+  it("fails when supported links are dropped, although no new link is unsupported", () => {
+    // 24 good links to 20 addresses become 20 good links to 16 addresses: links were lost, not merged.
+    expect(ratchetFailures(row(1, 20 / 21, 16), base).join("\n")).toMatch(/link precision/);
+  });
+
+  it("still uses the rate when the baseline has no count of supported addresses", () => {
+    const { supportedLinkUrls: _ignored, ...old } = base;
+    expect(ratchetFailures(row(1, 23 / 24), old).join("\n")).toMatch(/link precision/);
   });
 
   it("fails when a new unsupported link appears", () => {
