@@ -143,3 +143,37 @@ describe("IN-11: lines that only look like maths", () => {
     expect(markdown).toMatch(/^\| GNMT \+ RL/m);
   });
 });
+
+describe("IN-11: a list item that holds an equation stays a list item", () => {
+  const intro = [
+    prose("The study used the following inclusion criteria for every patient who took part.", 740),
+    prose("They were applied at the first visit and checked again at the second visit.", 726),
+  ];
+
+  it("keeps the items of a bulleted list that are short equations", async () => {
+    // \x95 is the bullet in WinAnsi, which is what makePdf writes.
+    const markdown = await markdownOf([
+      ...intro,
+      prose("\x95 Adults who gave written consent before the first visit", 690),
+      prose("\x95 n = 120", 668),
+      prose("\x95 BMI > 30", 646),
+      prose("\x95 p = 0.05", 624),
+      prose("\x95 No history of heart disease in the last five years", 602),
+    ]);
+    expect(markdown).toMatch(/^- n = 120$/m);
+    expect(markdown).toMatch(/^- p = 0\.05$/m);
+    expect(markdown).not.toContain("\u2022");
+  });
+
+  it("keeps the items of a numbered list that are short equations", async () => {
+    const markdown = await markdownOf([
+      ...intro,
+      prose("1. Set the base rate for the year", 690),
+      prose("2. x = 5", 668),
+      prose("3. y = x + 2", 646),
+      prose("4. Report the total to the board", 624),
+    ]);
+    expect(markdown).toMatch(/^2\. x = 5$/m);
+    expect(markdown).toMatch(/^3\. y = x \+ 2$/m);
+  });
+});

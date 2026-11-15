@@ -77,6 +77,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   backslash used to end up inside the link and break it.
 - A `*` that opens the text of a list item (`1. * marks a required field`) is
   escaped, so it is not read as a second list marker.
+- A list item that is a short equation (`• n = 120`, `2. x = 5`) stays a list
+  item. It was read as a formula: the bullet was printed as text and numbered
+  items ran together in one paragraph. A line that opens with a hyphen or a
+  middle dot can still be a formula.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

@@ -8385,7 +8385,7 @@ With these observations in mind, we can come up with a clever algorithm to solve
 
 using equation (16.1).
 
-2\. for t = T − 1, . . . , 0:
+2. for t = T − 1, . . . , 0:
 
 ∗ ∗
 

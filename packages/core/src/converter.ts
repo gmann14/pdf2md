@@ -764,6 +764,13 @@ function groupIntoBlocks(
   return blocks;
 }
 
+/**
+ * A line that opens with a bullet glyph or a list number is a list item, even
+ * when the rest of it is an equation ("\u2022 n = 120", "2. x = 5"). A hyphen,
+ * a middle dot or a ring is not enough: those are maths operators too.
+ */
+const LIST_ITEM_START = /^\s*(?:[\u2022\u2023\u2043\u25AA\u25CF\u25A0\u25C6\u25B6\u25B8\u25BA]|\d{1,3}[.)]\s)/;
+
 /** Where the formulas are on the pages (IN-11). */
 interface MathZones {
   /** Items on a visual line that is a formula. */
@@ -796,7 +803,7 @@ function findMathZones(sorted: ExtractedItem[]): MathZones {
     const left = byX[0].x;
     const right = Math.max(...byX.map((item) => item.x + item.width));
     const code = current.some((item) => item.monospace === true);
-    rows.push({ items: current, left, right, math: !code && isMathLine(text), text });
+    rows.push({ items: current, left, right, math: !code && !LIST_ITEM_START.test(text) && isMathLine(text), text });
     const parts = text.trim().split(/\s+/).length;
     for (const item of current) {
       rowLeft.set(item, left);
