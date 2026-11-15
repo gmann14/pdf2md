@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
-import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { fstatSync } from "node:fs";
+import { chmod, mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { convert, oversizedResult } from "../converter.js";
 import { validatePageRange } from "../pages.js";
@@ -210,22 +211,29 @@ function exitCodeFor(result: ConversionResult): number {
 }
 
 /**
- * True when both paths are the same file on disk. `stat` follows symlinks, and
- * comparing device and inode also catches hard links. A missing file is never the same.
+ * True when the input and the target are the same file on disk. `stat` follows
+ * symlinks, and comparing device and inode also catches hard links. A missing
+ * file is never the same. The input "-" is stdin, which a shell redirect
+ * (`pdf2md - < in.pdf`) makes a file on disk like any other.
  */
-async function sameFile(a: string, b: string): Promise<boolean> {
+async function sameFile(input: string, target: string): Promise<boolean> {
   try {
-    const [first, second] = await Promise.all([stat(a), stat(b)]);
+    // BigInt stats keep every digit of the inode. They also matter for stdin: in Node 20 to 24
+    // a plain `fstatSync(0)` on a shell pipe stops the module loader from following symlinks
+    // afterwards, and PDF.js then fails to load from a pnpm or linked install.
+    const first = input === "-" ? fstatSync(0, { bigint: true }) : await stat(input, { bigint: true });
+    if (input === "-" && !first.isFile()) return false;
+    const second = await stat(target, { bigint: true });
     return first.dev === second.dev && first.ino === second.ino;
   } catch {
     return false;
   }
 }
 
-/** The first real input (not stdin) that `target` would overwrite, if any. */
+/** The first input that `target` would overwrite, if any. Stdin is reported by the name of the target. */
 async function overwrittenInput(inputs: string[], target: string): Promise<string | undefined> {
   for (const input of inputs) {
-    if (input !== "-" && (await sameFile(input, target))) return input;
+    if (await sameFile(input, target)) return input === "-" ? target : input;
   }
   return undefined;
 }
@@ -235,15 +243,35 @@ function refuseOverwrite(input: string): number {
   return EXIT_FAILURE;
 }
 
+function hasCode(err: unknown, ...codes: string[]): boolean {
+  return err instanceof Error && codes.includes((err as NodeJS.ErrnoException).code ?? "");
+}
+
 /** Writes to a temporary file in the same folder, then renames it, so a crash never leaves half a file. */
 async function writeOutput(path: string, text: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
-  const tmp = `${path}.${process.pid}.tmp`;
+  // Write through a symlink to the file it names, as a plain write does, so the link is kept.
+  const final = await realpath(path).catch(() => path);
+  const existing = await stat(final).catch(() => undefined);
+  // A device or a pipe (/dev/null, /dev/stdout) cannot be replaced by a rename: write straight to it.
+  if (existing !== undefined && !existing.isFile()) {
+    await writeFile(final, text);
+    return;
+  }
+  // A short name of its own: the output name plus a suffix can pass the file-name length limit.
+  const tmp = join(dirname(final), `.pdf2md-${process.pid}.tmp`);
   try {
     await writeFile(tmp, text);
-    await rename(tmp, path);
+    // The new file takes the place of the old one, so it keeps the old permission bits.
+    if (existing !== undefined) await chmod(tmp, existing.mode & 0o7777);
+    await rename(tmp, final);
   } catch (err) {
     await rm(tmp, { force: true });
+    // No right to add a file to the folder, but the output file itself may be writable.
+    if (existing !== undefined && hasCode(err, "EACCES", "EPERM")) {
+      await writeFile(final, text);
+      return;
+    }
     throw err;
   }
 }

@@ -2,13 +2,18 @@
 
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
+  chmodSync,
+  closeSync,
   copyFileSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
+  openSync,
   readFileSync,
   readdirSync,
   rmSync,
+  statSync,
   symlinkSync,
   truncateSync,
   writeFileSync,
@@ -314,5 +319,99 @@ describe("pdf2md CLI (built binary)", () => {
     // b.pdf does not exist, so the run fails, but a.pdf is converted beside itself.
     expect(code).toBe(1);
     expect(readdirSync(folder).sort()).toEqual(["a.md", "a.pdf"]);
+  });
+
+  // The checks below are about POSIX files: devices, links and permission bits.
+  const posix = process.platform !== "win32";
+
+  it.skipIf(!posix)("refuses when stdin is the file that --out names (AP-1)", () => {
+    const input = join(dir, "ap1-stdin.pdf");
+    copyFileSync(simple, input);
+    const before = readFileSync(input);
+    const fd = openSync(input, "r");
+    let res;
+    try {
+      res = spawnSync(process.execPath, [bin, "-", "-o", input], { cwd: dir, stdio: [fd, "pipe", "pipe"], encoding: "utf8" });
+    } finally {
+      closeSync(fd);
+    }
+
+    expect(res.status).toBe(1);
+    expect(res.stderr).toMatch(/refusing to overwrite the input file/i);
+    expect(readFileSync(input).equals(before)).toBe(true);
+  });
+
+  // The stdin check must not disturb a normal piped run. In Node 20 to 24 a plain fstat on a
+  // shell pipe did: the module loader stopped following symlinks and PDF.js failed to load.
+  // `spawnSync` with `input` gives a socket, not a pipe, so this goes through a real shell
+  // pipe. Vitest's NODE_PATH hides the failure, so it is cleared as in a user's shell.
+  it.skipIf(!posix)("still converts a shell pipe on stdin into --out (AP-1)", () => {
+    const target = join(dir, "ap1-piped.md");
+    const res = spawnSync("sh", ["-c", 'cat "$1" | "$2" "$3" - -o "$4"', "sh", simple, process.execPath, bin, target], {
+      cwd: dir,
+      encoding: "utf8",
+      env: { ...process.env, NODE_PATH: "" },
+    });
+    expect(res.stderr).toBe("");
+    expect(res.status).toBe(0);
+    expect(readFileSync(target, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("still writes to a device such as /dev/null (AP-1)", () => {
+    const { code, stderr } = cli([simple, "-o", "/dev/null"]);
+    expect(stderr).toBe("");
+    expect(code).toBe(0);
+  });
+
+  it.skipIf(!posix)("writes through a symlinked output and keeps the link (AP-1)", () => {
+    const real = join(dir, "ap1-notes-real.md");
+    const link = join(dir, "ap1-notes-link.md");
+    writeFileSync(real, "old\n");
+    symlinkSync(real, link);
+
+    expect(cli([simple, "-o", link]).code).toBe(0);
+
+    expect(lstatSync(link).isSymbolicLink()).toBe(true);
+    expect(readFileSync(real, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("keeps the permission bits of an output file it replaces (AP-1)", () => {
+    const target = join(dir, "ap1-private.md");
+    writeFileSync(target, "old\n");
+    chmodSync(target, 0o600);
+
+    expect(cli([simple, "-o", target]).code).toBe(0);
+
+    expect(statSync(target).mode & 0o777).toBe(0o600);
+    expect(readFileSync(target, "utf8")).toContain("# Annual Report 2025");
+  });
+
+  it.skipIf(!posix)("converts a batch whose longest output name only just fits (AP-1)", () => {
+    const folder = join(dir, "ap1-long");
+    const outDir = join(dir, "ap1-long-out");
+    mkdirSync(folder);
+    // 248 + ".md" is 251 bytes: a legal file name, with no room for a suffix.
+    const stem = "a".repeat(248);
+    copyFileSync(simple, join(folder, `${stem}.pdf`));
+    copyFileSync(simple, join(folder, "b.pdf"));
+
+    const { code } = cli([folder, "--out", outDir]);
+
+    expect(code).toBe(0);
+    expect(readdirSync(outDir).sort()).toEqual([`${stem}.md`, "b.md"]);
+  });
+
+  it.skipIf(!posix || process.getuid?.() === 0)("replaces a writable file in a folder it cannot add files to (AP-1)", () => {
+    const folder = join(dir, "ap1-locked");
+    mkdirSync(folder);
+    const target = join(folder, "report.md");
+    writeFileSync(target, "old\n");
+    chmodSync(folder, 0o555);
+    try {
+      expect(cli([simple, "-o", target]).code).toBe(0);
+      expect(readFileSync(target, "utf8")).toContain("# Annual Report 2025");
+    } finally {
+      chmodSync(folder, 0o755);
+    }
   });
 });

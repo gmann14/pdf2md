@@ -58,6 +58,9 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   exit 1 and leaves the PDF untouched. The check follows symlinks and hard links.
   Output files are written to a temporary file and renamed into place, so a crash
   leaves the old file or the new one, never half of one.
+  A PDF redirected into stdin (`pdf2md - -o in.pdf < in.pdf`) is protected too.
+  The rename keeps the old file's permission bits and writes through a symlinked
+  output; devices such as `/dev/null` and `/dev/stdout` are written directly.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold
