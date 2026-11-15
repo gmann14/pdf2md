@@ -1241,8 +1241,16 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
   lineCenters.sort((a, b) => a - b);
   let consensusCenter = lineCenters[0];
   let densest = 0;
-  for (const center of lineCenters) {
-    const near = lineCenters.filter((c) => Math.abs(c - center) < 30).length;
+  // The centres are sorted, so the ones within 30pt of each centre are a
+  // window that only moves right: one pass, not a scan per centre.
+  let lo = 0;
+  let hi = 0;
+  for (let i = 0; i < lineCenters.length; i++) {
+    const center = lineCenters[i];
+    while (center - lineCenters[lo] >= 30) lo++;
+    if (hi < i) hi = i;
+    while (hi + 1 < lineCenters.length && lineCenters[hi + 1] - center < 30) hi++;
+    const near = hi - lo + 1;
     if (near > densest) {
       densest = near;
       consensusCenter = center;
@@ -1388,17 +1396,28 @@ const PROSE_COLUMN_BALANCE = 0.5;
 
 /** Line extents ([left, right]) of the items on one side of the gutter, one per line. */
 function columnLineExtents(items: DetectionItem[]): Array<[number, number]> {
-  return groupIntoLines(items).map((line): [number, number] => [
-    Math.min(...line.map((it) => it.x)),
-    Math.max(...line.map((it) => it.x + Math.max(it.width, 1))),
-  ]);
+  // Loops, not Math.min(...spread): a crafted line can hold more items than
+  // the engine accepts as call arguments.
+  return groupIntoLines(items).map((line): [number, number] => {
+    let left = Infinity;
+    let right = -Infinity;
+    for (const it of line) {
+      left = Math.min(left, it.x);
+      right = Math.max(right, it.x + Math.max(it.width, 1));
+    }
+    return [left, right];
+  });
 }
 
 /** Share of lines at least FULL_LINE_SHARE as wide as the widest extent of the column. */
 export function columnFill(extents: Array<[number, number]>): number {
   if (extents.length === 0) return 0;
-  const left = Math.min(...extents.map(([l]) => l));
-  const right = Math.max(...extents.map(([, r]) => r));
+  let left = Infinity;
+  let right = -Infinity;
+  for (const [l, r] of extents) {
+    left = Math.min(left, l);
+    right = Math.max(right, r);
+  }
   const width = right - left;
   if (width <= 0) return 0;
   const full = extents.filter(([l, r]) => r - l >= width * FULL_LINE_SHARE).length;
