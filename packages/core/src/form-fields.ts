@@ -47,6 +47,9 @@ export interface FormItem {
   columnOrder?: number;
 }
 
+/** pt; a widget narrower or lower than this draws nothing a reader can see. */
+const MIN_BOX_SIDE = 1;
+
 /** A checkbox is ticked when its value is anything but "Off" or empty. */
 const OFF_VALUES = new Set(["", "Off"]);
 
@@ -90,6 +93,8 @@ export function readWidgets(
     const [ax, ay] = frame(box[0], viewportHeight - box[1]);
     const [bx, by] = frame(box[2], viewportHeight - box[3]);
     const rect: FormRect = [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)];
+    // A box with no area shows nothing on the page: a field hidden by its size.
+    if (rect[2] - rect[0] < MIN_BOX_SIDE || rect[3] - rect[1] < MIN_BOX_SIDE) continue;
 
     if (ann.checkBox === true) {
       const value = stringsOf(ann.fieldValue)[0];
@@ -121,15 +126,139 @@ export function readWidgets(
   return widgets;
 }
 
-/** The text of a widget is already on the page: an item with this string sits inside the widget. */
-function alreadyOnPage(widget: FormWidget, sameText: PlacedItem[] | undefined): boolean {
-  if (!sameText) return false;
+// ---------------------------------------------------------------------------
+// Placing the widgets among the text items
+// ---------------------------------------------------------------------------
+
+/** pt; height of a row band of the page index. */
+const BAND = 12;
+/** A box that holds more text items than this is not a field showing its value. */
+const MAX_ITEMS_IN_BOX = 200;
+/** pt; a column gap is at least 20 pt wide, so a label is nearer than this. */
+const MAX_LABEL_REACH = 18;
+/** pt; how far above and below a box the nearest item is looked for. */
+const NEAR_REACH = 60;
+
+/** The items of one page by the band their middle falls in. */
+type Bands = Map<number, PlacedItem[]>;
+
+const middleY = (item: PlacedItem): number => item.y - item.height / 2;
+const middleX = (item: PlacedItem): number => item.x + item.width / 2;
+
+/** The items whose middle lies between `top` and `bottom`. */
+function inBands(bands: Bands | undefined, top: number, bottom: number): PlacedItem[] {
+  const out: PlacedItem[] = [];
+  if (!bands) return out;
+  const from = Math.floor(top / BAND);
+  const to = Math.floor(bottom / BAND);
+  const take = (list: PlacedItem[] | undefined) => {
+    if (!list) return;
+    for (const item of list) {
+      const cy = middleY(item);
+      if (cy >= top && cy <= bottom) out.push(item);
+    }
+  };
+  // A very tall box: walk the bands that exist, not every band it spans.
+  if (to - from > bands.size) {
+    for (const [key, list] of bands) if (key >= from && key <= to) take(list);
+  } else {
+    for (let key = from; key <= to; key++) take(bands.get(key));
+  }
+  return out;
+}
+
+const squeeze = (text: string): string => text.replace(/\s+/g, "");
+
+/**
+ * The text of a widget is already on the page: the items inside the widget,
+ * or some of them in a row, spell its value. Spaces and line breaks are not
+ * compared, because a value drawn on two lines is two items.
+ */
+function alreadyOnPage(widget: FormWidget, bands: Bands | undefined): boolean {
   const [x1, y1, x2, y2] = widget.rect;
-  return sameText.some((item) => {
-    const cx = item.x + item.width / 2;
-    const cy = item.y - item.height / 2;
-    return cx >= x1 - 2 && cx <= x2 + 2 && cy >= y1 - 2 && cy <= y2 + 2;
+  const inside = inBands(bands, y1 - 2, y2 + 2).filter((item) => {
+    const cx = middleX(item);
+    return cx >= x1 - 2 && cx <= x2 + 2;
   });
+  if (inside.length === 0 || inside.length > MAX_ITEMS_IN_BOX) return false;
+  inside.sort((a, b) => (Math.abs(a.y - b.y) > a.height * 0.5 ? a.y - b.y : a.x - b.x));
+  const want = squeeze(widget.text);
+  const parts = inside.map((item) => squeeze(item.str));
+  for (let i = 0; i < parts.length; i++) {
+    let joined = "";
+    for (let j = i; j < parts.length && joined.length < want.length; j++) {
+      joined += parts[j];
+      if (joined === want) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Where a widget sorts on a multi-column page: right after the label that
+ * ends at its left edge, or right before the label that starts at its right
+ * edge (a checkbox), whichever is nearer. With no label beside it, right after
+ * the nearest item.
+ */
+function columnOrderFor(rect: FormRect, bands: Bands | undefined, bodySize: number): number | undefined {
+  if (!bands) return undefined;
+  const [x1, y1, x2, y2] = rect;
+  const cx = (x1 + x2) / 2;
+  const cy = (y1 + y2) / 2;
+  const reach = Math.min(1.5 * bodySize, MAX_LABEL_REACH);
+  let label: PlacedItem | undefined;
+  let labelGap = Infinity;
+  for (const other of inBands(bands, y1 - 1, y2 + 1)) {
+    if (other.columnOrder === undefined) continue;
+    const gap = Math.max(x1 - (other.x + other.width), other.x - x2, 0);
+    if (gap <= reach && gap < labelGap) {
+      label = other;
+      labelGap = gap;
+    }
+  }
+  if (label?.columnOrder !== undefined) return label.columnOrder + (middleX(label) <= cx ? 0.5 : -0.5);
+
+  let best: PlacedItem | undefined;
+  let bestDistance = Infinity;
+  for (const other of inBands(bands, cy - NEAR_REACH, cy + NEAR_REACH)) {
+    if (other.columnOrder === undefined) continue;
+    const dx = middleX(other) - cx;
+    const dy = middleY(other) - cy;
+    const distance = dx * dx + dy * dy;
+    if (distance < bestDistance) {
+      best = other;
+      bestDistance = distance;
+    }
+  }
+  if (best?.columnOrder !== undefined) return best.columnOrder + 0.5;
+
+  // Far from every item: after the last item of the nearest band that has one.
+  let nearest: PlacedItem | undefined;
+  for (const other of bands.get(nearestKey(bands, Math.floor(cy / BAND)) ?? Number.NaN) ?? []) {
+    if (other.columnOrder !== undefined && (nearest?.columnOrder ?? -Infinity) < other.columnOrder) nearest = other;
+  }
+  return nearest?.columnOrder !== undefined ? nearest.columnOrder + 0.5 : undefined;
+}
+
+/** The band keys of a page in order, built once per page. */
+const sortedKeys = new WeakMap<Bands, number[]>();
+
+/** The key of the band nearest to `key` among the bands of a page. */
+function nearestKey(bands: Bands, key: number): number | undefined {
+  let keys = sortedKeys.get(bands);
+  if (!keys) sortedKeys.set(bands, (keys = [...bands.keys()].sort((a, b) => a - b)));
+  let lo = 0;
+  let hi = keys.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if ((keys[mid] as number) < key) lo = mid + 1;
+    else hi = mid;
+  }
+  const below = keys[lo];
+  const above = keys[lo - 1];
+  if (below === undefined) return above;
+  if (above === undefined) return below;
+  return key - above <= below - key ? above : below;
 }
 
 /** Pages where some item carries a `columnOrder` (a multi-column page). */
@@ -142,32 +271,27 @@ function columnPages(items: PlacedItem[]): Set<number> {
 /**
  * Turn widgets into text items. `existing` is every item of the document: a
  * text widget whose value is already drawn in its box is skipped, and on a
- * multi-column page each new item takes the `columnOrder` of the nearest
- * existing item plus 0.5, so that it sorts beside it.
+ * multi-column page each new item takes a `columnOrder` beside its label
+ * (see `columnOrderFor`), so that it sorts next to it.
  */
 export function widgetItems(widgets: FormWidget[], existing: PlacedItem[], bodySize: number): FormItem[] {
   if (widgets.length === 0) return [];
-  const sameText = new Map<string, PlacedItem[]>();
-  const byPage = new Map<number, PlacedItem[]>();
+  const byPage = new Map<number, Bands>();
   const multiColumn = columnPages(existing);
   for (const item of existing) {
-    const key = `${item.page}\u0000${item.str.trim()}`;
-    const list = sameText.get(key);
-    if (list) list.push(item);
-    else sameText.set(key, [item]);
-    if (multiColumn.has(item.page) && item.columnOrder !== undefined) {
-      const onPage = byPage.get(item.page);
-      if (onPage) onPage.push(item);
-      else byPage.set(item.page, [item]);
-    }
+    let bands = byPage.get(item.page);
+    if (!bands) byPage.set(item.page, (bands = new Map()));
+    const key = Math.floor(middleY(item) / BAND);
+    const band = bands.get(key);
+    if (band) band.push(item);
+    else bands.set(key, [item]);
   }
 
   const items: FormItem[] = [];
   for (const widget of widgets) {
-    if (widget.kind === "text" && alreadyOnPage(widget, sameText.get(`${widget.page}\u0000${widget.text.trim()}`))) {
-      continue;
-    }
-    const [x1, y1, x2, y2] = widget.rect;
+    const bands = byPage.get(widget.page);
+    if (widget.kind === "text" && alreadyOnPage(widget, bands)) continue;
+    const [x1, y1, , y2] = widget.rect;
     const isMark = widget.kind === "checkbox";
     const item: FormItem = {
       str: widget.text,
@@ -184,24 +308,20 @@ export function widgetItems(widgets: FormWidget[], existing: PlacedItem[], bodyS
       hasEOL: false,
       page: widget.page,
     };
-    const neighbours = byPage.get(widget.page);
-    if (neighbours) {
-      const cx = (x1 + x2) / 2;
-      const cy = (y1 + y2) / 2;
-      let best: PlacedItem | undefined;
-      let bestDistance = Infinity;
-      for (const other of neighbours) {
-        const dx = other.x + other.width / 2 - cx;
-        const dy = other.y - other.height / 2 - cy;
-        const distance = dx * dx + dy * dy;
-        if (distance < bestDistance) {
-          best = other;
-          bestDistance = distance;
-        }
-      }
-      if (best?.columnOrder !== undefined) item.columnOrder = best.columnOrder + 0.5;
+    if (multiColumn.has(widget.page)) {
+      const order = columnOrderFor(widget.rect, bands, bodySize);
+      if (order !== undefined) item.columnOrder = order;
     }
     items.push(item);
   }
-  return items;
+  // Widgets that share a label share its order: left to right, whatever the
+  // order of the annotations in the file.
+  return items.sort(
+    (a, b) => a.page - b.page || (a.columnOrder ?? 0) - (b.columnOrder ?? 0) || a.y - b.y || a.x - b.x,
+  );
+}
+
+/** True for the font names of the items made here. */
+export function isFormFont(fontName: string): boolean {
+  return fontName === FORM_FONT || fontName === FORM_MARK_FONT;
 }

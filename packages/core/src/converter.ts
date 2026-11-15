@@ -37,7 +37,7 @@ import {
   collapseLeaders,
 } from "./detection.js";
 
-import { FORM_FONT, FORM_MARK_FONT, readWidgets, widgetItems, type FormWidget } from "./form-fields.js";
+import { FORM_FONT, FORM_MARK_FONT, isFormFont, readWidgets, widgetItems, type FormWidget } from "./form-fields.js";
 
 // ---------------------------------------------------------------------------
 // Internal types
@@ -952,7 +952,30 @@ function isBoldHeadingLine(items: ExtractedItem[], bodySize: number): boolean {
   return true;
 }
 
+/**
+ * The type of a block. Form field values and checkbox markers (TB-23) do not
+ * decide it, and a line that holds one is a row of a form, never a heading:
+ * a typed answer on a line of its own ("SMITH", "1040 Main Street") is a
+ * paragraph, and so is a label with its answer or its box ("[x] 1 Single").
+ * A list item stays one when its printed marker still opens the line.
+ */
 function classifyBlock(
+  items: ExtractedItem[],
+  profile: FontProfile,
+  emphasisFonts?: Set<string>,
+  boldFonts: Set<string> = new Set(),
+): Block {
+  const printed = items.filter((item) => !isFormFont(item.fontName));
+  if (printed.length === items.length) return classifyPrinted(items, profile, emphasisFonts, boldFonts);
+  if (printed.length === 0) return { items, type: "paragraph" };
+  const block = classifyPrinted(printed, profile, emphasisFonts, boldFonts);
+  if (block.type === "heading" || (block.type === "list-item" && isFormFont(items[0].fontName))) {
+    return { items, type: "paragraph" };
+  }
+  return { ...block, items };
+}
+
+function classifyPrinted(
   items: ExtractedItem[],
   profile: FontProfile,
   emphasisFonts?: Set<string>,
@@ -2541,6 +2564,8 @@ const TOUCHING_OVERLAP = 0.25;
  */
 function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   if (/\s$/.test(prev.str) || /^\s/.test(next.str)) return "";
+  // A form field value or checkbox marker is a word of its own; its width is a guess.
+  if (isFormFont(prev.fontName) || isFormFont(next.fontName)) return " ";
   if (prev.hasEOL || prev.spaceAfter || prev.width <= 0) return " ";
   const sameLine = Math.abs(next.y - prev.y) < Math.max(prev.height, 1) * 0.5;
   if (!sameLine) return " ";
