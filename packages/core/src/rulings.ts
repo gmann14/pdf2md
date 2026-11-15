@@ -29,6 +29,8 @@ export type RulingOps = Record<
   | "transform"
   | "paintFormXObjectBegin"
   | "paintFormXObjectEnd"
+  | "beginAnnotation"
+  | "endAnnotation"
   | "stroke"
   | "closeStroke"
   | "fill"
@@ -223,9 +225,22 @@ export function segmentsFromOperatorList(
     const args = list.argsArray[i];
     if (fn === ops.save) {
       stack.push(ctm);
-    } else if (fn === ops.restore || fn === ops.paintFormXObjectEnd) {
+    } else if (fn === ops.restore || fn === ops.paintFormXObjectEnd || fn === ops.endAnnotation) {
       const previous = stack.pop();
       if (previous) ctm = previous;
+    } else if (fn === ops.beginAnnotation) {
+      // An annotation is drawn from the page's own space, not from whatever
+      // matrix the content before it left behind. Its arguments are
+      // [id, rect, transform, matrix, ...]: the two matrices put the
+      // annotation's drawing at its place on the page.
+      stack.push(ctm);
+      ctm = IDENTITY;
+      if (Array.isArray(args)) {
+        for (const value of [args[2], args[3]]) {
+          const m = asMatrix(value);
+          if (m) ctm = multiply(ctm, m);
+        }
+      }
     } else if (fn === ops.transform) {
       const m = asMatrix(args);
       if (m) ctm = multiply(ctm, m);
@@ -562,6 +577,12 @@ export interface GridText {
   y: number;
   width: number;
   height: number;
+  /**
+   * The middle of the text, for text turned against the page (a column heading
+   * that reads up the page). `width` runs along the text, so `x + width / 2`
+   * is not its middle. Unset for text that reads the way the page does.
+   */
+  centre?: readonly [number, number];
 }
 
 /** At least this share of the text in the grid's box must sit in closed cells. */
@@ -580,6 +601,11 @@ export const MAX_SPANNING_SHARE = 1 / 3;
 export const COLUMN_GAP_HEIGHTS = 1.5;
 /** D2: this many rows with a column gap at the same x make a hidden column. */
 export const HIDDEN_COLUMN_ROWS = 3;
+/**
+ * D2: a ruled column with more column gaps than this is taken as partly ruled
+ * without comparing the gaps pair by pair (that takes gaps x gaps steps).
+ */
+export const MAX_COLUMN_GAPS = 1000;
 
 /** D3: the fewest shared baselines that make a ruled row several rows. */
 const SHARED_BASELINES_MIN = 3;
@@ -600,8 +626,8 @@ interface Track {
 }
 
 const hasText = (t: GridText): boolean => t.str.trim() !== "";
-const centreX = (t: GridText): number => t.x + t.width / 2;
-const centreY = (t: GridText): number => t.y - t.height / 2;
+const centreX = (t: GridText): number => t.centre?.[0] ?? t.x + t.width / 2;
+const centreY = (t: GridText): number => t.centre?.[1] ?? t.y - t.height / 2;
 const isRoomy = (c: Cell): boolean => c.right - c.left >= MIN_TRACK && c.bottom - c.top >= MIN_TRACK;
 
 function insideBox(grid: Grid, t: GridText): boolean {
@@ -627,19 +653,53 @@ function trackOf(bounds: number[], value: number): number {
   return lo;
 }
 
-/** Items grouped into baselines (y within BASELINE_TOL), each sorted left to right. */
-function baselines(items: GridText[]): { y: number; items: GridText[] }[] {
+const SCRIPT_SIZE = 0.85; // a raised or lowered mark is at most this share of its line's text height
+const SUPERSCRIPT_RISE = 0.6; // share of text height; a mark raised less than this is on the line below it
+const SUBSCRIPT_DROP = 0.35; // share of text height; a mark lowered less than this is on the line above it
+
+interface Baseline {
+  y: number;
+  items: GridText[];
+}
+
+const tallest = (items: GridText[]): number => items.reduce((max, t) => Math.max(max, t.height), 0);
+
+/**
+ * True when `mark` is small text set just off the baseline of `line`: a
+ * footnote sign, an exponent or a subscript. A real line of small text cannot
+ * sit this close, because it has to clear the letters of its neighbour.
+ */
+function isScriptOf(mark: Baseline, line: Baseline, reach: number): boolean {
+  const size = tallest(line.items);
+  return tallest(mark.items) <= size * SCRIPT_SIZE && Math.abs(line.y - mark.y) < size * reach;
+}
+
+/**
+ * Items grouped into baselines (y within BASELINE_TOL), each sorted left to
+ * right. Raised and lowered marks join the line they belong to, so "Sales" with
+ * a raised "1" reads "Sales1", not "1 Sales", and is one line, not two.
+ */
+function baselines(items: GridText[]): Baseline[] {
   const sorted = [...items].sort((a, b) => a.y - b.y || a.x - b.x);
-  const lines: { y: number; items: GridText[] }[] = [];
+  const grouped: Baseline[] = [];
   for (const item of sorted) {
-    const last = lines[lines.length - 1];
+    const last = grouped[grouped.length - 1];
     if (last && item.y - last.y <= BASELINE_TOL) last.items.push(item);
-    else lines.push({ y: item.y, items: [item] });
+    else grouped.push({ y: item.y, items: [item] });
   }
-  for (const line of lines) {
-    line.y = line.items.reduce((sum, t) => sum + t.y, 0) / line.items.length;
-    line.items.sort((a, b) => a.x - b.x);
+  for (const line of grouped) line.y = line.items.reduce((sum, t) => sum + t.y, 0) / line.items.length;
+
+  // The marks keep out of `y`: it stays the baseline of the line's own text.
+  const lines: Baseline[] = [];
+  for (let i = 0; i < grouped.length; i++) {
+    const line = grouped[i];
+    const below = grouped[i + 1];
+    const above = lines[lines.length - 1];
+    if (below && isScriptOf(line, below, SUPERSCRIPT_RISE)) below.items.push(...line.items);
+    else if (above && isScriptOf(line, above, SUBSCRIPT_DROP)) above.items.push(...line.items);
+    else lines.push(line);
   }
+  for (const line of lines) line.items.sort((a, b) => a.x - b.x);
   return lines;
 }
 
@@ -859,6 +919,7 @@ function hasHiddenColumns(cells: WorkCell[]): boolean {
     }
   }
   for (const gaps of byColumn.values()) {
+    if (gaps.length > MAX_COLUMN_GAPS) return true;
     for (const gap of gaps) {
       const rows = new Set(gaps.filter((o) => o.left <= gap.right && gap.left <= o.right).map((o) => o.row));
       if (rows.size >= HIDDEN_COLUMN_ROWS) return true;

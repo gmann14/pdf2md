@@ -67,6 +67,20 @@ describe("segmentsFromOperatorList (TB-8)", () => {
     expect(segments).toEqual([]);
   });
 
+  it("puts a path drawn by an annotation where the annotation is, not where its own drawing starts", async () => {
+    const { OPS } = await getPdfjs();
+    // PDF.js draws an annotation from the page's own space, whatever matrix the
+    // page content left behind, moved by the annotation's two matrices.
+    const { segments } = segmentsFromOperatorList(list([
+      [OPS.transform, [1, 0, 0, 1, 500, 500]],
+      [OPS.beginAnnotation, ["a1", [72, 600, 472, 700], [1, 0, 0, 1, 72, 600], [1, 0, 0, 1, 0, 0], false]],
+      [OPS.constructPath, [OPS.stroke, line(0, 50, 400, 50), null]],
+      [OPS.endAnnotation, null],
+      [OPS.constructPath, [OPS.stroke, line(0, 0, 100, 0), null]],
+    ]), OPS);
+    expect(segments).toEqual([{ x1: 72, y1: 650, x2: 472, y2: 650 }, { x1: 500, y1: 500, x2: 600, y2: 500 }]);
+  });
+
   it("gives up on a page with too many paths", async () => {
     const { OPS } = await getPdfjs();
     const many = Array.from({ length: 11 }, (_, i): Op =>
@@ -172,6 +186,22 @@ describe("fillGrid (TB-10 step A)", () => {
       ["Feature", "Description", "Status"],
       ["Login", "Users sign in with an email address and a password.", "Done"],
       ["Search", "Find any record by name.", "Done"],
+    ]);
+  });
+
+  it("keeps a lowered mark on its line, and a small second line as a line of its own", () => {
+    const [grid] = buildGrids([...XS.map((x) => v(x, 100, 190)), ...YS.map((y) => h(y, 72, 472))]);
+    const filled = fillGrid(grid, [
+      // A subscript: 6 pt, 3.3 pt under the baseline of "Gas", right after it.
+      text("Gas", 76, 114), { str: "2", x: 91, y: 117.3, width: 3, height: 6 }, text("Unit", 176, 114), text("Note", 376, 114),
+      // Not a mark: a line of small text a full line lower.
+      text("Total", 76, 134), { str: "(restated)", x: 76, y: 142, width: 30, height: 6 }, text("kg", 176, 134), text("ok", 376, 134),
+      text("Net", 76, 170), text("t", 176, 170), text("ok", 376, 170),
+    ]);
+    expect(filled && gridRows(filled)).toEqual([
+      ["Gas2", "Unit", "Note"],
+      ["Total (restated)", "kg", "ok"],
+      ["Net", "t", "ok"],
     ]);
   });
 
@@ -309,5 +339,21 @@ describe("buildGrids and fillGrid scale with the size of the table (TB-9, TB-10)
       expect(filled && gridRows(filled)).toHaveLength(rows);
     };
     expect(bestRatio(() => scalingRatio(work, 300, 3))).toBeLessThan(6);
+  });
+
+  it("does not compare every gap with every other gap when one cell holds thousands of spaced marks", () => {
+    // One line of tiny marks, each a column gap away from the next, in one cell
+    // of a 3 x 3 grid: the hidden-column check (D2) used to take n x n steps.
+    const work = (n: number) => {
+      const w = n * 0.3 + 100;
+      const [grid] = buildGrids([0, 1, 2, 3].flatMap((i) => [h(i * 30, 0, 3 * w), v(i * w, 0, 90)]));
+      const items: GridText[] = [];
+      for (let r = 0; r < 3; r++)
+        for (let c = 0; c < 3; c++) if (r + c > 0) items.push({ str: "word", x: c * w + 10, y: r * 30 + 20, width: 20, height: 10 });
+      for (let i = 0; i < n; i++) items.push({ str: "a", x: 10 + i * 0.3, y: 20, width: 0.05, height: 0.1 });
+      // So many gaps in one ruled column: not a ruled table, left to the text detector.
+      expect(fillGrid(grid, items)).toBeNull();
+    };
+    expect(bestRatio(() => scalingRatio(work, 1500, 3))).toBeLessThan(6);
   });
 });

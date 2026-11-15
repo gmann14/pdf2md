@@ -67,6 +67,12 @@ interface ExtractedItem {
   structIds?: string[];
   /** The PDF drew a whitespace-only run right after this item: a word break. */
   spaceAfter?: boolean;
+  /**
+   * The middle of the text, set only when it is turned against the rest of the
+   * page (a table heading that reads up the page). `width` runs along the text,
+   * so `x + width / 2` is not the middle of such an item.
+   */
+  centre?: [number, number];
   /** Bold or italic, from the real font name. Unset when emphasis is off. */
   bold?: boolean;
   italic?: boolean;
@@ -276,6 +282,28 @@ function isTextItem(item: TextItem | TextMarkedContent): item is TextItem {
   return "str" in item;
 }
 
+/** How far one text item is turned, in quarter turns counterclockwise (see pageTextTurn). */
+function itemTextTurn(transform: number[]): 0 | 1 | 2 | 3 {
+  const [a, b] = transform;
+  if (Math.abs(a) >= Math.abs(b)) return a >= 0 ? 0 : 2;
+  return b > 0 ? 1 : 3;
+}
+
+/**
+ * The middle of a text item in PDF space: half its width along the text from
+ * its origin, and half its height up from the baseline. Null when the item's
+ * matrix has no direction.
+ */
+function itemCentre(item: TextItem): [number, number] | null {
+  const [a, b, c, d, e, f] = item.transform as number[];
+  const along = Math.hypot(a, b);
+  const up = Math.hypot(c, d);
+  if (!(along > 0) || !(up > 0)) return null;
+  const x = e + (a / along) * (item.width / 2) + (c / up) * (item.height / 2);
+  const y = f + (b / along) * (item.width / 2) + (d / up) * (item.height / 2);
+  return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null;
+}
+
 /**
  * How far most of a page's text is turned, in quarter turns counterclockwise
  * (0 upright, 1 reading upward as on a landscape table printed sideways, 2
@@ -290,9 +318,7 @@ export function pageTextTurn(items: { str: string; transform: number[] }[]): 0 |
     const n = item.str.trim().length;
     if (n === 0) continue;
     total += n;
-    const [a, b] = item.transform;
-    if (Math.abs(a) >= Math.abs(b)) chars[a >= 0 ? 0 : 2] += n;
-    else chars[b > 0 ? 1 : 3] += n;
+    chars[itemTextTurn(item.transform)] += n;
   }
   for (const turn of [1, 2, 3] as const) if (chars[turn] * 2 > total) return turn;
   return 0;
@@ -358,6 +384,9 @@ async function extractPageItems(
     // PDF coordinates are bottom-up; invert to top-down, then into the
     // page's reading frame.
     const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
+    // Text turned against the page: keep where its middle really is, so a
+    // ruled table puts it in the cell it is drawn in.
+    const middle = itemTextTurn(item.transform) !== turn ? itemCentre(item) : null;
 
     items.push({
       str: cleanText(item.str),
@@ -370,6 +399,7 @@ async function extractPageItems(
       hasEOL: item.hasEOL,
       page: pageNum,
       structIds: markedContentStack.filter(Boolean),
+      ...(middle ? { centre: frame(middle[0], viewport.height - middle[1]) } : {}),
     });
   }
 

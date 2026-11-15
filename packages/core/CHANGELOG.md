@@ -44,7 +44,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   merged cells keep their place (the Arduino pin tables, the NIST framework
   tables and the W-4 withholding tables are tables now, not plain text). Grids
   that look like forms, diagrams, boxed titles or half-ruled tables are left to
-  the text detector. A page with more than 5,000 drawn paths is not searched and
+  the text detector. In a cell, a raised footnote mark or a subscript stays with
+  its word ("Sales1", not "1 Sales", and no extra row), a heading that reads up
+  the page goes in the column it is drawn in, and rules drawn by an annotation
+  are read where the annotation sits. A ruled column with more than 1,000 wide
+  gaps in its text is left to the text detector without a slow pairwise check.
+  A page with more than 5,000 drawn paths is not searched and
   gets a `table_fallback` warning, so such a file's status is now `partial`.
   Each page's drawing is now read on every conversion, which costs time: the 28
   tracked PDFs took about 13 s before and about 21 s after (best of five runs on

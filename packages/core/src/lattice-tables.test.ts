@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
-import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
+import { makePdf, makeRawPdf, type TestPdfLine } from "./testing/make-pdf.js";
 
 const corpus = resolve(dirname(fileURLToPath(import.meta.url)), "../../../test-corpus/real-pdfs");
 const pdf = (name: string) => new Uint8Array(readFileSync(resolve(corpus, name)));
@@ -127,5 +127,102 @@ describe("ruled tables (TB-10 step D)", () => {
     });
     const { markdown } = await convert(bytes);
     expect(tableRows(markdown)).toEqual(words);
+  });
+});
+
+describe("ruled tables: marks and turned text in cells", () => {
+  const xs = [72, 172, 272, 372];
+  const ys = [700, 680, 660, 640, 620];
+  const rules = [
+    ...ys.map((y) => ({ page: 1, x1: xs[0], y1: y, x2: xs[3], y2: y })),
+    ...xs.map((x) => ({ page: 1, x1: x, y1: ys[4], x2: x, y2: ys[0] })),
+  ];
+  const cell = (text: string, col: number, row: number): TestPdfLine => ({ text, x: xs[col] + 4, y: ys[row] - 14, size: 10 });
+  /** A footnote mark: small, raised, right after a cell's text. */
+  const mark = (text: string, after: TestPdfLine): TestPdfLine =>
+    ({ text, x: after.x + after.text.length * 5.6, y: after.y + 4.5, size: 6 });
+
+  it("keeps a raised footnote mark after its word, and in the same row", async () => {
+    const item = cell("Item", 0, 0);
+    const bolts = cell("480", 1, 1);
+    const bytes = makePdf({
+      pages: [[
+        ...para(740),
+        item, mark("a", item), cell("Count", 1, 0), cell("Price", 2, 0),
+        cell("Bolts", 0, 1), bolts, mark("1", bolts), cell("0.50", 2, 1),
+        cell("Nuts", 0, 2), cell("200", 1, 2), cell("0.25", 2, 2),
+        cell("Washers", 0, 3), cell("300", 1, 3), cell("0.10", 2, 3),
+        ...para(590),
+      ]],
+      rules,
+    });
+    const rows = tableRows((await convert(bytes)).markdown);
+    // Four ruled rows: the mark above "480" is not a row of its own.
+    expect(rows).toHaveLength(4);
+    expect(rows[0][0]).toMatch(/^Item ?a$/);
+    expect(rows[1]).toEqual(["Bolts", expect.stringMatching(/^480 ?1$/), "0.50"]);
+  });
+
+  it("puts a column heading that reads up the page in its own column", async () => {
+    const colX = [72, 200, 230, 260, 290, 320];
+    const rowY = [700, 630, 612, 594, 576];
+    const heads = ["Throughput", "Latency", "Accuracy", "Cost"];
+    const names = ["Alpha", "Beta", "Gamma"];
+    const lines: TestPdfLine[] = [
+      { text: "Product", x: 76, y: 636, size: 10 },
+      // Turned a quarter turn: the glyphs lie to the left of x and run up from y.
+      ...heads.map((text, i): TestPdfLine => ({ text, x: colX[i + 1] + 19, y: 634, size: 10, turn: 1 })),
+      ...names.flatMap((name, r): TestPdfLine[] => [
+        { text: name, x: 76, y: rowY[r + 1] - 13, size: 10 },
+        ...heads.map((_, c): TestPdfLine => ({ text: String((r + 1) * 10 + c), x: colX[c + 1] + 6, y: rowY[r + 1] - 13, size: 10 })),
+      ]),
+    ];
+    const bytes = makePdf({
+      pages: [[...para(740), ...lines, ...para(540)]],
+      rules: [
+        ...rowY.map((y) => ({ page: 1, x1: colX[0], y1: y, x2: colX[5], y2: y })),
+        ...colX.map((x) => ({ page: 1, x1: x, y1: rowY[4], x2: x, y2: rowY[0] })),
+      ],
+    });
+    const rows = tableRows((await convert(bytes)).markdown);
+    expect(rows[0]).toEqual(["Product", ...heads]);
+    expect(rows[1]).toEqual(["Alpha", "10", "11", "12", "13"]);
+  });
+});
+
+describe("ruled tables: rules drawn by an annotation", () => {
+  it("reads the rules at the annotation's place on the page", async () => {
+    const stream = (dict: string, body: string) => `<< ${dict} /Length ${body.length} >>\nstream\n${body}\nendstream`;
+    const xs = [72, 172, 372, 472];
+    const ys = [700, 680, 650, 630];
+    const at = (w: string, c: number, y: number) => `BT /F1 10 Tf 1 0 0 1 ${xs[c] + 4} ${y} Tm (${w}) Tj ET`;
+    // The wrapped cell is what the rules are needed for: without them the
+    // second line of the cell is read as a row of its own.
+    const text = [
+      at("Feature", 0, 686), at("Description", 1, 686), at("Status", 2, 686),
+      at("Login", 0, 666), at("Users sign in with an email address", 1, 666), at("and a password.", 1, 654), at("Done", 2, 666),
+      at("Search", 0, 636), at("Find any record by name.", 1, 636), at("Done", 2, 636),
+    ].join("\n");
+    // The annotation draws the grid in its own space (0..400 by 0..70); its
+    // /Rect puts that drawing at 72..472 by 630..700 on the page.
+    const grid = [
+      ...ys.map((y) => `0 ${y - 630} m 400 ${y - 630} l S`),
+      ...xs.map((x) => `${x - 72} 0 m ${x - 72} 70 l S`),
+    ].join("\n");
+    const bytes = makeRawPdf([
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R /Annots [6 0 R] >>",
+      stream("", text),
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+      "<< /Type /Annot /Subtype /Stamp /Rect [72 630 472 700] /F 4 /AP << /N 7 0 R >> >>",
+      stream("/Type /XObject /Subtype /Form /BBox [0 0 400 70]", grid),
+    ]);
+    const { markdown } = await convert(bytes);
+    expect(tableRows(markdown)).toEqual([
+      ["Feature", "Description", "Status"],
+      ["Login", "Users sign in with an email address and a password.", "Done"],
+      ["Search", "Find any record by name.", "Done"],
+    ]);
   });
 });
