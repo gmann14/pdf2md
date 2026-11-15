@@ -98,7 +98,7 @@ For *advanced economies*, growth is projected to decline slightly from 1.6 perce
 
 - Growth in the *euro area* is projected to recover from its low rate of an estimated 0.5 percent in 2023, which reflected relatively high exposure to the war in Ukraine, to 0.9 percent in 2024 and 1.7 percent in 2025. Stronger household consumption as the effects of the shock to energy
 
-prices subside and inflation falls, supporting real income growth, is expected to drive the recovery. Compared with the October 2023 WEO forecast, however, growth is revised downward by 0.3 percentage point for 2024, largely on account of carryover from the weakerthan-expected outcome for 2023.
+prices subside and inflation falls, supporting real income growth, is expected to drive the recovery. Compared with the October 2023 WEO forecast, however, growth is revised downward by 0.3 percentage point for 2024, largely on account of carryover from the weaker-than-expected outcome for 2023.
 
 - Among other advanced economies, growth in the *United Kingdom* is projected to rise modestly, from an estimated 0.5 percent in 2023 to 0.6 percent in 2024, as the lagged negative effects of high energy prices wane, then to 1.6 percent in 2025, as disinflation allows an easing in financial conditions and permits real incomes to recover. The markdown to growth in 2025 of 0.4 percentage point reflects reduced scope for growth to catch up in light of recent upward statistical revisions to the level of output through the pandemic period. Output in *Japan* is projected to remain above potential as growth decelerates from an estimated 1.9 percent in 2023 to 0.9 percent in 2024 and 0.8 percent in 2025, reflecting the fading of one-off factors that supported activity in 2023, including a depreciated yen, pent-up demand, and a recovery in business investment following earlier delays in implementing projects.
 
@@ -182,7 +182,7 @@ With the likelihood of a hard landing receding as adverse supply shocks unwind, 
 
 - *Slower-than-assumed withdrawal of fiscal support*: Governments in major economies might withdraw fiscal policy support more slowly than necessary and than assumed during 2024–25, implying higher-than-projected global growth in the near term. However, such delays could in some cases exacerbate inflation and, with elevated public debt, result in higher borrowing costs and a more disruptive policy adjustment, with a negative impact on global growth later on.
 
-- *Faster economic recovery in China*: Additional property sector–related reforms––including faster restructuring of insolvent property developers while protecting home buyers’ interests––or largerthan-expected fiscal support could boost consumer confidence, bolster private demand, and generate positive cross-border growth spillovers.
+- *Faster economic recovery in China*: Additional property sector–related reforms––including faster restructuring of insolvent property developers while protecting home buyers’ interests––or larger-than-expected fiscal support could boost consumer confidence, bolster private demand, and generate positive cross-border growth spillovers.
 
 - *Artificial intelligence and supply-side reforms*: Over the medium term, artificial intelligence could boost workers’ productivity and incomes, although this would depend on countries’ harnessing the potential of artificial intelligence. Advanced economies may experience benefits from artificial intelligence sooner than emerging market and developing economies, largely because their
 

@@ -96,6 +96,93 @@ describe("lineEndHyphen", () => {
   }
 });
 
+describe("lineEndHyphen keeps hyphens that no typesetter adds", () => {
+  const keepNoSpace = { hyphen: true, space: false };
+  const keepSpace = { hyphen: true, space: true };
+  const drop = { hyphen: false, space: false };
+  const vocab = buildHyphenVocabulary([{ str: "a paper on learning and a proof" }]);
+  const cases: Array<[string, string, typeof drop | null]> = [
+    // A word ending such as "ing" or "er" is the rest of a split word, not a link word.
+    ["reinforcement learn-", "ing-based agents", drop],
+    ["the encod-", "er-decoder model", drop],
+    ["was greater-", "than-expected growth", keepNoSpace],
+    // One letter before the hyphen is never a typesetter's break.
+    ["report the p-", "value of each", keepNoSpace],
+    ["trained an n-", "gram model", keepNoSpace],
+    ["M-i-s-s-i-s-s-i-", "p-p-i.", keepNoSpace],
+    // Capitals or a digit before the hyphen: a name or a label, not half a word.
+    ["and the A3C-", "based agent", keepNoSpace],
+    ["deaths were COVID-", "related in", keepNoSpace],
+    ["on a non-GPU-", "based host", keepNoSpace],
+    ["covers a 10-", "year period", keepNoSpace],
+    ["from GPT-4-", "early exhibits", keepNoSpace],
+    ["aged 5-", "to 10-year-olds", keepSpace],
+    ["pages 10-", "12", null],
+  ];
+  for (const [before, after, want] of cases) {
+    it(`${before} | ${after}`, () => expect(lineEndHyphen(before, after)).toEqual(want));
+  }
+
+  it("joins a split word the document spells whole, even when its second half is a link word", () => {
+    expect(lineEndHyphen("printed on pa-", "per-based media", vocab)).toEqual(drop);
+    expect(lineEndHyphen("needs a proof-", "of-work system", vocab)).toEqual(keepNoSpace);
+  });
+
+  it("writes them through the converter", async () => {
+    const filler = "This line is plain filler text that makes the paragraph look like prose.";
+    const md = await markdownOf([
+      filler,
+      "Deep reinforcement learn-",
+      "ing-based agents report the p-",
+      "value of each test over a 10-",
+      "year period for the COVID-",
+      "related cases.",
+    ]);
+    expect(md).toContain("learning-based agents report the p-value of each test over a 10-year period for the COVID-related cases.");
+  });
+});
+
+describe("a line-end hyphen inside a link follows the link target", () => {
+  it("keeps the hyphen of a web address that wraps over three lines", async () => {
+    const url = "https://example.org/blog/administrative-data-nonresponse-bias-report.html";
+    const pdf = makePdf({
+      pages: [
+        [
+          { text: "The report is on the web for all readers and it is found at this place:", x: 72, y: 700, size: 11 },
+          { text: "https://example.org/blog/", x: 72, y: 686, size: 11 },
+          { text: "administrative-data-nonresponse-", x: 72, y: 672, size: 11 },
+          { text: "bias-report.html", x: 72, y: 658, size: 11 },
+        ],
+      ],
+      links: [
+        { page: 1, rect: [70, 683, 300, 697], url },
+        { page: 1, rect: [70, 669, 300, 683], url },
+        { page: 1, rect: [70, 655, 300, 669], url },
+      ],
+    });
+    const md = (await convert(pdf)).markdown;
+    expect(md).toContain("administrative-data-nonresponse-bias-report.html](");
+    expect(md).not.toContain("nonresponsebias");
+  });
+
+  it("still joins a split word in link text that the target does not hold", async () => {
+    const pdf = makePdf({
+      pages: [
+        [
+          { text: "The report is on the web for all readers and you can read the conver-", x: 72, y: 700, size: 11 },
+          { text: "sion guide today.", x: 72, y: 686, size: 11 },
+        ],
+      ],
+      links: [
+        { page: 1, rect: [380, 697, 460, 711], url: "https://example.org/guide" },
+        { page: 1, rect: [70, 683, 110, 697], url: "https://example.org/guide" },
+      ],
+    });
+    const md = (await convert(pdf)).markdown;
+    expect(md).toContain("conversion");
+  });
+});
+
 describe("lineEndHyphen stays linear", () => {
   it("does not slow down with a long run of non-space characters before the hyphen", () => {
     const ratio = bestRatio(() =>

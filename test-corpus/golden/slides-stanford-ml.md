@@ -2267,7 +2267,7 @@ i=1
 
 new βi
 
-You may realize that our general strategy is to implicitly represent the pdimensional vector θ by a set of coefficients β1, . . . , βn. Towards doing this, we derive the update rule of the coefficients β1, . . . , βn. Using the equation above, we see that the new βi depends on the old one via (
+You may realize that our general strategy is to implicitly represent the p-dimensional vector θ by a set of coefficients β1, . . . , βn. Towards doing this, we derive the update rule of the coefficients β1, . . . , βn. Using the equation above, we see that the new βi depends on the old one via (
 
 (i) T (i)
 

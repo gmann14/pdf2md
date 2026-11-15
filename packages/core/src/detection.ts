@@ -1715,31 +1715,43 @@ export interface LineEndHyphen {
  */
 export function lineEndHyphen(before: string, after: string, vocab?: HyphenVocabulary): LineEndHyphen | null {
   // Every pattern below sees only a bounded tail or head, so a long run of text cannot make this slow.
-  if (!/\p{L}-$/u.test(before.slice(-4))) return null;
+  if (!/[\p{L}\p{N}]-$/u.test(before.slice(-4))) return null;
   let start = before.length;
   while (start > 0 && !/\s/.test(before[start - 1])) start--;
   const token = before.slice(start); // the last word, with no regex scan of the whole string
   if (token.includes("://") || token.slice(0, 4).toLowerCase() === "www.") return null; // a web address: do not guess
   const piece = token.slice(-MAX_HYPHEN_PIECE);
   after = after.slice(0, MAX_HYPHEN_PIECE);
+  const stem = piece.slice(0, -1);
+  // The last run of letters and digits before the hyphen: "GPU" in "non-GPU-", "p" in "(p-".
+  const tail = stem.match(/[\p{L}\p{N}]+$/u)?.[0] ?? "";
+  // A number range broken after its hyphen ("pages 10-" then "12"): leave it alone.
+  if (/\p{N}$/u.test(tail) && /^\p{N}/u.test(after)) return null;
   // A capital or a digit after the hyphen: a real hyphen ("Anglo-Saxon", "pre-2020").
   if (/^[\p{Lu}\p{N}]/u.test(after)) return { hyphen: true, space: false };
   if (!/^\p{Ll}/u.test(after)) return null;
   const nextWord = (after.match(/^\p{L}+/u)?.[0] ?? "").toLowerCase();
   // "to-German" after "English-" is a compound that broke early, not a suspended hyphen.
   const nextIsHyphenated = /^\p{L}+-\p{L}/u.test(after);
-  // A short word (2 or 3 letters) with a hyphen of its own ("of-work", "by-four"): the break fell inside a compound.
-  if (/^\p{L}{2,3}-\p{L}/u.test(after)) return { hyphen: true, space: false };
+  const lastWord = stem.match(/[\p{L}-]+$/u)?.[0].toLowerCase() ?? "";
+  // A link word with a hyphen of its own ("of-work", "by-four"): the break fell inside a compound.
+  // Not so when the document spells the two halves as one word ("pa-" then "per-based" is "paper-based").
+  if (nextIsHyphenated && COMPOUND_LINK_WORDS.has(nextWord) && !vocab?.words.has(`${lastWord}${nextWord}`)) {
+    return { hyphen: true, space: false };
+  }
   if (SUSPENDED_HYPHEN_NEXT.has(nextWord) && !nextIsHyphenated) return { hyphen: true, space: true };
   if (SUSPENDED_HYPHEN_NEXT.has(nextWord)) return { hyphen: true, space: false };
-  const stem = piece.slice(0, -1);
   if (stem.includes("/")) return { hyphen: true, space: false }; // "low/mid/high-level"
-  // A short all-capitals stem is a label or a name part ("PM-", "R-CNN", "Q-learning"), not half a word.
-  if (/^\p{Lu}{1,3}$/u.test(stem)) return { hyphen: true, space: false };
+  // No typesetter breaks a word after one letter ("p-value") or after a digit ("10-year", "A3C-based").
+  if (Array.from(tail).length === 1 || /\p{N}/u.test(tail)) return { hyphen: true, space: false };
+  // All capitals before the hyphen: a label or a name part ("PM-", "R-CNN", "COVID-related"), not half a word.
+  // A longer one is joined only when the document spells the joined word (a first line set in capitals).
+  if (/^\p{Lu}+$/u.test(tail) && (Array.from(tail).length <= 3 || !vocab?.words.has(`${tail.toLowerCase()}${nextWord}`))) {
+    return { hyphen: true, space: false };
+  }
   const lastPart = stem.split("-").pop()?.toLowerCase() ?? "";
   if (stem.includes("-") && COMPOUND_LINK_WORDS.has(lastPart)) return { hyphen: true, space: false };
   // The document spells this compound with a hyphen elsewhere: keep it.
-  const lastWord = stem.match(/[\p{L}-]+$/u)?.[0].toLowerCase() ?? "";
   if (vocab?.compounds.has(`${lastWord}-${nextWord}`)) return { hyphen: true, space: false };
   return { hyphen: false, space: false }; // a hyphen the typesetter added: drop it, join the halves
 }

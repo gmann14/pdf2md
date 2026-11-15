@@ -2544,6 +2544,15 @@ function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   return gap > -size * TOUCHING_OVERLAP && gap < size * TOUCHING_GAP ? "" : " ";
 }
 
+/** True when the link target holds the last word of `text`, hyphen included ("data-nonresponse-"). */
+function linkTargetHolds(url: string, text: string): boolean {
+  if (url.length > 2048) return false; // a bound, so many items under one huge target stay cheap
+  let start = text.length;
+  while (start > 0 && text.length - start < 64 && !/\s/.test(text[start - 1])) start--;
+  const word = text.slice(start).toLowerCase();
+  return word.length > 1 && url.toLowerCase().includes(word);
+}
+
 /** What the Markdown writers need beyond the blocks themselves. */
 interface RenderContext {
   /** Link target for each text item that sits under a link annotation. */
@@ -2576,7 +2585,12 @@ function assembleBlockText(
     const last = runs[runs.length - 1];
     if (prevItem && last && Math.abs(item.y - prevItem.y) >= Math.max(prevItem.height, 1) * 0.5) {
       // The previous item ended a visual line: decide what its last hyphen means.
-      const joined = lineEndHyphen(last.text, item.str, ctx.hyphenVocab);
+      let joined = lineEndHyphen(last.text, item.str, ctx.hyphenVocab);
+      // Link text that its own target spells with this hyphen (a web address on three lines) keeps it.
+      const prevUrl = ctx.linkMap.get(prevItem);
+      if (joined && !joined.hyphen && prevUrl && linkTargetHolds(prevUrl, last.text)) {
+        joined = prevUrl === url ? { hyphen: true, space: false } : null;
+      }
       if (joined) {
         if (!joined.hyphen) last.text = last.text.slice(0, -1);
         sep = joined.space ? " " : "";

@@ -58,7 +58,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   same compound with a hyphen elsewhere. The repair now runs where lines are joined, not on the finished
   Markdown, so `rejoinHyphenatedWords` is gone. A break inside a compound whose
   next piece has a hyphen of its own (`proof-` then `of-work`) keeps both
-  hyphens instead of giving `proofof-work`.
+  hyphens instead of giving `proofof-work`. That rule now needs a link word
+  (`of`, `to`, `than`), so `learn-` then `ing-based` is `learning-based`. A
+  hyphen after one letter, a digit or capitals stays (`p-value`, `152-layer`,
+  `COVID-related`), and link text keeps a hyphen that its target has.
 
 ### Fixed
 
