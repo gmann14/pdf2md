@@ -457,63 +457,63 @@ Total 11.5 11.1 *–0.4
 
 #### Sex
 
-Male 10.5 10.2 –0.
+Male 10.5 10.2 –0.3
 
-Female 12.5 11. *–0.5
+Female 12.5 11.9 *–0.5
 
 #### Age
 
-| Under 18 years     | 15.0 | 15.  | 0.    |
+| Under 18 years     | 15.0 | 15.3 | 0.3   |
 | ------------------ | ---- | ---- | ----- |
 | 18 to 64 years     | 10.6 | 10.0 | *–0.6 |
-| 65 years and older | 10.2 | .7   | –0.5  |
+| 65 years and older | 10.2 | 9.7  | –0.5  |
 
 #### Type of Unit
 
-| In primary families            | .4   | .1   | –0.  |
-| ------------------------------ | ---- | ---- | ---- |
-| In married-couple families     | 5.4  | 5.2  | –0.  |
-| In female-householder families | 24.7 | 2 .6 | –1.1 |
-| In male-householder families   | 11.6 | 12.4 | 0.7  |
-| Unrelated individuals          | 20.1 | 1 .2 | *–0. |
+| In primary families            | 9.4  | 9.1  | –0.3  |
+| ------------------------------ | ---- | ---- | ----- |
+| In married-couple families     | 5.4  | 5.2  | –0.3  |
+| In female-householder families | 24.7 | 23.6 | –1.1  |
+| In male-householder families   | 11.6 | 12.4 | 0.7   |
+| Unrelated individuals          | 20.1 | 19.2 | *–0.9 |
 
 #### Race and Hispanic Origin
 
-White 10.5 .7 *–0.7
+White 10.5 9.7 *–0.7
 
-White, not Hispanic 8.6 7.7 *–0.
+White, not Hispanic 8.6 7.7 *–0.9
 
-Black 17.1 17. 0.7
+Black 17.1 17.9 0.7
 
-Asian 8.6 .1 0.4
+Asian 8.6 9.1 0.4
 
-American Indian and Alaska Native 25.0 21.2 – .8
+American Indian and Alaska Native 25.0 21.2 –3.8
 
 Two or More Races 12.2 14.4 *2.2
 
-Hispanic (any race) 16. 16.6 –0.2
+Hispanic (any race) 16.9 16.6 –0.2
 
 #### Educational Attainment
 
 1
 
-| No high school diploma      | 25.2 | 25.1 | –0.1 |
-| --------------------------- | ---- | ---- | ---- |
-| High school, no college     | 1 .  | 1 .1 | -0.2 |
-| Some college                | .    | 8.5  | *–0. |
-| Bachelor's degree or higher | 4.   | 4.0  | –0.2 |
+| No high school diploma      | 25.2 | 25.1 | –0.1  |
+| --------------------------- | ---- | ---- | ----- |
+| High school, no college     | 13.3 | 13.1 | -0.2  |
+| Some college                | 9.3  | 8.5  | *–0.9 |
+| Bachelor's degree or higher | 4.3  | 4.0  | –0.2  |
 
 #### Work Experience
 
 2
 
-All workers 4.8 4.5 *-0.
+All workers 4.8 4.5 *-0.3
 
-Worked full-time, year-round 1. 1.8 –0.1
+Worked full-time, year-round 1.9 1.8 –0.1
 
 Less than full-time, year-round 12.8 11.7 *–1.1
 
-Did not work 0.7 2 .7 –0.
+Did not work 30.7 29.7 –0.9
 
 0 5 10 15 20 25 30 35
 
@@ -622,14 +622,14 @@ Female 12.8 13.4 0.5*
 
 ### Age
 
-| Under 18 years     | 12.4 | 13.  | 1. * |
+| Under 18 years     | 12.4 | 13.7 | 1.3* |
 | ------------------ | ---- | ---- | ---- |
 | 18 to 64 years     | 11.9 | 12.2 | 0.4  |
 | 65 years and older | 14.1 | 14.2 | Z    |
 
 ### Housing Tenure
 
-Owner/mortgage 5.6 5. 0.2
+Owner/mortgage 5.6 5.7 0.2
 
 Owner/no mortgage/rent-free 12.0 11.5 -0.5
 
@@ -637,15 +637,15 @@ Renter 22.2 23.9 1.¡*
 
 ### Race and Hispanic Origin
 
-White 11.4 11. 0.2
+White 11.4 11.7 0.2
 
-White, not Hispanic 9.1 8.8 –0.
+White, not Hispanic 9.1 8.8 –0.3
 
-Black 1 .2 18.5 1.
+Black 17.2 18.5 1.3
 
 Asian 11.6 13.6 2.1*
 
-American Indian and Alaska Native 23.2 19.0 –4.
+American Indian and Alaska Native 23.2 19.0 –4.3
 
 Two or More Races 11.4 13.4 2.0*
 
@@ -655,11 +655,11 @@ Hispanic (any race) 19.3 20.9 1.¢*
 
 1
 
-No high school diploma 2 .9 30.9 .0*
+No high school diploma 27.9 30.9 3.0*
 
 High school, no college 15.6 16.1 0.5
 
-Some college, no degree 10. 10. 0.1
+Some college, no degree 10.7 10.7 0.1
 
 Bachelor's degree or higher 5.8 5.9 0.1
 
@@ -667,15 +667,15 @@ Bachelor's degree or higher 5.8 5.9 0.1
 
 2
 
-All workers 6.6 .0 0.4*
+All workers 6.6 7.0 0.4*
 
 Worked full-time, year-round 3.6 4.1 0.5*
 
-Less than full-time, year-round 15.1 14. –0.4
+Less than full-time, year-round 15.1 14.7 –0.4
 
 Did not work 29.9 31.1 1.2*
 
-0 5 10 15 20 25 0 5
+0 5 10 15 20 25 30 35
 
 Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
 
@@ -836,7 +836,9 @@ Figure 7. **Percentage of People in Poverty by Different Poverty Measures: 2023*
 
 +
 
-ALL PEOPLE Official SPM
+ALL PEOPLE Official SPM Difference
+
+(SPM - Official
 
 Total 11.1 12.9
 
@@ -848,14 +850,14 @@ Female 11.9 13.4
 
 #### Age
 
-| Under 18 years    | 1 .2 | 13.7 |
-| ----------------- | ---- | ---- |
-| 18 to 64 years    | 10.0 | 12.2 |
-| 6 years and older | 9.7  | 14.2 |
+| Under 18 years     | 15.2 | 13.7 |
+| ------------------ | ---- | ---- |
+| 18 to 64 years     | 10.0 | 12.2 |
+| 65 years and older | 9.7  | 14.2 |
 
 #### Type of Unit
 
-| Married couple          | .2   | 8.0  |
+| Married couple          | 5.2  | 8.0  |
 | ----------------------- | ---- | ---- |
 | Cohabiting partners     | 22.1 | 13.2 |
 | Female reference person | 22.1 | 23.9 |
@@ -867,7 +869,7 @@ Female 11.9 13.4
 | White                                  | 9.7  | 11.7 |
 | -------------------------------------- | ---- | ---- |
 | White, not Hispanic                    | 7.7  | 8.8  |
-| Black                                  | 17.8 | 18.  |
+| Black                                  | 17.8 | 18.5 |
 | Asian                                  | 9.0  | 13.6 |
 | American Indian and Alaska Native 21.1 |      | 19.0 |
 | Two or More Races                      | 14.4 | 13.4 |
@@ -877,29 +879,25 @@ Female 11.9 13.4
 
 1
 
-| No high school diploma      | 2 .1 | 30.9 |
+| No high school diploma      | 25.1 | 30.9 |
 | --------------------------- | ---- | ---- |
 | High school, no college     | 13.1 | 16.1 |
-| Some college                | 8.   | 10.7 |
-| Bachelor's degree or higher | 4.0  | .9   |
+| Some college                | 8.5  | 10.7 |
+| Bachelor's degree or higher | 4.0  | 5.9  |
 
 #### Work Experience
 
 2
 
-| All workers                     | 4.   | 7.0  |
+| All workers                     | 4.5  | 7.0  |
 | ------------------------------- | ---- | ---- |
 | Worked full-time, year-round    | 1.8  | 4.1  |
 | Less than full-time, year-round | 11.7 | 14.7 |
 | Did not work                    | 29.7 | 31.1 |
 
-**Difference** Official
+#### Official
 
-+ + SPM
-
-(SPM - Official )
-
-*1.8 *2.2 *1.4 *–1. *2.2 *4.4 *2.8 *–8.9 *1.8 *4.8 *3.4 *1.9 *1.1 0.6 *4.6 –2.2 –1.0 *4.2 * .8 *3.0 *2.3 *1.8 *2. *2.3 *2.9 *1.4
++ + SPM ) *1.8 *2.2 *1.4 *–1.5 *2.2 *4.4 *2.8 *–8.9 *1.8 *4.8 *3.4 *1.9 *1.1 0.6 *4.6 –2.2 –1.0 *4.2 *5.8 *3.0 *2.3 *1.8 *2.5 *2.3 *2.9 *1.4
 
 0 10 20 30 40 Percent
 
@@ -1007,69 +1005,63 @@ about twice as many people had incomes 4.00 or more times the
 
 #### Distribution of People by Income-to-Poverty Ratios and Age: 2023
 
-(In percent) Official TOTAL POPULATION Less than 0. 0
+(In percent) Official TOTAL POPULATION Less than 0.50
 
-0. 0 to 0.99
+#### 0.50 to 0.99
 
 +
 
 Poverty Measure Supplemental Poverty Measure
 
-. 4.4
+5.2 4.4
 
-.9 .
+5.9 8.5
 
-1.00 to 1.99 1 . . .4
+1.00 to 1.99 15.8 28.6 28.4
 
-.00 to .99 . 7.1 .
+2.00 to 3.99 28.6 37.1 36.3
 
-4.00 or more 44. 1.9 .
+4.00 or more 44.5 21.9 22.5
 
-#### Under 18 Years Less than 0. 0
+#### Under 18 Years Less than 0.50 0.50 to 0.99
 
-0. 0 to 0.99
+6.6 3.6
 
-. .
+8.6 10.1
 
-. 10.1
+1.00 to 1.99 19.8 28.6 35.3
 
-1.00 to 1.99 19. . .
+2.00 to 3.99 29.1 37.1 35.0
 
-.00 to .99 9.1 7.1 .0
+4.00 or more 35.9 21.9 16.0
 
-4.00 or more .9 1.9 1 .0
+18 to 64 Years Less than 0.50 0.50 to 0.99 1.00 to 1.99 2.00 to 3.99 4.00 or more 48.4
 
-#### 18 to Years Less than 0. 0
+## 65 Years and Older Less than 0.50
 
-0. 0 to 0.99
-
-1.00 to 1.99 .00 to .99 4.00 or more 4 .4
-
-#### Years and Older Less than 0. 0
-
-0. 0 to 0.99
+### 0.50 to 0.99
 
 4.9 4.4
 
-.0 7.9
+5.0 7.9
 
-1 . .1
+13.6 26.1
 
-.0 7.1 7.4
+28.0 37.1 37.4
 
-1.9 4.
+21.9 24.2
 
-4. .
+4.2 5.3
 
-. .
+5.6 8.8
 
-1.00 to 1.99 1 . . 7.4
+1.00 to 1.99 18.3 28.6 27.4
 
-.00 to .99 0. 7.1 .9
+2.00 to 3.99 30.2 37.1 33.9
 
-4.00 or more 41. 1.9 4.
+4.00 or more 41.8 21.9 24.5
 
-0 40 0 0 10 0 10 0 0 40 0
+50 40 30 20 10 0 10 20 30 40 50
 
 #### Note: Official
 
@@ -1095,7 +1087,7 @@ dren are present, like tax credits A main contribution of the SPM is not the off
 
 Figure 10. **Change in Number of People in Supplemental Poverty After Including Each Element: 2023**
 
-#### (In millions)
+### (In millions)
 
 Under 18 years old 18 to 64 years old 65 years and older
 
@@ -1115,23 +1107,23 @@ Under 18 years old 18 to 64 years old 65 years and older
 
 3
 
-#### Other noncash benefits
+### Other noncash benefits
 
 - 1.3
 
 4
 
-#### Other cash benefits
+### Other cash benefits
 
 - 0.3 Unemployment insurance
 
-#### Child support paid 0.2
+### Child support paid 0.2
 
 Federal income tax 1.2
 
 Work expenses 4.0
 
-#### FICA 4.6
+### FICA 4.6
 
 Medical expenses 7.4
 

@@ -7,6 +7,7 @@ import type {
 } from "pdfjs-dist/types/src/display/api";
 import { isNode } from "./env.js";
 import { remapGlyphs } from "./glyph-maps.js";
+import { drawnGlyphs, placeHiddenGlyphs, type DrawnGlyph, type HiddenPatch } from "./hidden-glyphs.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { initPdfWorker } from "./pdf-worker.js";
 import type {
@@ -48,7 +49,6 @@ import {
   markPrivateUse,
   NEEDS_FONT_LOOKUP,
   replaceByGlyphNames,
-  glyphNameToText,
 } from "./detection.js";
 
 /**
@@ -374,46 +374,23 @@ function pageFontOf(page: PDFPageProxy, id: string): PageFont | undefined {
   };
 }
 
-/** Count the hidden glyphs among the text-drawing operations of a page. */
-function countHiddenGlyphs(
-  page: PDFPageProxy,
-  ops: { fnArray: ArrayLike<number>; argsArray: ArrayLike<unknown> },
-  codes: { setFont: number; showText: number },
-): HiddenGlyphs {
+/** Sum up the hidden glyphs that could not be put back into the text. */
+function summariseHidden(glyphs: readonly DrawnGlyph[], placed: ReadonlySet<DrawnGlyph>): HiddenGlyphs {
   const hidden = noHiddenGlyphs();
-  const fonts = new Map<string, PageFont | undefined>();
-  let font: PageFont | undefined;
-  for (let i = 0; i < ops.fnArray.length; i++) {
-    const args: unknown = ops.argsArray[i];
-    if (!Array.isArray(args)) continue;
-    if (ops.fnArray[i] === codes.setFont) {
-      const id: unknown = args[0];
-      if (typeof id !== "string") font = undefined;
-      else {
-        if (!fonts.has(id)) fonts.set(id, pageFontOf(page, id));
-        font = fonts.get(id);
-      }
-    } else if (ops.fnArray[i] === codes.showText && font && font.differences.length > 0 && Array.isArray(args[0])) {
-      for (const glyph of args[0] as unknown[]) {
-        if (typeof glyph !== "object" || glyph === null) continue;
-        const { unicode, originalCharCode } = glyph as { unicode?: unknown; originalCharCode?: unknown };
-        if (typeof unicode !== "string" || typeof originalCharCode !== "number" || !/^\s$/.test(unicode)) continue;
-        const name = font.differences[originalCharCode];
-        const text = typeof name === "string" ? glyphNameToText(name) : undefined;
-        if (text === undefined || text.trim() === "") continue;
-        hidden.count++;
-        hidden.texts.add(text);
-        if (font.name) hidden.byFont.set(font.name, (hidden.byFont.get(font.name) ?? 0) + 1);
-      }
-    }
+  for (const glyph of glyphs) {
+    if (glyph.hidden === undefined || placed.has(glyph)) continue;
+    hidden.count++;
+    hidden.texts.add(glyph.hidden);
+    if (glyph.fontName) hidden.byFont.set(glyph.fontName, (hidden.byFont.get(glyph.fontName) ?? 0) + 1);
   }
   return hidden;
 }
 
 /**
  * Read the real names and glyph-name lists of the given fonts of a page, and
- * count the glyphs the text layer does not hold. The font objects are only on
- * `commonObjs` once the page's operator list is built, so this costs one
+ * put back the glyphs the text layer does not hold (see `hidden-glyphs.ts`);
+ * `hidden` counts the ones that could not be placed. The font objects are only
+ * on `commonObjs` once the page's operator list is built, so this costs one
  * operator list; callers ask only for pages that have suspect characters.
  * Returns nothing when there is nothing to ask or the operator list fails (the
  * characters are then reported without names).
@@ -421,22 +398,33 @@ function countHiddenGlyphs(
 async function readPageFonts(
   page: PDFPageProxy,
   fontIds: ReadonlySet<string>,
-): Promise<{ fonts: Map<string, PageFont>; hidden: HiddenGlyphs }> {
+  textItems: readonly TextItem[],
+): Promise<{ fonts: Map<string, PageFont>; hidden: HiddenGlyphs; patches: Map<TextItem, HiddenPatch> }> {
   const fonts = new Map<string, PageFont>();
-  if (fontIds.size === 0) return { fonts, hidden: noHiddenGlyphs() };
   let hidden = noHiddenGlyphs();
+  let patches = new Map<TextItem, HiddenPatch>();
+  if (fontIds.size === 0) return { fonts, hidden, patches };
   try {
     const ops = await page.getOperatorList();
     const { OPS } = await getPdfjs();
-    hidden = countHiddenGlyphs(page, ops, { setFont: OPS.setFont, showText: OPS.showText });
+    const glyphs = drawnGlyphs(
+      ops,
+      { setFont: OPS.setFont, showText: OPS.showText, beginAnnotation: OPS.beginAnnotation, endAnnotation: OPS.endAnnotation },
+      (id) => pageFontOf(page, id),
+    );
+    if (glyphs.some((glyph) => glyph.hidden !== undefined)) {
+      const result = placeHiddenGlyphs(textItems, glyphs);
+      if (result) patches = result.patches;
+      hidden = summariseHidden(glyphs, result?.placed ?? new Set());
+    }
   } catch {
-    return { fonts, hidden: noHiddenGlyphs() };
+    return { fonts, hidden: noHiddenGlyphs(), patches: new Map() };
   }
   for (const id of fontIds) {
     const font = pageFontOf(page, id);
     if (font) fonts.set(id, font);
   }
-  return { fonts, hidden };
+  return { fonts, hidden, patches };
 }
 
 async function extractPageItems(
@@ -458,7 +446,11 @@ async function extractPageItems(
   for (const item of textContent.items) {
     if (isTextItem(item) && NEEDS_FONT_LOOKUP.test(item.str)) suspectFonts.add(item.fontName);
   }
-  const { fonts: pageFonts, hidden } = await readPageFonts(page, suspectFonts);
+  const { fonts: pageFonts, hidden, patches } = await readPageFonts(
+    page,
+    suspectFonts,
+    textContent.items.filter(isTextItem),
+  );
 
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
@@ -466,6 +458,8 @@ async function extractPageItems(
   let badCharCount = 0;
   let lostGlyphs = 0;
   const lostByFont = new Map<string, number>();
+  // An item whose patch says the next item follows it with nothing between.
+  let touching: ExtractedItem | null = null;
   for (const item of textContent.items) {
     if (!isTextItem(item)) {
       if (item.type === "beginMarkedContentProps" && item.id) {
@@ -479,8 +473,11 @@ async function extractPageItems(
     }
 
     // Read glyph names first, then show what is still unmapped as U+FFFD.
+    // Glyphs the text layer does not hold come back first.
+    const patch = patches.get(item);
+    const raw = patch?.str ?? item.str;
     const font = pageFonts.get(item.fontName);
-    let named = font ? replaceByGlyphNames(item.str, font.differences) : item.str;
+    let named = font ? replaceByGlyphNames(raw, font.differences) : raw;
     if (font?.name && NEEDS_FONT_LOOKUP.test(named)) named = remapGlyphs(font.name, named);
     const unmapped = markUnmappedGlyphs(named);
     // cleanText maps the known Symbol bullets and drops bracket pieces; private-use characters left are lost.
@@ -495,10 +492,10 @@ async function extractPageItems(
     charCount += counts.charCount;
     badCharCount += counts.badCharCount;
 
-    if (item.str.trim() === "") {
+    if (raw.trim() === "") {
       // Whitespace-only runs are dropped, but they mark a word break.
       const prev = items[items.length - 1];
-      if (prev && item.str.length > 0) prev.spaceAfter = true;
+      if (prev && raw.length > 0) prev.spaceAfter = true;
       continue;
     }
 
@@ -509,13 +506,22 @@ async function extractPageItems(
       turn === 0 ? Math.abs(item.transform[3]) : Math.hypot(item.transform[2], item.transform[3]);
     // PDF coordinates are bottom-up; invert to top-down, then into the
     // page's reading frame.
-    const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
+    // A glyph that was put back widens the item by about one character (and moves its start on an upright page).
+    const charWidth = patch ? item.width / Math.max(1, Array.from(item.str).length) : 0;
+    const lead = patch && turn === 0 ? patch.lead * charWidth : 0;
+    const [x, y] = frame(item.transform[4] - lead, viewport.height - item.transform[5]);
+
+    // The item before ran straight into this one (a glyph was put back at its end): close the gap.
+    if (touching && turn === 0 && x > touching.x && Math.abs(y - touching.y) < Math.max(touching.height, 1) * 0.5) {
+      touching.width = x - touching.x;
+    }
+    touching = null;
 
     items.push({
       str: text,
       x,
       y,
-      width: item.width,
+      width: patch ? item.width + lead + patch.trail * charWidth : item.width,
       height: turn === 0 ? item.height || fontSize : fontSize,
       fontSize,
       fontName: item.fontName,
@@ -523,6 +529,7 @@ async function extractPageItems(
       page: pageNum,
       structIds: markedContentStack.filter(Boolean),
     });
+    if (patch?.touchesNext) touching = items[items.length - 1];
   }
 
   const links: AnnotationLink[] = [];
