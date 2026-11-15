@@ -641,9 +641,18 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
       ]);
       const viewport = page.getViewport({ scale: 1 });
       const items: RawItem[] = [];
+      // Centre of each item in PDF user space, the space annotation rectangles are in.
+      const centres: Array<[number, number]> = [];
       for (const raw of content.items) {
         if (!("str" in raw)) continue;
         if (raw.str.length === 0 && !raw.hasEOL) continue;
+        const [a = 1, b = 0, c = 0, d = 1, e = 0, f = 0] = raw.transform as number[];
+        const along = Math.hypot(a, b) || 1;
+        const up = Math.hypot(c, d) || 1;
+        // Half the width along the baseline, then 0.3 of the font height up from it.
+        const half = raw.width / 2;
+        const rise = (Math.abs(d) || raw.height || 1) * 0.3;
+        centres.push([e + (a / along) * half + (c / up) * rise, f + (b / along) * half + (d / up) * rise]);
         items.push({
           str: raw.str,
           x: raw.transform[4],
@@ -672,20 +681,27 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
         if (typeof ann.url === "string" && /^https?:/i.test(ann.url)) {
           annotationUrls.push(ann.url);
           if (!ann.rect || ann.rect.length < 4) continue;
-          // Rectangle in viewport space (rotation applied, origin top-left), like the items above.
+          // The text under the link is found in PDF user space: the rectangle and the text matrices are
+          // both in it, whatever the page rotation or crop box. (The item positions above are not viewport
+          // positions on a rotated page or a page whose crop box does not start at 0 0.)
+          const [rx1 = 0, ry1 = 0, rx2 = 0, ry2 = 0] = ann.rect;
+          const anchor = items
+            .filter((item, index) => {
+              const [cx, cy] = centres[index] ?? [NaN, NaN];
+              return (
+                item.str.trim() !== "" &&
+                cx >= Math.min(rx1, rx2) && cx <= Math.max(rx1, rx2) &&
+                cy >= Math.min(ry1, ry2) && cy <= Math.max(ry1, ry2)
+              );
+            })
+            .map((item) => item.str.trim())
+            .join(" ");
+          // Rectangle in viewport space (rotation applied, origin top-left, y down), for merging wrapped links.
           const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(ann.rect) as number[];
           const minX = Math.min(x1 ?? 0, x2 ?? 0);
           const maxX = Math.max(x1 ?? 0, x2 ?? 0);
           const minY = Math.min(y1 ?? 0, y2 ?? 0);
           const maxY = Math.max(y1 ?? 0, y2 ?? 0);
-          const anchor = items
-            .filter((item) => {
-              const cx = item.x + item.width / 2;
-              const cy = item.y - item.fontSize * 0.3;
-              return item.str.trim() !== "" && cx >= minX && cx <= maxX && cy >= minY && cy <= maxY;
-            })
-            .map((item) => item.str.trim())
-            .join(" ");
           rawLinks.push({ url: ann.url, anchor, minX, maxX, minY, maxY });
         } else if (ann.dest !== undefined && ann.dest !== null) {
           internalLinkAnnotations++;
@@ -898,6 +914,8 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
 
 const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision", "supportedLinkUrls"] as const;
 const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k", "unsupportedLinks"] as const;
+const LINK_METRICS = ["linkPrecision", "linkRecall", "linkTargetAccuracy"] as const;
+const REQUIRED_IN_BASELINE = ["wordRecall", "numericRecall", "spaceBeforePunctPer10k"] as const;
 
 /**
  * Merge a fresh run into the old baseline, keeping the better number for every metric.
@@ -922,9 +940,23 @@ export function mergeBaseline(
     let linkPrecisionRefused = false;
     for (const [metrics, higher] of [[HIGHER_IS_BETTER, true], [LOWER_IS_BETTER, false]] as const) {
       for (const metric of metrics) {
-        const was = (prev as unknown as Record<string, number | undefined>)[metric];
+        const recorded = (prev as unknown as Record<string, number | undefined>)[metric];
         const now = (next as unknown as Record<string, number | undefined>)[metric];
-        if (now === undefined) continue;
+        const isLinkMetric = (LINK_METRICS as readonly string[]).includes(metric);
+        if (now === undefined) {
+          // A link metric with nothing left to measure (every link gone) is worse than any number:
+          // the ratchet fails on it, so the baseline may only drop it when the regression is allowed.
+          if (!isLinkMetric || recorded === undefined) continue;
+          if (allow.has(file)) {
+            delete merged[metric];
+            allowed.push(`${file} ${metric} ${recorded} -> none`);
+          } else {
+            refused.push(`${file} ${metric} none < ${recorded}`);
+          }
+          continue;
+        }
+        // No link precision in the old baseline means its output had no links: nothing was wrong, so 1.
+        const was = recorded ?? (metric === "linkPrecision" ? 1 : undefined);
         if (was === undefined || (higher ? now >= was : now <= was)) {
           merged[metric] = now;
         } else if (allow.has(file)) {
@@ -966,6 +998,16 @@ export function mergeBaseline(
 
 export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]): string[] {
   const failures: string[] = [];
+  // The baseline is hand-editable JSON. A missing or non-numeric value would make every comparison
+  // below false (NaN), so the PDF would pass whatever its output.
+  for (const metric of [...HIGHER_IS_BETTER, ...LOWER_IS_BETTER]) {
+    const value: unknown = (base as Record<string, unknown> | undefined)?.[metric];
+    const required = (REQUIRED_IN_BASELINE as readonly string[]).includes(metric);
+    if (typeof value === "number" ? !Number.isFinite(value) : value !== undefined || required) {
+      failures.push(`baseline has no ${metric} (found ${JSON.stringify(value)}): refresh fidelity-baseline.json`);
+    }
+  }
+  if (failures.length > 0) return failures;
   const lostWords = Math.round((base.wordRecall - row.wordRecall) * row.sourceWords);
   if (lostWords > allowedWords(row.sourceWords)) {
     failures.push(
@@ -991,7 +1033,13 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
   ] as const) {
     const was = base[metric];
     const now = row[metric];
-    if (was === undefined) continue;
+    if (was === undefined) {
+      // The baseline output had no links. A first link that the PDF does not have is new damage.
+      if (metric === "linkPrecision" && now !== undefined && now < 1 - RATCHET_TOLERANCE.linkPrecision) {
+        failures.push(`${label} ${pct(now)}% < 100.0% (the baseline output had no links)`);
+      }
+      continue;
+    }
     if (now === undefined) failures.push(`${label}: baseline ${pct(was)}%, now ${none}`);
     else if (now < was - RATCHET_TOLERANCE[metric]) {
       // Two good links merged into one lower the rate with no new bad link and no address lost:
