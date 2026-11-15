@@ -68,6 +68,15 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Fixed
 
+- Two fractions side by side in a formula are written left to right. They came
+  out right to left when anything followed them on the line, such as an
+  equation number. A formula made of thousands of fractions, or a line with
+  one very long run of letters, no longer takes cubic or quadratic time.
+- A bare URL followed by an escaped character (`https://x.org/<id>`,
+  `https://x.org/data*`) is linked without the backslash of the escape. The
+  backslash used to end up inside the link and break it.
+- A `*` that opens the text of a list item (`1. * marks a required field`) is
+  escaped, so it is not read as a second list marker.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

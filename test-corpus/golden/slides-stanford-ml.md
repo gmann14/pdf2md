@@ -6832,7 +6832,7 @@ To what degree can W = A be recovered? If we have no prior knowledge about the s
 
 inherent ambiguities in A that are impossible to recover, given only the x ’s. Specifically, let P be any d-by-d permutation matrix. This means that each row and each column of P has exactly one “1.” Here are some examples of permutation matrices:   0 1 0 [ ] [ ]
 
-P =  1 0 0  ; P = 1 0 0 1 ; P = 0 1 1 0 .
+P =  1 0 0  ; P = 0 1 1 0; P = 1 0 0 1 .
 
 0 0 1
 

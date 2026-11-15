@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { isMathLine, orderMathItems } from "./maths.js";
+import { isMathLine, orderMathItems, type MathItem } from "./maths.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 describe("isMathLine: is one visual line a formula rather than prose", () => {
   it.each([
@@ -68,5 +69,50 @@ describe("orderMathItems: only stacks move", () => {
     const close = item(")", 80, 90, 4);
     const ordered = orderMathItems([top, item("(", 20, 90, 4), bar, close, ...denominator]);
     expect(ordered.map((i) => i.str)).toEqual(["(", "QK", "d", "k", "√", ")"]);
+  });
+});
+
+describe("orderMathItems: fractions side by side", () => {
+  const item = (str: string, x: number, y: number, width = 8) => ({ str, x, y, width, fontSize: 11 });
+
+  it("keeps two fractions in reading order when something follows them on the baseline", () => {
+    const items = [
+      item("x", 0, 100),
+      item("=", 12, 100),
+      item("a", 30, 94),
+      item("b", 30, 106),
+      item("c", 50, 94),
+      item("d", 50, 106),
+      item("(2)", 100, 100, 14),
+    ];
+    expect(orderMathItems(items).map((i) => i.str)).toEqual(["x", "=", "a", "b", "c", "d", "(2)"]);
+  });
+
+  it("keeps two fractions in reading order at the end of the line", () => {
+    const items = [item("x", 0, 100), item("=", 12, 100), item("a", 30, 94), item("b", 30, 106), item("c", 50, 94), item("d", 50, 106)];
+    expect(orderMathItems(items).map((i) => i.str)).toEqual(["x", "=", "a", "b", "c", "d"]);
+  });
+
+  it("takes near-linear time on a row of many fractions", () => {
+    const fractions = (n: number): MathItem[] => {
+      const items: MathItem[] = [];
+      for (let i = 0; i < n; i++) items.push({ str: "a", x: i * 30, y: 100, width: 6, fontSize: 10 });
+      for (let i = 0; i < n; i++) items.push({ str: "+", x: i * 30 + 12, y: 106, width: 6, fontSize: 10 });
+      for (let i = 0; i < n; i++) items.push({ str: "b", x: i * 30, y: 112, width: 6, fontSize: 10 });
+      return items;
+    };
+    expect(orderMathItems(fractions(4)).map((i) => i.str).join("")).toBe("ab+ab+ab+ab+");
+    expect(bestRatio(() => scalingRatio((n) => void orderMathItems(fractions(n)), 1_000, 3))).toBeLessThan(6);
+  });
+});
+
+describe("isMathLine: long tokens", () => {
+  it("takes linear time on one long run of letters", () => {
+    const ratio = bestRatio(() => scalingRatio((n) => void isMathLine(`= ${"a".repeat(n)}!`), 4_000, 3));
+    expect(ratio).toBeLessThan(6);
+  });
+
+  it.each(["x = abc/d", "x = /usr", "x = abcd_e"])("still reads the path or identifier in %j as text", (text) => {
+    expect(isMathLine(text)).toBe(false);
   });
 });

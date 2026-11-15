@@ -45,8 +45,10 @@ export function isMathLine(text: string): boolean {
       if (token !== "+") strong++;
     } else if (/^[(\[]?\p{L}{3,}(?:-\p{L}+)*[.,;:)\]]*$/u.test(token) && !FUNCTION_NAMES.has(token.toLowerCase().replace(/[.,;:)\]]+$/, ""))) {
       words++;
-    } else if (/:\/\/|^www\.|@|\p{L}{3,}\/|\/\p{L}{3,}|[?&]\w+=|\p{L}{3,}_\p{L}/u.test(token)) {
+    } else if (/:\/\/|^www\.|@|\p{L}{3}\/|\/\p{L}{3}|[?&]\w+=|\p{L}{3}_\p{L}/u.test(token)) {
       // An address, a path or a code identifier is text, whatever symbols it holds.
+      // Exactly three letters, not "three or more": the search is not anchored,
+      // and an open count rescans a long run of letters from every position.
       words++;
     }
   }
@@ -90,22 +92,68 @@ export function orderMathItems<T extends MathItem>(items: T[]): T[] {
   }
   if (stacks.length === 0) return items;
 
-  const moved = new Set<T>(stacks.flatMap((stack) => stack.members));
-  const out = items.filter((item) => !moved.has(item));
-  for (const stack of [...stacks].sort((a, b) => b.x - a.x)) {
-    // Before the first item of the baseline row that lies to the right of the stack.
-    let at = out.findIndex((item) => stack.baseline.includes(item) && item.x > stack.x);
-    if (at < 0) {
-      const lastOnBaseline = out.reduce((found, item, index) => (stack.baseline.includes(item) ? index : found), -1);
-      at = lastOnBaseline + 1;
+  const moved = new Set<T>();
+  for (const stack of stacks) for (const member of stack.members) moved.add(member);
+  const kept = items.filter((item) => !moved.has(item));
+  const place = new Map<T, number>();
+  kept.forEach((item, index) => place.set(item, index));
+
+  // For each baseline row: its kept items from left to right, the earliest
+  // place in `kept` among those from each one rightwards, and the place after
+  // the last of them. Found once per row, so that placing a stack does not
+  // scan the whole block (that made a row of many fractions take cubic time).
+  interface Anchors { xs: number[]; firstFrom: number[]; end: number }
+  const anchorsByRow = new Map<T[], Anchors>();
+  const anchorsOf = (baseline: T[]): Anchors => {
+    let anchors = anchorsByRow.get(baseline);
+    if (!anchors) {
+      const onRow = baseline.filter((item) => place.has(item)).sort((a, b) => a.x - b.x);
+      const firstFrom = new Array<number>(onRow.length);
+      let first = Infinity;
+      let end = 0;
+      for (let i = onRow.length - 1; i >= 0; i--) {
+        const at = place.get(onRow[i] as T) as number;
+        first = Math.min(first, at);
+        firstFrom[i] = first;
+        end = Math.max(end, at + 1);
+      }
+      anchors = { xs: onRow.map((item) => item.x), firstFrom, end };
+      anchorsByRow.set(baseline, anchors);
     }
-    out.splice(at, 0, ...stack.members);
-    // The pieces of a stack come from other rows, so they may touch their new
-    // neighbours by position only: keep them apart.
-    const before = out[at - 1];
-    if (before) before.spaceAfter = true;
-    const lastMember = stack.members[stack.members.length - 1];
-    if (lastMember) lastMember.spaceAfter = true;
+    return anchors;
+  };
+
+  // A stack goes before the first kept item of its baseline row that lies to
+  // its right, or after the last item of that row.
+  const stacksBefore = new Map<number, Stack<T>[]>();
+  for (const stack of stacks) {
+    const { xs, firstFrom, end } = anchorsOf(stack.baseline);
+    let low = 0;
+    let high = xs.length;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if ((xs[mid] as number) > stack.x) high = mid;
+      else low = mid + 1;
+    }
+    const at = low < xs.length ? (firstFrom[low] as number) : end;
+    const here = stacksBefore.get(at);
+    if (here) here.push(stack);
+    else stacksBefore.set(at, [stack]);
+  }
+
+  const out: T[] = [];
+  for (let index = 0; index <= kept.length; index++) {
+    // Stacks that share a place are written left to right.
+    for (const stack of (stacksBefore.get(index) ?? []).sort((a, b) => a.x - b.x)) {
+      // The pieces of a stack come from other rows, so they may touch their new
+      // neighbours by position only: keep them apart.
+      const before = out[out.length - 1];
+      if (before) before.spaceAfter = true;
+      for (const member of stack.members) out.push(member);
+      const lastMember = stack.members[stack.members.length - 1];
+      if (lastMember) lastMember.spaceAfter = true;
+    }
+    if (index < kept.length) out.push(kept[index] as T);
   }
   return out;
 }
@@ -131,26 +179,51 @@ function touchingGroups<T extends MathItem>(row: T[]): T[][] {
   return groups;
 }
 
-const left = (group: MathItem[]) => Math.min(...group.map((item) => item.x));
-const right = (group: MathItem[]) => Math.max(...group.map((item) => item.x + item.width));
+/** A group of items with its left and right edges. */
+interface Span<T> {
+  group: T[];
+  left: number;
+  right: number;
+}
+
+function spanOf<T extends MathItem>(group: T[]): Span<T> {
+  let left = Infinity;
+  let right = -Infinity;
+  for (const item of group) {
+    left = Math.min(left, item.x);
+    right = Math.max(right, item.x + item.width);
+  }
+  return { group, left, right };
+}
 
 /** The stacks of three rows: a numerator over a denominator, both set close to the baseline row. */
 function stacksIn<T extends MathItem>(top: T[], mid: T[], bottom: T[], taken: Set<T>): Stack<T>[] {
   const size = (mid[0] as T).fontSize;
   const near = (distance: number) => distance >= 0.3 * size && distance <= 1.0 * size;
   if (!near((mid[0] as T).y - (top[0] as T).y) || !near((bottom[0] as T).y - (mid[0] as T).y)) return [];
-  const overlaps = (a: T[], b: T[]) =>
-    Math.min(right(a), right(b)) - Math.max(left(a), left(b)) >= 0.5 * Math.min(right(a) - left(a), right(b) - left(b));
+  const overlaps = (a: Span<T>, b: Span<T>) =>
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) >= 0.5 * Math.min(a.right - a.left, b.right - b.left);
 
   const stacks: Stack<T>[] = [];
-  const usedBelow = new Set<T[]>();
-  const lower = touchingGroups(bottom);
-  for (const upper of touchingGroups(top)) {
-    if (upper.some((item) => taken.has(item))) continue;
-    const under = lower.find((group) => !usedBelow.has(group) && !group.some((item) => taken.has(item)) && overlaps(upper, group));
+  const usedBelow = new Set<Span<T>>();
+  const lower = touchingGroups(bottom).map(spanOf);
+  // Both rows run left to right, so a lower group that ends before one upper
+  // group starts is of no use to the upper groups after it either.
+  let start = 0;
+  for (const upper of touchingGroups(top).map(spanOf)) {
+    if (upper.group.some((item) => taken.has(item))) continue;
+    while (start < lower.length && (lower[start] as Span<T>).right < upper.left) start++;
+    let under: Span<T> | undefined;
+    for (let i = start; i < lower.length && (lower[i] as Span<T>).left <= upper.right; i++) {
+      const candidate = lower[i] as Span<T>;
+      if (!usedBelow.has(candidate) && !candidate.group.some((item) => taken.has(item)) && overlaps(upper, candidate)) {
+        under = candidate;
+        break;
+      }
+    }
     if (!under) continue;
     usedBelow.add(under);
-    stacks.push({ x: Math.min(left(upper), left(under)), members: [...upper, ...under], baseline: mid });
+    stacks.push({ x: Math.min(upper.left, under.left), members: [...upper.group, ...under.group], baseline: mid });
   }
   return stacks;
 }
