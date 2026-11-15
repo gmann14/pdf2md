@@ -72,6 +72,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 - A line that starts with a dash and a very long run of spaces no longer takes
   quadratic time to classify (the bullet pattern backtracked in its lookahead).
+- A monospace table that the PDF draws column by column keeps each row on one
+  line of its code block. Every cell used to land on a line of its own.
+- A block with a web address and one very long token no longer takes quadratic
+  time in the code check.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

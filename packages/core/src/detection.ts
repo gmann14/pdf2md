@@ -927,13 +927,20 @@ function textLines(items: DetectionItem[]): string[] {
 const URL_LINE =
   /^(?:\d{1,3}\s+)?(?:[\p{L} ]{1,20}:\s*)?(?:https?:\/\/\S+|www\.\S+|[\w-]+(?:\.[\w-]+)+\/\S*)$/iu;
 const FOOTNOTE_NUMBER = /^\d{1,3}$/;
-const URL_TOKEN = /\S*(?:https?:\/\/|www\.)\S*/gi;
+const HOLDS_URL = /https?:\/\/|www\./i;
 
 /** Lines that hold URLs and nothing else but a few joining words: "1 http://a.org and http://b.org". */
 function onlyUrlsAndConnectors(lines: string[]): boolean {
   const text = lines.join(" ");
-  if (!/(?:https?:\/\/|www\.)/i.test(text)) return false;
-  const rest = text.replace(URL_TOKEN, " ").replace(/\b(?:and|or|see|at)\b/gi, " ");
+  if (!HOLDS_URL.test(text)) return false;
+  // Tokens that hold a web address are dropped one by one. One pattern for
+  // "a run of non-space characters with a web address in it" rescans a long
+  // token from every position in it (quadratic).
+  const rest = text
+    .split(/\s+/)
+    .filter((token) => !HOLDS_URL.test(token))
+    .join(" ")
+    .replace(/\b(?:and|or|see|at)\b/gi, " ");
   return rest.replace(/[\s\d.,;:()]/g, "").length === 0;
 }
 const DATE_FORMAT = /\b(?:DD|MM|YY|YYYY|HH)(?:[\s/.-]+(?:DD|MM|YY|YYYY|HH|SS))+\b/;

@@ -2680,8 +2680,16 @@ function codeLines(items: ExtractedItem[]): ExtractedItem[][] {
   const lines: ExtractedItem[][] = [];
   let prev: ExtractedItem | null = null;
   for (const item of items) {
+    // The end-of-line flag follows the order the PDF draws in. A table drawn
+    // column by column has it after every cell, so an item further right on
+    // the same baseline is still on the same line.
+    const sameRow =
+      prev !== null && Math.abs(item.y - prev.y) <= Math.max(prev.height, 1) * 0.1 && item.x >= prev.x + prev.width;
     const newLine =
-      !prev || item.page !== prev.page || Math.abs(item.y - prev.y) > prev.height * 0.5 || prev.hasEOL;
+      !prev ||
+      item.page !== prev.page ||
+      Math.abs(item.y - prev.y) > prev.height * 0.5 ||
+      (prev.hasEOL && !sameRow);
     if (newLine) lines.push([item]);
     else lines[lines.length - 1]?.push(item);
     prev = item;

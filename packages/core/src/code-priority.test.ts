@@ -51,4 +51,18 @@ describe("code wins over table and list for monospace blocks (LC-5)", () => {
     expect(out).toContain("- notes.txt");
     expect(out).not.toContain("```");
   });
+
+  it("keeps the cells of a monospace table on their rows when the PDF draws it column by column", async () => {
+    // Drawn in this order, PDF.js marks the end of a line after every cell.
+    const out = await md([
+      ...body(700),
+      mono("Name", 90, 650),
+      mono("Alice", 90, 638),
+      mono("Bob", 90, 626),
+      mono("Age", 192, 650),
+      mono("30", 192, 638),
+      mono("25", 192, 626),
+    ]);
+    expect(out).toContain("```\nName             Age\nAlice            30\nBob              25\n```");
+  });
 });

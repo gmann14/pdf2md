@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
+import { isCodeBlock } from "./detection.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
 
 const T = "Times-Roman";
@@ -74,5 +76,22 @@ describe("a monospace font is evidence of code (LC-4)", () => {
   it("fences a shell prompt on one line", async () => {
     const out = await md([...body(700), mono("$ npm install --save left-pad", 90, 650)]);
     expect(out).toContain("```\n$ npm install --save left-pad\n```");
+  });
+});
+
+describe("the web address check stays linear", () => {
+  const item = (str: string) => ({ str, x: 72, y: 100, width: str.length * 6, height: 12, fontSize: 12, fontName: "Helvetica", hasEOL: false, page: 1 });
+
+  // The pattern for "a token that holds a web address" began with an open run
+  // of non-space characters, so a long token after a URL was rescanned from
+  // every position in it.
+  it("takes linear time on a web address followed by one very long token", () => {
+    const work = (n: number) => void isCodeBlock([item(`see http://a.org ${"x".repeat(n)}`)]);
+    expect(bestRatio(() => scalingRatio(work, 4_000, 3))).toBeLessThan(6);
+  });
+
+  it("still reads lines of web addresses and joining words as text, not code", () => {
+    const lines = [item("1http://image-net.org/challenges/LSVRC/2015/ and"), { ...item("WWW.example.org/a (see http://b.org)."), y: 114 }];
+    expect(isCodeBlock(lines.map((line) => ({ ...line, fontName: "Courier", monospace: true })))).toBe(false);
   });
 });
