@@ -103,6 +103,13 @@ describe("running headers", () => {
     expect(result.markdown.match(/Quarterly Review of Economics/g)?.length ?? 0).toBe(0);
   });
 
+  it("still removes a one-item header that repeats on all three pages of a short document (TX-10)", async () => {
+    const pages = Array.from({ length: 3 }, (_, i) => bookPage(i + 1, true));
+    const result = await convert(makePdf({ pages }));
+    expect(result.markdown).toContain("Section 2 works through one more example in full.");
+    expect(result.markdown.match(/Vector Calculus/g)?.length ?? 0).toBe(0);
+  });
+
   it("keeps text that opens several pages at a different height each time", async () => {
     // Clause references fold to the same text once digits are ignored.
     const pages = Array.from({ length: 6 }, (_, i) => bookPage(i + 1, false));
