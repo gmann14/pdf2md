@@ -970,7 +970,9 @@ function classifyBlock(
     return { items, type: "heading", headingLevel: 2, headingSource: "number" };
   }
 
-  const sectionDotMatch = allText.match(/^(\d+\.(?:\d+\.?)*)\s+[A-Z]/);
+  // First number, a dot, then optionally up to five more dot-separated numbers and a closing
+  // dot. No repeat inside a repeat: a failed match costs a few steps, not every split of the digits.
+  const sectionDotMatch = allText.match(/^(\d{1,3}\.(?:\d{1,3}(?:\.\d{1,3}){0,4}\.?)?)\s+[A-Z]/);
   if (sectionDotMatch && isShortLine && hasNoTrailingPunctuation && !endsInConnector) {
     const dots = (sectionDotMatch[1].match(/\./g) ?? []).length;
     const level = Math.min(dots + 1, 6); // "1." → H2, "1.1" → H3, etc.
