@@ -17,6 +17,13 @@ describe("Markdown validity", () => {
     expect(found("| A | B |\n| --- | --- |\n| 1 | 2 | 3 |\n| 4 |\n")).toEqual(["ragged-table-row@3", "ragged-table-row@4"]);
   });
 
+  it("flags one-column and mostly-empty tables, at the line the table starts", () => {
+    expect(found("Intro.\n\n| A |\n| --- |\n| x |\n")).toEqual(["one-column-table@3"]);
+    const sparse = "| A | B | C |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n| x |  |  |\n";
+    expect(found(sparse)).toEqual(["mostly-empty-table@1"]);
+    expect(found("| A | B |\n| --- | --- |\n| 1 | 2 |\n")).toEqual([]);
+  });
+
   it("flags an unclosed code fence", () => {
     expect(found("```js\nlet a = 1;\n")).toEqual(["unclosed-fence@1"]);
   });

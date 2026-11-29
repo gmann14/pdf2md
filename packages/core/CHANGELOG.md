@@ -248,3 +248,19 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **Heading check.** `pnpm check:headings` lists every heading for the whole
   corpus with counts of likely-wrong ones (level skips, long, sentence-like,
   repeated), and `--diff` compares two snapshots.
+- **Generated fixtures with a known answer.** `eval/fixtures/generated.ts` builds
+  ten PDFs (columns, tables with and without borders, headings with and without
+  bookmarks, lists, code, footnotes, a Type 3 font with its own character map)
+  together with the right answer for each, for the reading-order, table, list and
+  code metrics. No output change.
+- **Reading-order metrics.** `eval/metrics/text.ts` adds NID (normalised indel
+  distance) and block Kendall tau. The fidelity ratchet now stores `pageOrderNid`
+  (mean word NID per page) for every tracked PDF and fails if it drops by more
+  than 0.01. The shuffle-blocks and interleave-two-columns mutations are caught.
+  No output change.
+- **Table metrics.** `eval/metrics/tables.ts` reads GFM tables with `markdown-it`
+  and scores them: TEDS (and TEDS-S), cell F1 and table detection F1. The
+  structure gate uses them, so the break-table-columns and shuffle-table-cells
+  mutations are caught. The validity ratchet gains `one-column-table` and
+  `mostly-empty-table` (both 0 on every tracked PDF today). The `ruled-table` and
+  `borderless-table` fixtures have floors. No output change.
