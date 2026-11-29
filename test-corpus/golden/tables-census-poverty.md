@@ -168,7 +168,7 @@ The official poverty measure is used as an input to determine eligibility for se
 
 The SPM, produced in collaboration with the Bureau of Labor Statistics (BLS), extends the official poverty measure by accounting for several government programs that are designed to assist low-income families but are not included in official poverty measure calculations. The SPM also accounts for geographic variation in housing expenses when calculating poverty thresholds and includes federal and state taxes, work expenses, and medical expenses. The SPM has been released annually since 2011, with estimates going back to 2009. It does not replace the official poverty measure, but rather provides a different metric of economic well-being that includes resources
 
-from government programs and full-time, year-round workers; tax credits to low-income families.* and those with some college. The only group to experience a The estimates in this report statistically significant increase are based on data collected in in their official poverty rate was the 2024 and earlier Current the Two or More Races popula-Population Survey Annual Social tion (Figure 2 and Tables A-1 and Economic Supplements (CPS and A-2). ASEC) conducted by the Census Bureau. This report is released *The Supplemental Poverty* alongside two other reports *Measure (SPM*) focused on household income • The SPM rate in 2023 was 12.9 and health insurance coverage in percent, an increase of 0.5 the United States: “Income in the percentage points from 2022 United States: 2023” and “Health (Figure 4 and Table B-3). Insurance in the United States:
+from government programs and full-time, year-round workers; tax credits to low-income families.\* and those with some college. The only group to experience a The estimates in this report statistically significant increase are based on data collected in in their official poverty rate was the 2024 and earlier Current the Two or More Races popula-Population Survey Annual Social tion (Figure 2 and Tables A-1 and Economic Supplements (CPS and A-2). ASEC) conducted by the Census Bureau. This report is released *The Supplemental Poverty* alongside two other reports *Measure (SPM*) focused on household income • The SPM rate in 2023 was 12.9 and health insurance coverage in percent, an increase of 0.5 the United States: “Income in the percentage points from 2022 United States: 2023” and “Health (Figure 4 and Table B-3). Insurance in the United States:
 
 3 • The SPM child poverty rate 2023.” increased 1.3 percentage points
 
@@ -190,7 +190,7 @@ statistically different from 2022 Hispanic (any race) individuals
 
 viduals; all workers; less than • Social Security continues to be
 
-* The Census Bureau reviewed these data
+\* The Census Bureau reviewed these data
 
 the largest antipoverty program,
 
@@ -300,13 +300,13 @@ does not. To account for this differ- at <[https://www2.census.gov/](https://www
 
 ence, this report uses the designa- [programs-surveys/supplemental-](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) individuals reporting Two or More
 
-+
+\+
 
 tion “official ” when directly com- [poverty-measure/datasets/spm/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) Races—experienced an increase in
 
 paring the official and SPM poverty [spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. Comparisons poverty in 2023. Official poverty
 
-+
+\+
 
 measures. Estimates of official over time should be made with rates for the other demographic
 
@@ -420,19 +420,19 @@ Figure 2. **People in Poverty Using the Official Poverty Measure: 2022 to 2023**
 
 **ALL PEOPLE**   Change
 
-Total   *–
+Total   \*–
 
 #### Sex
 
 Male   –
 
-Female   *–
+Female   \*–
 
 #### Age
 
 Under years
 
-to years   *–
+to years   \*–
 
 years and older   –
 
@@ -445,13 +445,13 @@ years and older   –
 
 In male-householder families
 
-Unrelated individuals  *–
+Unrelated individuals  \*–
 
 #### Race and Hispanic Origin
 
-White   *–
+White   \*–
 
-White not Hispanic   *–
+White not Hispanic   \*–
 
 Black
 
@@ -480,7 +480,7 @@ Asian
 
 #### Percent
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level.
+\* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level.
 
 1 Population limited to individuals 25 years and older. In 2023, the overall poverty rate for this group was 9.5 percent.
 
@@ -490,15 +490,15 @@ As the SPM demonstrates, these factors can have a significant effect on poverty 
 
 The remainder of this report uses official
 
-+
+\+
 
 when drawing comparisons between the SPM and the official poverty measure. Official
 
-+
+\+
 
 denotes the official poverty measure using the same universe as the SPM, which includes unrelated individuals under the age of 15. Using official
 
-+
+\+
 
 allows for direct comparisons of the two concepts with the same reference universe.
 
@@ -540,19 +540,19 @@ American Indian and  Alaska Native
 
 #### Ratio
 
-White, not Hispanic *
+White, not Hispanic \*
 
-Hispanic (any race) *
+Hispanic (any race) \*
 
-Black *
+Black \*
 
-Asian *
+Asian \*
 
-Two or More Races *
+Two or More Races \*
 
 American Indian and * Alaska Native ‘’“
 
-* An asterisk denotes that the ratio is different from 1.0 at the 90 percent confidence level. Note: Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
+\* An asterisk denotes that the ratio is different from 1.0 at the 90 percent confidence level. Note: Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 | (12.2 percent) and those 65 years  | was 5.7 percent, while the rate for |
 | ---------------------------------- | ----------------------------------- |
@@ -573,13 +573,13 @@ Figure 4. **Change in Percentage of People in Poverty Using the Supplemental Pov
 
 Decrease Increase **ALL PEOPLE 2022 2023**
 
-Total   *
+Total   \*
 
 #### Sex
 
-Male   *
+Male   \*
 
-Female   *
+Female   \*
 
 #### Age
 
@@ -594,7 +594,7 @@ Ownermortgage
 
 Ownerno mortgagerent-free   -
 
-Renter   ¡*
+Renter   ¡\*
 
 #### Race and Hispanic Origin
 
@@ -604,17 +604,17 @@ White not Hispanic   –
 
 Black
 
-Asian   *
+Asian   \*
 
 American Indian and Alaska Native   –
 
-Two or More Races   *
+Two or More Races   \*
 
-Hispanic (any race)   ¢*
+Hispanic (any race)   ¢\*
 
 #### Educational Attainment
 
-No high school diploma  *
+No high school diploma  \*
 
 High school no college
 
@@ -624,13 +624,13 @@ Bachelors degree or higher
 
 #### Work Experience
 
-All workers   *
+All workers   \*
 
-Worked full-time year-round   *
+Worked full-time year-round   \*
 
 Less than full-time year-round   –
 
-Did not work   *
+Did not work   \*
 
 Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
 
@@ -679,13 +679,13 @@ Note: Population as of March of the following year. The Supplemental Poverty Mea
 
 ### POVERTY ESTIMATES FOR
 
-+
+\+
 
 ### 2023: OFFICIAL AND SPM
 
 Figure 6 presents SPM and official
 
-+
+\+
 
 estimates from 2009 to 2023.
 
@@ -693,7 +693,7 @@ estimates from 2009 to 2023.
 
 The overall SPM rate (12.9 percent) was 1.8 percentage points higher than the official
 
-+
+\+
 
 rate (11.1 percent) in 2023 (Table B-4). This is an increase from the 0.9 percentage-point gap between measures in 2022, which is largely due to a difference in how the poverty thresholds are adjusted each year.
 
@@ -711,31 +711,31 @@ Figure 6. **Poverty Rates Using the Official**
 
 demographic characteristics. SPM only includes money income. The rates were higher than official
 
-+
+\+
 
 subsequent narrowing in 2022 was rates for most groups in the figure due in part to the expiration of but were lower for children and those pandemic-era programs. cohabiting partners. Official
 
-+
+\+
 
 and The SPM rate was higher than the SPM rates were not statistically official
 
-+
+\+
 
 rate for both adult age different for the Black, American groups. The SPM rate for 18- to Indian and Alaska Native, and Two 64-year-olds was 12.2 percent, or More Races populations. while the official
 
-+
+\+
 
 rate was 10.0 Figure 8 shows official
 
-+
+\+
 
 and SPM percent. Those 65 years and older rates from 2009 to 2023 by age had the largest gap between mea- (Table B-2). In 2023, the SPM rate sures (4.4 percentage points), with for children (13.7 percent) was an SPM rate of 14.2 percent and lower than the official
 
-+
+\+
 
 rate (15.2 an official
 
-+
+\+
 
 rate of 9.7 percent.
 
@@ -745,7 +745,7 @@ percent). The gap between the two measures continued to narrow (down to 1.5 perc
 
 The larger gap among those 65 years and older was primarily due to differences in the treatment of medical expenses between the two measures—medical expenses are subtracted from resources in the SPM but are not accounted for in the official poverty measure.
 
-+
+\+
 
 #### and Supplemental Poverty Measures: 2009 to 2023
 
@@ -755,17 +755,17 @@ The larger gap among those 65 years and older was primarily due to differences i
 
 #### Official
 
-+
+\+
 
 #### Note: Official
 
-+
+\+
 
 includes unrelated individuals under the age of 15. Population as of March of the following year. The Supplemental Poverty Measure (SPM) estimates for 2019 and beyond reflect the implementation of revised SPM methodology. More information is available in the SPM technical documenation at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table B-2 for historical footnotes. The data points are placed at the midpoints of the respective years. Information on recessions is available in Appendix C. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
 Figure 7. **Percentage of People in Poverty by Different Poverty Measures: 2023**
 
-+
+\+
 
 ALL PEOPLE Official SPM
 
@@ -831,41 +831,41 @@ Did not work
 
 **Difference** Official
 
-+ + SPM
+\+ + SPM
 
 (SPM - Official )
 
-* * * *– * * * *– * * * * *  * – – * * * * * * * * *
+\* \* \* \*– \* \* \* \*– \* \* \* \* \*  \* – – \* \* \* \* \* \* \* \* \*
 
 Percent
 
-*
+\*
 
 An asterisk preceding an estimate indicates difference is statistically different from zero at the 90 percent confidence level.
 
 1 Population limited to individuals 25 years and older. In 2023, the overall Supplemental Poverty Measure (SPM) rate for this group was 12.1 percent and the official
 
-+
+\+
 
 rate was 9.5 percent.
 
 2 Population limited to 18- to 64-year-olds. In 2023, the overall SPM rate for this group was 12.2 percent and the official
 
-+
+\+
 
 rate was 10.0 percent. Note: Official
 
-+
+\+
 
 includes unrelated individuals under age 15. Population as of March of the following year. Details may not sum to totals due to rounding. More details are available in Table B-4. More information on confidentiality protection, sampling error, nonsampling error, and definitions is avaiable at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 Figure 8.
 
-+
+\+
 
 **Poverty Rates Using the Official and Supplemental Poverty Measures by Age Group: 2009 to 2023 Under 18 Years** Recession Percent
 
-+
+\+
 
 Official children
 
@@ -875,7 +875,7 @@ SPM children
 
 #### SPM 18–64
 
-+
+\+
 
 Official 18–64
 
@@ -883,11 +883,11 @@ Official 18–64
 
 ### SPM 65+
 
-+
+\+
 
 #### Official 65+
 
-+
+\+
 
 Note: Official includes unrelated individuals under age 15. Population as of March of the following year. The Supplemental Poverty Measure (SPM) estimates for 2019 and beyond reflect the implementation of revised SPM methodology. More information is available in the SPM technical documenation at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table B-2 for historical footnotes. The data points are placed at the midpoints of the respective years. More information on recessions is available in Appendix C. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -899,17 +899,17 @@ Figure 9.
 
 threshold. If the resulting ratio is A smaller share of the total popubelow 0.5, for example, it indi- lation had incomes below half of cates that income or resources fall their poverty threshold using the below 50 percent of the poverty SPM (4.4 percent) than the official
 
-+
+\+
 
 threshold; if it were more than 2.0, it would indicate that income or resources were more than twice the poverty threshold. Figure 9 compares the distribution of the SPM and official
 
 methodology (5.2 percent). In the middle of the distribution, more individuals had income-to-poverty ratios in the 0.50 to 0.99, 1.00 to 1.99, and 2.00 to 3.99 ratio cat-
 
-+
+\+
 
 measure’s egories when using the SPM than income-to-poverty ratio categories when using the official
 
-+
+\+
 
 measure. for the total population and major At the top of the distribution, age categories (Table B-5).
 
@@ -949,23 +949,23 @@ or more
 
 #### Note: Official
 
-+
+\+
 
 includes unrelated individuals under the age of 15. Population as of March of the following year. Details may not sum to totals due to rounding. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 poverty threshold using the offi- Considering age, the share of was the lowest of the three age
 
-+
+\+
 
 cial measure (44.5 percent) than people with income-to-poverty groups, followed by 18- to 64-yearusing the SPM (22.5 percent). ratios below half their poverty olds (4.4 percent). The share of threshold was lower when using those 65 and older with resources These patterns are to be expected. +
 
 the SPM than the official measure below 50 percent of their SPM Receiving government assistance for children and 18- to 64-year-olds threshold was 5.3 percent in 2023. and tax credits, which the SPM
 
-+
+\+
 
 but was higher when using the accounts for but the official meth-SPM for those 65 years and older. **THE EFFECT OF CASH AND** odology does not, pulls incomes Many of the noncash benefits **NONCASH TRANSFERS**, up at the bottom of the income included in the SPM are targeted **TAXES, AND OTHER** distribution. Paying out taxes and at families with children or pro- **NONDISCRETIONARY** other necessary expenses—also vide a larger benefit when chil- **EXPENSES ON THE SPM** accounted for in the SPM but
 
-+
+\+
 
 dren are present, like tax credits A main contribution of the SPM is not the official measure—pulls and the Supplemental Nutritional that it allows us to estimate how incomes down from the top of the Assistance Program (SNAP). As a including different resources and distribution, reducing the percentresult, the share of children with expenses affect the number of age of people with income in the resources below 50 percent of people in poverty and the poverty highest category in the SPM. their SPM threshold (3.6 percent) rate. Figure 10 (Tables B-6 and
 
@@ -1061,7 +1061,7 @@ credits, noncash benefits, and nondiscretionary expenses. It uses geographically
 
 7 Because the CPS ASEC does not ask income questions for individuals under the age of 15, unrelated individuals under 15 are excluded from the official poverty universe. Official
 
-+
+\+
 
 includes these individuals for a consistent universe with the SPM. More information can be found in the SPM technical documentation, available at <[https://www2.census.gov/programs- surveys/supplemental-poverty-measure/ datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)> and in Liana Fox, “Revising Poverty Assignments of Unrelated Children Under Age 15 in the Supplemental Poverty Measure,” SEHSD Working Paper #2017-15, U.S. Census Bureau, Washington, DC, <[www.census. gov/library/working-papers/2017/demo/ SEHSD-WP2017-42.html](http://www.census.gov/library/working-papers/2017/demo/SEHSD-WP2017-42.html)>.
 
@@ -1163,7 +1163,7 @@ Median weekly work expenses were $39.30 for 2023 using the 2023 SIPP. Medical ex
 
 31 SPM rates for children and those 18- to 64-year-olds. 65 years and older were not statistically different in 2023, nor were official
 
-+
+\+
 
 rates for 18- to 64-year-olds and those 65 and older.
 
@@ -1251,11 +1251,11 @@ year from each of the following if these people no longer resided sources: in th
 | 9.  | Disability benefits.          | household composition are as of     |
 | 10. | Pension or retirement income. | the survey date.                    |
 
-11. Interest. Data users should consider these 12. Dividends. elements when comparing income 13. Rents, royalties, and estates levels. Moreover, readers should and trusts. be aware that for many different
+11\. Interest. Data users should consider these 12. Dividends. elements when comparing income 13. Rents, royalties, and estates levels. Moreover, readers should and trusts. be aware that for many different
 
 ## 14. Educational assistance. reasons, many respondents tend
 
-15. Alimony. to misreport or not report all types of income.
+15\. Alimony. to misreport or not report all types of income.
 
 2
 
@@ -1333,7 +1333,7 @@ Characteristic Margin of Total Number error¹ (±)
 
 Margin of Margin of Margin of Percent error¹ (±) Total Number error¹ (±) Percent error¹ (±) Number Percent
 
-Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 *–0.4
+Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 \*–0.4
 
 | Race² and Hispanic Origin         |         |        |     |      |     |         |        |     |      |     |         |       |
 | --------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------- | ----- |
@@ -1411,7 +1411,7 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 | Some college                  | 56,730  | 5,286  | 256 | 9.3  | 0.4 | 57,230  | 4,846  | 217 | 8.5  | 0.4 | *–440 | *–0.9 |
 | Bachelor’s degree or higher   | 87,310  | 3,742  | 186 | 4.3  | 0.2 | 88,890  | 3,598  | 197 | 4.0  | 0.2 | –144  | –0.2  |
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
+\* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
 
 Poverty in the United States: 2023 separately due to sample size. ³ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>. ⁴ The sum of those with and without a disability does not equal the total because disability status is not defined for individuals in the U.S. armed forces. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -1426,8 +1426,8 @@ Poverty in the United States: 2023 separately due to sample size. ³ Information
 2023 Change in poverty Below poverty Below poverty (2023 less 2022) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Total Number (±) Percent (±) Number Percent
 
 - FAMILIES Primary Families²
-- 84,350 7,400 258 8.8 0.3 84,710 7,009 250 8.3 0.3 *–390 *–0.5 Married-couple
-- 62,180 3,117 159 5.0 0.3 62,310 2,883 150 4.6 0.2 *–234 *–0.4 Female householder, no spouse present. . . 15,040 3,462 171 23.0 1.0 15,180 3,302 183 21.8 1.1 –160 –1.3 Male householder, no spouse present . . . . . 7,130 821 73 11.5 1.0 7,214 825 83 11.4 1.0 4 –0.1 Unrelated Subfamilies³ — 392
+- 84,350 7,400 258 8.8 0.3 84,710 7,009 250 8.3 0.3 \*–390 \*–0.5 Married-couple
+- 62,180 3,117 159 5.0 0.3 62,310 2,883 150 4.6 0.2 \*–234 \*–0.4 Female householder, no spouse present. . . 15,040 3,462 171 23.0 1.0 15,180 3,302 183 21.8 1.1 –160 –1.3 Male householder, no spouse present . . . . . 7,130 821 73 11.5 1.0 7,214 825 83 11.4 1.0 4 –0.1 Unrelated Subfamilies³ — 392
 - 116 27 29.6 6.3 389 106 29 27.2 6.5 –10 –2.4
 
 - PEOPLE People in Families
@@ -1447,11 +1447,11 @@ Poverty in the United States: 2023 separately due to sample size. ³ Information
 - 1,626 363 68 22.3 3.5 1,589 421 76 26.5 3.9 57 4.1 In unrelated subfamilies³ — 931
 - 277 60 29.7 6.3 969 279 75 28.8 6.7 3 –0.9 Children under age 18 — 467
 - 147 36 31.5 7.5 509 164 46 32.3 7.8 17 0.8 People Not in Families Unrelated individuals⁴
-- 63,610 12,790 428 20.1 0.6 64,390 12,370 372 19.2 0.5 –420 *–0.9 Male
+- 63,610 12,790 428 20.1 0.6 64,390 12,370 372 19.2 0.5 –420 \*–0.9 Male
 - 31,440 5,693 270 18.1 0.8 31,780 5,677 275 17.9 0.8 –16 –0.2 Female
-- 32,180 7,092 266 22.0 0.8 32,610 6,689 248 20.5 0.7 *–404 *–1.5
+- 32,180 7,092 266 22.0 0.8 32,610 6,689 248 20.5 0.7 \*–404 \*–1.5
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
+\* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² A primary family is a group of two or more people, one of whom is the householder, related by birth, marriage, or adoption and residing together. All such people (including related subfamily members) are considered as members of one family. ³ An unrelated subfamily is defined as a married couple with or without children or a single parent with one or more own, never-married children under the age of 18 living in a household and not related by birth, marriage, or adoption to the householder. ⁴ Unrelated individuals are people of any age who are not living with any other family members. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
@@ -3718,7 +3718,7 @@ Difference SPM 2022 SPM 2023 (2023 less 2022)
 
 Margin Margin Margin Margin of error¹ of error¹ of error¹ (±) Percent (±) Number (±) Percent (±) Number Percent
 
-927 12.4 0.3 42,840 1,003 12.9 0.3 *1,936 *0.5
+927 12.4 0.3 42,840 1,003 12.9 0.3 \*1,936 \*0.5
 
 | 502 | 11.9 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | *882   | *0.5 |
 | --- | ---- | --- | ------ | --- | ---- | --- | ------ | ---- |
@@ -3794,15 +3794,15 @@ Table B-4. **Number and Percentage of People in Poverty by Different Poverty Mea
 
 #### Official
 
-+
+\+
 
 Difference SPM (SPM – Official
 
-+
+\+
 
 ) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Number (±) Percent (±) Number Percent
 
-All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 *5,998 *1.8
+All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 
 | Sex                     |         |        |     |      |     |        |     |      |     |         |       |
 | ----------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
@@ -3821,7 +3821,7 @@ All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 *5,998 *1.8
 
 2
 
-48,030 9,248 304 19.3 0.6 10,860 352 22.6 0.6 *1,610 *3.4
+48,030 9,248 304 19.3 0.6 10,860 352 22.6 0.6 \*1,610 \*3.4
 
 #### Race
 
@@ -3872,7 +3872,7 @@ Table B-4. **Number and Percentage of People in Poverty by Different Poverty Mea
 
 (Numbers in thousands. Margins of error in thousands or percentage points as appropriate. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-+
+\+
 
 Difference Official SPM +
 
@@ -3900,11 +3900,11 @@ Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of e
 | With a disability         | 16,540  | 3,681  | 190 | 22.3 | 1.0 | 3,763  | 206 | 22.8 | 1.1 | 82     | 0.5  |
 | With no disability        | 182,900 | 16,270 | 472 | 8.9  | 0.3 | 20,660 | 582 | 11.3 | 0.3 | *4,393 | *2.4 |
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Unrelated individuals are people of any age who are not living with any other family members. ³ Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ⁴ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/ glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>.
+\* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Unrelated individuals are people of any age who are not living with any other family members. ³ Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ⁴ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/ glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>.
 
 5 The sum of those with and without a disability does not equal the total because disability status is not defined for individuals in the U.S. armed forces.
 
-+
+\+
 
 Note: Official includes unrelated individuals under the age of 15. SPM is the Supplemental Poverty Measure. Details may not sum to totals due to rounding. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
@@ -3916,7 +3916,7 @@ Less Margin 0.50 Margin 1.00 Margin 1.50 Margin 2.00 Margin 4.00 Margin Characte
 
 #### 2023 Official
 
-+
+\+
 
 All people . . . . . . 5.2 0.2 5.9 0.2 7.6 0.2 8.2 0.3 28.6 0.4 44.5 0.5
 
@@ -3964,7 +3964,7 @@ All people . . . . . 4.4 0.2 8.5 0.2 14.8 0.3 13.6 0.3 36.3 0.4 22.5 0.4
 
 ## 2022 Official
 
-+
+\+
 
 All people . . . . . 5.5 0.2 6.0 0.2 7.6 0.2 8.4 0.2 29.7 0.4 42.8 0.5 Age
 
@@ -4018,7 +4018,7 @@ All people . . . . . 4.4 0.2 8.0 0.2 14.7 0.3 14.0 0.3 37.1 0.4 21.9 0.4
 
 ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size.
 
-+
+\+
 
 Note: Official includes unrelated individuals under the age of 15. SPM is the Supplemental Poverty Measure. Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 

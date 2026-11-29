@@ -782,7 +782,7 @@ xx Contents
 
 - 17.5 The init method — 164
 
-- 17.6 The __str__ method — 165
+- 17.6 The \_\_str\_\_ method — 165
 
 - 17.7 Operator overloading — 165
 
@@ -971,7 +971,7 @@ You might wonder why the result is 42.0 instead of 42. I’ll explain in the nex
 
 Finally, the operator ** performs exponentiation; that is, it raises a number to a power:
 
-### >>> 62 + 6 42
+### >>> 6\*\*2 + 6 42
 
 In some other languages, ^ is used for exponentiation, but in Python it is a bitwise operator called XOR. If you are not familiar with bitwise operators, the result will surprise you:
 
@@ -1037,7 +1037,7 @@ Syntax rules come in two flavors, pertaining to **tokens** and structure. Tokens
 
 The second type of syntax rule pertains to the way tokens are combined. The equation 3 + /3 is illegal because even though + and / are legal tokens, you can’t have one right after the other. Similarly, in a chemical formula the subscript comes after the element name, not before.
 
-This is @ well-structured Engli$h sentence with invalid t*kens in it. This sentence all valid tokens has, but invalid structure with.
+This is @ well-structured Engli$h sentence with invalid t\*kens in it. This sentence all valid tokens has, but invalid structure with.
 
 When you read a sentence in English or a statement in a formal language, you have to figure out the structure (although in a natural language you do this subconsciously). This process is called **parsing**.
 
@@ -1177,7 +1177,7 @@ Chapter 2. Variables, expressions and statements
 
 Variable names can be as long as you like. They can contain both letters and numbers, but they can’t begin with a number. It is legal to use uppercase letters, but it is conventional to use only lower case for variables names.
 
-The underscore character, _, can appear in a name. It is often used in names with multiple words, such as your_name or airspeed_of_unladen_swallow.
+The underscore character, \_, can appear in a name. It is often used in names with multiple words, such as your_name or airspeed_of_unladen_swallow.
 
 If you give a variable an illegal name, you get a syntax error:
 
@@ -1247,7 +1247,7 @@ Because Python provides both modes, you can test bits of code in interactive mod
 
 For example, if you are using Python as a calculator, you might type
 
->>> miles = 26.2 >>> miles * 1.61 42.182
+\>>> miles = 26.2 >>> miles * 1.61 42.182
 
 The first line assigns a value to miles, but it has no visible effect. The second line is an expression, so the interpreter evaluates it and displays the result. It turns out that a marathon is about 42 kilometers.
 
@@ -1270,11 +1270,11 @@ When an expression contains more than one operator, the order of evaluation depe
 
 Chapter 2. Variables, expressions and statements
 
-- Parentheses have the highest precedence and can be used to force an expression to evaluate in the order you want. Since expressions in parentheses are evaluated first, 2 * (3-1) is 4, and (1+1)**(5-2) is 8. You can also use parentheses to make an expression easier to read, as in (minute * 100) / 60, even if it doesn’t change the result.
+- Parentheses have the highest precedence and can be used to force an expression to evaluate in the order you want. Since expressions in parentheses are evaluated first, 2 \* (3-1) is 4, and (1+1)\*\*(5-2) is 8. You can also use parentheses to make an expression easier to read, as in (minute \* 100) / 60, even if it doesn’t change the result.
 
-- Exponentiation has the next highest precedence, so 1 + 2**3 is 9, not 27, and 2 * 3**2 is 18, not 36.
+- Exponentiation has the next highest precedence, so 1 + 2\*\*3 is 9, not 27, and 2 \* 3\*\*2 is 18, not 36.
 
-- Multiplication and Division have higher precedence than Addition and Subtraction. So 2*3-1 is 5, not 4, and 6+4/2 is 8, not 5.
+- Multiplication and Division have higher precedence than Addition and Subtraction. So 2\*3-1 is 5, not 4, and 6+4/2 is 8, not 5.
 
 - Operators with the same precedence are evaluated from left to right (except exponentiation). So in the expression degrees / 2 * pi, the division happens first and the result is multiplied by pi. To divide by 2π, you can use parentheses or write degrees / 2 / pi.
 
@@ -1284,9 +1284,9 @@ I don’t work very hard to remember the precedence of operators. If I can’t t
 
 In general, you can’t perform mathematical operations on strings, even if the strings look like numbers, so the following are illegal:
 
-'chinese'-'food' 'eggs'/'easy' 'third'*'a charm'
+'chinese'-'food' 'eggs'/'easy' 'third'\*'a charm'
 
-But there are two exceptions, + and *.
+But there are two exceptions, + and \*.
 
 The + operator performs **string concatenation**, which means it joins the strings by linking them end-to-end. For example:
 
@@ -1297,9 +1297,9 @@ The + operator performs **string concatenation**, which means it joins the strin
 throatwarbler
 ```
 
-The * operator also works on strings; it performs repetition. For example, 'Spam'*3 is 'SpamSpamSpam'. If one of the values is a string, the other has to be an integer.
+The \* operator also works on strings; it performs repetition. For example, 'Spam'\*3 is 'SpamSpamSpam'. If one of the values is a string, the other has to be an integer.
 
-This use of + and * makes sense by analogy with addition and multiplication. Just as 4*3 is equivalent to 4+4+4, we expect 'Spam'*3 to be the same as 'Spam'+'Spam'+'Spam', and it is. On the other hand, there is a significant way in which string concatenation and repetition are different from integer addition and multiplication. Can you think of a property that addition has that string concatenation does not?
+This use of + and \* makes sense by analogy with addition and multiplication. Just as 4\*3 is equivalent to 4+4+4, we expect 'Spam'\*3 to be the same as 'Spam'+'Spam'+'Spam', and it is. On the other hand, there is a significant way in which string concatenation and repetition are different from integer addition and multiplication. Can you think of a property that addition has that string concatenation does not?
 
 ## 2.7 Comments
 
@@ -1442,7 +1442,7 @@ int can convert floating-point values to integers, but it doesn’t round off; i
 
 float converts integers and strings to floating-point numbers:
 
->>> float(32) 32.0 >>> float('3.14159') 3.14159
+\>>> float(32) 32.0 >>> float('3.14159') 3.14159
 
 Chapter 3. Functions
 
@@ -1486,13 +1486,13 @@ The first example uses math.log10 to compute a signal-to-noise ratio in decibels
 
 The second example finds the sine of radians. The variable name radians is a hint that sin and the other trigonometric functions (cos, tan, etc.) take arguments in radians. To convert from degrees to radians, divide by 180 and multiply by π:
 
->>> degrees = 45 >>> radians = degrees / 180.0 * math.pi >>> math.sin(radians) 0.707106781187
+\>>> degrees = 45 >>> radians = degrees / 180.0 * math.pi >>> math.sin(radians) 0.707106781187
 
 The expression math.pi gets the variable pi from the math module. Its value is a floating-point approximation of π, accurate to about 15 digits.
 
 If you know trigonometry, you can check the previous result by comparing it to the square root of two, divided by two:
 
->>> math.sqrt(2) / 2.0 0.707106781187
+\>>> math.sqrt(2) / 2.0 0.707106781187
 
 ### 3.3. Composition
 
@@ -1537,7 +1537,7 @@ If you type a function definition in interactive mode, the interpreter prints do
 
 Chapter 3. Functions
 
->>> def print_lyrics(): ... print("I'm a lumberjack, and I'm okay.") ... print("I sleep all night and I work all day.") ...
+\>>> def print_lyrics(): ... print("I'm a lumberjack, and I'm okay.") ... print("I sleep all night and I work all day.") ...
 
 To end the function, you have to enter an empty line.
 
@@ -1552,7 +1552,7 @@ Defining a function creates a **function object**, which has type function:
 
 The syntax for calling the new function is the same as for built-in functions:
 
->>> print_lyrics() I'm a lumberjack, and I'm okay. I sleep all night and I work all day.
+\>>> print_lyrics() I'm a lumberjack, and I'm okay. I sleep all night and I work all day.
 
 Once you have defined a function, you can use it inside another function. For example, to repeat the previous refrain, we could write a function called repeat_lyrics:
 
@@ -1564,7 +1564,7 @@ print_lyrics()
 
 And then call repeat_lyrics:
 
->>> repeat_lyrics() I'm a lumberjack, and I'm okay. I sleep all night and I work all day. I'm a lumberjack, and I'm okay. I sleep all night and I work all day.
+\>>> repeat_lyrics() I'm a lumberjack, and I'm okay. I sleep all night and I work all day. I'm a lumberjack, and I'm okay. I sleep all night and I work all day.
 
 But that’s not really how the song goes.
 
@@ -1626,17 +1626,17 @@ This function works with any value that can be printed.
 
 Chapter 3. Functions
 
->>> print_twice('Spam') Spam Spam >>> print_twice(42) 42 42 >>> print_twice(math.pi) 3.14159265359 3.14159265359
+\>>> print_twice('Spam') Spam Spam >>> print_twice(42) 42 42 >>> print_twice(math.pi) 3.14159265359 3.14159265359
 
 The same rules of composition that apply to built-in functions also apply to programmer-defined functions, so we can use any kind of expression as an argument for print_twice:
 
->>> print_twice('Spam '*4) Spam Spam Spam Spam Spam Spam Spam Spam >>> print_twice(math.cos(math.pi)) -1.0 -1.0
+\>>> print_twice('Spam '\*4) Spam Spam Spam Spam Spam Spam Spam Spam >>> print_twice(math.cos(math.pi)) -1.0 -1.0
 
-The argument is evaluated before the function is called, so in the examples the expressions 'Spam '*4 and math.cos(math.pi) are only evaluated once.
+The argument is evaluated before the function is called, so in the examples the expressions 'Spam '\*4 and math.cos(math.pi) are only evaluated once.
 
 You can also use a variable as an argument:
 
->>> michael = 'Eric, the half a bee.' >>> print_twice(michael) Eric, the half a bee. Eric, the half a bee.
+\>>> michael = 'Eric, the half a bee.' >>> print_twice(michael) Eric, the half a bee. Eric, the half a bee.
 
 The name of the variable we pass as an argument (michael) has nothing to do with the name of the parameter (bruce). It doesn’t matter what the value was called back home (in the caller); here in print_twice, we call everybody bruce.
 
@@ -1652,13 +1652,13 @@ print_twice(cat)
 
 This function takes two arguments, concatenates them, and prints the result twice. Here is an example that uses it:
 
->>> line1 = 'Bing tiddle ' >>> line2 = 'tiddle bang.' >>> cat_twice(line1, line2) Bing tiddle tiddle bang. Bing tiddle tiddle bang.
+\>>> line1 = 'Bing tiddle ' >>> line2 = 'tiddle bang.' >>> cat_twice(line1, line2) Bing tiddle tiddle bang. Bing tiddle tiddle bang.
 
 When cat_twice terminates, the variable cat is destroyed. If we try to print it, we get an exception:
 
 ### 3.9. Stack diagrams
 
-line1 ’Bing tiddle ’ __main__ line2 ’tiddle bang.’
+line1 ’Bing tiddle ’ \_\_main\_\_ line2 ’tiddle bang.’
 
 |             | part1 | ’Bing tiddle ’             |
 | ----------- | ----- | -------------------------- |
@@ -1668,7 +1668,7 @@ line1 ’Bing tiddle ’ __main__ line2 ’tiddle bang.’
 
 Figure 3.1: Stack diagram.
 
->>> print(cat) NameError: name 'cat' is not defined
+\>>> print(cat) NameError: name 'cat' is not defined
 
 Parameters are also local. For example, outside print_twice, there is no such thing as bruce.
 
@@ -1678,15 +1678,15 @@ To keep track of which variables can be used where, it is sometimes useful to dr
 
 Each function is represented by a **frame**. A frame is a box with the name of a function beside it and the parameters and variables of the function inside it. The stack diagram for the previous example is shown in Figure 3.1.
 
-The frames are arranged in a stack that indicates which function called which, and so on. In this example, print_twice was called by cat_twice, and cat_twice was called by __main__, which is a special name for the topmost frame. When you create a variable outside of any function, it belongs to __main__.
+The frames are arranged in a stack that indicates which function called which, and so on. In this example, print_twice was called by cat_twice, and cat_twice was called by \_\_main\_\_, which is a special name for the topmost frame. When you create a variable outside of any function, it belongs to \_\_main\_\_.
 
 Each parameter refers to the same value as its corresponding argument. So, part1 has the same value as line1, part2 has the same value as line2, and bruce has the same value as cat.
 
-If an error occurs during a function call, Python prints the name of the function, the name of the function that called it, and the name of the function that called *that*, all the way back to __main__.
+If an error occurs during a function call, Python prints the name of the function, the name of the function that called it, and the name of the function that called *that*, all the way back to \_\_main\_\_.
 
 For example, if you try to access cat from within print_twice, you get a NameError:
 
-Traceback (innermost last): File "test.py", line 13, in __main__ cat_twice(line1, line2) File "test.py", line 5, in cat_twice print_twice(cat) File "test.py", line 9, in print_twice print(cat) NameError: name 'cat' is not defined
+Traceback (innermost last): File "test.py", line 13, in \_\_main\_\_ cat_twice(line1, line2) File "test.py", line 5, in cat_twice print_twice(cat) File "test.py", line 9, in print_twice print(cat) NameError: name 'cat' is not defined
 
 Chapter 3. Functions
 
@@ -1848,7 +1848,7 @@ do_twice(print_spam)
 
 5. *Define a new function called* do_four *that takes a function object and a value and calls the function four times, passing the value as a parameter. There should be only two statements in the body of this function, not four*.
 
-*Solution*: [https: // thinkpython. com/ code/ do_ four. py](https://thinkpython.com/code/do_four.py) . **Exercise 3.3**. *Note: This exercise should be done using only the statements and other features we have learned so far*.
+*Solution*: [https: // thinkpython. com/ code/ do\_ four. py](https://thinkpython.com/code/do_four.py) . **Exercise 3.3**. *Note: This exercise should be done using only the statements and other features we have learned so far*.
 
 1. *Write a function that draws a grid like the following*:
 
@@ -1920,7 +1920,7 @@ turtle.mainloop()
 
 The turtle module (with a lowercase ’t’) provides a function called Turtle (with an uppercase ’T’) that creates a Turtle object, which we assign to a variable named bob. Printing bob displays something like:
 
-### <turtle.Turtle object at 0xb7bfbf4c>
+### \<turtle.Turtle object at 0xb7bfbf4c>
 
 Chapter 4. Case study: interface design
 
@@ -2446,7 +2446,7 @@ The countdown that got n=2 returns.
 
 The countdown that got n=3 returns.
 
-And then you’re back in __main__. So, the total output looks like this:
+And then you’re back in \_\_main\_\_. So, the total output looks like this:
 
 3 2 1 Blastoff!
 
@@ -2464,7 +2464,7 @@ print_n(s, n-1)
 
 Chapter 5. Conditionals and recursion
 
-### __main__
+### \_\_main\_\_
 
 | countdown | n   | 3   |
 | --------- | --- | --- |
@@ -2488,7 +2488,7 @@ Every time a function gets called, Python creates a frame to contain the functio
 
 Figure 5.1 shows a stack diagram for countdown called with n = 3.
 
-As usual, the top of the stack is the frame for __main__. It is empty because we did not create any variables in __main__ or pass any arguments to it.
+As usual, the top of the stack is the frame for \_\_main\_\_. It is empty because we did not create any variables in \_\_main\_\_ or pass any arguments to it.
 
 The four countdown frames have different values for the parameter n. The bottom of the stack, where n=0, is called the **base case**. It does not make a recursive call, so there are no more frames.
 
@@ -2505,7 +2505,7 @@ def recurse():
 recurse()
 ```
 
-In most programming environments, a program with infinite recursion does not really run forever. Python reports an error message when the maximum recursion depth is reached: File "<stdin>", line 2, in recurse File "<stdin>", line 2, in recurse File "<stdin>", line 2, in recurse . . . File "<stdin>", line 2, in recurse RuntimeError: Maximum recursion depth exceeded This traceback is a little bigger than the one we saw in the previous chapter. When the error occurs, there are 1000 recurse frames on the stack!
+In most programming environments, a program with infinite recursion does not really run forever. Python reports an error message when the maximum recursion depth is reached: File "\<stdin>", line 2, in recurse File "\<stdin>", line 2, in recurse File "\<stdin>", line 2, in recurse . . . File "\<stdin>", line 2, in recurse RuntimeError: Maximum recursion depth exceeded This traceback is a little bigger than the one we saw in the previous chapter. When the error occurs, there are 1000 recurse frames on the stack!
 
 If you encounter an infinite recursion by accident, review your function to confirm that there is a base case that does not make a recursive call. And if there is a base case, check whether you are guaranteed to reach it.
 
@@ -2529,7 +2529,7 @@ When a syntax or runtime error occurs, the error message contains a lot of infor
 
 - Where it occurred.
 
-Syntax errors are usually easy to find, but there are a few gotchas. Whitespace errors can be tricky because spaces and tabs are invisible and we are used to ignoring them. >>> x = 5 >>> y = 6 File "<stdin>", line 1 y = 6 ^ IndentationError: unexpected indent In this example, the problem is that the second line is indented by one space. But the error message points to y, which is misleading. In general, error messages indicate where the problem was discovered, but the actual error might be earlier in the code, sometimes on a previous line.
+Syntax errors are usually easy to find, but there are a few gotchas. Whitespace errors can be tricky because spaces and tabs are invisible and we are used to ignoring them. >>> x = 5 >>> y = 6 File "\<stdin>", line 1 y = 6 ^ IndentationError: unexpected indent In this example, the problem is that the second line is indented by one space. But the error message points to y, which is misleading. In general, error messages indicate where the problem was discovered, but the actual error might be earlier in the code, sometimes on a previous line.
 
 The same is true of runtime errors. Suppose you are trying to compute a signal-to-noise ratio in decibels. The formula is *SNRdb =* 10 log
 
@@ -2589,17 +2589,13 @@ Chapter 5. Conditionals and recursion
 
 **Exercise 5.2**. *Fermat’s Last Theorem says that there are no positive integers a, b, and c such that*
 
-*n n n*
-
-*a + b = c*
+n n n a + b = c
 
 *for any values of n greater than 2*.
 
 1. *Write a function named* check_fermat *that takes four parameters*—a, b, c *and* n—*and checks to see if Fermat’s theorem holds. If n is greater than 2 and*
 
-*n n n*
-
-*a + b = c*
+n n n a + b = c
 
 *the program should print, “Holy smokes, Fermat was wrong!” Otherwise the program should print, “No, that doesn’t work*.”
 
@@ -2635,7 +2631,7 @@ The following exercises use the turtle module, described in Chapter 4: **Exercis
 
 Figure 5.2: A Koch curve.
 
-def draw(t, length, n): if n == 0: return angle = 50 t.fd(length*n) t.lt(angle) draw(t, length, n-1) t.rt(2*angle) draw(t, length, n-1) t.lt(angle) t.bk(length*n) **Exercise 5.6**. *The Koch curve is a fractal that looks something like Figure 5.2. To draw a Koch curve with length x, all you have to do is*
+def draw(t, length, n): if n == 0: return angle = 50 t.fd(length\*n) t.lt(angle) draw(t, length, n-1) t.rt(2\*angle) draw(t, length, n-1) t.lt(angle) t.bk(length\*n) **Exercise 5.6**. *The Koch curve is a fractal that looks something like Figure 5.2. To draw a Koch curve with length x, all you have to do is*
 
 1. *Draw a Koch curve with length x*/3.
 
@@ -2659,7 +2655,7 @@ def draw(t, length, n): if n == 0: return angle = 50 t.fd(length*n) t.lt(angle) 
 
 *Solution*: [https: // thinkpython. com/ code/ koch. py](https://thinkpython.com/code/koch.py) .
 
-3. *The Koch curve can be generalized in several ways. See* [http: // en. wikipedia. org/ wiki/ Koch_ snowflake](http://en.wikipedia.org/wiki/Koch_snowflake) *for examples and implement your favorite*.
+3. *The Koch curve can be generalized in several ways. See* [http: // en. wikipedia. org/ wiki/ Koch\_ snowflake](http://en.wikipedia.org/wiki/Koch_snowflake) *for examples and implement your favorite*.
 
 ## 50 Chapter 5. Conditionals and recursion
 
@@ -2679,7 +2675,7 @@ The functions we have written so far are void. Speaking casually, they have no r
 
 In this chapter, we are (finally) going to write fruitful functions. The first example is area, which returns the area of a circle with the given radius:
 
-def area(radius): a = math.pi * radius**2 return a
+def area(radius): a = math.pi \* radius\*\*2 return a
 
 We have seen the return statement before, but in a fruitful function the return statement includes an expression. This statement means: “Return immediately from this function and use the following expression as a return value.” The expression can be arbitrarily complicated, so we could have written this function more concisely:
 
@@ -2741,9 +2737,7 @@ To deal with increasingly complex programs, you might want to try a process call
 
 As an example, suppose you want to find the distance between two points, given by the coordinates (x1, y1) and (x2, y2). By the Pythagorean theorem, the distance is:
 
-√ distance = (x2 − x1)2
-
-+ (y2 − y1)2
+√ distance = (x2 − x1)2 + (y2 − y1)2
 
 The first step is to consider what a distance function should look like in Python. In other words, what are the inputs (parameters) and what is the output (return value)?
 
@@ -2764,7 +2758,7 @@ To test the new function, call it with sample arguments: >>> distance(1, 2, 4, 6
 
 At this point we have confirmed that the function is syntactically correct, and we can start adding code to the body. A reasonable next step is to find the differences x2 − x1 and y2 − y1. The next version stores those values in temporary variables and prints them. def distance(x1, y1, x2, y2): dx = x2 - x1 dy = y2 - y1 print('dx is', dx) print('dy is', dy) return 0.0 If the function is working, it should display dx is 3 and dy is 4. If so, we know that the function is getting the right arguments and performing the first computation correctly. If not, there are only a few lines to check.
 
-Next we compute the sum of squares of dx and dy: def distance(x1, y1, x2, y2): dx = x2 - x1 dy = y2 - y1 dsquared = dx**2 + dy**2 print('dsquared is: ', dsquared) return 0.0 Again, you would run the program at this stage and check the output (which should be 25). Finally, you can use math.sqrt to compute and return the result: def distance(x1, y1, x2, y2): dx = x2 - x1 dy = y2 - y1 dsquared = dx**2 + dy**2 result = math.sqrt(dsquared) return result If that works correctly, you are done. Otherwise, you might want to print the value of result before the return statement.
+Next we compute the sum of squares of dx and dy: def distance(x1, y1, x2, y2): dx = x2 - x1 dy = y2 - y1 dsquared = dx\*\*2 + dy\*\*2 print('dsquared is: ', dsquared) return 0.0 Again, you would run the program at this stage and check the output (which should be 25). Finally, you can use math.sqrt to compute and return the result: def distance(x1, y1, x2, y2): dx = x2 - x1 dy = y2 - y1 dsquared = dx\*\*2 + dy\*\*2 result = math.sqrt(dsquared) return result If that works correctly, you are done. Otherwise, you might want to print the value of result before the return statement.
 
 The final version of the function doesn’t display anything when it runs; it only returns a value. The print statements we wrote are useful for debugging, but once you get the function working, you should remove them. Code like that is called **scaffolding** because it is helpful for building the program but is not part of the final product.
 
@@ -2842,9 +2836,7 @@ To give you an idea of what you can do with the tools you have learned so far, w
 
 If you saw that definition in the dictionary, you might be annoyed. On the other hand, if you looked up the definition of the factorial function, denoted with the symbol !, you might get something like this:
 
-0! = 1
-
-*n! = n(n −* 1)!
+0! = 1 n! = n(n − 1)!
 
 Chapter 6. Fruitful functions
 
@@ -2902,7 +2894,7 @@ In the last frame, the local variables recurse and result do not exist, because 
 
 ### 6.6. Leap of faith
 
-#### __main__
+#### \_\_main\_\_
 
 factorial n 3 recurse 2 result 6
 
@@ -2930,9 +2922,7 @@ Of course, it’s a bit strange to assume that the function works correctly when
 
 After factorial, the most common example of a recursively defined mathematical function is fibonacci, which has the following definition (see [http://en.wikipedia.org/ wiki/Fibonacci_number](http://en.wikipedia.org/wiki/Fibonacci_number)):
 
-fibonacci(0) = 0
-
-fibonacci(1) = 1
+fibonacci(0) = 0 fibonacci(1) = 1
 
 fibonacci(n) = fibonacci(n − 1) + fibonacci(n − 2)
 
@@ -2973,7 +2963,7 @@ def factorial(n): if not isinstance(n, int): print('Factorial is only defined fo
 
 The first base case handles nonintegers; the second handles negative integers. In both cases, the program prints an error message and returns None to indicate that something went wrong:
 
->>> print(factorial('fred')) Factorial is only defined for integers. None >>> print(factorial(-2)) Factorial is not defined for negative integers. None
+\>>> print(factorial('fred')) Factorial is only defined for integers. None >>> print(factorial(-2)) Factorial is not defined for negative integers. None
 
 ### 6.9. Debugging
 
@@ -3065,7 +3055,7 @@ Exercise 6.2. The Ackermann function, A(m, n), is defined:
 
    n + 1 *if m =* 0 *A(m, n) = A(m −* 1, 1) *if m >* 0 *and n =* 0   *A(m −* 1, *A(m, n −* 1)) *if m >* 0 *and n >* 0.
 
-*See* [http: // en. wikipedia. org/ wiki/ Ackermann_ function](http://en.wikipedia.org/wiki/Ackermann_function) . *Write a function named* ack *that evaluates the Ackermann function. Use your function to evaluate* ack(3, 4), *which should be 125. What happens for larger values of* m *and* n? *Solution*: [https: // thinkpython. com/ code/ ackermann. py](https://thinkpython.com/code/ackermann.py) . **Exercise 6.3**. *A palindrome is a word that is spelled the same backward and forward, like “noon” and “redivider”. Recursively, a word is a palindrome if the first and last letters are the same and the middle is a palindrome*.
+*See* [http: // en. wikipedia. org/ wiki/ Ackermann\_ function](http://en.wikipedia.org/wiki/Ackermann_function) . *Write a function named* ack *that evaluates the Ackermann function. Use your function to evaluate* ack(3, 4), *which should be 125. What happens for larger values of* m *and* n? *Solution*: [https: // thinkpython. com/ code/ ackermann. py](https://thinkpython.com/code/ackermann.py) . **Exercise 6.3**. *A palindrome is a word that is spelled the same backward and forward, like “noon” and “redivider”. Recursively, a word is a palindrome if the first and last letters are the same and the middle is a palindrome*.
 
 *The following are functions that take a string argument and return the first, last, and middle letters*:
 
@@ -3090,7 +3080,7 @@ return word[1:-1]
 
 2. *Write a function called* is_palindrome *that takes a string argument and returns* True *if it is a palindrome and* False *otherwise. Remember that you can use the built-in function* len *to check the length of a string*.
 
-*Solution*: [https: // thinkpython. com/ code/ palindrome_ soln. py](https://thinkpython.com/code/palindrome_soln.py) . **Exercise 6.4**. *A number, a, is a power of b if it is divisible by b and a/b is a power of b. Write a function called* is_power *that takes parameters* a *and* b *and returns* True *if* a *is a power of* b. *Note: you will have to think about the base case*. **Exercise 6.5**. *The greatest common divisor (GCD) of a and b is the largest number that divides both of them with no remainder*.
+*Solution*: [https: // thinkpython. com/ code/ palindrome\_ soln. py](https://thinkpython.com/code/palindrome_soln.py) . **Exercise 6.4**. *A number, a, is a power of b if it is divisible by b and a/b is a power of b. Write a function called* is_power *that takes parameters* a *and* b *and returns* True *if* a *is a power of* b. *Note: you will have to think about the base case*. **Exercise 6.5**. *The greatest common divisor (GCD) of a and b is the largest number that divides both of them with no remainder*.
 
 *One way to find the GCD of two numbers is based on the observation that if r is the remainder when a is divided by b, then gcd(a, b) = gcd(b, r). As a base case, we can use gcd(a*, 0) = a.
 
@@ -3135,7 +3125,7 @@ x
 
 Figure 7.1: State diagram.
 
->>> a = 5 >>> b = a # a and b are now equal >>> a = 3 # a and b are no longer equal >>> b 5
+\>>> a = 5 >>> b = a # a and b are now equal >>> a = 3 # a and b are no longer equal >>> b 5
 
 The third line changes the value of a but does not change the value of b, so they are no longer equal.
 
@@ -3215,7 +3205,7 @@ n = n*3 + 1
 
 The condition for this loop is n != 1, so the loop will continue until n is 1, which makes the condition false.
 
-Each time through the loop, the program outputs the value of n and then checks whether it is even or odd. If it is even, n is divided by 2. If it is odd, the value of n is replaced with n*3 + 1. For example, if the argument passed to sequence is 3, the resulting values of n are 3, 10, 5, 16, 8, 4, 2, 1.
+Each time through the loop, the program outputs the value of n and then checks whether it is even or odd. If it is even, n is divided by 2. If it is odd, the value of n is replaced with n\*3 + 1. For example, if the argument passed to sequence is 3, the resulting values of n are 3, 10, 5, 16, 8, 4, 2, 1.
 
 Since n sometimes increases and sometimes decreases, there is no obvious proof that n will ever reach 1, or that the program terminates. For some particular values of n, we can prove termination. For example, if the starting value is a power of two, n will be even every time through the loop until it reaches 1. The previous example ends with such a sequence, starting with 16.
 
@@ -3362,7 +3352,7 @@ a mysqrt(a) math.sqrt(a) diff - --------- ------------ ---- 1.0 1.0 1.0 0.0 2.0 
 
 *The first column is a number, a; the second column is the square root of a computed with* mysqrt; *the third column is the square root computed by* math.sqrt; *the fourth column is the absolute value of the difference between the two estimates*. **Exercise 7.2**. *The built-in function* eval *takes a string and evaluates it using the Python interpreter. For example*:
 
->>> eval('1 + 2 * 3') 7 >>> import math >>> eval('math.sqrt(5)') 2.2360679774997898 >>> eval('type(math.pi)') <class 'float'>
+\>>> eval('1 + 2 * 3') 7 >>> import math >>> eval('math.sqrt(5)') 2.2360679774997898 >>> eval('type(math.pi)') \<class 'float'>
 
 *Write a function called* eval_loop *that iteratively prompts the user, takes the resulting input and evaluates it using* eval, *and prints the result*.
 
@@ -3374,11 +3364,11 @@ Chapter 7. Iteration
 
 √
 
-∞
+∞ 1 2 2 (4k)!(1103 + 26390k) = π 9801
 
-1 2 2 (4k)!(1103 + 26390k) = π 9801
+∑ 4 4k
 
-∑ 4 4*k k*=0
+k=0
 
 (k!) 396
 
@@ -3681,7 +3671,7 @@ This search fails because b does not appear in the index range from 1 to 2, not 
 
 The word in is a boolean operator that takes two strings and returns True if the first appears as a substring in the second:
 
->>> 'a' in 'banana' True >>> 'seed' in 'banana' False
+\>>> 'a' in 'banana' True >>> 'seed' in 'banana' False
 
 For example, the following function prints all the letters from word1 that also appear in word2:
 
@@ -4425,11 +4415,11 @@ a [ 1, 2, 3 ] b
 
 Figure 10.4: State diagram.
 
->>> a = 'banana' >>> b = 'banana' >>> a is b True
+\>>> a = 'banana' >>> b = 'banana' >>> a is b True
 
 In this example, Python only created one string object, and both a and b refer to it. But when you create two lists, you get two objects:
 
->>> a = [1, 2, 3] >>> b = [1, 2, 3] >>> a is b False
+\>>> a = [1, 2, 3] >>> b = [1, 2, 3] >>> a is b False
 
 So the state diagram looks like Figure 10.3.
 
@@ -4441,7 +4431,7 @@ Until now, we have been using “object” and “value” interchangeably, but 
 
 If a refers to an object and you assign b = a, then both variables refer to the same object:
 
->>> a = [1, 2, 3] >>> b = a >>> b is a True
+\>>> a = [1, 2, 3] >>> b = a >>> b is a True
 
 The state diagram looks like Figure 10.4.
 
@@ -4453,7 +4443,7 @@ If the aliased object is mutable, changes made with one alias affect the other:
 
 ### 10.12. List arguments
 
-list __main__ letters 0 ’a’
+list \_\_main\_\_ letters 0 ’a’
 
 1 ’b’ delete_head t 2 ’c’
 
@@ -4664,9 +4654,9 @@ Chapter 10. Lists
 
 You can download solutions to these exercises from [https://thinkpython.com/code/ list_exercises.py](https://thinkpython.com/code/list_exercises.py). **Exercise 10.1**. *Write a function called* nested_sum *that takes a list of lists of integers and adds up the elements from all of the nested lists. For example*:
 
->>> t = [[1, 2], [3], [4, 5, 6]] >>> nested_sum(t) 21 **Exercise 10.2**. *Write a function called* cumsum *that takes a list of numbers and returns the cumulative sum; that is, a new list where the ith element is the sum of the first i +* 1 *elements from the original list. For example*:
+\>>> t = [[1, 2], [3], [4, 5, 6]] >>> nested_sum(t) 21 **Exercise 10.2**. *Write a function called* cumsum *that takes a list of numbers and returns the cumulative sum; that is, a new list where the ith element is the sum of the first i +* 1 *elements from the original list. For example*:
 
->>> t = [1, 2, 3] >>> cumsum(t) [1, 3, 6] **Exercise 10.3**. *Write a function called* middle *that takes a list and returns a new list that contains all but the first and last elements. For example*:
+\>>> t = [1, 2, 3] >>> cumsum(t) [1, 3, 6] **Exercise 10.3**. *Write a function called* middle *that takes a list and returns a new list that contains all but the first and last elements. For example*:
 
 ```
 >>> t = [1, 2, 3, 4]
@@ -4678,9 +4668,9 @@ You can download solutions to these exercises from [https://thinkpython.com/code
 
 **Exercise 10.4**. *Write a function called* chop *that takes a list, modifies it by removing the first and last elements, and returns* None. *For example*:
 
->>> t = [1, 2, 3, 4] >>> chop(t) >>> t [2, 3] **Exercise 10.5**. *Write a function called* is_sorted *that takes a list as a parameter and returns* True *if the list is sorted in ascending order and* False *otherwise. For example*:
+\>>> t = [1, 2, 3, 4] >>> chop(t) >>> t [2, 3] **Exercise 10.5**. *Write a function called* is_sorted *that takes a list as a parameter and returns* True *if the list is sorted in ascending order and* False *otherwise. For example*:
 
->>> is_sorted([1, 2, 2]) True >>> is_sorted(['b', 'a']) False **Exercise 10.6**. *Two words are anagrams if you can rearrange the letters from one to spell the other. Write a function called* is_anagram *that takes two strings and returns* True *if they are anagrams*. **Exercise 10.7**. *Write a function called* has_duplicates *that takes a list and returns* True *if there is any element that appears more than once. It should not modify the original list*. **Exercise 10.8**. *This exercise pertains to the so-called Birthday Paradox, which you can read about at* [http: // en. wikipedia. org/ wiki/ Birthday_ paradox](http://en.wikipedia.org/wiki/Birthday_paradox) .
+\>>> is_sorted([1, 2, 2]) True >>> is_sorted(['b', 'a']) False **Exercise 10.6**. *Two words are anagrams if you can rearrange the letters from one to spell the other. Write a function called* is_anagram *that takes two strings and returns* True *if they are anagrams*. **Exercise 10.7**. *Write a function called* has_duplicates *that takes a list and returns* True *if there is any element that appears more than once. It should not modify the original list*. **Exercise 10.8**. *This exercise pertains to the so-called Birthday Paradox, which you can read about at* [http: // en. wikipedia. org/ wiki/ Birthday\_ paradox](http://en.wikipedia.org/wiki/Birthday_paradox) .
 
 *If there are 23 students in your class, what are the chances that two of them have the same birthday? You can estimate this probability by generating random samples of 23 birthdays and checking for matches. Hint: you can generate random birthdays with the* randint *function in the* random *module*.
 
@@ -4694,7 +4684,7 @@ You can download solutions to these exercises from [https://thinkpython.com/code
 
 *Write a function called* in_bisect *that takes a sorted list and a target value and returns* True *if the word is in the list and* False *if it’s not*.
 
-*Or you could read the documentation of the* bisect *module and use that! Solution*: [https: // thinkpython. com/ code/ inlist. py](https://thinkpython.com/code/inlist.py) . **Exercise 10.11**. *Two words are a “reverse pair” if each is the reverse of the other. Write a program that finds all the reverse pairs in the word list. Solution*: [https: // thinkpython. com/ code/ reverse_ pair. py](https://thinkpython.com/code/reverse_pair.py) . **Exercise 10.12**. *Two words “interlock” if taking alternating letters from each forms a new word. For example, “shoe” and “cold” interlock to form “schooled”. Solution*: [https: //](https://thinkpython.com/code/interlock.py)
+*Or you could read the documentation of the* bisect *module and use that! Solution*: [https: // thinkpython. com/ code/ inlist. py](https://thinkpython.com/code/inlist.py) . **Exercise 10.11**. *Two words are a “reverse pair” if each is the reverse of the other. Write a program that finds all the reverse pairs in the word list. Solution*: [https: // thinkpython. com/ code/ reverse\_ pair. py](https://thinkpython.com/code/reverse_pair.py) . **Exercise 10.12**. *Two words “interlock” if taking alternating letters from each forms a new word. For example, “shoe” and “cold” interlock to form “schooled”. Solution*: [https: //](https://thinkpython.com/code/interlock.py)
 
 [Chapter 10. Lists](https://thinkpython.com/code/interlock.py)
 
@@ -4869,7 +4859,7 @@ o 1
 
 Again, the keys are in no particular order. To traverse the keys in sorted order, you can use the built-in function sorted:
 
->>> for key in sorted(h): ... print(key, h[key]) a 1 o 1 p 1 r 2 t 1
+\>>> for key in sorted(h): ... print(key, h[key]) a 1 o 1 p 1 r 2 t 1
 
 ## 11.4 Reverse lookup
 
@@ -4916,7 +4906,7 @@ The effect when you raise an exception is the same as when Python raises one: it
 
 When you raise an exception, you can provide a detailed error message as an optional argument. For example:
 
->>> raise LookupError('value does not appear in the dictionary') Traceback (most recent call last): File "<stdin>", line 1, in ? LookupError: value does not appear in the dictionary
+\>>> raise LookupError('value does not appear in the dictionary') Traceback (most recent call last): File "\<stdin>", line 1, in ? LookupError: value does not appear in the dictionary
 
 A reverse lookup is much slower than a forward lookup; if you have to do it often, or if the dictionary gets big, the performance of your program will suffer.
 
@@ -5031,7 +5021,7 @@ If you run this version of fibonacci and compare it with the original, you will 
 
 ## 11.7 Global variables
 
-In the previous example, known is created outside the function, so it belongs to the special frame called __main__. Variables in __main__ are sometimes called **global** because they can be accessed from any function. Unlike local variables, which disappear when their function ends, global variables persist from one function call to the next.
+In the previous example, known is created outside the function, so it belongs to the special frame called \_\_main\_\_. Variables in \_\_main\_\_ are sometimes called **global** because they can be accessed from any function. Unlike local variables, which disappear when their function ends, global variables persist from one function call to the next.
 
 It is common to use global variables for **flags**; that is, boolean variables that indicate (“flag”) whether a condition is true. For example, some programs use a flag named verbose to control the level of detail in the output:
 
@@ -5180,11 +5170,11 @@ Again, time you spend building scaffolding can reduce the time you spend debuggi
 
 **Exercise 11.1**. *Write a function that reads the words in* words.txt *and stores them as keys in a dictionary. It doesn’t matter what the values are. Then you can use the* in *operator as a fast way to check whether a string is in the dictionary*.
 
-*If you did Exercise 10.10, you can compare the speed of this implementation with the list* in *operator and the bisection search*. **Exercise 11.2**. *Read the documentation of the dictionary method* setdefault *and use it to write a more concise version of* invert_dict. *Solution*: [https: // thinkpython. com/ code/ invert_ dict. py](https://thinkpython.com/code/invert_dict.py) . **Exercise 11.3**. *Memoize the Ackermann function from Exercise 6.2 and see if memoization makes it possible to evaluate the function with bigger arguments. Hint: no. Solution*: [https: // thinkpython. com/ code/ ackermann_ memo. py](https://thinkpython.com/code/ackermann_memo.py) . **Exercise 11.4**. *If you did Exercise 10.7, you already have a function named* has_duplicates *that takes a list as a parameter and returns* True *if there is any object that appears more than once in the list*.
+*If you did Exercise 10.10, you can compare the speed of this implementation with the list* in *operator and the bisection search*. **Exercise 11.2**. *Read the documentation of the dictionary method* setdefault *and use it to write a more concise version of* invert_dict. *Solution*: [https: // thinkpython. com/ code/ invert\_ dict. py](https://thinkpython.com/code/invert_dict.py) . **Exercise 11.3**. *Memoize the Ackermann function from Exercise 6.2 and see if memoization makes it possible to evaluate the function with bigger arguments. Hint: no. Solution*: [https: // thinkpython. com/ code/ ackermann\_ memo. py](https://thinkpython.com/code/ackermann_memo.py) . **Exercise 11.4**. *If you did Exercise 10.7, you already have a function named* has_duplicates *that takes a list as a parameter and returns* True *if there is any object that appears more than once in the list*.
 
-*Use a dictionary to write a faster, simpler version of* has_duplicates. *Solution*: [https: // thinkpython. com/ code/ has_ duplicates. py](https://thinkpython.com/code/has_duplicates.py) . **Exercise 11.5**. *Two words are “rotate pairs” if you can rotate one of them and get the other (see* rotate_word *in Exercise 8.5*).
+*Use a dictionary to write a faster, simpler version of* has_duplicates. *Solution*: [https: // thinkpython. com/ code/ has\_ duplicates. py](https://thinkpython.com/code/has_duplicates.py) . **Exercise 11.5**. *Two words are “rotate pairs” if you can rotate one of them and get the other (see* rotate_word *in Exercise 8.5*).
 
-*Write a program that reads a wordlist and finds all the rotate pairs. Solution*: [https: // thinkpython. com/ code/ rotate_ pairs. py](https://thinkpython.com/code/rotate_pairs.py) . **Exercise 11.6**. *Here’s another Puzzler from* Car Talk ([http: // www. cartalk. com/ content/ puzzlers](http://www.cartalk.com/content/puzzlers) ):
+*Write a program that reads a wordlist and finds all the rotate pairs. Solution*: [https: // thinkpython. com/ code/ rotate\_ pairs. py](https://thinkpython.com/code/rotate_pairs.py) . **Exercise 11.6**. *Here’s another Puzzler from* Car Talk ([http: // www. cartalk. com/ content/ puzzlers](http://www.cartalk.com/content/puzzlers) ):
 
 *This was sent in by a fellow named Dan O’Leary. He came upon a common one-syllable, five-letter word recently that has the following unique property. When you remove the first letter, the remaining letters form a homophone of the original word, that is a word that sounds exactly the same. Replace the first letter, that is, put it back and remove the second letter and the result is yet another homophone of the original word. And the question is, what’s the word*?
 
@@ -5303,11 +5293,11 @@ True
 
 It is often useful to swap the values of two variables. With conventional assignments, you have to use a temporary variable. For example, to swap a and b:
 
->>> temp = a >>> a = b >>> b = temp
+\>>> temp = a >>> a = b >>> b = temp
 
 This solution is cumbersome; **tuple assignment** is more elegant:
 
->>> a, b = b, a
+\>>> a, b = b, a
 
 ### 12.3. Tuples as return values
 
@@ -5315,7 +5305,7 @@ The left side is a tuple of variables; the right side is a tuple of expressions.
 
 The number of variables on the left and the number of values on the right have to be the same:
 
->>> a, b = 1, 2, 3 ValueError: too many values to unpack
+\>>> a, b = 1, 2, 3 ValueError: too many values to unpack
 
 More generally, the right side can be any kind of sequence (string, list or tuple). For example, to split an email address into a user name and a domain, you could write:
 
@@ -5365,7 +5355,7 @@ Chapter 12. Tuples
 
 ## 12.4 Variable-length argument tuples
 
-Functions can take a variable number of arguments. A parameter name that begins with * **gathers** arguments into a tuple. For example, printall takes any number of arguments and prints them:
+Functions can take a variable number of arguments. A parameter name that begins with \* **gathers** arguments into a tuple. For example, printall takes any number of arguments and prints them:
 
 ```
 def printall(*args):
@@ -5403,7 +5393,7 @@ Many of the built-in functions use variable-length argument tuples. For example,
 
 But sum does not.
 
->>> sum(1, 2, 3) TypeError: sum expected at most 2 arguments, got 3
+\>>> sum(1, 2, 3) TypeError: sum expected at most 2 arguments, got 3
 
 As an exercise, write a function called sum_all that takes any number of arguments and returns their sum.
 
@@ -5424,7 +5414,7 @@ The result is a **zip object** that knows how to iterate through the pairs. The 
 
 ### 12.5. Lists and tuples
 
->>> for pair in zip(s, t): ... print(pair) ... ('a', 0) ('b', 1) ('c', 2)
+\>>> for pair in zip(s, t): ... print(pair) ... ('a', 0) ('b', 1) ('c', 2)
 
 A zip object is a kind of **iterator**, which is any object that iterates through a sequence. Iterators are similar to lists in some ways, but unlike lists, you can’t use an index to select an element from an iterator.
 
@@ -5491,7 +5481,7 @@ dict_items([('c', 2), ('a', 0), ('b', 1)])
 
 The result is a dict_items object, which is an iterator that iterates the key-value pairs. You can use it in a for loop like this:
 
->>> for key, value in d.items(): ... print(key, value) ... c 2 a 0 b 1
+\>>> for key, value in d.items(): ... print(key, value) ... c 2 a 0 b 1
 
 As you should expect from a dictionary, the items are in no particular order.
 
@@ -5648,7 +5638,7 @@ If you are having trouble keeping track of your data structures, structshape can
 
 ## 12.10 Exercises
 
-**Exercise 12.1**. *Write a function called* most_frequent *that takes a string and prints the letters in decreasing order of frequency. Find text samples from several different languages and see how letter frequency varies between languages. Compare your results with the tables at* [http: // en. wikipedia. org/ wiki/ Letter_ frequencies](http://en.wikipedia.org/wiki/Letter_frequencies) . *Solution*: [https: // thinkpython. com/ code/ most_ frequent. py](https://thinkpython.com/code/most_frequent.py) . **Exercise 12.2**. *More anagrams*!
+**Exercise 12.1**. *Write a function called* most_frequent *that takes a string and prints the letters in decreasing order of frequency. Find text samples from several different languages and see how letter frequency varies between languages. Compare your results with the tables at* [http: // en. wikipedia. org/ wiki/ Letter\_ frequencies](http://en.wikipedia.org/wiki/Letter_frequencies) . *Solution*: [https: // thinkpython. com/ code/ most\_ frequent. py](https://thinkpython.com/code/most_frequent.py) . **Exercise 12.2**. *More anagrams*!
 
 1. *Write a program that reads a word list from a file (see Section 9.1) and prints all the sets of words that are anagrams*.
 
@@ -5662,7 +5652,7 @@ If you are having trouble keeping track of your data structures, structshape can
 
 3. *In Scrabble a “bingo” is when you play all seven tiles in your rack, along with a letter on the board, to form an eight-letter word. What collection of 8 letters forms the most possible bingos*?
 
-*Solution*: [https: // thinkpython. com/ code/ anagram_ sets. py](https://thinkpython.com/code/anagram_sets.py) .
+*Solution*: [https: // thinkpython. com/ code/ anagram\_ sets. py](https://thinkpython.com/code/anagram_sets.py) .
 
 **Exercise 12.3**. *Two words form a “metathesis pair” if you can transform one into the other by swapping two letters; for example, “converse” and “conserve”. Write a program that finds all of the metathesis pairs in the dictionary. Hint: don’t test all pairs of words, and don’t test all possible swaps. Solution*: [https: // thinkpython. com/ code/ metathesis. py](https://thinkpython.com/code/metathesis.py) . *Credit: This exercise is inspired by an example at* [http: // puzzlers. org](http://puzzlers.org/) .
 
@@ -5704,7 +5694,7 @@ As usual, you should at least attempt the exercises before you read my solutions
 
 *Hint: The* string *module provides a string named* whitespace, *which contains space, tab, newline, etc., and* punctuation *which contains the punctuation characters. Let’s see if we can make Python swear*:
 
->>> import string >>> string.punctuation '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+\>>> import string >>> string.punctuation '!"#$%&\\'()\*+,-./:;<=>?@[\\\\]^\_\`{|}~'
 
 *Also, you might consider using the string methods* strip, replace *and* translate. **Exercise 13.2**. *Go to Project Gutenberg* ([http: // gutenberg. org](http://gutenberg.org/) ) *and download your favorite out-of-copyright book in plain text format*.
 
@@ -5894,7 +5884,7 @@ Words in the book that aren't in the word list: rencontre jane's blanche woodhou
 
 Some of these words are names and possessives. Others, like “rencontre”, are no longer in common use. But a few are common words that should really be in the list! **Exercise 13.6**. *Python provides a data structure called* set *that provides many common set operations. You can read about them in Section 19.5, or read the documentation at* [http: // docs. python. org/ 3/ library/ stdtypes. html# types-set](http://docs.python.org/3/library/stdtypes.html#types-set) .
 
-*Write a program that uses set subtraction to find words in the book that are not in the word list. Solution*: [https: // thinkpython. com/ code/ analyze_ book2. py](https://thinkpython.com/code/analyze_book2.py) .
+*Write a program that uses set subtraction to find words in the book that are not in the word list. Solution*: [https: // thinkpython. com/ code/ analyze\_ book2. py](https://thinkpython.com/code/analyze_book2.py) .
 
 ## 13.7 Random words
 
@@ -5920,7 +5910,7 @@ An alternative is:
 
 4. Use the index to find the corresponding word in the word list.
 
-**Exercise 13.7**. *Write a program that uses this algorithm to choose a random word from the book. Solution*: [https: // thinkpython. com/ code/ analyze_ book3. py](https://thinkpython.com/code/analyze_book3.py) .
+**Exercise 13.7**. *Write a program that uses this algorithm to choose a random word from the book. Solution*: [https: // thinkpython. com/ code/ analyze\_ book3. py](https://thinkpython.com/code/analyze_book3.py) .
 
 ## 13.8 Markov analysis
 
@@ -6059,15 +6049,15 @@ Finding a hard bug requires reading, running, ruminating, and sometimes retreati
 
 ### 13.12. Exercises
 
-*Zipf’s law describes a relationship between the ranks and frequencies of words in natural languages* ([http: // en. wikipedia. org/ wiki/ Zipf’s_ law](http://en.wikipedia.org/wiki/Zipf's_law) ). *Specifically, it predicts that the frequency, f , of the word with rank r is*:
+*Zipf’s law describes a relationship between the ranks and frequencies of words in natural languages* ([http: // en. wikipedia. org/ wiki/ Zipf’s\_ law](http://en.wikipedia.org/wiki/Zipf's_law) ). *Specifically, it predicts that the frequency, f , of the word with rank r is*:
 
 −s
 
-*f = cr*
+f = cr
 
 *where s and c are parameters that depend on the language and the text. If you take the logarithm of both sides of this equation, you get*:
 
-log f = log *c − s* log r
+log f = log c − s log r
 
 *So if you plot log f versus log r, you should get a straight line with slope −s and intercept log c*.
 
@@ -6111,11 +6101,11 @@ If the file already exists, opening it in write mode clears out the old data and
 
 open returns a file object that provides methods for working with the file. The write method puts data into the file.
 
->>> line1 = "This here's the wattle,\n" >>> fout.write(line1) 24
+\>>> line1 = "This here's the wattle,\n" >>> fout.write(line1) 24
 
 The return value is the number of characters that were written. The file object keeps track of where it is, so if you call write again, it adds the new data to the end of the file.
 
->>> line2 = "the emblem of our land.\n" >>> fout.write(line2) 24
+\>>> line2 = "the emblem of our land.\n" >>> fout.write(line2) 24
 
 When you are done writing, you should close the file.
 
@@ -6156,13 +6146,13 @@ If there is more than one format sequence in the string, the second argument has
 
 The following example uses '%d' to format an integer, '%g' to format a floating-point number, and '%s' to format a string:
 
->>> 'In %d years I have spotted %g %s.' % (3, 0.1, 'camels') 'In 3 years I have spotted 0.1 camels.'
+\>>> 'In %d years I have spotted %g %s.' % (3, 0.1, 'camels') 'In 3 years I have spotted 0.1 camels.'
 
 ### 14.4. Filenames and paths
 
 The number of elements in the tuple has to match the number of format sequences in the string. Also, the types of the elements have to match the format sequences:
 
->>> '%d %d %d' % (1, 2) TypeError: not enough arguments for format string >>> '%d' % 'dollars' TypeError: %d format: a number is required, not str
+\>>> '%d %d %d' % (1, 2) TypeError: not enough arguments for format string >>> '%d' % 'dollars' TypeError: %d format: a number is required, not str
 
 In the first example, there aren’t enough elements; in the second, the element is the wrong type.
 
@@ -6189,15 +6179,15 @@ A simple filename, like memo.txt is also considered a path, but it is a **relati
 
 A path that begins with / does not depend on the current directory; it is called an **absolute path**. To find the absolute path to a file, you can use os.path.abspath:
 
->>> os.path.abspath('memo.txt') '/home/dinsdale/memo.txt'
+\>>> os.path.abspath('memo.txt') '/home/dinsdale/memo.txt'
 
 os.path provides other functions for working with filenames and paths. For example, os.path.exists checks whether a file or directory exists:
 
->>> os.path.exists('memo.txt') True
+\>>> os.path.exists('memo.txt') True
 
 If it exists, os.path.isdir checks whether it’s a directory:
 
->>> os.path.isdir('memo.txt') False >>> os.path.isdir('/home/dinsdale') True
+\>>> os.path.isdir('memo.txt') False >>> os.path.isdir('/home/dinsdale') True
 
 Chapter 14. Files
 
@@ -6297,7 +6287,7 @@ The result is a **bytes object**, which is why it begins with b. A bytes object 
 
 If you make another assignment to an existing key, dbm replaces the old value:
 
->>> db['cleese.png'] = 'Photo of John Cleese doing a silly walk.' >>> db['cleese.png'] b'Photo of John Cleese doing a silly walk.'
+\>>> db['cleese.png'] = 'Photo of John Cleese doing a silly walk.' >>> db['cleese.png'] b'Photo of John Cleese doing a silly walk.'
 
 Some dictionary methods, like keys and items, don’t work with database objects. But iteration with a for loop works:
 
@@ -6390,7 +6380,7 @@ For example, most Unix systems provide a command called md5sum that reads the co
 
 You can use a pipe to run md5sum from Python and get the result:
 
->>> filename = 'book.tex' >>> cmd = 'md5sum ' + filename >>> fp = os.popen(cmd) >>> res = fp.read() >>> stat = fp.close() >>> print(res) 1e0033f0ed0656636de0d75144ba32e0 book.tex >>> print(stat) None
+\>>> filename = 'book.tex' >>> cmd = 'md5sum ' + filename >>> fp = os.popen(cmd) >>> res = fp.read() >>> stat = fp.close() >>> print(res) 1e0033f0ed0656636de0d75144ba32e0 book.tex >>> print(stat) None
 
 ## 14.9 Writing modules
 
@@ -6438,9 +6428,9 @@ Programs that will be imported as modules often use the following idiom:
 | ---------------- | --- | -------- | --- | --- |
 | print(linecount( | '   | wc.py    | '   | ))  |
 
-__name__ is a built-in variable that is set when the program starts. If the program is running as a script, __name__ has the value '__main__'; in that case, the test code runs. Otherwise, if the module is being imported, the test code is skipped.
+\_\_name\_\_ is a built-in variable that is set when the program starts. If the program is running as a script, \_\_name\_\_ has the value '\_\_main\_\_'; in that case, the test code runs. Otherwise, if the module is being imported, the test code is skipped.
 
-As an exercise, type this example into a file named wc.py and run it as a script. Then run the Python interpreter and import wc. What is the value of __name__ when the module is being imported?
+As an exercise, type this example into a file named wc.py and run it as a script. Then run the Python interpreter and import wc. What is the value of \_\_name\_\_ when the module is being imported?
 
 Warning: If you import a module that has already been imported, Python does nothing. It does not re-read the file, even if it has changed.
 
@@ -6506,9 +6496,9 @@ For most systems, there are applications to convert from one format to another. 
 
 **Exercise 14.1**. *Write a function called* sed *that takes as arguments a pattern string, a replacement string, and two filenames; it should read the first file and write the contents into the second file (creating it if necessary). If the pattern string appears anywhere in the file, it should be replaced with the replacement string*.
 
-*If an error occurs while opening, reading, writing or closing files, your program should catch the exception, print an error message, and exit. Solution*: [https: // thinkpython. com/ code/ sed. py](https://thinkpython.com/code/sed.py) . **Exercise 14.2**. *If you download my solution to Exercise 12.2 from* [https: // thinkpython. com/ code/ anagram_ sets. py](https://thinkpython.com/code/anagram_sets.py) , *you’ll see that it creates a dictionary that maps from a sorted string of letters to the list of words that can be spelled with those letters. For example*, 'opst' *maps to the list* ['opts', 'post', 'pots', 'spot', 'stop', 'tops'].
+*If an error occurs while opening, reading, writing or closing files, your program should catch the exception, print an error message, and exit. Solution*: [https: // thinkpython. com/ code/ sed. py](https://thinkpython.com/code/sed.py) . **Exercise 14.2**. *If you download my solution to Exercise 12.2 from* [https: // thinkpython. com/ code/ anagram\_ sets. py](https://thinkpython.com/code/anagram_sets.py) , *you’ll see that it creates a dictionary that maps from a sorted string of letters to the list of words that can be spelled with those letters. For example*, 'opst' *maps to the list* ['opts', 'post', 'pots', 'spot', 'stop', 'tops'].
 
-*Write a module that imports* anagram_sets *and provides two new functions*: store_anagrams *should store the anagram dictionary in a “shelf*”; read_anagrams *should look up a word and return a list of its anagrams. Solution*: [https: // thinkpython. com/ code/ anagram_ db. py](https://thinkpython.com/code/anagram_db.py) .
+*Write a module that imports* anagram_sets *and provides two new functions*: store_anagrams *should store the anagram dictionary in a “shelf*”; read_anagrams *should look up a word and return a list of its anagrams. Solution*: [https: // thinkpython. com/ code/ anagram\_ db. py](https://thinkpython.com/code/anagram_db.py) .
 
 Chapter 14. Files
 
@@ -6520,7 +6510,7 @@ Chapter 14. Files
 
 3. *To double-check, you can use the Unix command* diff.
 
-*Solution*: [https: // thinkpython. com/ code/ find_ duplicates. py](https://thinkpython.com/code/find_duplicates.py) .
+*Solution*: [https: // thinkpython. com/ code/ find\_ duplicates. py](https://thinkpython.com/code/find_duplicates.py) .
 
 ## Chapter 15
 
@@ -6562,9 +6552,9 @@ The header indicates that the new class is called Point. The body is a docstring
 
 Defining a class named Point creates a **class object**.
 
-### >>> Point <class '__main__.Point'>
+### >>> Point \<class '\_\_main\_\_.Point'>
 
-Because Point is defined at the top level, its “full name” is __main__.Point.
+Because Point is defined at the top level, its “full name” is \_\_main\_\_.Point.
 
 The class object is like a factory for creating objects. To create a Point, you call Point as if it were a function.
 
@@ -6586,7 +6576,7 @@ Every object is an instance of some class, so “object” and “instance” ar
 
 You can assign values to an instance using dot notation:
 
->>> blank.x = 3.0 >>> blank.y = 4.0
+\>>> blank.x = 3.0 >>> blank.y = 4.0
 
 This syntax is similar to the syntax for selecting a variable from a module, such as math.pi or string.whitespace. In this case, though, we are assigning values to named elements of an object. These elements are called **attributes**.
 
@@ -6600,13 +6590,13 @@ You can read the value of an attribute using the same syntax:
 
 ### 15.3. Rectangles
 
->>> blank.y 4.0 >>> x = blank.x >>> x 3.0
+\>>> blank.y 4.0 >>> x = blank.x >>> x 3.0
 
 The expression blank.x means, “Go to the object blank refers to and get the value of x.” In the example, we assign that value to a variable named x. There is no conflict between the variable x and the attribute x.
 
 You can use dot notation as part of any expression. For example:
 
->>> '(%g, %g)' % (blank.x, blank.y) '(3.0, 4.0)' >>> distance = math.sqrt(blank.x**2 + blank.y**2) >>> distance 5.0
+\>>> '(%g, %g)' % (blank.x, blank.y) '(3.0, 4.0)' >>> distance = math.sqrt(blank.x\*\*2 + blank.y\*\*2) >>> distance 5.0
 
 You can pass an instance as an argument in the usual way. For example:
 
@@ -6694,7 +6684,7 @@ rect.height += dheight
 
 Here is an example that demonstrates the effect:
 
->>> box.width, box.height (150.0, 300.0) >>> grow_rectangle(box, 50, 100) >>> box.width, box.height (200.0, 400.0)
+\>>> box.width, box.height (150.0, 300.0) >>> grow_rectangle(box, 50, 100) >>> box.width, box.height (200.0, 400.0)
 
 Inside the function, rect is an alias for box, so when the function modifies rect, box changes.
 
@@ -6706,7 +6696,7 @@ Aliasing can make a program difficult to read because changes in one place might
 
 Copying an object is often an alternative to aliasing. The copy module contains a function called copy that can duplicate any object:
 
->>> p1 = Point() >>> p1.x = 3.0 >>> p1.y = 4.0
+\>>> p1 = Point() >>> p1.x = 3.0 >>> p1.y = 4.0
 
 ```
 >>> import copy
@@ -6743,7 +6733,7 @@ The is operator indicates that p1 and p2 are not the same object, which is what 
 
 If you use copy.copy to duplicate a Rectangle, you will find that it copies the Rectangle object but not the embedded Point.
 
->>> box2 = copy.copy(box) >>> box2 is box False >>> box2.corner is box.corner True
+\>>> box2 = copy.copy(box) >>> box2 is box False >>> box2.corner is box.corner True
 
 Figure 15.3 shows what the object diagram looks like. This operation is called a **shallow copy** because it copies the object and any references it contains, but not the embedded objects.
 
@@ -6754,7 +6744,7 @@ For most applications, this is not what you want. In this example, invoking grow
 | object but also the objects it refers to, and the objects | they                           | refer to, and so on. You will not |
 | be surprised to learn that this operation is called a     | deep copy                      | .                                 |
 
->>> box3 = copy.deepcopy(box) >>> box3 is box False >>> box3.corner is box.corner False
+\>>> box3 = copy.deepcopy(box) >>> box3 is box False >>> box3.corner is box.corner False
 
 box3 and box are completely separate objects.
 
@@ -6766,7 +6756,7 @@ When you start working with objects, you are likely to encounter some new except
 
 ### 15.8. Glossary
 
->>> p = Point() >>> p.x = 3 >>> p.y = 4 >>> p.z AttributeError: Point instance has no attribute 'z' If you are not sure what type an object is, you can ask: >>> type(p) <class '__main__.Point'> You can also use isinstance to check whether an object is an instance of a class: >>> isinstance(p, Point) True If you are not sure whether an object has a particular attribute, you can use the built-in function hasattr: >>> hasattr(p, 'x') True >>> hasattr(p, 'z') False The first argument can be any object; the second argument is a *string* that contains the name of the attribute.
+\>>> p = Point() >>> p.x = 3 >>> p.y = 4 >>> p.z AttributeError: Point instance has no attribute 'z' If you are not sure what type an object is, you can ask: >>> type(p) \<class '\_\_main\_\_.Point'> You can also use isinstance to check whether an object is an instance of a class: >>> isinstance(p, Point) True If you are not sure whether an object has a particular attribute, you can use the built-in function hasattr: >>> hasattr(p, 'x') True >>> hasattr(p, 'z') False The first argument can be any object; the second argument is a *string* that contains the name of the attribute.
 
 You can also use a try statement to see if the object has the attributes you need: try: x = p.x except AttributeError: x = 0 This approach can make it easier to write functions that work with different types; more on that topic is coming up in Section 17.9.
 
@@ -6865,9 +6855,9 @@ To test this function, I’ll create two Time objects: start contains the start 
 
 add_time figures out when the movie will be done.
 
->>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 0
+\>>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 0
 
->>> duration = Time() >>> duration.hour = 1 >>> duration.minute = 35 >>> duration.second = 0
+\>>> duration = Time() >>> duration.hour = 1 >>> duration.minute = 35 >>> duration.second = 0
 
 ```
 >>> done = add_time(start, duration)
@@ -7029,7 +7019,7 @@ Solution: https: // thinkpython. com/ code/ double. py
 
 Although we are using some of Python’s object-oriented features, the programs from the last two chapters are not really object-oriented because they don’t represent the relationships between programmer-defined types and the functions that operate on them. The next step is to transform those functions into methods that make the relationships explicit.
 
-Code examples from this chapter are available from [https://thinkpython.com/code/ Time2.py](https://thinkpython.com/code/Time2.py), and solutions to the exercises are in [https://thinkpython.com/code/Point2_ soln.py](https://thinkpython.com/code/Point2_soln.py).
+Code examples from this chapter are available from [https://thinkpython.com/code/ Time2.py](https://thinkpython.com/code/Time2.py), and solutions to the exercises are in [https://thinkpython.com/code/Point2\_ soln.py](https://thinkpython.com/code/Point2_soln.py).
 
 ## 17.1 Object-oriented features
 
@@ -7072,7 +7062,7 @@ def print_time(time): print('%.2d:%.2d:%.2d' % (time.hour, time.minute, time.sec
 
 To call this function, you have to pass a Time object as an argument:
 
->>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 00 >>> print_time(start) 09:45:00
+\>>> start = Time() >>> start.hour = 9 >>> start.minute = 45 >>> start.second = 00 >>> print_time(start) 09:45:00
 
 To make print_time a method, all we have to do is move the function definition inside the class definition. Notice the change in indentation.
 
@@ -7132,7 +7122,7 @@ This version assumes that time_to_int is written as a method. Also, note that it
 
 Here’s how you would invoke increment:
 
->>> start.print_time() 09:45:00 >>> end = start.increment(1337) >>> end.print_time() 10:07:17
+\>>> start.print_time() 09:45:00 >>> end = start.increment(1337) >>> end.print_time() 10:07:17
 
 Chapter 17. Classes and methods
 
@@ -7174,19 +7164,19 @@ One nice thing about this syntax is that it almost reads like English: “end is
 
 ## 17.5 The init method
 
-The init method (short for “initialization”) is a special method that gets invoked when an object is instantiated. Its full name is __init__ (two underscore characters, followed by init, and then two more underscores). An init method for the Time class might look like this:
+The init method (short for “initialization”) is a special method that gets invoked when an object is instantiated. Its full name is \_\_init\_\_ (two underscore characters, followed by init, and then two more underscores). An init method for the Time class might look like this:
 
 ```
 # inside class Time:
 ```
 
-def __init__(self, hour=0, minute=0, second=0): self.hour = hour self.minute = minute self.second = second
+def \_\_init\_\_(self, hour=0, minute=0, second=0): self.hour = hour self.minute = minute self.second = second
 
-It is common for the parameters of __init__ to have the same names as the attributes. The statement
+It is common for the parameters of \_\_init\_\_ to have the same names as the attributes. The statement
 
 self.hour = hour
 
-### 17.6. The __str__ method
+### 17.6. The \_\_str\_\_ method
 
 stores the value of the parameter hour as an attribute of self.
 
@@ -7218,9 +7208,9 @@ And if you provide three arguments, they override all three default values.
 
 As an exercise, write an init method for the Point class that takes x and y as optional parameters and assigns them to the corresponding attributes.
 
-## 17.6 The __str__ method
+## 17.6 The \_\_str\_\_ method
 
-__str__ is a special method, like __init__, that is supposed to return a string representation of an object.
+\_\_str\_\_ is a special method, like \_\_init\_\_, that is supposed to return a string representation of an object.
 
 For example, here is a str method for Time objects:
 
@@ -7228,7 +7218,7 @@ For example, here is a str method for Time objects:
 # inside class Time:
 ```
 
-def __str__(self): return '%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second)
+def \_\_str\_\_(self): return '%.2d:%.2d:%.2d' % (self.hour, self.minute, self.second)
 
 When you print an object, Python invokes the str method:
 
@@ -7238,13 +7228,13 @@ When you print an object, Python invokes the str method:
 09:45:00
 ```
 
-When I write a new class, I almost always start by writing __init__, which makes it easier to instantiate objects, and __str__, which is useful for debugging.
+When I write a new class, I almost always start by writing \_\_init\_\_, which makes it easier to instantiate objects, and \_\_str\_\_, which is useful for debugging.
 
 As an exercise, write a str method for the Point class. Create a Point object and print it.
 
 ## 17.7 Operator overloading
 
-By defining other special methods, you can specify the behavior of operators on programmer-defined types. For example, if you define a method named __add__ for the Time class, you can use the + operator on Time objects.
+By defining other special methods, you can specify the behavior of operators on programmer-defined types. For example, if you define a method named \_\_add\_\_ for the Time class, you can use the + operator on Time objects.
 
 Here is what the definition might look like:
 
@@ -7254,7 +7244,7 @@ Chapter 17. Classes and methods
 # inside class Time:
 ```
 
-def __add__(self, other): seconds = self.time_to_int() + other.time_to_int() return int_to_time(seconds)
+def \_\_add\_\_(self, other): seconds = self.time_to_int() + other.time_to_int() return int_to_time(seconds)
 
 And here is how you could use it:
 
@@ -7265,21 +7255,21 @@ And here is how you could use it:
 11:20:00
 ```
 
-When you apply the + operator to Time objects, Python invokes __add__. When you print the result, Python invokes __str__. So there is a lot happening behind the scenes!
+When you apply the + operator to Time objects, Python invokes \_\_add\_\_. When you print the result, Python invokes \_\_str\_\_. So there is a lot happening behind the scenes!
 
-Changing the behavior of an operator so that it works with programmer-defined types is called **operator overloading**. For every operator in Python there is a corresponding special method, like __add__. For more details, see [http://docs.python.org/3/reference/ datamodel.html#specialnames](http://docs.python.org/3/reference/datamodel.html#specialnames).
+Changing the behavior of an operator so that it works with programmer-defined types is called **operator overloading**. For every operator in Python there is a corresponding special method, like \_\_add\_\_. For more details, see [http://docs.python.org/3/reference/ datamodel.html#specialnames](http://docs.python.org/3/reference/datamodel.html#specialnames).
 
 As an exercise, write an add method for the Point class.
 
 ## 17.8 Type-based dispatch
 
-In the previous section we added two Time objects, but you also might want to add an integer to a Time object. The following is a version of __add__ that checks the type of other and invokes either add_time or increment:
+In the previous section we added two Time objects, but you also might want to add an integer to a Time object. The following is a version of \_\_add\_\_ that checks the type of other and invokes either add_time or increment:
 
 ```
 # inside class Time:
 ```
 
-def __add__(self, other): if isinstance(other, Time): return self.add_time(other) else: return self.increment(other)
+def \_\_add\_\_(self, other): if isinstance(other, Time): return self.add_time(other) else: return self.increment(other)
 
 def add_time(self, other): seconds = self.time_to_int() + other.time_to_int() return int_to_time(seconds)
 
@@ -7291,7 +7281,7 @@ return int_to_time(seconds)
 
 The built-in function isinstance takes a value and a class object, and returns True if the value is an instance of the class.
 
-If other is a Time object, __add__ invokes add_time. Otherwise it assumes that the parameter is a number and invokes increment. This operation is called a **type-based dispatch** because it dispatches the computation to different methods based on the type of the arguments.
+If other is a Time object, \_\_add\_\_ invokes add_time. Otherwise it assumes that the parameter is a number and invokes increment. This operation is called a **type-based dispatch** because it dispatches the computation to different methods based on the type of the arguments.
 
 Here are examples that use the + operator with different types:
 
@@ -7313,13 +7303,13 @@ Unfortunately, this implementation of addition is not commutative. If the intege
 TypeError: unsupported operand type(s) for +: 'int' and 'instance'
 ```
 
-The problem is, instead of asking the Time object to add an integer, Python is asking an integer to add a Time object, and it doesn’t know how. But there is a clever solution for this problem: the special method __radd__, which stands for “right-side add”. This method is invoked when a Time object appears on the right side of the + operator. Here’s the definition:
+The problem is, instead of asking the Time object to add an integer, Python is asking an integer to add a Time object, and it doesn’t know how. But there is a clever solution for this problem: the special method \_\_radd\_\_, which stands for “right-side add”. This method is invoked when a Time object appears on the right side of the + operator. Here’s the definition:
 
 ```
 # inside class Time:
 ```
 
-def __radd__(self, other): return self.__add__(other)
+def \_\_radd\_\_(self, other): return self.\_\_add\_\_(other)
 
 And here’s how it’s used:
 
@@ -7437,13 +7427,13 @@ Chapter 17. Classes and methods
 
 ## 17.13 Exercises
 
-**Exercise 17.1**. *Download the code from this chapter from* [https: // thinkpython. com/ code/ Time2. py](https://thinkpython.com/code/Time2.py) . *Change the attributes of* Time *to be a single integer representing seconds since midnight. Then modify the methods (and the function* int_to_time) *to work with the new implementation. You should not have to modify the test code in* main. *When you are done, the output should be the same as before. Solution*: [https: // thinkpython. com/ code/ Time2_ soln. py](https://thinkpython.com/code/Time2_soln.py) . **Exercise 17.2**. *This exercise is a cautionary tale about one of the most common, and difficult to find, errors in Python. Write a definition for a class named* Kangaroo *with the following methods*:
+**Exercise 17.1**. *Download the code from this chapter from* [https: // thinkpython. com/ code/ Time2. py](https://thinkpython.com/code/Time2.py) . *Change the attributes of* Time *to be a single integer representing seconds since midnight. Then modify the methods (and the function* int_to_time) *to work with the new implementation. You should not have to modify the test code in* main. *When you are done, the output should be the same as before. Solution*: [https: // thinkpython. com/ code/ Time2\_ soln. py](https://thinkpython.com/code/Time2_soln.py) . **Exercise 17.2**. *This exercise is a cautionary tale about one of the most common, and difficult to find, errors in Python. Write a definition for a class named* Kangaroo *with the following methods*:
 
-1. *An* __init__ *method that initializes an attribute named* pouch_contents *to an empty list*.
+1. *An* \_\_init\_\_ *method that initializes an attribute named* pouch_contents *to an empty list*.
 
 2. *A method named* put_in_pouch *that takes an object of any type and adds it to* pouch_contents.
 
-3. A __str__ *method that returns a string representation of the Kangaroo object and the contents of the pouch*.
+3. A \_\_str\_\_ *method that returns a string representation of the Kangaroo object and the contents of the pouch*.
 
 *Test your code by creating two* Kangaroo *objects, assigning them to variables named* kanga *and* roo, *and then adding* roo *to the contents of* kanga’*s pouch*.
 
@@ -7516,13 +7506,13 @@ In order to print Card objects in a way that people can easily read, we need a m
 
 suit_names = ['Clubs', 'Diamonds', 'Hearts', 'Spades'] rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King']
 
-def __str__(self): return '%s of %s' % (Card.rank_names[self.rank], Card.suit_names[self.suit])
+def \_\_str\_\_(self): return '%s of %s' % (Card.rank_names[self.rank], Card.suit_names[self.suit])
 
 Variables like suit_names and rank_names, which are defined inside a class but outside of any method, are called class attributes because they are associated with the class object Card.
 
 This term distinguishes them from variables like suit and rank, which are called **instance attributes** because they are associated with a particular instance.
 
-Both kinds of attribute are accessed using dot notation. For example, in __str__, self is a Card object, and self.rank is its rank. Similarly, Card is a class object, and Card.rank_names is a list of strings associated with the class.
+Both kinds of attribute are accessed using dot notation. For example, in \_\_str\_\_, self is a Card object, and self.rank is its rank. Similarly, Card is a class object, and Card.rank_names is a list of strings associated with the class.
 
 ### 18.3. Comparing cards
 
@@ -7560,9 +7550,9 @@ Figure 18.1 is a diagram of the Card class object and one Card instance. Card is
 
 ## 18.3 Comparing cards
 
-For built-in types, there are relational operators (<, >, ==, etc.) that compare values and determine when one is greater than, less than, or equal to another. For programmer-defined types, we can override the behavior of the built-in operators by providing a method named __lt__, which stands for “less than”.
+For built-in types, there are relational operators (<, >, ==, etc.) that compare values and determine when one is greater than, less than, or equal to another. For programmer-defined types, we can override the behavior of the built-in operators by providing a method named \_\_lt\_\_, which stands for “less than”.
 
-__lt__ takes two parameters, self and other, and returns True if self is strictly less than other.
+\_\_lt\_\_ takes two parameters, self and other, and returns True if self is strictly less than other.
 
 The correct ordering for cards is not obvious. For example, which is better, the 3 of Clubs or the 2 of Diamonds? One has a higher rank, but the other has a higher suit. In order to compare cards, you have to decide whether rank or suit is more important.
 
@@ -7570,13 +7560,13 @@ The answer might depend on what game you are playing, but to keep things simple,
 
 Chapter 18. Inheritance
 
-With that decided, we can write __lt__:
+With that decided, we can write \_\_lt\_\_:
 
 ```
 # inside class Card:
 ```
 
-def __lt__(self, other): # check the suits if self.suit < other.suit: return True if self.suit > other.suit: return False
+def \_\_lt\_\_(self, other): # check the suits if self.suit < other.suit: return True if self.suit > other.suit: return False
 
 ### # suits are the same... check ranks return self.rank < other.rank
 
@@ -7586,9 +7576,9 @@ You can write this more concisely using tuple comparison:
 # inside class Card:
 ```
 
-def __lt__(self, other): t1 = self.suit, self.rank t2 = other.suit, other.rank return t1 < t2
+def \_\_lt\_\_(self, other): t1 = self.suit, self.rank t2 = other.suit, other.rank return t1 < t2
 
-As an exercise, write an __lt__ method for Time objects. You can use tuple comparison, but you also might consider comparing integers.
+As an exercise, write an \_\_lt\_\_ method for Time objects. You can use tuple comparison, but you also might consider comparing integers.
 
 ## 18.4 Decks
 
@@ -7600,13 +7590,13 @@ The following is a class definition for Deck. The init method creates the attrib
 class Deck:
 ```
 
-def __init__(self): self.cards = [] for suit in range(4): for rank in range(1, 14): card = Card(suit, rank) self.cards.append(card)
+def \_\_init\_\_(self): self.cards = [] for suit in range(4): for rank in range(1, 14): card = Card(suit, rank) self.cards.append(card)
 
 The easiest way to populate the deck is with a nested loop. The outer loop enumerates the suits from 0 to 3. The inner loop enumerates the ranks from 1 to 13. Each iteration creates a new Card with the current suit and rank, and appends it to self.cards.
 
 ## 18.5 Printing the deck
 
-Here is a __str__ method for Deck:
+Here is a \_\_str\_\_ method for Deck:
 
 ```
 # inside class Deck:
@@ -7621,11 +7611,11 @@ res = []
 
 for card in self.cards: res.append(str(card)) return '\n'.join(res)
 
-This method demonstrates an efficient way to accumulate a large string: building a list of strings and then using the string method join. The built-in function str invokes the __str__ method on each card and returns the string representation.
+This method demonstrates an efficient way to accumulate a large string: building a list of strings and then using the string method join. The built-in function str invokes the \_\_str\_\_ method on each card and returns the string representation.
 
 Since we invoke join on a newline character, the cards are separated by newlines. Here’s what the result looks like:
 
->>> deck = Deck() >>> print(deck) Ace of Clubs 2 of Clubs 3 of Clubs ... 10 of Spades Jack of Spades Queen of Spades King of Spades
+\>>> deck = Deck() >>> print(deck) Ace of Clubs 2 of Clubs 3 of Clubs ... 10 of Spades Jack of Spades Queen of Spades King of Spades
 
 Even though the result appears on 52 lines, it is one long string that contains newlines.
 
@@ -7674,7 +7664,7 @@ Chapter 18. Inheritance
 
 Don’t forget to import random.
 
-As an exercise, write a Deck method named sort that uses the list method sort to sort the cards in a Deck. sort uses the __lt__ method we defined to determine the order.
+As an exercise, write a Deck method named sort that uses the list method sort to sort the cards in a Deck. sort uses the \_\_lt\_\_ method we defined to determine the order.
 
 ## 18.7 Inheritance
 
@@ -7690,7 +7680,7 @@ This definition indicates that Hand inherits from Deck; that means we can use me
 
 When a new class inherits from an existing one, the existing one is called the **parent** and the new class is called the **child**.
 
-In this example, Hand inherits __init__ from Deck, but it doesn’t really do what we want: instead of populating the hand with 52 new cards, the init method for Hands should initialize cards with an empty list.
+In this example, Hand inherits \_\_init\_\_ from Deck, but it doesn’t really do what we want: instead of populating the hand with 52 new cards, the init method for Hands should initialize cards with an empty list.
 
 If we provide an init method in the Hand class, it overrides the one in the Deck class:
 
@@ -7768,7 +7758,7 @@ The arrow with a hollow triangle head represents an IS-A relationship; in this c
 
 The standard arrow head represents a HAS-A relationship; in this case a Deck has references to Card objects.
 
-The star (*) near the arrow head is a **multiplicity**; it indicates how many Cards a Deck has. A multiplicity can be a simple number, like 52, a range, like 5..7 or a star, which indicates that a Deck can have any number of Cards.
+The star (\*) near the arrow head is a **multiplicity**; it indicates how many Cards a Deck has. A multiplicity can be a simple number, like 52, a range, like 5..7 or a star, which indicates that a Deck can have any number of Cards.
 
 There are no dependencies in this diagram. They would normally be shown with a dashed arrow. Or if there are a lot of dependencies, they are sometimes omitted.
 
@@ -7784,7 +7774,7 @@ Any time you are unsure about the flow of execution through your program, the si
 
 As an alternative, you could use this function, which takes an object and a method name (as a string) and returns the class that provides the definition of the method:
 
-def find_defining_class(obj, meth_name): for ty in type(obj).mro(): if meth_name in ty.__dict__: return ty
+def find_defining_class(obj, meth_name): for ty in type(obj).mro(): if meth_name in ty.\_\_dict\_\_: return ty
 
 Here’s an example:
 
@@ -7952,7 +7942,7 @@ PokerHand.py : *An incomplete implementation of a class that represents a poker 
 
 5. *When you are convinced that your classification methods are working, the next step is to estimate the probabilities of the various hands. Write a function in* PokerHand.py *that shuffles a deck of cards, divides it into hands, classifies the hands, and counts the number of times various classifications appear*.
 
-6. *Print a table of the classifications and their probabilities. Run your program with larger and larger numbers of hands until the output values converge to a reasonable degree of accuracy. Compare your results to the values at* [http: // en. wikipedia. org/ wiki/ Hand_ rankings](http://en.wikipedia.org/wiki/Hand_rankings) .
+6. *Print a table of the classifications and their probabilities. Run your program with larger and larger numbers of hands until the output values converge to a reasonable degree of accuracy. Compare your results to the values at* [http: // en. wikipedia. org/ wiki/ Hand\_ rankings](http://en.wikipedia.org/wiki/Hand_rankings) .
 
 *Solution*: [https: // thinkpython. com/ code/ PokerHandSoln. py](https://thinkpython.com/code/PokerHandSoln.py) .
 
@@ -8063,7 +8053,7 @@ But, in my defense, list comprehensions are harder to debug because you can’t 
 
 **Generator expressions** are similar to list comprehensions, but with parentheses instead of square brackets:
 
->>> g = (x**2 for x in range(5)) >>> g <generator object <genexpr> at 0x7f4c45a786c0>
+\>>> g = (x\*\*2 for x in range(5)) >>> g \<generator object \<genexpr> at 0x7f4c45a786c0>
 
 The result is a generator object that knows how to iterate through a sequence of values. But unlike a list comprehension, it does not compute the values all at once; it waits to be asked. The built-in function next gets the next value from the generator:
 
@@ -8076,7 +8066,7 @@ The result is a generator object that knows how to iterate through a sequence of
 
 When you get to the end of the sequence, next raises a StopIteration exception. You can also use a for loop to iterate through the values:
 
->>> for val in g: ... print(val) 4 9 16
+\>>> for val in g: ... print(val) 4 9 16
 
 The generator object keeps track of where it is in the sequence, so the for loop picks up where next left off. Once the generator is exhausted, it continues to raise StopIteration:
 
@@ -8087,7 +8077,7 @@ StopIteration
 
 Generator expressions are often used with functions like sum, max, and min:
 
->>> sum(x**2 for x in range(5)) 30
+\>>> sum(x\*\*2 for x in range(5)) 30
 
 ### 19.4 any and all
 
@@ -8095,11 +8085,11 @@ Python provides a built-in function, any, that takes a sequence of boolean value
 
 Chapter 19. The Goodies
 
->>> any([False, False, True]) True
+\>>> any([False, False, True]) True
 
 But it is often used with generator expressions:
 
->>> any(letter == 't' for letter in 'monty') True
+\>>> any(letter == 't' for letter in 'monty') True
 
 That example isn’t very useful because it does the same thing as the in operator. But we could use any to rewrite some of the search functions we wrote in Section 9.3. For example, we could write avoids like this:
 
@@ -8202,7 +8192,7 @@ If two words are anagrams, they contain the same letters with the same counts, s
 
 Counters provide methods and operators to perform set-like operations, including addition, subtraction, union and intersection. And they provide an often-useful method, most_common, which returns a list of value-frequency pairs, sorted from most common to least:
 
->>> count = Counter('parrot') >>> for val, freq in count.most_common(3): ... print(val, freq) r 2 p 1 a 1
+\>>> count = Counter('parrot') >>> for val, freq in count.most_common(3): ... print(val, freq) r 2 p 1 a 1
 
 ### 19.7 defaultdict
 
@@ -8281,9 +8271,9 @@ Point = namedtuple('Point', ['x', 'y'])
 
 The first argument is the name of the class you want to create. The second is a list of the attributes Point objects should have, as strings. The return value from namedtuple is a class object:
 
-### >>> Point <class '__main__.Point'>
+### >>> Point \<class '\_\_main\_\_.Point'>
 
-Point automatically provides methods like __init__ and __str__ so you don’t have to write them.
+Point automatically provides methods like \_\_init\_\_ and \_\_str\_\_ so you don’t have to write them.
 
 To create a Point object, you use the Point class as a function:
 
@@ -8761,7 +8751,7 @@ Suppose you have analyzed two algorithms and expressed their run times in terms 
 
 2
 
-+ n + 1 steps.
+\+ n + 1 steps.
 
 The following table shows the run time of these algorithms for different problem sizes:
 
@@ -8779,7 +8769,7 @@ For Algorithm A, the leading term has a large coefficient, 100, which is why B d
 
 2
 
-> *bn*, for any values of a and b.
+\> *bn*, for any values of a and b.
 
 The same argument applies to the non-leading terms. Even if the run time of Algorithm A were n + 1000000, it would still be better than Algorithm B for sufficiently large n.
 
@@ -8825,7 +8815,7 @@ n
 
 ) exponential (for any c)
 
-For the logarithmic terms, the base of the logarithm doesn’t matter; changing bases is the equivalent of multiplying by a constant, which doesn’t change the order of growth. Similarly, all exponential functions belong to the same order of growth regardless of the base of the exponent. Exponential functions grow very quickly, so exponential algorithms are only useful for small problems. **Exercise B.1**. *Read the Wikipedia page on Big-Oh notation at* [http: // en. wikipedia. org/ wiki/ Big_ O_ notation](http://en.wikipedia.org/wiki/Big_O_notation) *and answer the following questions*:
+For the logarithmic terms, the base of the logarithm doesn’t matter; changing bases is the equivalent of multiplying by a constant, which doesn’t change the order of growth. Similarly, all exponential functions belong to the same order of growth regardless of the base of the exponent. Exponential functions grow very quickly, so exponential algorithms are only useful for small problems. **Exercise B.1**. *Read the Wikipedia page on Big-Oh notation at* [http: // en. wikipedia. org/ wiki/ Big\_ O\_ notation](http://en.wikipedia.org/wiki/Big_O_notation) *and answer the following questions*:
 
 ## 1. What is the order of growth of n
 
@@ -8839,7 +8829,7 @@ For the logarithmic terms, the base of the logarithm doesn’t matter; changing 
 
 3
 
-+ 1000000n
+\+ 1000000n
 
 2
 
@@ -8849,7 +8839,7 @@ For the logarithmic terms, the base of the logarithm doesn’t matter; changing 
 
 2
 
-+ n) · (n + 1)? *Before you start multiplying, remember that you only need the leading term*.
+\+ n) · (n + 1)? *Before you start multiplying, remember that you only need the leading term*.
 
 ## 3. If f is in O(g), for some unspecified function g, what can we say about a f + b, where a and b are constants?
 
@@ -8923,7 +8913,7 @@ Most dictionary operations and methods are constant time, but there are some exc
 
 #### B.3. Analysis of search algorithms
 
-The performance of dictionaries is one of the minor miracles of computer science. We will see how they work in Section B.4. **Exercise B.2**. *Read the Wikipedia page on sorting algorithms at* [http: // en. wikipedia. org/ wiki/ Sorting_ algorithm](http://en.wikipedia.org/wiki/Sorting_algorithm) *and answer the following questions*:
+The performance of dictionaries is one of the minor miracles of computer science. We will see how they work in Section B.4. **Exercise B.2**. *Read the Wikipedia page on sorting algorithms at* [http: // en. wikipedia. org/ wiki/ Sorting\_ algorithm](http://en.wikipedia.org/wiki/Sorting_algorithm) *and answer the following questions*:
 
 1. *What is a “comparison sort?” What is the best worst-case order of growth for a comparison sort? What is the best worst-case order of growth for any sort algorithm*?
 
@@ -9003,7 +8993,7 @@ One way to improve LinearMap is to break the list of key-value pairs into smalle
 class BetterMap:
 ```
 
-def __init__(self, n=100): self.maps = [] for i in range(n): self.maps.append(LinearMap())
+def \_\_init\_\_(self, n=100): self.maps = [] for i in range(n): self.maps.append(LinearMap())
 
 #### B.4. Hashtables
 
@@ -9025,7 +9015,7 @@ m = self.find_map(k)
 return m.get(k)
 ```
 
-__init__ makes a list of n LinearMaps.
+\_\_init\_\_ makes a list of n LinearMaps.
 
 find_map is used by add and get to figure out which map to put the new item in, or which map to search.
 
@@ -9073,7 +9063,7 @@ for m in self.maps.maps: for k, v in m.items: new_maps.add(k, v)
 
 self.maps = new_maps
 
-__init__ creates a BetterMap and initializes num, which keeps track of the number of items.
+\_\_init\_\_ creates a BetterMap and initializes num, which keeps track of the number of items.
 
 | get just dispatches to       | BetterMap | . The real work happens in add, which checks the number |
 | ---------------------------- | --------- | ------------------------------------------------------- |
@@ -9183,11 +9173,11 @@ Appendix B. Analysis of Algorithms
 
 Index
 
-break statement, 66 compound statement, 41, 47 bubble sort, 201 concatenation, 12, 14, 22, 73, 74, 95 bug, 6, 7, 13 list, 91, 97, 101 worst, 170 condition, 41, 47, 65, 196 built-in function conditional, 194 any, 185, 186 chained, 41, 47 bytes object, 141, 145 nested, 42, 47 conditional execution, 41 calculator, 8, 15 conditional expression, 183, 191 call graph, 109, 112 conditional statement, 41, 47, 55, 184 Car Talk, 88, 113, 124 consistency check, 111, 158 Card class, 172 constant time, 208 card, playing, 171 contributors, vii carrying, addition with, 68, 156, 158 conversion catch, 145 type, 17 chained conditional, 41, 47 copy character, 71 deep, 152 checksum, 143, 146 shallow, 152 child class, 176, 180 slice, 74, 92 choice function, 126 to avoid aliasing, 99 circle function, 31 copy module, 151 circular definition, 55 copying objects, 151 class, 4, 147, 153 count method, 79 Card, 172 Counter, 187 child, 176, 180 counter, 75, 79, 104, 111 Deck, 174 counting and looping, 75 Hand, 176 Creative Commons, vi Kangaroo, 170 crossover point, 202, 209 parent, 176 crosswords, 83 Point, 148, 165 cumulative sum, 100 Rectangle, 149 Time, 155 data encapsulation, 179, 181 class attribute, 172, 180 data structure, 122, 123, 132 class definition, 147 database, 141, 145 class diagram, 177, 181 database object, 141 class object, 148, 153, 190 datetime module, 160 close method, 138, 141, 143 dbm module, 141 __cmp__ method, 173 dead code, 52, 60, 198 Collatz conjecture, 65 debugger (pdb), 197 collections, 187, 188, 190 debugging, 6, 7, 13, 36, 46, 59, 77, 87, 98, 111, colon, 19, 194 122, 133, 144, 152, 159, 168, 178, comment, 12, 14 185, 193 commutativity, 12, 167 by bisection, 68 compare function, 52 emotional response, 6, 200 comparing algorithms, 201 experimental, 25 comparison rubber duck, 134 string, 77 superstition, 200 tuple, 116, 174 deck, 171 comparison sort, 205 Deck class, 174 composition, 19, 22, 26, 54, 174 deck, playing cards, 174
+break statement, 66 compound statement, 41, 47 bubble sort, 201 concatenation, 12, 14, 22, 73, 74, 95 bug, 6, 7, 13 list, 91, 97, 101 worst, 170 condition, 41, 47, 65, 196 built-in function conditional, 194 any, 185, 186 chained, 41, 47 bytes object, 141, 145 nested, 42, 47 conditional execution, 41 calculator, 8, 15 conditional expression, 183, 191 call graph, 109, 112 conditional statement, 41, 47, 55, 184 Car Talk, 88, 113, 124 consistency check, 111, 158 Card class, 172 constant time, 208 card, playing, 171 contributors, vii carrying, addition with, 68, 156, 158 conversion catch, 145 type, 17 chained conditional, 41, 47 copy character, 71 deep, 152 checksum, 143, 146 shallow, 152 child class, 176, 180 slice, 74, 92 choice function, 126 to avoid aliasing, 99 circle function, 31 copy module, 151 circular definition, 55 copying objects, 151 class, 4, 147, 153 count method, 79 Card, 172 Counter, 187 child, 176, 180 counter, 75, 79, 104, 111 Deck, 174 counting and looping, 75 Hand, 176 Creative Commons, vi Kangaroo, 170 crossover point, 202, 209 parent, 176 crosswords, 83 Point, 148, 165 cumulative sum, 100 Rectangle, 149 Time, 155 data encapsulation, 179, 181 class attribute, 172, 180 data structure, 122, 123, 132 class definition, 147 database, 141, 145 class diagram, 177, 181 database object, 141 class object, 148, 153, 190 datetime module, 160 close method, 138, 141, 143 dbm module, 141 \_\_cmp\_\_ method, 173 dead code, 52, 60, 198 Collatz conjecture, 65 debugger (pdb), 197 collections, 187, 188, 190 debugging, 6, 7, 13, 36, 46, 59, 77, 87, 98, 111, colon, 19, 194 122, 133, 144, 152, 159, 168, 178, comment, 12, 14 185, 193 commutativity, 12, 167 by bisection, 68 compare function, 52 emotional response, 6, 200 comparing algorithms, 201 experimental, 25 comparison rubber duck, 134 string, 77 superstition, 200 tuple, 116, 174 deck, 171 comparison sort, 205 Deck class, 174 composition, 19, 22, 26, 54, 174 deck, playing cards, 174
 
 Index
 
-declaration, 110, 112 walk, 140 decrement, 64, 69 working, 139 deep copy, 152, 153 dispatch deepcopy function, 152 type-based, 167 def keyword, 19 dispatch, type-based, 166 default value, 129, 134, 165 divisibility, 39 avoiding mutable, 170 division defaultdict, 188 floating-point, 39 definition floor, 39, 46, 47 circular, 55 divmod, 117, 158 class, 147 docstring, 35, 37, 148 function, 19 dot notation, 18, 26, 76, 148, 162, 172 recursive, 124 Double Day, 160 del operator, 94 double letters, 88 deletion, element of list, 94 Doyle, Arthur Conan, 25 delimiter, 95, 100 duplicate, 101, 113, 146, 187 designed development, 160 deterministic, 126, 134 element, 89, 100 development plan, 36 element deletion, 94 data encapsulation, 179, 181 elif keyword, 42 designed, 158 Elkner, Jeff, v, vi encapsulation and generalization, 35 ellipses, 19 incremental, 52, 193 else keyword, 41 prototype and patch, 156, 158 email address, 117 random walk programming, 134, 200 embedded object, 150, 153, 170 reduction, 85, 87 copying, 152 diagram emotional debugging, 6, 200 call graph, 112 empty list, 89 class, 177, 181 empty string, 79, 95 object, 148, 150, 152, 153, 155, 173 encapsulation, 32, 36, 54, 69, 75, 177 stack, 23, 97 encode, 171, 180 state, 9, 63, 78, 90, 96, 108, 120, 148, 150, encrypt, 171 152, 155, 173 end of line character, 144 __dict__ attribute, 168 enumerate function, 119 dict function, 103 enumerate object, 119 dictionary, 103, 112, 120, 197 epsilon, 67 initialize, 120 equality and assignment, 63 invert, 107 equivalence, 96, 152 lookup, 106 equivalent, 100 looping with, 106 error reverse lookup, 106 runtime, 13, 44, 46, 193 subtraction, 129 semantic, 13, 193, 198 traversal, 120, 168 shape, 122 dictionary methods, 204 syntax, 13, 193 dbm module, 141 error checking, 58 dictionary subtraction, 186 error message, 7, 13, 193 diff, 146 eval function, 69 Dijkstra, Edsger, 87 evaluate, 10 dir function, 197 exception, 13, 14, 193, 196 directory, 139, 145 AttributeError, 152, 197
+declaration, 110, 112 walk, 140 decrement, 64, 69 working, 139 deep copy, 152, 153 dispatch deepcopy function, 152 type-based, 167 def keyword, 19 dispatch, type-based, 166 default value, 129, 134, 165 divisibility, 39 avoiding mutable, 170 division defaultdict, 188 floating-point, 39 definition floor, 39, 46, 47 circular, 55 divmod, 117, 158 class, 147 docstring, 35, 37, 148 function, 19 dot notation, 18, 26, 76, 148, 162, 172 recursive, 124 Double Day, 160 del operator, 94 double letters, 88 deletion, element of list, 94 Doyle, Arthur Conan, 25 delimiter, 95, 100 duplicate, 101, 113, 146, 187 designed development, 160 deterministic, 126, 134 element, 89, 100 development plan, 36 element deletion, 94 data encapsulation, 179, 181 elif keyword, 42 designed, 158 Elkner, Jeff, v, vi encapsulation and generalization, 35 ellipses, 19 incremental, 52, 193 else keyword, 41 prototype and patch, 156, 158 email address, 117 random walk programming, 134, 200 embedded object, 150, 153, 170 reduction, 85, 87 copying, 152 diagram emotional debugging, 6, 200 call graph, 112 empty list, 89 class, 177, 181 empty string, 79, 95 object, 148, 150, 152, 153, 155, 173 encapsulation, 32, 36, 54, 69, 75, 177 stack, 23, 97 encode, 171, 180 state, 9, 63, 78, 90, 96, 108, 120, 148, 150, encrypt, 171 152, 155, 173 end of line character, 144 \_\_dict\_\_ attribute, 168 enumerate function, 119 dict function, 103 enumerate object, 119 dictionary, 103, 112, 120, 197 epsilon, 67 initialize, 120 equality and assignment, 63 invert, 107 equivalence, 96, 152 lookup, 106 equivalent, 100 looping with, 106 error reverse lookup, 106 runtime, 13, 44, 46, 193 subtraction, 129 semantic, 13, 193, 198 traversal, 120, 168 shape, 122 dictionary methods, 204 syntax, 13, 193 dbm module, 141 error checking, 58 dictionary subtraction, 186 error message, 7, 13, 193 diff, 146 eval function, 69 Dijkstra, Edsger, 87 evaluate, 10 dir function, 197 exception, 13, 14, 193, 196 directory, 139, 145 AttributeError, 152, 197
 
 Index
 
@@ -9366,7 +9356,7 @@ polygon function, 31 random walk programming, 134, 200 polymorphism, 168, 169 ra
 
 Index
 
-scatter, 118, 123, 191 squiggly bracket, 103 Schmidt, Eric, 201 stable sort, 205 Scrabble, 123 stack diagram, 23, 26, 37, 44, 56, 60, 97 script, 11, 14 state diagram, 9, 14, 63, 78, 90, 96, 108, 120, script mode, 11, 14, 24 148, 150, 152, 155, 173 search, 107, 205, 209 statement, 10, 14 search pattern, 75, 79, 85, 186 assert, 159, 160 search, binary, 101 assignment, 9, 63 search, bisection, 101 break, 66 self (parameter name), 163 compound, 41 semantic error, 13, 14, 193, 198 conditional, 41, 47, 55, 184 semantics, 14, 162 for, 30, 72, 91 sequence, 4, 71, 79, 89, 94, 115, 121 global, 110, 112 set, 130, 186 if, 41 anagram, 123, 145 import, 26, 144 set membership, 113 pass, 41 set subtraction, 186 print, 3, 7, 165, 197 setdefault, 189 raise, 107, 112, 159 setdefault method, 113 return, 44, 51, 199 sexagesimal, 158 try, 140, 153 shallow copy, 152, 153 while, 64 shape, 123 step size, 79 shape error, 122 StopIteration, 185 shell, 142, 145 str function, 18 shelve module, 142 __str__ method, 165, 174 shuffle function, 175 string, 4, 7, 94, 121 sine function, 18 accumulator, 175 singleton, 108, 112, 115 comparison, 77 slice, 79 empty, 95 copy, 74, 92 immutable, 74 list, 91 method, 75 string, 73 multiline, 35, 194 tuple, 116 operation, 12 update, 92 slice, 73 slice operator, 73, 79, 91, 98, 116 triple-quoted, 35 sort method, 92, 99, 176 string concatenation, 204 sorted string method, 79 function, 99, 106 string methods, 204 sorted function, 121 string module, 125 sorting, 204, 205 string representation, 144, 165 special case, 87, 157 string type, 4 special value strip method, 84, 125 False, 40 structshape module, 122 None, 24, 26, 52, 92, 94 structure, 5 True, 40 subject, 163, 169 spiral, 38 subset, 187 split method, 95, 117 subtraction sqrt, 53 dictionary, 129 sqrt function, 18 with borrowing, 68 square root, 66 subtraction with borrowing, 159
+scatter, 118, 123, 191 squiggly bracket, 103 Schmidt, Eric, 201 stable sort, 205 Scrabble, 123 stack diagram, 23, 26, 37, 44, 56, 60, 97 script, 11, 14 state diagram, 9, 14, 63, 78, 90, 96, 108, 120, script mode, 11, 14, 24 148, 150, 152, 155, 173 search, 107, 205, 209 statement, 10, 14 search pattern, 75, 79, 85, 186 assert, 159, 160 search, binary, 101 assignment, 9, 63 search, bisection, 101 break, 66 self (parameter name), 163 compound, 41 semantic error, 13, 14, 193, 198 conditional, 41, 47, 55, 184 semantics, 14, 162 for, 30, 72, 91 sequence, 4, 71, 79, 89, 94, 115, 121 global, 110, 112 set, 130, 186 if, 41 anagram, 123, 145 import, 26, 144 set membership, 113 pass, 41 set subtraction, 186 print, 3, 7, 165, 197 setdefault, 189 raise, 107, 112, 159 setdefault method, 113 return, 44, 51, 199 sexagesimal, 158 try, 140, 153 shallow copy, 152, 153 while, 64 shape, 123 step size, 79 shape error, 122 StopIteration, 185 shell, 142, 145 str function, 18 shelve module, 142 \_\_str\_\_ method, 165, 174 shuffle function, 175 string, 4, 7, 94, 121 sine function, 18 accumulator, 175 singleton, 108, 112, 115 comparison, 77 slice, 79 empty, 95 copy, 74, 92 immutable, 74 list, 91 method, 75 string, 73 multiline, 35, 194 tuple, 116 operation, 12 update, 92 slice, 73 slice operator, 73, 79, 91, 98, 116 triple-quoted, 35 sort method, 92, 99, 176 string concatenation, 204 sorted string method, 79 function, 99, 106 string methods, 204 sorted function, 121 string module, 125 sorting, 204, 205 string representation, 144, 165 special case, 87, 157 string type, 4 special value strip method, 84, 125 False, 40 structshape module, 122 None, 24, 26, 52, 92, 94 structure, 5 True, 40 subject, 163, 169 spiral, 38 subset, 187 split method, 95, 117 subtraction sqrt, 53 dictionary, 129 sqrt function, 18 with borrowing, 68 square root, 66 subtraction with borrowing, 159
 
 Index
 

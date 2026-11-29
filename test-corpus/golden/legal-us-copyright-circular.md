@@ -94,9 +94,9 @@ The copyright in a work initially belongs to the author(s) who created that work
 
 author’s individual contribution is separate and distinct from the copyright ownership in the collective work as a whole. “Works made for hire” are an important exception to the general rule for claiming copyright. When a work is made for hire, the author is not the individual who actually created the work. Instead, the party that hired the individual is considered the author and the copyright owner of the work. Whether a work is made for hire is determined by the facts that exist at the time the work is created. There are two situations in which a work may be made for hire:
 
-1. When the work is created by an employee as part of the employee’s regular duties, or
+1\. When the work is created by an employee as part of the employee’s regular duties, or
 
-2. When an individual and the hiring party enter into an express written agreement that the work is to be considered a “work made for hire” and the work is specially ordered or commissioned for use as:
+2\. When an individual and the hiring party enter into an express written agreement that the work is to be considered a “work made for hire” and the work is specially ordered or commissioned for use as:
 
 - A compilation
 

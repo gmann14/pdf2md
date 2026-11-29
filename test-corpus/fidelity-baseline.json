@@ -8,9 +8,7 @@
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
-    "validity": {
-      "raw-html": 30
-    },
+    "validity": {},
     "supportedLinkUrls": 17,
     "unsupportedLinks": 0
   },
@@ -32,13 +30,12 @@
     "numericRecall": 0.963,
     "spaceBeforePunctPer10k": 0.9,
     "wordPrecision": 0.999,
-    "fragmentRatePer10k": 6.9,
+    "fragmentRatePer10k": 6.8,
     "linkPrecision": 0.9915,
     "linkRecall": 0.9915,
     "linkTargetAccuracy": 0.9231,
     "validity": {
-      "unpaired-asterisk": 43,
-      "raw-html": 7
+      "unpaired-asterisk": 25
     },
     "supportedLinkUrls": 97,
     "unsupportedLinks": 1
@@ -59,7 +56,7 @@
   "code-haskell-report.pdf": {
     "wordRecall": 0.9965,
     "numericRecall": 0.9562,
-    "spaceBeforePunctPer10k": 77.3,
+    "spaceBeforePunctPer10k": 76.7,
     "wordPrecision": 0.9993,
     "fragmentRatePer10k": 4.9,
     "linkPrecision": 1,
@@ -67,8 +64,7 @@
     "linkTargetAccuracy": 1,
     "validity": {
       "stray-pipe-line": 9,
-      "unpaired-asterisk": 42,
-      "raw-html": 2
+      "unpaired-asterisk": 21
     },
     "supportedLinkUrls": 3,
     "unsupportedLinks": 0
@@ -110,7 +106,7 @@
     "wordPrecision": 0.9997,
     "fragmentRatePer10k": 1.5,
     "validity": {
-      "unpaired-asterisk": 3
+      "unpaired-asterisk": 1
     },
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0
@@ -186,9 +182,7 @@
     "linkPrecision": 0.96,
     "linkRecall": 0.913,
     "linkTargetAccuracy": 0.8571,
-    "validity": {
-      "unpaired-asterisk": 3
-    },
+    "validity": {},
     "supportedLinkUrls": 9,
     "unsupportedLinks": 1
   },
@@ -212,9 +206,7 @@
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
-    "validity": {
-      "raw-html": 14
-    },
+    "validity": {},
     "supportedLinkUrls": 41,
     "unsupportedLinks": 0
   },
@@ -259,11 +251,11 @@
     "unsupportedLinks": 0
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.979,
+    "wordRecall": 0.9791,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.9728,
-    "fragmentRatePer10k": 156,
+    "wordPrecision": 0.9729,
+    "fragmentRatePer10k": 154.2,
     "linkPrecision": 0.6452,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
@@ -299,14 +291,12 @@
   "slides-stanford-ml.pdf": {
     "wordRecall": 0.9842,
     "numericRecall": 0.9518,
-    "spaceBeforePunctPer10k": 86.9,
+    "spaceBeforePunctPer10k": 71.7,
     "wordPrecision": 0.9822,
-    "fragmentRatePer10k": 167.2,
+    "fragmentRatePer10k": 166.7,
     "linkPrecision": 1,
     "validity": {
-      "stray-pipe-line": 12,
-      "unpaired-asterisk": 2,
-      "empty-heading": 1
+      "stray-pipe-line": 10
     },
     "supportedLinkUrls": 1,
     "unsupportedLinks": 0
@@ -321,7 +311,7 @@
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
-      "unpaired-asterisk": 8
+      "unpaired-asterisk": 1
     },
     "supportedLinkUrls": 31,
     "unsupportedLinks": 0
@@ -336,7 +326,7 @@
     "linkRecall": 0.9342,
     "linkTargetAccuracy": 0.9718,
     "validity": {
-      "unpaired-asterisk": 190
+      "unpaired-asterisk": 158
     },
     "supportedLinkUrls": 32,
     "unsupportedLinks": 39
@@ -349,7 +339,7 @@
     "fragmentRatePer10k": 0,
     "linkPrecision": 1,
     "validity": {
-      "unpaired-asterisk": 2
+      "unpaired-asterisk": 1
     },
     "supportedLinkUrls": 2,
     "unsupportedLinks": 0

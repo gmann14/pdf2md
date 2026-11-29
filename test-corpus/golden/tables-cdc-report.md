@@ -34,7 +34,7 @@ specialties rarely perform confirmatory diagnostic testing (2,8). Understanding 
 
 ### Data Source
 
-Approximately 48.8 million (76%) Medicare beneficiaries were enrolled in the Part D prescription drug benefit program in 2021,*
+Approximately 48.8 million (76%) Medicare beneficiaries were enrolled in the Part D prescription drug benefit program in 2021,\*
 
 ,†
 
@@ -48,7 +48,7 @@ costs,
 
 ¶
 
-aggregated by National Provider Identifier number and drug name. The data set excludes clinician records with <11 prescriptions. Prescribers from outside the United States or whose U.S. Census Bureau region was unknown were excluded from the analysis.** The Medicare Monthly Enrollment dataset
+aggregated by National Provider Identifier number and drug name. The data set excludes clinician records with <11 prescriptions. Prescribers from outside the United States or whose U.S. Census Bureau region was unknown were excluded from the analysis.\*\* The Medicare Monthly Enrollment dataset
 
 ††
 
@@ -62,7 +62,7 @@ Prescription volume (i.e., number of prescriptions), total costs, and average co
 
 were assessed. Prescription rates per 1,000 beneficiaries were calculated by drug and region and to calculate prescription rates per 1,000 beneficiaries by drug and region. Prescription rates per prescriber were calculated by tabulating number of providers overall and by provider type (primary care physician [internal medicine or family medicine physician], nurse
 
-* Medicare, the federal health insurance program, is available to most persons aged ≥65 years, certain persons aged <65 years who are receiving disability benefits, and persons with end stage renal disease. Medicare Part D is the part of Medicare that helps cover the cost of prescription drugs. [https://www. medicare.gov/what-medicare-covers/your-medicare-coverage-choices/ whats-medicare](https://www.medicare.gov/what-medicare-covers/your-medicare-coverage-choices/whats-medicare)
+\* Medicare, the federal health insurance program, is available to most persons aged ≥65 years, certain persons aged <65 years who are receiving disability benefits, and persons with end stage renal disease. Medicare Part D is the part of Medicare that helps cover the cost of prescription drugs. [https://www. medicare.gov/what-medicare-covers/your-medicare-coverage-choices/ whats-medicare](https://www.medicare.gov/what-medicare-covers/your-medicare-coverage-choices/whats-medicare)
 
 †
 
@@ -74,7 +74,7 @@ were assessed. Prescription rates per 1,000 beneficiaries were calculated by dru
 
 ¶
 
-Cost includes the ingredient cost, dispensing fee, and sales tax and is based on the amounts paid by the Part D plan, Medicare beneficiary, government subsidies, and any other third-party payers. [https://data.cms.gov/resources/ medicare-part-d-prescribers-by-provider-and-drug-data-dictionary](https://data.cms.gov/resources/medicare-part-d-prescribers-by-provider-and-drug-data-dictionary) ** [https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf)
+Cost includes the ingredient cost, dispensing fee, and sales tax and is based on the amounts paid by the Part D plan, Medicare beneficiary, government subsidies, and any other third-party payers. [https://data.cms.gov/resources/ medicare-part-d-prescribers-by-provider-and-drug-data-dictionary](https://data.cms.gov/resources/medicare-part-d-prescribers-by-provider-and-drug-data-dictionary) \*\* [https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf)
 
 ††
 
@@ -136,7 +136,7 @@ This analysis of publicly available CMS data found that 6.5 million topical anti
 
 TABLE 1. Number of topical antifungal prescriptions, prescriptions per 1,000 beneficiaries, and cost, by drug and U.S. Census Bureau region — United States, 2021
 
-No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per Characteristic (% of all prescriptions) beneficiaries prescriptions, USD* prescription, USD*
+No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per Characteristic (% of all prescriptions) beneficiaries prescriptions, USD\* prescription, USD\*
 
 **Antifungal drug** Ketoconazole†
 
@@ -164,7 +164,7 @@ No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per C
 | West                      | 1,089,999 (17)  | 103.5 | 44,213,910.67  | 40.56  |
 | Total                     | 6,455,140 (100) | 134.0 | 231,208,754.11 | 35.82  |
 
-* All costs are in U.S. dollars.
+\* All costs are in U.S. dollars.
 
 †
 
@@ -174,7 +174,7 @@ It was not possible to distinguish oral from topical ketoconazole, but ketoconaz
 
 Butenafine (41 prescriptions), luliconazole (169), miconazole (155), and sertaconazole (35).
 
-† TABLE 2. Number of topical antifungal prescriptions per provider and prescribing volume among higher-volume* and lower-volume prescribers, by provider type for Medicare Part D beneficiaries — United States, 2021
+† TABLE 2. Number of topical antifungal prescriptions per provider and prescribing volume among higher-volume\* and lower-volume prescribers, by provider type for Medicare Part D beneficiaries — United States, 2021
 
 All topical antifungal prescribers No. of
 
@@ -214,7 +214,7 @@ Column percentage.
 
 Row percentage.
 
-one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobial-resistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing*** whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and over- the-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
+one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobial-resistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing\*\*\* whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and over- the-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
 
 ### Variation in Prescribing by Prescriber Type and Region
 
@@ -230,7 +230,7 @@ As with antibiotic prescribing for Medicare Part D beneficiaries, 10% of prescri
 
 Clinicians should be aware of the potential risks
 
-*** [https://www.cdc.gov/fungal/diseases/ringworm/health-professionals.html](https://www.cdc.gov/fungal/diseases/ringworm/health-professionals.html) †††
+\*\*\* [https://www.cdc.gov/fungal/diseases/ringworm/health-professionals.html](https://www.cdc.gov/fungal/diseases/ringworm/health-professionals.html) †††
 
 [https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/018827s046lbl.pdf](https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/018827s046lbl.pdf)
 
@@ -278,4 +278,4 @@ All authors have completed and submitted the International Committee of Medical 
 
 ### References
 
-1. Gupta AK, Renaud HJ, Quinlan EM, Shear NH, Piguet V. The growing problem of antifungal resistance in onychomycosis and other superficial mycoses. Am J Clin Dermatol 2021;22:149–57. [PMID:33354740](https://pubmed.ncbi.nlm.nih.gov/33354740) [https://doi.org/10.1007/s40257-020-00580-6](https://doi.org/10.1007/s40257-020-00580-6) 2. Gold JAW, Wu K, Jackson BR, Benedict K. Opportunities to improve guideline adherence for the diagnosis and treatment of onychomycosis: analysis of commercial insurance claims data, United States. J Am Acad Dermatol 2023;88:683–6. [PMID:35809801](https://pubmed.ncbi.nlm.nih.gov/35809801) [https://doi.org/10.1016/j. jaad.2022.06.1201](https://doi.org/10.1016/j.jaad.2022.06.1201) 3. Shaikh S, Nellore A. Cutaneous fungal infections in older adults. Clin Geriatr Med 2023. Epub October 20, 2023. [PMID:38000857](https://pubmed.ncbi.nlm.nih.gov/38000857) [https:// doi.org/10.1016/j.cger.2023.09.008](https://doi.org/10.1016/j.cger.2023.09.008) 4. Gupta AK, Talukder M, Carviel JL, Cooper EA, Piguet V. Combatting antifungal resistance: paradigm shift in the diagnosis and management of onychomycosis and dermatomycosis. J Eur Acad Dermatol Venereol 2023;37:1706–17. [PMID:37210652](https://pubmed.ncbi.nlm.nih.gov/37210652) [https://doi.org/10.1111/jdv.19217](https://doi.org/10.1111/jdv.19217) 5. Cañete-Gibas CF, Mele J, Patterson HP, et al. Terbinafine-resistant dermatophytes and the presence of *Trichophyton indotineae* in North America. J Clin Microbiol 2023;61:e0056223. [PMID:37432126](https://pubmed.ncbi.nlm.nih.gov/37432126) [https://doi.org/10.1128/jcm.00562-23](https://doi.org/10.1128/jcm.00562-23) 6. Caplan AS, Chaturvedi S, Zhu Y, et al. Notes from the field: first reported U.S. cases of tinea caused by *Trichophyton indotineae*—New York City, December 2021–March 2023. MMWR Morb Mortal Wkly Rep 2023;72:536–7. [PMID:37167192](https://pubmed.ncbi.nlm.nih.gov/37167192) [https://doi.org/10.15585/mmwr. mm7219a4](https://doi.org/10.15585/mmwr.mm7219a4) 7. Yadgar RJ, Bhatia N, Friedman A. Cutaneous fungal infections are commonly misdiagnosed: a survey-based study. J Am Acad Dermatol 2017;76:562–3. [PMID:27866820](https://pubmed.ncbi.nlm.nih.gov/27866820) [https://doi.org/10.1016/j. jaad.2016.09.041](https://doi.org/10.1016/j.jaad.2016.09.041) 8. Benedict K, Wu K, Gold JAW. Healthcare provider testing practices for tinea and familiarity with antifungal drug–resistant tinea—United States, 2022. J Fungi (Basel) 2022;8:831. [PMID:36012819](https://pubmed.ncbi.nlm.nih.gov/36012819) [https://doi. org/10.3390/jof8080831](https://doi.org/10.3390/jof8080831) 9. Gouin KA, Fleming-Dutra KE, Tsay S, Bizune D, Hicks LA, Kabbani S. Identifying higher-volume antibiotic outpatient prescribers using publicly available Medicare Part D—United States, 2019. MMWR Morb Mortal Wkly Rep 2022;71:202–5. [PMID:35143465](https://pubmed.ncbi.nlm.nih.gov/35143465) [https://doi. org/10.15585/mmwr.mm7106a3](https://doi.org/10.15585/mmwr.mm7106a3) 10. Gupta AK, Venkataraman M, Hall DC, Cooper EA, Summerbell RC. The emergence of *Trichophyton indotineae*: implications for clinical practice. Int J Dermatol 2023;62:857–61. [PMID:35867962](https://pubmed.ncbi.nlm.nih.gov/35867962) [https:// doi.org/10.1111/ijd.16362](https://doi.org/10.1111/ijd.16362)
+1\. Gupta AK, Renaud HJ, Quinlan EM, Shear NH, Piguet V. The growing problem of antifungal resistance in onychomycosis and other superficial mycoses. Am J Clin Dermatol 2021;22:149–57. [PMID:33354740](https://pubmed.ncbi.nlm.nih.gov/33354740) [https://doi.org/10.1007/s40257-020-00580-6](https://doi.org/10.1007/s40257-020-00580-6) 2. Gold JAW, Wu K, Jackson BR, Benedict K. Opportunities to improve guideline adherence for the diagnosis and treatment of onychomycosis: analysis of commercial insurance claims data, United States. J Am Acad Dermatol 2023;88:683–6. [PMID:35809801](https://pubmed.ncbi.nlm.nih.gov/35809801) [https://doi.org/10.1016/j. jaad.2022.06.1201](https://doi.org/10.1016/j.jaad.2022.06.1201) 3. Shaikh S, Nellore A. Cutaneous fungal infections in older adults. Clin Geriatr Med 2023. Epub October 20, 2023. [PMID:38000857](https://pubmed.ncbi.nlm.nih.gov/38000857) [https:// doi.org/10.1016/j.cger.2023.09.008](https://doi.org/10.1016/j.cger.2023.09.008) 4. Gupta AK, Talukder M, Carviel JL, Cooper EA, Piguet V. Combatting antifungal resistance: paradigm shift in the diagnosis and management of onychomycosis and dermatomycosis. J Eur Acad Dermatol Venereol 2023;37:1706–17. [PMID:37210652](https://pubmed.ncbi.nlm.nih.gov/37210652) [https://doi.org/10.1111/jdv.19217](https://doi.org/10.1111/jdv.19217) 5. Cañete-Gibas CF, Mele J, Patterson HP, et al. Terbinafine-resistant dermatophytes and the presence of *Trichophyton indotineae* in North America. J Clin Microbiol 2023;61:e0056223. [PMID:37432126](https://pubmed.ncbi.nlm.nih.gov/37432126) [https://doi.org/10.1128/jcm.00562-23](https://doi.org/10.1128/jcm.00562-23) 6. Caplan AS, Chaturvedi S, Zhu Y, et al. Notes from the field: first reported U.S. cases of tinea caused by *Trichophyton indotineae*—New York City, December 2021–March 2023. MMWR Morb Mortal Wkly Rep 2023;72:536–7. [PMID:37167192](https://pubmed.ncbi.nlm.nih.gov/37167192) [https://doi.org/10.15585/mmwr. mm7219a4](https://doi.org/10.15585/mmwr.mm7219a4) 7. Yadgar RJ, Bhatia N, Friedman A. Cutaneous fungal infections are commonly misdiagnosed: a survey-based study. J Am Acad Dermatol 2017;76:562–3. [PMID:27866820](https://pubmed.ncbi.nlm.nih.gov/27866820) [https://doi.org/10.1016/j. jaad.2016.09.041](https://doi.org/10.1016/j.jaad.2016.09.041) 8. Benedict K, Wu K, Gold JAW. Healthcare provider testing practices for tinea and familiarity with antifungal drug–resistant tinea—United States, 2022. J Fungi (Basel) 2022;8:831. [PMID:36012819](https://pubmed.ncbi.nlm.nih.gov/36012819) [https://doi. org/10.3390/jof8080831](https://doi.org/10.3390/jof8080831) 9. Gouin KA, Fleming-Dutra KE, Tsay S, Bizune D, Hicks LA, Kabbani S. Identifying higher-volume antibiotic outpatient prescribers using publicly available Medicare Part D—United States, 2019. MMWR Morb Mortal Wkly Rep 2022;71:202–5. [PMID:35143465](https://pubmed.ncbi.nlm.nih.gov/35143465) [https://doi. org/10.15585/mmwr.mm7106a3](https://doi.org/10.15585/mmwr.mm7106a3) 10. Gupta AK, Venkataraman M, Hall DC, Cooper EA, Summerbell RC. The emergence of *Trichophyton indotineae*: implications for clinical practice. Int J Dermatol 2023;62:857–61. [PMID:35867962](https://pubmed.ncbi.nlm.nih.gov/35867962) [https:// doi.org/10.1111/ijd.16362](https://doi.org/10.1111/ijd.16362)
