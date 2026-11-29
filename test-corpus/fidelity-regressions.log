@@ -1,0 +1,1 @@
+2026-11-29 scientific-bert-paper.pdf fragmentRatePer10k 154.9 -> 156 reason: TB-4 on top of TX-1 reads the two columns one after the other and joins the hyphenated words; one unpaired two-letter token (in) remains, 1.1 per 10k over the baseline; output reviewed line by line and better throughout

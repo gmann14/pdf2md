@@ -250,31 +250,9 @@ Universe Civilian noninstitutionalized population, excluding unrelated individua
 
 Time series 1959–present.
 
-| poverty measure can be used to                                    | Additionally, it accounts for       |
-| ----------------------------------------------------------------- | ----------------------------------- |
-| evaluate economic well-being back                                 | housing tenure by using different   |
-| to 1959. Appendix A provides more                                 | thresholds for renters, owners      |
-| information on the official poverty                               | with a mortgage, and those who      |
-| measure.                                                          | have substantially lower housing    |
-|                                                                   | costs, either because they do not   |
-| The SPM was developed after years of research and analysis. It is | pay rent or are owners without a    |
-|                                                                   | mortgage.                           |
-| based on the recommendations of                                   |                                     |
-| the Interagency Technical Working                                 | In addition to the differences in   |
-| Group (ITWG) on Developing a                                      | resources and thresholds, the offi- |
-| Supplemental Poverty Measure                                      | cial poverty measure and the SPM    |
-| and the 1995 report of the National                               | use different measurement units     |
-| Academy of Sciences Panel on                                      | and universes. The official poverty |
-| Poverty and Family Assistance.                                    | measure assumes that only indi-     |
-| The SPM complements the official                                  | viduals related by birth, marriage, |
-| poverty measure by expanding                                      | and adoption (i.e., census-defined  |
-| the definition of resources to                                    | families) share resources. This     |
-| include noncash benefits while                                    | resource-sharing unit is used to    |
-| deducting key expenses. The SPM                                   | sum resources and determine the     |
-| also uses poverty thresholds that                                 | appropriate poverty threshold.      |
-| account for a wider set of needs                                  | In comparison, the SPM expands      |
-| and geographic variation than                                     | the resource-sharing unit to also   |
-| the official poverty thresholds.                                  |                                     |
+poverty measure can be used to evaluate economic well-being back to 1959. Appendix A provides more information on the official poverty measure. The SPM was developed after years of research and analysis. It is based on the recommendations of the Interagency Technical Working Group (ITWG) on Developing a Supplemental Poverty Measure and the 1995 report of the National Academy of Sciences Panel on Poverty and Family Assistance. The SPM complements the official poverty measure by expanding the definition of resources to include noncash benefits while deducting key expenses. The SPM also uses poverty thresholds that account for a wider set of needs and geographic variation than the official poverty thresholds.
+
+Additionally, it accounts for housing tenure by using different thresholds for renters, owners with a mortgage, and those who have substantially lower housing costs, either because they do not pay rent or are owners without a mortgage. In addition to the differences in resources and thresholds, the official poverty measure and the SPM use different measurement units and universes. The official poverty measure assumes that only individuals related by birth, marriage, and adoption (i.e., census-defined families) share resources. This resource-sharing unit is used to sum resources and determine the appropriate poverty threshold. In comparison, the SPM expands the resource-sharing unit to also
 
 8
 
@@ -378,10 +356,9 @@ Poverty rates for unrelated individuals decreased by 0.9 percentage points betwe
 
 From 2022 to 2023, only the White, non-Hispanic White, and Two or More Races populations saw significant changes in their official poverty rates. The poverty rate for White individuals declined
 
-| by 0.7 percentage points to     | More Races, and American Indian    |
-| ------------------------------- | ---------------------------------- |
-| 9.7 percent, while the rate for | and Alaska Native individuals were |
-| non-Hispanic White individuals  | overrepresented.                   |
+by 0.7 percentage points to 9.7 percent, while the rate for non-Hispanic White individuals
+
+More Races, and American Indian and Alaska Native individuals were overrepresented.
 
 19
 
@@ -393,15 +370,9 @@ declined by 0.9 percentage points to 7.7 percent.
 
 20
 
-| increased by 2.2 percentage points   | Poverty rates by educational        |
-| ------------------------------------ | ----------------------------------- |
-| to 14.4 percent for those reporting  | attainment for those 25 years       |
-| Two or More Races (Figure 2 and      | and older are shown in Figure       |
-| Table A-1). Poverty rates for Black, | 2. Between 2022 and 2023, the       |
-| Asian, American Indian and Alaska    | official poverty rate decreased 0.9 |
-| Native, and Hispanic (any race)      | percentage points to 8.5 percent    |
-| individuals were not statistically   | for those with some college edu-    |
-| different from 2022.                 |                                     |
+increased by 2.2 percentage points to 14.4 percent for those reporting Two or More Races (Figure 2 and Table A-1). Poverty rates for Black, Asian, American Indian and Alaska Native, and Hispanic (any race) individuals were not statistically different from 2022.
+
+Poverty rates by educational attainment for those 25 years and older are shown in Figure 2. Between 2022 and 2023, the official poverty rate decreased 0.9 percentage points to 8.5 percent for those with some college edu-
 
 17
 
@@ -770,17 +741,9 @@ rate of 9.7 percent.
 
 31
 
-| percent). The gap between the       | The larger gap among those 65      |
-| ----------------------------------- | ---------------------------------- |
-| two measures continued to narrow    | years and older was primarily due  |
-| (down to 1.5 percentage points in   | to differences in the treatment of |
-| 2023) following a 10.1 percentage-  | medical expenses between the two   |
-| point gap in 2021. The large gap    | measures—medical expenses are      |
-| in 2021 resulted from the inclusion | subtracted from resources in the   |
-| of pandemic-era tax and noncash     | SPM but are not accounted for in   |
-| benefit program expansions. These   | the official poverty measure.      |
-| are included in the SPM but not     |                                    |
-| the official poverty measure, which |                                    |
+percent). The gap between the two measures continued to narrow (down to 1.5 percentage points in 2023) following a 10.1 percentage-point gap in 2021. The large gap in 2021 resulted from the inclusion of pandemic-era tax and noncash benefit program expansions. These are included in the SPM but not the official poverty measure, which
+
+The larger gap among those 65 years and older was primarily due to differences in the treatment of medical expenses between the two measures—medical expenses are subtracted from resources in the SPM but are not accounted for in the official poverty measure.
 
 +
 
@@ -938,13 +901,9 @@ threshold. If the resulting ratio is A smaller share of the total popubelow 0.5,
 
 +
 
-| threshold; if it were more than 2.0, | methodology (5.2 percent). In the   |
-| ------------------------------------ | ----------------------------------- |
-| it would indicate that income or     | middle of the distribution, more    |
-| resources were more than twice       | individuals had income-to-poverty   |
-| the poverty threshold. Figure        | ratios in the 0.50 to 0.99, 1.00 to |
-| 9 compares the distribution of       | 1.99, and 2.00 to 3.99 ratio cat-   |
-| the SPM and official                 |                                     |
+threshold; if it were more than 2.0, it would indicate that income or resources were more than twice the poverty threshold. Figure 9 compares the distribution of the SPM and official
+
+methodology (5.2 percent). In the middle of the distribution, more individuals had income-to-poverty ratios in the 0.50 to 0.99, 1.00 to 1.99, and 2.00 to 3.99 ratio cat-
 
 +
 
@@ -1080,27 +1039,9 @@ Of the poverty consistently going back subtractions, medical expenses to the 196
 
 36
 
-|                                      | credits, noncash benefits, and          |
-| ------------------------------------ | --------------------------------------- |
-|                                      | nondiscretionary expenses. It uses      |
-| SUMMARY                              | geographically adjusted poverty         |
-|                                      | thresholds that are updated by          |
-| This report provides estimates of    | BLS with recent information on          |
-| poverty in the United States using   | food, clothing, shelter, utility, tele- |
-| both the official poverty measure    | phone, and internet expenditures.       |
-| and the SPM.                         | This results in a poverty measure       |
-| In 2023, the official poverty rate   | that accounts for current stan-         |
-| fell to 11.1 percent, down from      | dards of living as well as short-       |
-| 11.5 percent in 2022. This was       | term policy changes in response         |
-| the first statistically significant  | to current events that operate          |
-| change in the official poverty rate  | primarily as noncash benefits or        |
-| since 2020. Of the demographic       | through the tax system.                 |
-| groups presented in this report,     | Together, the two measures              |
-| only those reporting Two or More     | provide useful information on           |
-| Races had a higher poverty rate in   | economic well-being—historic            |
-| 2023. Official poverty rates for the | and current—that is particularly        |
-| other demographic groups either      | informative during periods of rapid     |
-|                                      | change.                                 |
+**SUMMARY** This report provides estimates of poverty in the United States using both the official poverty measure and the SPM. In 2023, the official poverty rate fell to 11.1 percent, down from 11.5 percent in 2022. This was the first statistically significant change in the official poverty rate since 2020. Of the demographic groups presented in this report, only those reporting Two or More Races had a higher poverty rate in 2023. Official poverty rates for the other demographic groups either
+
+credits, noncash benefits, and nondiscretionary expenses. It uses geographically adjusted poverty thresholds that are updated by BLS with recent information on food, clothing, shelter, utility, telephone, and internet expenditures. This results in a poverty measure that accounts for current standards of living as well as shortterm policy changes in response to current events that operate primarily as noncash benefits or through the tax system. Together, the two measures provide useful information on economic well-being—historic and current—that is particularly informative during periods of rapid change.
 
 9
 
@@ -1126,18 +1067,19 @@ includes these individuals for a consistent universe with the SPM. More informat
 
 8 Thresholds for the SPM are produced by the BLS Division of Price and Index Number Research. The 2022 and 2023 thresholds are in Table B-1.
 
-| Unrelated individuals are people of any        | non-Hispanic White as the comparison           |
-| ---------------------------------------------- | ---------------------------------------------- |
-| age who are not living with any other family   | group for other race and Hispanic origin       |
-| members. When calculating family poverty,      | groups. Since Hispanic individuals may be      |
-| these individuals are treated as single-person | any race, data in this report for the Hispanic |
-| units.                                         | population overlap with data for race          |
+Unrelated individuals are people of any age who are not living with any other family members. When calculating family poverty, these individuals are treated as single-person units.
 
-10 The CPS ASEC is updated periodically groups. Of those who reported only one to improve data quality. These improvements race, Hispanic origin was reported by 17.1 include changes to survey design, such as percent of White householders, 5.8 percent sampling and survey instrument changes; of Black householders, 2.4 percent of Asian changes to data processing, such as householders, and 32.3 percent of American weighting and data imputation methods; Indian and Alaska Native householders. and changes to how the SPM is constructed. Data users should exercise caution when When feasible, the Census Bureau provides interpreting aggregate results for the data users with resources that allow them to Hispanic population or for race groups evaluate the impact of these survey changes because these populations consist of many across years. As a result, two estimates are distinct groups that differ in socioeconomic provided for reference years 2013, 2017, and characteristics, culture, and nativity. Data on 2019, which reflect years in which there were Hispanic origin were first collected in 1972. major changes to the survey and poverty Data on Asian and Pacific Islander origin and measure methodology. Given these changes, American Indian and Alaska Native origin historical comparisons should be made were first collected in 1987. More information with caution. In this report, estimates are is available at <[www.census.gov/programs-](http://www.census.gov/programs-surveys/cps.html) compared to published estimates for earlier [surveys/cps.html](http://www.census.gov/programs-surveys/cps.html)>. years when the questionnaire and processing
+non-Hispanic White as the comparison group for other race and Hispanic origin groups. Since Hispanic individuals may be any race, data in this report for the Hispanic population overlap with data for race
+
+10 The CPS ASEC is updated periodically to improve data quality. These improvements include changes to survey design, such as sampling and survey instrument changes; changes to data processing, such as weighting and data imputation methods; and changes to how the SPM is constructed. When feasible, the Census Bureau provides data users with resources that allow them to evaluate the impact of these survey changes across years. As a result, two estimates are provided for reference years 2013, 2017, and 2019, which reflect years in which there were major changes to the survey and poverty measure methodology. Given these changes, historical comparisons should be made with caution. In this report, estimates are compared to published estimates for earlier years when the questionnaire and processing
+
+groups. Of those who reported only one race, Hispanic origin was reported by 17.1 percent of White householders, 5.8 percent of Black householders, 2.4 percent of Asian householders, and 32.3 percent of American Indian and Alaska Native householders. Data users should exercise caution when interpreting aggregate results for the Hispanic population or for race groups because these populations consist of many distinct groups that differ in socioeconomic characteristics, culture, and nativity. Data on Hispanic origin were first collected in 1972. Data on Asian and Pacific Islander origin and American Indian and Alaska Native origin were first collected in 1987. More information is available at <[www.census.gov/programs- surveys/cps.html](http://www.census.gov/programs-surveys/cps.html)>.
 
 15
 
-Estimates for the Asian, American system changes did not result in statistically Indian and Alaska Native, and Two or More significant differences. When survey changes Races populations have large variances. This did have statistically significant effects on is a result of small sample sizes and the fact income or poverty estimates, comparisons that the CPS ASEC does not use separate are made by adjusting historical published population controls for weighting these estimates to approximate the magnitude of groups to national totals. The American these effects. More details on the adjustment Community Survey (ACS), based on a used for these comparisons are available at much larger sample of the population, is a <[www.census.gov/library/stories/2019/09/](http://www.census.gov/library/stories/2019/09/us-median-household-income-not-significantly-different-from-2017.html) better source for estimating and identifying [us-median-household-income-not-](http://www.census.gov/library/stories/2019/09/us-median-household-income-not-significantly-different-from-2017.html) changes for small subgroups of the [significantly-different-from-2017.html](http://www.census.gov/library/stories/2019/09/us-median-household-income-not-significantly-different-from-2017.html)>. population.
+system changes did not result in statistically significant differences. When survey changes did have statistically significant effects on income or poverty estimates, comparisons are made by adjusting historical published estimates to approximate the magnitude of these effects. More details on the adjustment used for these comparisons are available at <[www.census.gov/library/stories/2019/09/ us-median-household-income-not-significantly-different-from-2017.html](http://www.census.gov/library/stories/2019/09/us-median-household-income-not-significantly-different-from-2017.html)>.
+
+Estimates for the Asian, American Indian and Alaska Native, and Two or More Races populations have large variances. This is a result of small sample sizes and the fact that the CPS ASEC does not use separate population controls for weighting these groups to national totals. The American Community Survey (ACS), based on a much larger sample of the population, is a better source for estimating and identifying changes for small subgroups of the population.
 
 11 Official poverty rates for 18- to 64-year-
 
@@ -1156,20 +1098,15 @@ Official poverty rates for White and people (not necessarily including the Asian
 
 18
 
-|                                              | Official poverty rates for Black                |
-| -------------------------------------------- | ----------------------------------------------- |
-| family includes the householder and          | and Native American and Alaska Native           |
-| members related by the same categories.      | individuals were not statistically different in |
-| All such people (including related subfamily | 2023.                                           |
-| members) are considered as members of        |                                                 |
+family includes the householder and members related by the same categories. All such people (including related subfamily members) are considered as members of
+
+Official poverty rates for Black and Native American and Alaska Native individuals were not statistically different in 2023.
 
 19
 
-|                                              | The poverty-to-total-population ratios    |
-| -------------------------------------------- | ----------------------------------------- |
-| one family. To assign thresholds and produce | for Black and American Indian and Alaska  |
-| poverty estimates, unrelated individuals are | Native individuals were not statistically |
-| treated as single-person units.              | different in 2023.                        |
+one family. To assign thresholds and produce poverty estimates, unrelated individuals are treated as single-person units.
+
+The poverty-to-total-population ratios for Black and American Indian and Alaska Native individuals were not statistically different in 2023.
 
 13 In the report text and figures, families
 
@@ -1193,18 +1130,15 @@ The year-to-year increase in the SPM reported Asian regardless of whether they t
 
 24
 
-|                                              | In 2023, SPM rates were not statistically   |
-| -------------------------------------------- | ------------------------------------------- |
-| this report (text and figures) shows data    | different for Black and American Indian and |
-| using the first approach (race alone), along | Alaska Native individuals, American Indian  |
-| with estimates for Two or More Races. The    | and Alaska Native and Hispanic individuals, |
-| appendix tables show data using both         | and Asian individuals and those reporting   |
-| approaches. Primary use of the single-race   | Two or More Races.                          |
-| population does not imply that it is the     |                                             |
+this report (text and figures) shows data using the first approach (race alone), along with estimates for Two or More Races. The appendix tables show data using both approaches. Primary use of the single-race population does not imply that it is the
+
+In 2023, SPM rates were not statistically different for Black and American Indian and Alaska Native individuals, American Indian and Alaska Native and Hispanic individuals, and Asian individuals and those reporting Two or More Races.
 
 25
 
-Historical estimates are not shown preferred method of presenting or analyzing separately for American Indian and Alaska data. The Census Bureau uses a variety of Native or Two or More Races children due to approaches. In this report, the terms “White, small sample sizes with large variances. The not Hispanic” and “non-Hispanic White” are ACS, based on a much larger sample of the used interchangeably and refer to people population, is a better source for estimating who are not Hispanic and who reported and identifying changes for small subgroups White and no other race. This report uses of the population.
+preferred method of presenting or analyzing data. The Census Bureau uses a variety of approaches. In this report, the terms “White, not Hispanic” and “non-Hispanic White” are used interchangeably and refer to people who are not Hispanic and who reported White and no other race. This report uses
+
+Historical estimates are not shown separately for American Indian and Alaska Native or Two or More Races children due to small sample sizes with large variances. The ACS, based on a much larger sample of the population, is a better source for estimating and identifying changes for small subgroups of the population.
 
 26 30 34
 
@@ -1216,13 +1150,9 @@ The 2021 SPM rate for Asian children was not statistically different from the ra
 
 29 The official poverty threshold is annually adjusted using the CPI-U, while the SPM thresholds are based on the 5-year moving average of expenditures for a bundle of goods, lagged by a year.
 
-| The year-to-year increases in the three      | Median weekly work expenses were             |
-| -------------------------------------------- | -------------------------------------------- |
-| base SPM thresholds were not statistically   | $39.30 for 2023 using the 2023 SIPP. Medical |
-| different from each other. In addition,      | expenses include contributions toward the    |
-| the increase in the thresholds for owners    | cost of medical care and health insurance    |
-| without a mortgage (6.8 percent) was not     | premiums.                                    |
-| statistically different from the increase in |                                              |
+The year-to-year increases in the three base SPM thresholds were not statistically different from each other. In addition, the increase in the thresholds for owners without a mortgage (6.8 percent) was not statistically different from the increase in
+
+Median weekly work expenses were $39.30 for 2023 using the 2023 SIPP. Medical expenses include contributions toward the cost of medical care and health insurance premiums.
 
 35
 
@@ -4289,15 +4219,9 @@ The first NEWS release in February 2023 included a working paper that provided i
 
 February 2020 April 2020 Source: National Bureau of Economic Research, <[www.nber.org/ research/data/us-business-cycle-expansions-and-contractions](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)>.
 
-| three possible sources of bias     | The NEWS project plans to release |
-| ---------------------------------- | --------------------------------- |
-| documented in prior research       | additional years of statistics,   |
-| by improving weights to correct    | produce more timely estimates,    |
-| for unit nonresponse, improving    | and measure additional income     |
-| imputation to correct for missing  | concepts.                         |
-| information in survey and          |                                   |
-| administrative data, and combining | BUSINESS CYCLES—                  |
-| or replacing survey responses with | RECESSIONS                        |
+three possible sources of bias documented in prior research by improving weights to correct for unit nonresponse, improving imputation to correct for missing information in survey and administrative data, and combining or replacing survey responses with
+
+The NEWS project plans to release additional years of statistics, produce more timely estimates, and measure additional income concepts. **BUSINESS CYCLES— RECESSIONS**
 
 administrative data to correct for Business cycle peaks and troughs misreporting. used to delineate the beginning and end of recessions, as shown Reducing survey error using these in the text box “Business Cycles— techniques substantially affected Recessions,” are determined by key measures of well-being. Using the National Bureau of Economic these experimental methods, Research (NBER), a private median household income was research organization. The data estimated to be 6.3 percent points in the time-series figures higher than in survey estimates, in this report use July as a while the official poverty rate reference. According to the NBER was 1.1 percentage points lower. chronology, the most recent peak These differences were driven occurred in February 2020. The by subpopulations that were most recent trough occurred in disproportionately affected by April 2020. More information on survey error, like householders 65 business cycle dating is available years and older. For this group, at <[www.nber.org/research/](https://www.nber.org/research/business-cycle-dating) median household income was [business-cycle-dating](https://www.nber.org/research/business-cycle-dating)>. 27.3 percent higher than in survey estimates, while the official poverty rate was 3.3 percentage points lower.
 
@@ -4361,16 +4285,9 @@ estimates. In general, SAIPE estimates have lower variances than
 
 The SIPP provides both monthly and longitudinal data about labor force participation and income sources and amounts at the individual, family, and household levels by following the same respondents over time. Whereas the CPS ASEC provides reliable estimates of the net change from one year to the next in the overall distribution of economic characteristics for the whole population, it cannot show how these characteristics change for the same person, family, or household. By collecting monthly data for the same respondents over multiple years, the SIPP makes it possible to observe how economic characteristics
 
-| change at the individual level. This                            | The Census Bureau also welcomes |
-| --------------------------------------------------------------- | ------------------------------- |
-| yields insights into the dynamic                                | the comments and advice of data |
-| nature of these experiences, as                                 | and report users. If you have   |
-| well as the economic mobility of                                | suggestions or comments on this |
-| U.S. residents. Estimates from                                  | report, please write to:        |
-| these data are available in table packages, working papers, and | Liana E. Fox                    |
-| the Census Bureau’s P70 series                                  | Assistant Division Chief for    |
-| reports, all available at <www.                                 | Economic Characteristics        |
-| census.gov/programs-surveys/                                    | Social, Economic, and Housing   |
+change at the individual level. This yields insights into the dynamic nature of these experiences, as well as the economic mobility of U.S. residents. Estimates from these data are available in table packages, working papers, and the Census Bureau’s P70 series reports, all available at <[www. census.gov/programs-surveys/](http://www.census.gov/programs-surveys/sipp/library/publications.html)
+
+The Census Bureau also welcomes the comments and advice of data and report users. If you have suggestions or comments on this report, please write to: Liana E. Fox Assistant Division Chief for Economic Characteristics Social, Economic, and Housing
 
 [sipp/library/publications.html](http://www.census.gov/programs-surveys/sipp/library/publications.html)>. Statistics Division
 
