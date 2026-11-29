@@ -251,57 +251,51 @@ include family members, unmarried
 | Universe                        | Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined. | Official poverty measure universe, plus unrelated individuals under the age of 15.                                                                                                                                                  |
 | Time series                     | 1959–present.                                                                                                                               | 2009–present.                                                                                                                                                                                                                       |
 
-partners and their relatives, coresi- under the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
-
-10
-
-the age of 15, and foster children are given the official poverty status improvements. under the age of 22. Because of of the household reference person. these differences, official poverty **OFFICIAL POVERTY BY** The SPM does not replace the measure estimates are reported for **SELECTED CHARACTERISTICS** official poverty measure, nor is it families, while SPM estimates are designed to be used for program In 2023, the official poverty rate reported for resource units. Both eligibility or funding distribution. fell 0.4 percentage points to measures also provide estimates
+partners and their relatives, coresident unrelated children under the age of 15, and foster children under the age of 22. Because of these differences, official poverty measure estimates are reported for families, while SPM estimates are reported for resource units. Both measures also provide estimates for unrelated individuals.
 
 9
 
-The main differences in the two 11.1 percent, the first statistically for unrelated individuals. measures are summarized in the significant change in the official
-
-The difference in measurement “Differences in Poverty Measures” poverty rate since 2020 (Figure
-
-unit also leads to a difference in table. Updates to the SPM for 1 and Table A-1). There were 36.8
-
-universe: the SPM includes unre- 2023 can be found in Appendix B. million people in poverty in 2023,
-
-lated children under the age of 15, Additional details are available in not statistically different from
-
-while the official poverty measure the SPM technical documentation 2022. Of the demographic groups
-
-does not. To account for this differ- at <[https://www2.census.gov/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) presented in Figure 2, only one—
-
-ence, this report uses the designa- [programs-surveys/supplemental-](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) individuals reporting Two or More
+The difference in measurement unit also leads to a difference in universe: the SPM includes unrelated children under the age of 15, while the official poverty measure does not. To account for this difference, this report uses the designation “official
 
 \+
 
-tion “official ” when directly com- [poverty-measure/datasets/spm/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) Races—experienced an increase in
-
-paring the official and SPM poverty [spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. Comparisons poverty in 2023. Official poverty
+” when directly comparing the official and SPM poverty measures. Estimates of official
 
 \+
 
-measures. Estimates of official over time should be made with rates for the other demographic
+poverty add unrelated individuals
 
-poverty add unrelated individuals caution due to changes in survey groups either decreased or were
+#### Figure
 
-design, sampling, and instrument
+under the age of 15 to the official poverty universe. These individuals are given the official poverty status
 
-Figure **Number in Poverty and Poverty Rate Using the Official Poverty Measure to**
+changes, as well as data processing and methodological improvements.
 
-Numbers in millions Recession
+10
 
-Number in poverty  –— million
+of the household reference person. The SPM does not replace the official poverty measure, nor is it designed to be used for program eligibility or funding distribution. The main differences in the two measures are summarized in the “Differences in Poverty Measures” table. Updates to the SPM for 2023 can be found in Appendix B. Additional details are available in the SPM technical documentation at <[https://www2.census.gov/ programs-surveys/supplemental-poverty-measure/datasets/spm/ spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. Comparisons over time should be made with caution due to changes in survey design, sampling, and instrument
+
+**OFFICIAL POVERTY BY SELECTED CHARACTERISTICS** In 2023, the official poverty rate fell 0.4 percentage points to 11.1 percent, the first statistically significant change in the official poverty rate since 2020 (Figure 1 and Table A-1). There were 36.8 million people in poverty in 2023, not statistically different from 2022. Of the demographic groups presented in Figure 2, only one— individuals reporting Two or More Races—experienced an increase in poverty in 2023. Official poverty rates for the other demographic groups either decreased or were
+
+#### Number in Poverty and Poverty Rate Using the Official Poverty Measure to
+
+#### Numbers in millions
 
 #### Percent
 
-Poverty rate
+–   —
+
+#### Recession
+
+#### Number in poverty
+
+–— million
+
+#### Poverty rate
 
 #### percent
 
-–   — —
+—
 
 Note: Population as of March of the following year. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table A-3 for historical footnotes. The data points are placed at the midpoints of the respective years. Information on recessions is available in Appendix C. Information on confidentially protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 1960 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -607,9 +601,9 @@ Less than full-time year-round   –
 
 Did not work   \*
 
-Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
-
 #### Percent
+
+Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
 
 1 Population limited to individuals 25 years and older. In 2023, the overall Supplemental Poverty Measure (SPM) rate for this group was 12.1 percent.
 
@@ -866,67 +860,55 @@ Official 18–64
 
 Note: Official includes unrelated individuals under age 15. Population as of March of the following year. The Supplemental Poverty Measure (SPM) estimates for 2019 and beyond reflect the implementation of revised SPM methodology. More information is available in the SPM technical documenation at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table B-2 for historical footnotes. The data points are placed at the midpoints of the respective years. More information on recessions is available in Appendix C. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
-### DISTRIBUTION OF PEOPLE BY INCOME-TO-POVERTY RATIOS: 2023
-
-The methodological differences between the official poverty measure and the SPM not only result in different poverty rates, but also affect the entire distribution of income-to-poverty ratios. These ratios indicate how close someone’s income or resources are to the poverty line by dividing their resources by their poverty
-
-Figure 9.
-
-threshold. If the resulting ratio is A smaller share of the total popubelow 0.5, for example, it indi- lation had incomes below half of cates that income or resources fall their poverty threshold using the below 50 percent of the poverty SPM (4.4 percent) than the official
+**DISTRIBUTION OF PEOPLE** threshold. If the resulting ratio is A smaller share of the total popu-**BY INCOME-TO-POVERTY** below 0.5, for example, it indi- lation had incomes below half of **RATIOS: 2023** cates that income or resources fall their poverty threshold using the
 
 \+
 
-threshold; if it were more than 2.0, it would indicate that income or resources were more than twice the poverty threshold. Figure 9 compares the distribution of the SPM and official
-
-methodology (5.2 percent). In the middle of the distribution, more individuals had income-to-poverty ratios in the 0.50 to 0.99, 1.00 to 1.99, and 2.00 to 3.99 ratio cat-
+below 50 percent of the poverty SPM (4.4 percent) than the official The methodological differences threshold; if it were more than 2.0, methodology (5.2 percent). In the between the official poverty it would indicate that income or middle of the distribution, more measure and the SPM not only resources were more than twice individuals had income-to-poverty result in different poverty rates, the poverty threshold. Figure ratios in the 0.50 to 0.99, 1.00 to but also affect the entire distribu-9 compares the distribution of 1.99, and 2.00 to 3.99 ratio cattion of income-to-poverty ratios.
 
 \+
 
-measure’s egories when using the SPM than income-to-poverty ratio categories when using the official
+the SPM and official measure’s egories when using the SPM than These ratios indicate how close
 
 \+
 
-measure. for the total population and major At the top of the distribution, age categories (Table B-5).
+income-to-poverty ratio categories when using the official measure. someone’s income or resources for the total population and major At the top of the distribution, are to the poverty line by dividing
 
 32
 
-about twice as many people had incomes 4.00 or more times the
+age categories (Table B-5). about twice as many people had their resources by their poverty incomes 4.00 or more times the
 
-#### Distribution of People by Income-to-Poverty Ratios and Age: 2023
+Figure 9. **Distribution of People by Income-to-Poverty Ratios and Age: 2023**
 
-(In percent) Official TOTAL POPULATION Less than
+#### (In percent)
 
-#### to
+Official Poverty Measure Supplemental Poverty Measure TOTAL POPULATION Less than
 
-Poverty Measure Supplemental Poverty Measure
-
-to     to
+to   to     to
 
 or more
 
-#### Under Years Less than
+Under Years Less than
 
-to     to    to
-
-or more
-
-#### to Years Less than
-
-to  to  to
-
-#### or more
-
-#### Years and Older Less than
-
-to                 to     to
+to   to    to
 
 or more
 
-#### Note: Official
+to Years Less than
+
+to   to    to
+
+or more
+
+Years and Older Less than
+
+to   to     to
+
+or more
 
 \+
 
-includes unrelated individuals under the age of 15. Population as of March of the following year. Details may not sum to totals due to rounding. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
+Note: Official includes unrelated individuals under the age of 15. Population as of March of the following year. Details may not sum to totals due to rounding. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
 poverty threshold using the offi- Considering age, the share of was the lowest of the three age
 
@@ -980,7 +962,7 @@ Federal income tax ‘
 
 Work expenses ”‘—
 
-#### FICA ”‘’
+### FICA ”‘’
 
 Medical expenses ‘”
 
@@ -1162,12 +1144,20 @@ great-aunt. This family’s 2023 thresholds from previous years, curpoverty thre
 
 Size of family unit
 
-- One person (unrelated individual): Under 65 years — 65
-- years and over
-
-Two people: Householder under 65 years . . . . . . . Householder 65 years and over . . . .
-
-Three people … Four people … Five people … Six people … Seven people … Eight people … Nine people or more …
+| One person (unrelated individual): |        |
+| ---------------------------------- | ------ |
+| Under 65 years                     | 15,852 |
+| 65 years and over                  | 14,614 |
+| Two people:                        |        |
+| Householder under 65 years         | 20,404 |
+| Householder 65 years and over      | 18,418 |
+| Three people                       | 23,834 |
+| Four people                        | 31,428 |
+| Five people                        | 37,901 |
+| Six people                         | 43,593 |
+| Seven people                       | 50,159 |
+| Eight people                       | 56,099 |
+| Nine people or more                | 67,483 |
 
 Source: U.S. Census Bureau, 2024.
 
@@ -1175,13 +1165,9 @@ Related children under 18 years old
 
 Eight or None One Two Three Four Five Six Seven more
 
-15,852 14,614
+21,002 20,923
 
-| 20,404 | 21,002 |
-| ------ | ------ |
-| 18,418 | 20,923 |
-
-23,834 24,526 24,549 31,428 31,942 30,900 31,008 37,901 38,452 37,275 36,363 35,807 43,593 43,766 42,864 41,999 40,714 39,952 50,159 50,472 49,393 48,640 47,238 45,602 43,808 56,099 56,594 55,575 54,683 53,416 51,809 50,136 49,710 67,483 67,810 66,908 66,151 64,908 63,198 61,651 61,268 58,907
+24,526 24,549 31,942 30,900 31,008 38,452 37,275 36,363 35,807 43,766 42,864 41,999 40,714 39,952 50,472 49,393 48,640 47,238 45,602 43,808 56,594 55,575 54,683 53,416 51,809 50,136 49,710 67,810 66,908 66,151 64,908 63,198 61,651 61,268 58,907
 
 Measure,” available at <[www. census.gov/topics/income-poverty/ poverty/about/history-of-the-poverty-measure.html](http://www.census.gov/topics/income-poverty/poverty/about/history-of-the-poverty-measure.html)>, or “The Development of the Orshansky Poverty Thresholds and Their Subsequent History as the Official U.S. Poverty Measure” by Gordon M. Fischer, available at <[http:// www.census.gov/library/working- papers/1997/demo/fisher-02.html](http://www.census.gov/library/working-papers/1997/demo/fisher-02.html)>.
 
@@ -1290,23 +1276,13 @@ people who were members dur- Washington, DC, 2015, <[www.census.gov/](http://www
 
 ing all or part of the previous year [content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf](http://www.census.gov/content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf)>.
 
-19 Table A-1. Poverty in the United States: 2023 **People in Poverty by Selected Characteristics: 2022 and 2023**—Con.
+19 Poverty in the United States: 2023 Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Con.
 
-(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <
+(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-2022
+2022 2023 Change in poverty Below poverty Below poverty (2023 less 2022) Characteristic Margin of Margin of Margin of Margin of Total Number error¹ (±) Percent error¹ (±) Total Number error¹ (±) Percent error¹ (±) Number Percent
 
-Characteristic Margin of Total Number error¹ (±)
-
-### PEOPLE
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
-
-2023 Change in poverty Below poverty Below poverty (2023 less 2022)
-
-Margin of Margin of Margin of Percent error¹ (±) Total Number error¹ (±) Percent error¹ (±) Number Percent
-
-Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 \*–0.4
+PEOPLE Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 \*–0.4
 
 | Race² and Hispanic Origin         |         |        |     |      |     |         |        |     |      |     |          |        |
 | --------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
@@ -1318,13 +1294,13 @@ Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 \*�
 | Two or More Races                 | 9,674   | 1,180  | 144 | 12.2 | 1.4 | 10,250  | 1,478  | 167 | 14.4 | 1.5 | \*298    | \*2.2  |
 | Hispanic (any race)               | 63,790  | 10,780 | 491 | 16.9 | 0.8 | 65,400  | 10,890 | 475 | 16.6 | 0.7 | 111      | –0.2   |
 
-#### Sex
+### Sex
 
 | Male   | 163,100 | 17,100 | 513 | 10.5 | 0.3 | 163,600 | 16,720 | 493 | 10.2 | 0.3 | –387 | –0.3   |
 | ------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ---- | ------ |
 | Female | 167,000 | 20,820 | 589 | 12.5 | 0.4 | 168,200 | 20,070 | 548 | 11.9 | 0.3 | –745 | \*–0.5 |
 
-#### Age
+### Age
 
 | Under 18 years     | 71,950  | 10,780 | 433 | 15.0 | 0.6 | 72,220  | 11,020 | 449 | 15.3 | 0.6 | 234      | 0.3    |
 | ------------------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
@@ -1339,7 +1315,7 @@ Nativity
 | Naturalized citizen | 23,920  | 2,257  | 162 | 9.4  | 0.7 | 24,860  | 2,297  | 197 | 9.2  | 0.7 | 40       | –0.2   |
 | Not a citizen       | 24,810  | 4,671  | 314 | 18.8 | 1.1 | 26,350  | 4,960  | 295 | 18.8 | 1.0 | 289      | Z      |
 
-#### Region
+### Region
 
 | Northeast                              | 56,310  | 6,083  | 410 | 10.8 | 0.7 | 56,110  | 5,507  | 350 | 9.8  | 0.6 | \*–575 | \*–1.0 |
 | -------------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------ | ------ |
@@ -1362,7 +1338,7 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 
 2022 2023 Change in poverty Below poverty Below poverty (2023 less 2022) Characteristic Margin of Margin of Margin of Margin of Total Number error¹ (±) Percent error¹ (±) Total Number error¹ (±) Percent error¹ (±) Number Percent
 
-#### Work Experience
+### Work Experience
 
 | Total, 18 to 64 years old       | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | \*–1,238 | \*–0.6 |
 | ------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
@@ -1375,7 +1351,7 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 | With a disability               | 15,860  | 3,801  | 205 | 24.0 | 1.1 | 16,540  | 3,681  | 190 | 22.3 | 1.0 | –120     | \*–1.7 |
 | With no disability              | 183,500 | 17,370 | 543 | 9.5  | 0.3 | 182,900 | 16,270 | 472 | 8.9  | 0.3 | \*–1,101 | \*–0.6 |
 
-#### Educational Attainment
+### Educational Attainment
 
 | Total, 25 years old and older | 227,700 | 22,480 | 615 | 9.9  | 0.3 | 229,800 | 21,750 | 519 | 9.5  | 0.2 | \*–724 | \*–0.4 |
 | ----------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------ | ------ |
@@ -1390,13 +1366,9 @@ Poverty in the United States: 2023 separately due to sample size. ³ Information
 
 21 Poverty in the United States: 2023 Table A-2. **Families and People in Poverty by Type of Family: 2022 and 2023**
 
-(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <
+(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-2022
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
-
-2023 Change in poverty Below poverty Below poverty (2023 less 2022) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Total Number (±) Percent (±) Number Percent
+2022 2023 Change in poverty Below poverty Below poverty (2023 less 2022) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Total Number (±) Percent (±) Number Percent
 
 - FAMILIES Primary Families²
 - 84,350 7,400 258 8.8 0.3 84,710 7,009 250 8.3 0.3 \*–390 \*–0.5 Married-couple
@@ -1719,200 +1691,131 @@ Footnotes available at end of table.
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
-(Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at < [cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
+(Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Race, Hispanic origin, and year
+All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
 
 1
 
-Below poverty
+Below poverty Below poverty Below poverty Below poverty origin, and year Total Number Percent Total Number Percent Total Number Percent Total Number Percent
 
-Total Number Percent
-
-1982 … 195,900 23,520 1981
+1982 … 195,900 23,520 12.0 50,920 8,678 17.0 121,800 11,970 9.8 23,230 2,870 12.4
 
 18
 
- … 194,500 21,550 1980 … 192,900 19,700
-
-1979
+| 1981 | 194,500 | 21,550 | 11.1 | 51,140 | 7,785 | 15.2 | 120,600 | 10,790 | 8.9 | 22,790 | 2,978 | 13.1 |
+| ---- | ------- | ------ | ---- | ------ | ----- | ---- | ------- | ------ | --- | ------ | ----- | ---- |
+| 1980 | 192,900 | 19,700 | 10.2 | 51,650 | 7,181 | 13.9 | 118,900 | 9,478  | 8.0 | 22,330 | 3,042 | 13.6 |
 
 19
 
-|      | 191,700 | 17,210 |
-| ---- | ------- | ------ |
-| 1978 | 186,500 | 16,260 |
-| 1977 | 185,300 | 16,420 |
-| 1976 | 184,200 | 16,710 |
-| 1975 | 183,200 | 17,770 |
-| 1974 |         |        |
+| 1979 | 191,700 | 17,210 | 9.0 | 52,260 | 6,193 | 11.8 | 117,600 | 8,110 | 6.9 | 21,900 | 2,911 | 13.3 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ----- | --- | ------ | ----- | ---- |
+| 1978 | 186,500 | 16,260 | 8.7 | 51,670 | 5,831 | 11.3 | 113,800 | 7,897 | 6.9 | 20,950 | 2,530 | 12.1 |
+| 1977 | 185,300 | 16,420 | 8.9 | 52,560 | 6,097 | 11.6 | 112,400 | 7,893 | 7.0 | 20,320 | 2,426 | 11.9 |
+| 1976 | 184,200 | 16,710 | 9.1 | 53,430 | 6,189 | 11.6 | 110,700 | 7,890 | 7.1 | 20,020 | 2,633 | 13.2 |
+| 1975 | 183,200 | 17,770 | 9.7 | 54,410 | 6,927 | 12.7 | 109,100 | 8,210 | 7.5 | 19,650 | 2,634 | 13.4 |
 
 20
 
- … 182,400 15,740 1973 … 181,200 15,140 1972
+| 1974 | 182,400 | 15,740 | 8.6 | 55,590 | 6,223 | 11.2 | 107,600 | 7,053 | 6.6 | 19,210 | 2,460 | 12.8 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ----- | --- | ------ | ----- | ---- |
+| 1973 | 181,200 | 15,140 | 8.4 | N      | N     | N    | N       | N     | N   | N      | 2,698 | 14.4 |
 
 21
 
- … 180,100 16,200 1971
+1972 … 180,100 16,200 9.0 N N N N N N N 3,072 16.8
 
 22
 
- … 179,400 17,780 1970 … 177,400 17,480
-
-| 1969 | 175,300 | 16,660 |
-| ---- | ------- | ------ |
-| 1968 | 173,700 | 17,400 |
-| 1967 |         |        |
+| 1971 | 179,400 | 17,780 | 9.9  | N   | N   | N   | N   | N   | N   | N      | 3,605 | 19.9 |
+| ---- | ------- | ------ | ---- | --- | --- | --- | --- | --- | --- | ------ | ----- | ---- |
+| 1970 | 177,400 | 17,480 | 9.9  | N   | N   | N   | N   | N   | N   | N      | 4,011 | 22.6 |
+| 1969 | 175,300 | 16,660 | 9.5  | N   | N   | N   | N   | N   | N   | N      | 4,052 | 23.3 |
+| 1968 | 173,700 | 17,400 | 10.0 | N   | N   | N   | N   | N   | N   | 17,060 | 3,939 | 23.1 |
 
 23
 
-|      | 172,000 | 18,980 |
-| ---- | ------- | ------ |
-| 1966 | 170,200 | 19,290 |
-| 1965 | 168,700 | 22,500 |
-| 1960 | 158,900 | 28,310 |
+| 1967 | 172,000 | 18,980 | 11.0 | N   | N   | N   | N   | N   | N   | 16,790 | 4,646 | 27.7 |
+| ---- | ------- | ------ | ---- | --- | --- | --- | --- | --- | --- | ------ | ----- | ---- |
+| 1966 | 170,200 | 19,290 | 11.3 | N   | N   | N   | N   | N   | N   | 16,510 | 4,357 | 26.4 |
+| 1965 | 168,700 | 22,500 | 13.3 | N   | N   | N   | N   | N   | N   | N      | N     | N    |
+| 1960 | 158,900 | 28,310 | 17.8 | N   | N   | N   | N   | N   | N   | N      | N     | N    |
 
-1959 … 157,000 28,480
+1959 … 157,000 28,480 18.1 N N N N N N N 4,744 33.1
 
 ### WHITE ALONE, NOT HISPANIC
 
-| 2023 | 192,600 | 14,890 |
-| ---- | ------- | ------ |
-| 2022 | 193,200 | 16,690 |
-| 2021 | 194,300 | 15,800 |
-| 2020 |         |        |
+| 2023 | 192,600 | 14,890 | 7.7 | 34,860 | 3,029 | 8.7 | 114,100 | 8,704 | 7.6 | 43,690 | 3,154 | 7.2 |
+| ---- | ------- | ------ | --- | ------ | ----- | --- | ------- | ----- | --- | ------ | ----- | --- |
+| 2022 | 193,200 | 16,690 | 8.6 | 34,930 | 3,371 | 9.7 | 115,300 | 9,805 | 8.5 | 42,970 | 3,510 | 8.2 |
+| 2021 | 194,300 | 15,800 | 8.1 | 35,900 | 3,162 | 8.8 | 116,600 | 9,289 | 8.0 | 41,850 | 3,354 | 8.0 |
 
 2
 
- … 195,100 16,040
+2020 … 195,100 16,040 8.2 36,450 3,593 9.9 117,800 9,677 8.2 40,860 2,768 6.8
 
-| 2019 | 194,600 | 14,150 |
-| ---- | ------- | ------ |
-| 2018 | 194,800 | 15,730 |
-| 2017 |         |        |
+| 2019 | 194,600 | 14,150 | 7.3 | 36,390 | 3,030 | 8.3 | 116,800 | 8,321 | 7.1 | 41,440 | 2,801 | 6.8 |
+| ---- | ------- | ------ | --- | ------ | ----- | --- | ------- | ----- | --- | ------ | ----- | --- |
+| 2018 | 194,800 | 15,730 | 8.1 | 36,620 | 3,265 | 8.9 | 118,000 | 9,510 | 8.1 | 40,220 | 2,951 | 7.3 |
 
 3
 
-|      | 195,200 | 16,620 |
-| ---- | ------- | ------ |
-| 2017 | 195,300 | 16,990 |
-| 2016 | 195,200 | 17,260 |
-| 2015 | 195,500 | 17,790 |
-| 2014 | 195,200 | 19,650 |
-| 2013 |         |        |
+| 2017 | 195,200 | 16,620 | 8.5  | 37,120 | 3,793 | 10.2 | 119,000 | 9,884  | 8.3  | 39,130 | 2,942 | 7.5 |
+| ---- | ------- | ------ | ---- | ------ | ----- | ---- | ------- | ------ | ---- | ------ | ----- | --- |
+| 2017 | 195,300 | 16,990 | 8.7  | 37,050 | 4,026 | 10.9 | 119,100 | 10,230 | 8.6  | 39,130 | 2,737 | 7.0 |
+| 2016 | 195,200 | 17,260 | 8.8  | 37,490 | 4,050 | 10.8 | 119,800 | 10,530 | 8.8  | 37,950 | 2,687 | 7.1 |
+| 2015 | 195,500 | 17,790 | 9.1  | 37,860 | 4,563 | 12.1 | 120,900 | 10,810 | 8.9  | 36,680 | 2,411 | 6.6 |
+| 2014 | 195,200 | 19,650 | 10.1 | 38,060 | 4,679 | 12.3 | 121,400 | 12,170 | 10.0 | 35,730 | 2,801 | 7.8 |
 
 4
 
- … 195,100 19,550 2013
+2013 … 195,100 19,550 10.0 38,170 5,116 13.4 121,600 11,690 9.6 35,320 2,745 7.8
 
 5
 
- … 195,200 18,800 2012 … 195,100 18,940 2011 … 195,000 19,170 2010
+| 2013 | 195,200 | 18,800 | 9.6 | 38,400 | 4,094 | 10.7 | 122,000 | 12,130 | 9.9 | 34,780 | 2,569 | 7.4 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ------ | --- | ------ | ----- | --- |
+| 2012 | 195,100 | 18,940 | 9.7 | 38,760 | 4,782 | 12.3 | 122,200 | 11,830 | 9.7 | 34,130 | 2,324 | 6.8 |
+| 2011 | 195,000 | 19,170 | 9.8 | 38,960 | 4,850 | 12.5 | 123,100 | 12,110 | 9.8 | 32,900 | 2,210 | 6.7 |
 
 6
 
- … 194,800 19,250
+2010 … 194,800 19,250 9.9 39,440 4,866 12.3 123,700 12,230 9.9 31,620 2,155 6.8
 
-| 2009 | 197,200 | 18,530 |
-| ---- | ------- | ------ |
-| 2008 | 196,900 | 17,020 |
-| 2007 | 196,600 | 16,030 |
-| 2006 | 196,000 | 16,010 |
-| 2005 | 195,600 | 16,230 |
-| 2004 |         |        |
+| 2009 | 197,200 | 18,530 | 9.4 | 40,920 | 4,850 | 11.9 | 125,500 | 11,660 | 9.3 | 30,740 | 2,022 | 6.6 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ------ | --- | ------ | ----- | --- |
+| 2008 | 196,900 | 17,020 | 8.6 | 41,310 | 4,364 | 10.6 | 125,500 | 10,380 | 8.3 | 30,150 | 2,280 | 7.6 |
+| 2007 | 196,600 | 16,030 | 8.2 | 41,980 | 4,255 | 10.1 | 125,200 | 9,598  | 7.7 | 29,440 | 2,179 | 7.4 |
+| 2006 | 196,000 | 16,010 | 8.2 | 42,210 | 4,208 | 10.0 | 124,800 | 9,761  | 7.8 | 28,990 | 2,044 | 7.0 |
+| 2005 | 195,600 | 16,230 | 8.3 | 42,520 | 4,254 | 10.0 | 124,300 | 9,708  | 7.8 | 28,700 | 2,264 | 7.9 |
 
 7
 
-|      | 195,100 | 16,910 |
-| ---- | ------- | ------ |
-| 2003 | 194,600 | 15,900 |
-| 2002 | 194,100 | 15,570 |
+| 2004 | 195,100 | 16,910 | 8.7 | 42,980 | 4,519 | 10.5 | 123,500 | 10,240 | 8.3 | 28,640 | 2,153 | 7.5 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ------ | --- | ------ | ----- | --- |
+| 2003 | 194,600 | 15,900 | 8.2 | 43,150 | 4,233 | 9.8  | 123,100 | 9,391  | 7.6 | 28,340 | 2,277 | 8.0 |
+| 2002 | 194,100 | 15,570 | 8.0 | 43,610 | 4,090 | 9.4  | 122,500 | 9,157  | 7.5 | 28,020 | 2,321 | 8.3 |
 
 ### WHITE, NOT HISPANIC
 
-2001 … 194,500 15,270 2000
+2001 … 194,500 15,270 7.8 44,100 4,194 9.5 122,500 8,811 7.2 27,970 2,266 8.1
 
 8
 
- … 193,700 14,370
-
-1999
+2000 … 193,700 14,370 7.4 44,240 4,018 9.1 121,500 8,130 6.7 27,950 2,218 7.9
 
 9
 
-|      | 192,600 | 14,740 |
-| ---- | ------- | ------ |
-| 1998 | 192,800 | 15,800 |
-| 1997 | 191,900 | 16,490 |
-| 1996 | 191,500 | 16,460 |
-| 1995 | 191,000 | 16,270 |
-| 1994 | 192,500 | 18,110 |
+| 1999 | 192,600 | 14,740 | 7.7 | 44,270 | 4,155 | 9.4  | 120,300 | 8,462 | 7.0 | 27,950 | 2,118 | 7.6 |
+| ---- | ------- | ------ | --- | ------ | ----- | ---- | ------- | ----- | --- | ------ | ----- | --- |
+| 1998 | 192,800 | 15,800 | 8.2 | 45,360 | 4,822 | 10.6 | 120,300 | 8,760 | 7.3 | 27,120 | 2,217 | 8.2 |
+| 1997 | 191,900 | 16,490 | 8.6 | 45,490 | 5,204 | 11.4 | 119,400 | 9,088 | 7.6 | 27,000 | 2,200 | 8.1 |
+| 1996 | 191,500 | 16,460 | 8.6 | 45,610 | 5,072 | 11.1 | 118,800 | 9,074 | 7.6 | 27,030 | 2,316 | 8.6 |
+| 1995 | 191,000 | 16,270 | 8.5 | 45,690 | 5,115 | 11.2 | 118,200 | 8,908 | 7.5 | 27,030 | 2,243 | 8.3 |
+| 1994 | 192,500 | 18,110 | 9.4 | 46,670 | 5,823 | 12.5 | 119,200 | 9,732 | 8.2 | 26,680 | 2,556 | 9.6 |
 
 Footnotes available at end of table.
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)
-
-| Under 18 years       | 18 to 64 years       | 65 years and over    |
-| -------------------- | -------------------- | -------------------- |
-| Below poverty        | Below poverty        | Below poverty        |
-| Total Number Percent | Total Number Percent | Total Number Percent |
-
-| 12.0 | 50,920 | 8,678 | 17.0 | 121,800 | 11,970 | 9.8 | 23,230 | 2,870 | 12.4 |
-| ---- | ------ | ----- | ---- | ------- | ------ | --- | ------ | ----- | ---- |
-| 11.1 | 51,140 | 7,785 | 15.2 | 120,600 | 10,790 | 8.9 | 22,790 | 2,978 | 13.1 |
-| 10.2 | 51,650 | 7,181 | 13.9 | 118,900 | 9,478  | 8.0 | 22,330 | 3,042 | 13.6 |
-| 9.0  | 52,260 | 6,193 | 11.8 | 117,600 | 8,110  | 6.9 | 21,900 | 2,911 | 13.3 |
-| 8.7  | 51,670 | 5,831 | 11.3 | 113,800 | 7,897  | 6.9 | 20,950 | 2,530 | 12.1 |
-| 8.9  | 52,560 | 6,097 | 11.6 | 112,400 | 7,893  | 7.0 | 20,320 | 2,426 | 11.9 |
-| 9.1  | 53,430 | 6,189 | 11.6 | 110,700 | 7,890  | 7.1 | 20,020 | 2,633 | 13.2 |
-| 9.7  | 54,410 | 6,927 | 12.7 | 109,100 | 8,210  | 7.5 | 19,650 | 2,634 | 13.4 |
-| 8.6  | 55,590 | 6,223 | 11.2 | 107,600 | 7,053  | 6.6 | 19,210 | 2,460 | 12.8 |
-| 8.4  | N      | N     | N    | N       | N      | N   | N      | 2,698 | 14.4 |
-| 9.0  | N      | N     | N    | N       | N      | N   | N      | 3,072 | 16.8 |
-| 9.9  | N      | N     | N    | N       | N      | N   | N      | 3,605 | 19.9 |
-| 9.9  | N      | N     | N    | N       | N      | N   | N      | 4,011 | 22.6 |
-| 9.5  | N      | N     | N    | N       | N      | N   | N      | 4,052 | 23.3 |
-| 10.0 | N      | N     | N    | N       | N      | N   | 17,060 | 3,939 | 23.1 |
-| 11.0 | N      | N     | N    | N       | N      | N   | 16,790 | 4,646 | 27.7 |
-| 11.3 | N      | N     | N    | N       | N      | N   | 16,510 | 4,357 | 26.4 |
-| 13.3 | N      | N     | N    | N       | N      | N   | N      | N     | N    |
-| 17.8 | N      | N     | N    | N       | N      | N   | N      | N     | N    |
-
-## 18.1 N N N N N N N 4,744 33.1
-
-| 7.7  | 34,860 | 3,029 | 8.7  | 114,100 | 8,704  | 7.6  | 43,690 | 3,154 | 7.2 |
-| ---- | ------ | ----- | ---- | ------- | ------ | ---- | ------ | ----- | --- |
-| 8.6  | 34,930 | 3,371 | 9.7  | 115,300 | 9,805  | 8.5  | 42,970 | 3,510 | 8.2 |
-| 8.1  | 35,900 | 3,162 | 8.8  | 116,600 | 9,289  | 8.0  | 41,850 | 3,354 | 8.0 |
-| 8.2  | 36,450 | 3,593 | 9.9  | 117,800 | 9,677  | 8.2  | 40,860 | 2,768 | 6.8 |
-| 7.3  | 36,390 | 3,030 | 8.3  | 116,800 | 8,321  | 7.1  | 41,440 | 2,801 | 6.8 |
-| 8.1  | 36,620 | 3,265 | 8.9  | 118,000 | 9,510  | 8.1  | 40,220 | 2,951 | 7.3 |
-| 8.5  | 37,120 | 3,793 | 10.2 | 119,000 | 9,884  | 8.3  | 39,130 | 2,942 | 7.5 |
-| 8.7  | 37,050 | 4,026 | 10.9 | 119,100 | 10,230 | 8.6  | 39,130 | 2,737 | 7.0 |
-| 8.8  | 37,490 | 4,050 | 10.8 | 119,800 | 10,530 | 8.8  | 37,950 | 2,687 | 7.1 |
-| 9.1  | 37,860 | 4,563 | 12.1 | 120,900 | 10,810 | 8.9  | 36,680 | 2,411 | 6.6 |
-| 10.1 | 38,060 | 4,679 | 12.3 | 121,400 | 12,170 | 10.0 | 35,730 | 2,801 | 7.8 |
-| 10.0 | 38,170 | 5,116 | 13.4 | 121,600 | 11,690 | 9.6  | 35,320 | 2,745 | 7.8 |
-| 9.6  | 38,400 | 4,094 | 10.7 | 122,000 | 12,130 | 9.9  | 34,780 | 2,569 | 7.4 |
-| 9.7  | 38,760 | 4,782 | 12.3 | 122,200 | 11,830 | 9.7  | 34,130 | 2,324 | 6.8 |
-| 9.8  | 38,960 | 4,850 | 12.5 | 123,100 | 12,110 | 9.8  | 32,900 | 2,210 | 6.7 |
-| 9.9  | 39,440 | 4,866 | 12.3 | 123,700 | 12,230 | 9.9  | 31,620 | 2,155 | 6.8 |
-| 9.4  | 40,920 | 4,850 | 11.9 | 125,500 | 11,660 | 9.3  | 30,740 | 2,022 | 6.6 |
-| 8.6  | 41,310 | 4,364 | 10.6 | 125,500 | 10,380 | 8.3  | 30,150 | 2,280 | 7.6 |
-| 8.2  | 41,980 | 4,255 | 10.1 | 125,200 | 9,598  | 7.7  | 29,440 | 2,179 | 7.4 |
-| 8.2  | 42,210 | 4,208 | 10.0 | 124,800 | 9,761  | 7.8  | 28,990 | 2,044 | 7.0 |
-| 8.3  | 42,520 | 4,254 | 10.0 | 124,300 | 9,708  | 7.8  | 28,700 | 2,264 | 7.9 |
-| 8.7  | 42,980 | 4,519 | 10.5 | 123,500 | 10,240 | 8.3  | 28,640 | 2,153 | 7.5 |
-| 8.2  | 43,150 | 4,233 | 9.8  | 123,100 | 9,391  | 7.6  | 28,340 | 2,277 | 8.0 |
-| 8.0  | 43,610 | 4,090 | 9.4  | 122,500 | 9,157  | 7.5  | 28,020 | 2,321 | 8.3 |
-| 7.8  | 44,100 | 4,194 | 9.5  | 122,500 | 8,811  | 7.2  | 27,970 | 2,266 | 8.1 |
-| 7.4  | 44,240 | 4,018 | 9.1  | 121,500 | 8,130  | 6.7  | 27,950 | 2,218 | 7.9 |
-| 7.7  | 44,270 | 4,155 | 9.4  | 120,300 | 8,462  | 7.0  | 27,950 | 2,118 | 7.6 |
-| 8.2  | 45,360 | 4,822 | 10.6 | 120,300 | 8,760  | 7.3  | 27,120 | 2,217 | 8.2 |
-| 8.6  | 45,490 | 5,204 | 11.4 | 119,400 | 9,088  | 7.6  | 27,000 | 2,200 | 8.1 |
-| 8.6  | 45,610 | 5,072 | 11.1 | 118,800 | 9,074  | 7.6  | 27,030 | 2,316 | 8.6 |
-| 8.5  | 45,690 | 5,115 | 11.2 | 118,200 | 8,908  | 7.5  | 27,030 | 2,243 | 8.3 |
-| 9.4  | 46,670 | 5,823 | 12.5 | 119,200 | 9,732  | 8.2  | 26,680 | 2,556 | 9.6 |
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
@@ -2204,38 +2107,39 @@ All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
 
 Below poverty Below poverty Below poverty Below poverty origin, and year Total Number Percent Total Number Percent Total Number Percent Total Number Percent
 
-ASIAN ALONE OR IN COMBINATION 2023 … 24,640 2,192 8.9 5,735 587 10.2 15,690 1,259 8.0 3,219 345 10.7 2022 … 24,310 2,002 8.2 5,678 441 7.8 15,510 1,164 7.5 3,127 398 12.7 2021 … 23,450 2,112 9.0 5,612 452 8.1 14,830 1,257 8.5 3,011 403 13.4 2020
+ASIAN ALONE OR IN COMBINATION 2023 … 24,640 2,192 8.9 5,735 587 10.2 15,690 1,259 8.0 3,219 345 10.7 2022 … 24,310 2,002 8.2 5,678 441 7.8 15,510 1,164 7.5 3,127 398 12.7 2021 … 23,450 2,112 9.0 5,612 452 8.1 14,830 1,257 8.5 3,011 403 13.4
 
 2
 
- … 22,920 1,827 8.0 5,565 445 8.0 14,610 1,071 7.3 2,747 311 11.3
+2020 … 22,920 1,827 8.0 5,565 445 8.0 14,610 1,071 7.3 2,747 311 11.3
 
 | 2019 | 22,440 | 1,588 | 7.1 | 5,234 | 329 | 6.3  | 14,480 | 1,007 | 7.0 | 2,724 | 252 | 9.3  |
 | ---- | ------ | ----- | --- | ----- | --- | ---- | ------ | ----- | --- | ----- | --- | ---- |
 | 2018 | 22,050 | 2,166 | 9.8 | 5,158 | 538 | 10.4 | 14,350 | 1,334 | 9.3 | 2,539 | 294 | 11.6 |
-| 2017 |        |       |     |       |     |      |        |       |     |       |     |      |
 
 3
 
-|      | 21,560 | 2,063 | 9.6  | 5,170 | 524 | 10.1 | 13,990 | 1,259 | 9.0  | 2,392 | 280 | 11.7 |
+| 2017 | 21,560 | 2,063 | 9.6  | 5,170 | 524 | 10.1 | 13,990 | 1,259 | 9.0  | 2,392 | 280 | 11.7 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ------ | ----- | ---- | ----- | --- | ---- |
 | 2017 | 21,510 | 2,104 | 9.8  | 5,133 | 537 | 10.5 | 13,970 | 1,303 | 9.3  | 2,408 | 263 | 10.9 |
 | 2016 | 20,760 | 2,062 | 9.9  | 4,922 | 495 | 10.1 | 13,580 | 1,301 | 9.6  | 2,253 | 266 | 11.8 |
 | 2015 | 20,040 | 2,234 | 11.1 | 4,728 | 539 | 11.4 | 13,130 | 1,443 | 11.0 | 2,176 | 252 | 11.6 |
 | 2014 | 19,690 | 2,268 | 11.5 | 4,792 | 577 | 12.0 | 12,830 | 1,390 | 10.8 | 2,059 | 301 | 14.6 |
-| 2013 |        |       |      |       |     |      |        |       |      |       |     |      |
 
 4
 
- … 19,180 2,398 12.5 4,900 628 12.8 12,390 1,457 11.8 1,889 312 16.5 2013
+2013 … 19,180 2,398 12.5 4,900 628 12.8 12,390 1,457 11.8 1,889 312 16.5
 
 5
 
- … 19,020 1,974 10.4 4,740 457 9.6 12,370 1,258 10.2 1,910 259 13.6 2012 … 18,170 2,072 11.4 4,557 570 12.5 11,910 1,291 10.8 1,703 211 12.4 2011 … 17,810 2,189 12.3 4,572 607 13.3 11,660 1,397 12.0 1,581 185 11.7 2010
+| 2013 | 19,020 | 1,974 | 10.4 | 4,740 | 457 | 9.6  | 12,370 | 1,258 | 10.2 | 1,910 | 259 | 13.6 |
+| ---- | ------ | ----- | ---- | ----- | --- | ---- | ------ | ----- | ---- | ----- | --- | ---- |
+| 2012 | 18,170 | 2,072 | 11.4 | 4,557 | 570 | 12.5 | 11,910 | 1,291 | 10.8 | 1,703 | 211 | 12.4 |
+| 2011 | 17,810 | 2,189 | 12.3 | 4,572 | 607 | 13.3 | 11,660 | 1,397 | 12.0 | 1,581 | 185 | 11.7 |
 
 6
 
- … 17,240 2,064 12.0 4,308 586 13.6 11,410 1,265 11.1 1,515 214 14.1
+2010 … 17,240 2,064 12.0 4,308 586 13.6 11,410 1,265 11.1 1,515 214 14.1
 
 | 2009 | 15,270 | 1,901 | 12.4 | 3,996 | 531 | 13.3 | 9,898 | 1,154 | 11.7 | 1,378 | 216 | 15.7 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | ----- | ---- | ----- | --- | ---- |
@@ -2243,11 +2147,10 @@ ASIAN ALONE OR IN COMBINATION 2023 … 24,640 2,192 8.9 5,735 587 10.2 15,690 1,
 | 2007 | 14,430 | 1,467 | 10.2 | 3,606 | 431 | 11.9 | 9,531 | 892   | 9.4  | 1,293 | 144 | 11.2 |
 | 2006 | 14,330 | 1,447 | 10.1 | 3,573 | 408 | 11.4 | 9,553 | 897   | 9.4  | 1,205 | 142 | 11.8 |
 | 2005 | 13,730 | 1,501 | 10.9 | 3,472 | 359 | 10.3 | 9,115 | 999   | 11.0 | 1,144 | 144 | 12.6 |
-| 2004 |        |       |      |       |     |      |       |       |      |       |     |      |
 
 7
 
-|      | 13,290 | 1,295 | 9.7  | 3,406 | 329 | 9.7  | 8,780 | 819 | 9.3  | 1,104 | 147 | 13.3 |
+| 2004 | 13,290 | 1,295 | 9.7  | 3,406 | 329 | 9.7  | 8,780 | 819 | 9.3  | 1,104 | 147 | 13.3 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | ----- | --- | ---- |
 | 2003 | 12,890 | 1,527 | 11.8 | 3,316 | 420 | 12.7 | 8,510 | 956 | 11.2 | 1,065 | 152 | 14.2 |
 | 2002 | 12,490 | 1,243 | 10.0 | 3,199 | 353 | 11.0 | 8,292 | 804 | 9.7  | 995   | 86  | 8.7  |
@@ -2258,38 +2161,38 @@ ASIAN ALONE OR IN COMBINATION 2023 … 24,640 2,192 8.9 5,735 587 10.2 15,690 1,
 | ---- | ------ | ----- | --- | ----- | --- | ---- | ------ | ----- | --- | ----- | --- | ---- |
 | 2022 | 21,590 | 1,866 | 8.6 | 4,267 | 377 | 8.8  | 14,290 | 1,097 | 7.7 | 3,034 | 392 | 12.9 |
 | 2021 | 20,680 | 1,922 | 9.3 | 4,199 | 371 | 8.8  | 13,580 | 1,167 | 8.6 | 2,900 | 385 | 13.3 |
-| 2020 |        |       |     |       |     |      |        |       |     |       |     |      |
 
 2
 
- … 20,350 1,645 8.1 4,284 358 8.4 13,420 985 7.3 2,646 302 11.4
+2020 … 20,350 1,645 8.1 4,284 358 8.4 13,420 985 7.3 2,646 302 11.4
 
 | 2019 | 19,930 | 1,464 | 7.3  | 3,916 | 286 | 7.3  | 13,370 | 932   | 7.0 | 2,638 | 246 | 9.3  |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ------ | ----- | --- | ----- | --- | ---- |
 | 2018 | 19,770 | 1,996 | 10.1 | 3,998 | 453 | 11.3 | 13,290 | 1,254 | 9.4 | 2,479 | 289 | 11.7 |
-| 2017 |        |       |      |       |     |      |        |       |     |       |     |      |
 
 3
 
-|      | 19,530 | 1,891 | 9.7  | 4,058 | 420 | 10.4 | 13,120 | 1,193 | 9.1  | 2,348 | 277 | 11.8 |
+| 2017 | 19,530 | 1,891 | 9.7  | 4,058 | 420 | 10.4 | 13,120 | 1,193 | 9.1  | 2,348 | 277 | 11.8 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ------ | ----- | ---- | ----- | --- | ---- |
 | 2017 | 19,480 | 1,953 | 10.0 | 4,019 | 455 | 11.3 | 13,100 | 1,244 | 9.5  | 2,358 | 255 | 10.8 |
 | 2016 | 18,880 | 1,908 | 10.1 | 3,875 | 430 | 11.1 | 12,800 | 1,217 | 9.5  | 2,209 | 261 | 11.8 |
 | 2015 | 18,240 | 2,078 | 11.4 | 3,786 | 466 | 12.3 | 12,330 | 1,360 | 11.0 | 2,130 | 252 | 11.8 |
 | 2014 | 17,790 | 2,137 | 12.0 | 3,750 | 524 | 14.0 | 12,010 | 1,314 | 10.9 | 2,029 | 299 | 14.7 |
-| 2013 |        |       |      |       |     |      |        |       |      |       |     |      |
 
 4
 
- … 17,260 2,255 13.1 3,766 555 14.7 11,650 1,393 12.0 1,845 307 16.7 2013
+2013 … 17,260 2,255 13.1 3,766 555 14.7 11,650 1,393 12.0 1,845 307 16.7
 
 5
 
- … 17,060 1,785 10.5 3,651 367 10.1 11,530 1,162 10.1 1,881 256 13.6 2012 … 16,420 1,921 11.7 3,596 497 13.8 11,150 1,220 10.9 1,669 205 12.3 2011 … 16,090 1,973 12.3 3,657 494 13.5 10,870 1,297 11.9 1,555 182 11.7 2010
+| 2013 | 17,060 | 1,785 | 10.5 | 3,651 | 367 | 10.1 | 11,530 | 1,162 | 10.1 | 1,881 | 256 | 13.6 |
+| ---- | ------ | ----- | ---- | ----- | --- | ---- | ------ | ----- | ---- | ----- | --- | ---- |
+| 2012 | 16,420 | 1,921 | 11.7 | 3,596 | 497 | 13.8 | 11,150 | 1,220 | 10.9 | 1,669 | 205 | 12.3 |
+| 2011 | 16,090 | 1,973 | 12.3 | 3,657 | 494 | 13.5 | 10,870 | 1,297 | 11.9 | 1,555 | 182 | 11.7 |
 
 6
 
- … 15,610 1,899 12.2 3,431 494 14.4 10,700 1,191 11.1 1,484 214 14.4
+2010 … 15,610 1,899 12.2 3,431 494 14.4 10,700 1,191 11.1 1,484 214 14.4
 
 | 2009 | 14,010 | 1,746 | 12.5 | 3,311 | 463 | 14.0 | 9,344 | 1,069 | 11.4 | 1,350 | 213 | 15.8 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | ----- | ---- | ----- | --- | ---- |
@@ -2297,11 +2200,10 @@ ASIAN ALONE OR IN COMBINATION 2023 … 24,640 2,192 8.9 5,735 587 10.2 15,690 1,
 | 2007 | 13,260 | 1,349 | 10.2 | 2,980 | 374 | 12.5 | 9,012 | 832   | 9.2  | 1,265 | 143 | 11.3 |
 | 2006 | 13,180 | 1,353 | 10.3 | 2,956 | 360 | 12.2 | 9,039 | 851   | 9.4  | 1,182 | 142 | 12.0 |
 | 2005 | 12,580 | 1,402 | 11.1 | 2,871 | 317 | 11.1 | 8,591 | 941   | 11.0 | 1,118 | 143 | 12.8 |
-| 2004 |        |       |      |       |     |      |       |       |      |       |     |      |
 
 7
 
-|      | 12,230 | 1,201 | 9.8  | 2,854 | 281 | 9.9  | 8,294 | 774 | 9.3  | 1,083 | 146 | 13.5 |
+| 2004 | 12,230 | 1,201 | 9.8  | 2,854 | 281 | 9.9  | 8,294 | 774 | 9.3  | 1,083 | 146 | 13.5 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | ----- | --- | ---- |
 | 2003 | 11,860 | 1,401 | 11.8 | 2,759 | 344 | 12.5 | 8,044 | 907 | 11.3 | 1,052 | 151 | 14.3 |
 | 2002 | 11,540 | 1,161 | 10.1 | 2,683 | 315 | 11.7 | 7,881 | 764 | 9.7  | 977   | 82  | 8.4  |
@@ -2318,85 +2220,84 @@ All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
 
 Below poverty Below poverty Below poverty Below poverty origin, and year Total Number Percent Total Number Percent Total Number Percent Total Number Percent
 
-ASIAN AND PACIFIC ISLANDER 2001 … 12,470 1,275 10.2 3,215 369 11.5 8,352 814 9.7 899 92 10.2 2000
+ASIAN AND PACIFIC ISLANDER 2001 … 12,470 1,275 10.2 3,215 369 11.5 8,352 814 9.7 899 92 10.2
 
 8
 
- … 12,670 1,258 9.9 3,294 420 12.7 8,500 756 8.9 878 82 9.3
-
-1999
+2000 … 12,670 1,258 9.9 3,294 420 12.7 8,500 756 8.9 878 82 9.3
 
 9
 
-|      | 11,960 | 1,285 | 10.7 | 3,212 | 381 | 11.9 | 7,879 | 807 | 10.2 | 864 | 96  | 11.1 |
+| 1999 | 11,960 | 1,285 | 10.7 | 3,212 | 381 | 11.9 | 7,879 | 807 | 10.2 | 864 | 96  | 11.1 |
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 1998 | 10,870 | 1,360 | 12.5 | 3,137 | 564 | 18.0 | 6,951 | 698 | 10.0 | 785 | 97  | 12.4 |
 | 1997 | 10,480 | 1,468 | 14.0 | 3,096 | 628 | 20.3 | 6,680 | 753 | 11.3 | 705 | 87  | 12.3 |
 | 1996 | 10,050 | 1,454 | 14.5 | 2,924 | 571 | 19.5 | 6,484 | 821 | 12.7 | 647 | 63  | 9.7  |
-| 1995 |        |       |      |       |     |      |       |     |      |     |     |      |
 
 10
 
- … 9,644 1,411 14.6 2,900 564 19.5 6,123 757 12.4 622 89 14.3 1994
+1995 … 9,644 1,411 14.6 2,900 564 19.5 6,123 757 12.4 622 89 14.3
 
 11
 
- … 6,654 974 14.6 1,739 318 18.3 4,401 589 13.4 513 67 13.0 1993
+1994 … 6,654 974 14.6 1,739 318 18.3 4,401 589 13.4 513 67 13.0
 
 12
 
- … 7,434 1,134 15.3 2,061 375 18.2 4,871 680 14.0 503 79 15.6 1992
+1993 … 7,434 1,134 15.3 2,061 375 18.2 4,871 680 14.0 503 79 15.6
 
 13
 
- … 7,779 985 12.7 2,218 363 16.4 5,067 568 11.2 494 53 10.8 1991
+1992 … 7,779 985 12.7 2,218 363 16.4 5,067 568 11.2 494 53 10.8
 
 14
 
- … 7,192 996 13.8 2,056 360 17.5 4,582 565 12.3 555 70 12.7
+1991 … 7,192 996 13.8 2,056 360 17.5 4,582 565 12.3 555 70 12.7
 
 | 1990 | 7,014 | 858 | 12.2 | 2,126 | 374 | 17.6 | 4,375 | 422 | 9.6  | 514 | 62  | 12.1 |
 | ---- | ----- | --- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 1989 | 6,673 | 939 | 14.1 | 1,983 | 392 | 19.8 | 4,225 | 512 | 12.1 | 465 | 34  | 7.4  |
-| 1988 |       |     |      |       |     |      |       |     |      |     |     |      |
 
 15
 
- … 6,447 1,117 17.3 1,970 474 24.1 4,035 583 14.4 442 60 13.5 1987
+1988 … 6,447 1,117 17.3 1,970 474 24.1 4,035 583 14.4 442 60 13.5
 
 15
 
- … 6,322 1,021 16.1 1,937 455 23.5 4,010 510 12.7 375 56 15.0
+1987 … 6,322 1,021 16.1 1,937 455 23.5 4,010 510 12.7 375 56 15.0
 
 AMERICAN INDIAN AND ALASKA NATIVE ALONE OR IN COMBINATION 2023 … 7,074 1,338 18.9 1,974 505 25.6 4,231 714 16.9 869 119 13.7 2022 … 7,099 1,423 20.0 2,068 551 26.6 4,224 770 18.2 808 102 12.6 2021 … 7,066 1,550 21.9 2,148 570 26.6 4,111 847 20.6 807 133 16.5
 
-2020
-
 2
 
- … 6,758 1,111 16.4 1,976 411 20.8 4,079 615 15.1 703 85 12.1 2019 … 6,541 1,062 16.2 1,896 343 18.1 3,926 611 15.6 719 107 14.9 2018 … 6,816 1,335 19.6 2,023 497 24.6 4,072 721 17.7 721 117 16.2 2017
+| 2020 | 6,758 | 1,111 | 16.4 | 1,976 | 411 | 20.8 | 4,079 | 615 | 15.1 | 703 | 85  | 12.1 |
+| ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
+| 2019 | 6,541 | 1,062 | 16.2 | 1,896 | 343 | 18.1 | 3,926 | 611 | 15.6 | 719 | 107 | 14.9 |
+| 2018 | 6,816 | 1,335 | 19.6 | 2,023 | 497 | 24.6 | 4,072 | 721 | 17.7 | 721 | 117 | 16.2 |
 
 3
 
-|      | 6,914 | 1,401 | 20.3 | 2,016 | 549 | 27.2 | 4,193 | 743 | 17.7 | 706 | 110 | 15.6 |
+| 2017 | 6,914 | 1,401 | 20.3 | 2,016 | 549 | 27.2 | 4,193 | 743 | 17.7 | 706 | 110 | 15.6 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2017 | 6,914 | 1,356 | 19.6 | 2,002 | 521 | 26.0 | 4,210 | 730 | 17.3 | 702 | 105 | 14.9 |
 | 2016 | 6,836 | 1,387 | 20.3 | 2,067 | 518 | 25.1 | 4,090 | 757 | 18.5 | 679 | 113 | 16.6 |
 | 2015 | 7,111 | 1,507 | 21.2 | 2,194 | 620 | 28.3 | 4,281 | 790 | 18.5 | 636 | 97  | 15.3 |
 | 2014 | 6,679 | 1,526 | 22.8 | 2,138 | 620 | 29.0 | 3,937 | 823 | 20.9 | 604 | 83  | 13.7 |
-| 2013 |       |       |      |       |     |      |       |     |      |     |     |      |
 
 4
 
- … 5,831 1,372 23.5 1,793 525 29.3 3,518 727 20.7 519 121 23.2 2013
+2013 … 5,831 1,372 23.5 1,793 525 29.3 3,518 727 20.7 519 121 23.2
 
 5
 
- … 6,368 1,490 23.4 1,971 599 30.4 3,841 821 21.4 556 69 12.5 2012 … 6,284 1,759 28.0 1,924 712 37.0 3,831 961 25.1 529 86 16.3 2011 … 6,224 1,515 24.3 1,967 615 31.3 3,808 845 22.2 450 55 12.2 2010
+| 2013 | 6,368 | 1,490 | 23.4 | 1,971 | 599 | 30.4 | 3,841 | 821 | 21.4 | 556 | 69  | 12.5 |
+| ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
+| 2012 | 6,284 | 1,759 | 28.0 | 1,924 | 712 | 37.0 | 3,831 | 961 | 25.1 | 529 | 86  | 16.3 |
+| 2011 | 6,224 | 1,515 | 24.3 | 1,967 | 615 | 31.3 | 3,808 | 845 | 22.2 | 450 | 55  | 12.2 |
 
 6
 
- … 6,073 1,552 25.6 2,023 690 34.1 3,617 793 21.9 434 69 15.9
+2010 … 6,073 1,552 25.6 2,023 690 34.1 3,617 793 21.9 434 69 15.9
 
 | 2009 | 5,244 | 1,218 | 23.2 | 1,637 | 505 | 30.9 | 3,198 | 659 | 20.6 | 409 | 53  | 12.9 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
@@ -2404,11 +2305,10 @@ AMERICAN INDIAN AND ALASKA NATIVE ALONE OR IN COMBINATION 2023 … 7,074 1,338 1
 | 2007 | 5,292 | 1,076 | 20.3 | 1,566 | 357 | 22.8 | 3,286 | 635 | 19.3 | 440 | 84  | 19.0 |
 | 2006 | 5,133 | 1,148 | 22.4 | 1,538 | 446 | 29.0 | 3,173 | 632 | 19.9 | 422 | 71  | 16.8 |
 | 2005 | 5,233 | 1,093 | 20.9 | 1,603 | 404 | 25.2 | 3,230 | 637 | 19.7 | 401 | 53  | 13.2 |
-| 2004 |       |       |      |       |     |      |       |     |      |     |     |      |
 
 7
 
-|      | 5,269 | 1,027 | 19.5 | 1,560 | 371 | 23.8 | 3,319 | 597 | 18.0 | 391 | 59  | 15.0 |
+| 2004 | 5,269 | 1,027 | 19.5 | 1,560 | 371 | 23.8 | 3,319 | 597 | 18.0 | 391 | 59  | 15.0 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2003 | 5,061 | 940   | 18.6 | 1,625 | 384 | 23.6 | 3,087 | 508 | 16.4 | 349 | 48  | 13.8 |
 | 2002 | 4,844 | 952   | 19.6 | 1,615 | 405 | 25.1 | 2,907 | 482 | 16.6 | 321 | 64  | 20.0 |
@@ -2419,7 +2319,7 @@ Footnotes available at end of table.
 
 Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to 2023**—Con.
 
-(Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at < [cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>) [https://www2.census.gov/programs-surveys/cps/techdocs/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)
+(Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
 All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
 
@@ -2430,29 +2330,30 @@ Below poverty Below poverty Below poverty Below poverty origin, and year Total N
 | 2019 | 3,735 | 677 | 18.1 | 1,036 | 223 | 21.5 | 2,301 | 369 | 16.1 | 398 | 85  | 21.3 |
 | ---- | ----- | --- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2018 | 3,663 | 808 | 22.1 | 986   | 278 | 28.2 | 2,325 | 465 | 20.0 | 351 | 66  | 18.7 |
-| 2017 |       |     |      |       |     |      |       |     |      |     |     |      |
 
 3
 
-|      | 3,616 | 790   | 21.8 | 959   | 278 | 29.0 | 2,323 | 455 | 19.6 | 335 | 57  | 17.1 |
+| 2017 | 3,616 | 790   | 21.8 | 959   | 278 | 29.0 | 2,323 | 455 | 19.6 | 335 | 57  | 17.1 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2017 | 3,619 | 750   | 20.7 | 948   | 253 | 26.7 | 2,335 | 438 | 18.8 | 336 | 58  | 17.3 |
 | 2016 | 3,701 | 811   | 21.9 | 1,042 | 265 | 25.5 | 2,326 | 475 | 20.4 | 333 | 71  | 21.2 |
 | 2015 | 4,269 | 995   | 23.3 | 1,298 | 399 | 30.8 | 2,649 | 536 | 20.3 | 323 | 59  | 18.4 |
 | 2014 | 3,808 | 1,013 | 26.6 | 1,175 | 415 | 35.3 | 2,317 | 540 | 23.3 | 315 | 58  | 18.3 |
-| 2013 |       |       |      |       |     |      |       |     |      |     |     |      |
 
 4
 
- … 3,074 837 27.2 958 295 30.8 1,868 468 25.0 249 75 30.0 2013
+2013 … 3,074 837 27.2 958 295 30.8 1,868 468 25.0 249 75 30.0
 
 5
 
- … 3,344 914 27.3 964 337 34.9 2,114 549 25.9 266 29 10.7 2012 … 3,459 1,184 34.2 1,048 473 45.1 2,135 651 30.5 276 60 21.7 2011 … 3,210 917 28.6 943 360 38.2 2,060 530 25.7 207 27 13.0 2010
+| 2013 | 3,344 | 914   | 27.3 | 964   | 337 | 34.9 | 2,114 | 549 | 25.9 | 266 | 29  | 10.7 |
+| ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
+| 2012 | 3,459 | 1,184 | 34.2 | 1,048 | 473 | 45.1 | 2,135 | 651 | 30.5 | 276 | 60  | 21.7 |
+| 2011 | 3,210 | 917   | 28.6 | 943   | 360 | 38.2 | 2,060 | 530 | 25.7 | 207 | 27  | 13.0 |
 
 6
 
- … 3,076 886 28.8 938 367 39.1 1,964 492 25.0 174 28 15.9
+2010 … 3,076 886 28.8 938 367 39.1 1,964 492 25.0 174 28 15.9
 
 | 2009 | 2,671 | 732 | 27.4 | 813 | 286 | 35.1 | 1,689 | 413 | 24.4 | 169 | 34  | 20.0 |
 | ---- | ----- | --- | ---- | --- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
@@ -2460,61 +2361,59 @@ Below poverty Below poverty Below poverty Below poverty origin, and year Total N
 | 2007 | 2,742 | 649 | 23.7 | 790 | 207 | 26.2 | 1,743 | 393 | 22.6 | 209 | 49  | 23.3 |
 | 2006 | 2,536 | 744 | 29.3 | 734 | 285 | 38.8 | 1,637 | 413 | 25.2 | 166 | 47  | 28.2 |
 | 2005 | 2,238 | 603 | 26.9 | 675 | 219 | 32.5 | 1,426 | 357 | 25.1 | 137 | 26  | 18.9 |
-| 2004 |       |     |      |     |     |      |       |     |      |     |     |      |
 
 7
 
-|      | 2,319 | 584 | 25.2 | 685 | 207 | 30.2 | 1,478 | 350 | 23.7 | 156 | 28  | 17.8 |
+| 2004 | 2,319 | 584 | 25.2 | 685 | 207 | 30.2 | 1,478 | 350 | 23.7 | 156 | 28  | 17.8 |
 | ---- | ----- | --- | ---- | --- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2003 | 2,240 | 532 | 23.8 | 725 | 218 | 30.0 | 1,385 | 290 | 20.9 | 131 | 25  | 19.1 |
 | 2002 | 2,273 | 547 | 24.1 | 764 | 250 | 32.8 | 1,385 | 268 | 19.3 | 125 | 29  | 23.6 |
 
-AMERICAN INDIAN AND ALASKA NATIVE 2001 … 3,463 757 21.9 1,161 344 29.6 2,075 374 18.0 227 40 17.4 2000
+AMERICAN INDIAN AND ALASKA NATIVE 2001 … 3,463 757 21.9 1,161 344 29.6 2,075 374 18.0 227 40 17.4
 
 8
 
- … 3,001 696 23.2 988 279 28.2 1,813 367 20.2 199 50 25.1
-
-1999
+2000 … 3,001 696 23.2 988 279 28.2 1,813 367 20.2 199 50 25.1
 
 9
 
-|      | 3,135 | 897 | 28.6 | 1,152 | 448 | 38.9 | 1,774 | 397 | 22.4 | 210 | 52  | 24.7 |
+| 1999 | 3,135 | 897 | 28.6 | 1,152 | 448 | 38.9 | 1,774 | 397 | 22.4 | 210 | 52  | 24.7 |
 | ---- | ----- | --- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 1998 | 2,472 | 571 | 23.1 | 867   | 308 | 35.5 | 1,478 | 247 | 16.7 | 127 | 16  | 12.7 |
 | 1997 | 2,340 | 594 | 25.4 | 741   | 270 | 36.4 | 1,466 | 303 | 20.7 | 133 | 21  | 15.7 |
 | 1996 | 2,399 | 731 | 30.5 | 782   | 330 | 42.2 | 1,466 | 364 | 24.9 | 150 | 37  | 24.5 |
-| 1995 |       |     |      |       |     |      |       |     |      |     |     |      |
 
 10
 
- … 2,321 718 31.0 853 358 42.0 1,344 331 24.6 124 29 23.3 1994
+1995 … 2,321 718 31.0 853 358 42.0 1,344 331 24.6 124 29 23.3
 
 11
 
- … 1,482 392 26.4 448 165 36.9 940 209 22.2 95 18 18.6 1993
+1994 … 1,482 392 26.4 448 165 36.9 940 209 22.2 95 18 18.6
 
 12
 
- … 1,690 399 23.6 514 172 33.5 1,064 208 19.6 111 19 17.3 1992
+1993 … 1,690 399 23.6 514 172 33.5 1,064 208 19.6 111 19 17.3
 
 13
 
- … 2,054 600 29.2 648 245 37.8 1,275 319 25.0 130 36 27.9 1991
+1992 … 2,054 600 29.2 648 245 37.8 1,275 319 25.0 130 36 27.9
 
 14
 
- … 1,793 562 31.3 670 292 43.5 1,015 245 24.1 108 26 23.7 1990 … 1,560 444 28.5 563 211 37.4 892 210 23.5 104 23 22.1
+| 1991 | 1,793 | 562 | 31.3 | 670 | 292 | 43.5 | 1,015 | 245 | 24.1 | 108 | 26  | 23.7 |
+| ---- | ----- | --- | ---- | --- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
+| 1990 | 1,560 | 444 | 28.5 | 563 | 211 | 37.4 | 892   | 210 | 23.5 | 104 | 23  | 22.1 |
 
-1989 … 1,445 345 23.9 507 161 31.8 839 160 19.0 100 24 24.2 1988
-
-15
-
- … 1,454 440 30.2 500 198 39.5 843 210 24.9 110 32 28.7 1987
+1989 … 1,445 345 23.9 507 161 31.8 839 160 19.0 100 24 24.2
 
 15
 
- … 1,345 387 28.8 488 178 36.6 747 185 24.8 110 23 21.3
+1988 … 1,454 440 30.2 500 198 39.5 843 210 24.9 110 32 28.7
+
+15
+
+1987 … 1,345 387 28.8 488 178 36.6 747 185 24.8 110 23 21.3
 
 ### TWO OR MORE RACES
 
@@ -2522,34 +2421,31 @@ AMERICAN INDIAN AND ALASKA NATIVE 2001 … 3,463 757 21.9 1,161 344 29.6 2,075 3
 | ---- | ------ | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2022 | 9,674  | 1,180 | 12.2 | 4,501 | 611 | 13.6 | 4,564 | 496 | 10.9 | 609 | 73  | 12.0 |
 | 2021 | 9,166  | 1,298 | 14.2 | 4,349 | 673 | 15.5 | 4,230 | 541 | 12.8 | 587 | 83  | 14.2 |
-| 2020 |        |       |      |       |     |      |       |     |      |     |     |      |
 
 2
 
- … 9,220 1,209 13.1 4,293 690 16.1 4,424 471 10.6 503 48 9.6
+2020 … 9,220 1,209 13.1 4,293 690 16.1 4,424 471 10.6 503 48 9.6
 
 | 2019 | 8,920 | 1,135 | 12.7 | 4,084 | 595 | 14.6 | 4,330 | 501 | 11.6 | 506 | 38  | 7.6  |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2018 | 8,793 | 1,381 | 15.7 | 4,126 | 763 | 18.5 | 4,159 | 552 | 13.3 | 508 | 65  | 12.8 |
-| 2017 |       |       |      |       |     |      |       |     |      |     |     |      |
 
 3
 
-|      | 8,423 | 1,441 | 17.1 | 3,981 | 835 | 21.0 | 3,975 | 546 | 13.7 | 467 | 60  | 12.9 |
+| 2017 | 8,423 | 1,441 | 17.1 | 3,981 | 835 | 21.0 | 3,975 | 546 | 13.7 | 467 | 60  | 12.9 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2017 | 8,475 | 1,408 | 16.6 | 4,011 | 808 | 20.2 | 3,995 | 541 | 13.5 | 469 | 59  | 12.7 |
 | 2016 | 8,094 | 1,312 | 16.2 | 3,879 | 736 | 19.0 | 3,764 | 521 | 13.8 | 451 | 55  | 12.3 |
 | 2015 | 7,622 | 1,323 | 17.4 | 3,658 | 736 | 20.1 | 3,556 | 543 | 15.3 | 408 | 44  | 10.8 |
 | 2014 | 7,473 | 1,352 | 18.1 | 3,580 | 748 | 20.9 | 3,521 | 573 | 16.3 | 372 | 32  | 8.6  |
-| 2013 |       |       |      |       |     |      |       |     |      |     |     |      |
 
 4
 
- … 7,739 1,562 20.2 3,775 900 23.9 3,564 584 16.4 400 78 19.5 2013
+2013 … 7,739 1,562 20.2 3,775 900 23.9 3,564 584 16.4 400 78 19.5
 
 5
 
-|      | 7,731 | 1,450 | 18.8 | 3,789 | 832 | 22.0 | 3,550 | 569 | 16.0 | 392 | 49  | 12.4 |
+| 2013 | 7,731 | 1,450 | 18.8 | 3,789 | 832 | 22.0 | 3,550 | 569 | 16.0 | 392 | 49  | 12.4 |
 | ---- | ----- | ----- | ---- | ----- | --- | ---- | ----- | --- | ---- | --- | --- | ---- |
 | 2012 | 7,349 | 1,462 | 19.9 | 3,598 | 843 | 23.4 | 3,404 | 571 | 16.8 | 347 | 48  | 13.8 |
 | 2011 | 7,166 | 1,443 | 20.1 | 3,482 | 806 | 23.1 | 3,361 | 601 | 17.9 | 323 | 36  | 11.1 |
@@ -3117,400 +3013,251 @@ Footnotes available at end of table.
 
 38 Table B-2. Poverty in the United States: 2023 **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2023**—Con.
 
-(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <
+(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Under 18 years
+All people Under 18 years 18 to 64 years 65 years and over
 
-Below poverty Below poverty
+Below poverty Below poverty Below poverty Below poverty
 
-Race, Hispanic origin, and Margin Margin Margin year
+Race, Hispanic origin, and Margin Margin Margin Margin Margin Margin Margin Margin
 
-1 of of error
+1
 
-2 error2
+year of of of of of of of of
 
-Total Number (±) Percent (±) Total Number
+2 2 2 2 2 2 2 2
 
-#### 2013
+error error error error error error error error Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
 
 6
 
-38,020 9,130 610 24.0 1.6 10,100 2,632 2013
+2013 38,020 9,130 610 24.0 1.6 10,100 2,632 277 26.1 2.7 24,080 5,517 397 22.9 1.6 3,836 981 126 25.6 3.3
 
 7
 
-|      | 37,780 | 9,306 | 459 | 24.6 | 1.2 | 10,110 | 2,813 |
-| ---- | ------ | ----- | --- | ---- | --- | ------ | ----- |
-| 2012 | 37,620 | 9,601 | 390 | 25.5 | 1.0 | 10,200 | 2,905 |
-| 2011 | 37,100 | 9,356 | 404 | 25.2 | 1.1 | 10,190 | 2,928 |
-| 2010 | 36,750 | 9,172 | 371 | 25.0 | 1.0 | 10,280 | 2,907 |
-
-#### 2009
+| 2013 | 37,780 | 9,306 | 459 | 24.6 | 1.2 | 10,110 | 2,813 | 201 | 27.8 | 2.0 | 23,830 | 5,633 | 304 | 23.6 | 1.3 | 3,841 | 860 | 76  | 22.4 | 2.0 |
+| ---- | ------ | ----- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2012 | 37,620 | 9,601 | 390 | 25.5 | 1.0 | 10,200 | 2,905 | 188 | 28.5 | 1.8 | 23,670 | 5,862 | 241 | 24.8 | 1.0 | 3,750 | 834 | 62  | 22.2 | 1.7 |
+| 2011 | 37,100 | 9,356 | 404 | 25.2 | 1.1 | 10,190 | 2,928 | 190 | 28.7 | 1.9 | 23,350 | 5,586 | 244 | 23.9 | 1.0 | 3,559 | 842 | 60  | 23.7 | 1.7 |
+| 2010 | 36,750 | 9,172 | 371 | 25.0 | 1.0 | 10,280 | 2,907 | 167 | 28.3 | 1.6 | 23,130 | 5,433 | 231 | 23.5 | 1.0 | 3,329 | 832 | 57  | 25.0 | 1.7 |
 
 8
 
-36,590 8,292 350 22.7 0.9 10,510 2,631
+2009 36,590 8,292 350 22.7 0.9 10,510 2,631 165 25.0 1.6 22,820 4,840 219 21.2 0.9 3,265 821 55 25.1 1.7
 
-ASIAN ALONE OR IN COMBINATION 2023 24,650 3,254 287 13.2 1.1 5,749 714 2022 24,320 2,700 245 11.1 1.0 5,690 505 2021 23,480 2,098 179 8.9 0.8 5,641 258 2020
+ASIAN ALONE OR IN COMBINATION 2023 24,650 3,254 287 13.2 1.1 5,749 714 120 12.4 2.0 15,690 1,995 169 12.7 1.1 3,219 545 71 16.9 2.1 2022 24,320 2,700 245 11.1 1.0 5,690 505 90 8.9 1.6 15,510 1,637 177 10.6 1.1 3,127 559 77 17.9 2.4 2021 23,480 2,098 179 8.9 0.8 5,641 258 61 4.6 1.1 14,830 1,374 134 9.3 0.9 3,011 465 59 15.5 1.9
 
 3
 
-22,930 1,952 209 8.5 0.9 5,568 353
-
-#### 2019
+2020 22,930 1,952 209 8.5 0.9 5,568 353 73 6.3 1.3 14,610 1,207 143 8.3 1.0 2,747 392 58 14.3 2.1
 
 4
 
-22,460 2,410 191 10.7 0.8 5,254 419 2019 22,460 2,489 194 11.1 0.9 5,254 438 2018 22,070 2,938 225 13.3 1.0 5,183 569 2017
+| 2019 | 22,460 | 2,410 | 191 | 10.7 | 0.8 | 5,254 | 419 | 69  | 8.0  | 1.3 | 14,480 | 1,534 | 138 | 10.6 | 0.9 | 2,724 | 457 | 67  | 16.8 | 2.4 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2019 | 22,460 | 2,489 | 194 | 11.1 | 0.9 | 5,254 | 438 | 70  | 8.3  | 1.3 | 14,480 | 1,577 | 140 | 10.9 | 1.0 | 2,724 | 474 | 67  | 17.4 | 2.4 |
+| 2018 | 22,070 | 2,938 | 225 | 13.3 | 1.0 | 5,183 | 569 | 86  | 11.0 | 1.6 | 14,350 | 1,859 | 144 | 13.0 | 1.0 | 2,539 | 509 | 58  | 20.1 | 2.2 |
 
 5
 
-|      | 21,570 | 2,930 | 213 | 13.6 | 1.0 | 5,182 | 629 |
-| ---- | ------ | ----- | --- | ---- | --- | ----- | --- |
-| 2017 | 21,520 | 3,127 | 214 | 14.5 | 1.0 | 5,142 | 682 |
-| 2016 | 20,770 | 2,976 | 217 | 14.3 | 1.1 | 4,939 | 582 |
-| 2015 | 20,050 | 3,108 | 225 | 15.5 | 1.1 | 4,738 | 599 |
-| 2014 | 19,690 | 3,249 | 245 | 16.5 | 1.2 | 4,800 | 671 |
-| 2013 |        |       |     |      |     |       |     |
+| 2017 | 21,570 | 2,930 | 213 | 13.6 | 1.0 | 5,182 | 629 | 83  | 12.1 | 1.6 | 13,990 | 1,844 | 144 | 13.2 | 1.0 | 2,392 | 457 | 59  | 19.1 | 2.4 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2017 | 21,520 | 3,127 | 214 | 14.5 | 1.0 | 5,142 | 682 | 90  | 13.3 | 1.7 | 13,970 | 1,974 | 141 | 14.1 | 1.0 | 2,408 | 471 | 57  | 19.6 | 2.3 |
+| 2016 | 20,770 | 2,976 | 217 | 14.3 | 1.1 | 4,939 | 582 | 85  | 11.8 | 1.7 | 13,580 | 1,942 | 160 | 14.3 | 1.2 | 2,253 | 453 | 57  | 20.1 | 2.5 |
+| 2015 | 20,050 | 3,108 | 225 | 15.5 | 1.1 | 4,738 | 599 | 80  | 12.7 | 1.7 | 13,130 | 2,064 | 161 | 15.7 | 1.2 | 2,176 | 445 | 56  | 20.4 | 2.6 |
+| 2014 | 19,690 | 3,249 | 245 | 16.5 | 1.2 | 4,800 | 671 | 87  | 14.0 | 1.8 | 12,830 | 2,095 | 169 | 16.3 | 1.3 | 2,059 | 483 | 59  | 23.5 | 2.8 |
 
 6
 
-19,190 2,974 375 15.5 1.9 4,904 672 2013
+2013 19,190 2,974 375 15.5 1.9 4,904 672 151 13.7 3.0 12,390 1,921 247 15.5 2.0 1,889 381 88 20.2 4.5
 
 7
 
-|      | 19,030 | 3,022 | 264 | 15.9 | 1.4 | 4,747 | 608 |
-| ---- | ------ | ----- | --- | ---- | --- | ----- | --- |
-| 2012 | 18,190 | 2,928 | 223 | 16.1 | 1.2 | 4,575 | 724 |
-| 2011 | 17,820 | 2,948 | 230 | 16.5 | 1.3 | 4,580 | 635 |
-| 2010 | 17,250 | 2,772 | 215 | 16.1 | 1.2 | 4,319 | 591 |
-
-#### 2009
+| 2013 | 19,030 | 3,022 | 264 | 15.9 | 1.4 | 4,747 | 608 | 93  | 12.8 | 1.9 | 12,370 | 2,022 | 186 | 16.3 | 1.4 | 1,910 | 391 | 55  | 20.5 | 2.7 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2012 | 18,190 | 2,928 | 223 | 16.1 | 1.2 | 4,575 | 724 | 90  | 15.8 | 1.9 | 11,910 | 1,891 | 147 | 15.9 | 1.2 | 1,703 | 312 | 43  | 18.3 | 2.5 |
+| 2011 | 17,820 | 2,948 | 230 | 16.5 | 1.3 | 4,580 | 635 | 83  | 13.9 | 1.8 | 11,660 | 1,985 | 169 | 17.0 | 1.4 | 1,581 | 328 | 44  | 20.8 | 2.8 |
+| 2010 | 17,250 | 2,772 | 215 | 16.1 | 1.2 | 4,319 | 591 | 90  | 13.7 | 2.0 | 11,410 | 1,807 | 142 | 15.8 | 1.3 | 1,515 | 374 | 50  | 24.7 | 3.2 |
 
 8
 
-16,740 2,973 212 17.8 1.2 4,322 714
+2009 16,740 2,973 212 17.8 1.2 4,322 714 85 16.5 1.9 11,020 1,929 139 17.5 1.2 1,400 331 46 23.6 3.2
 
-**ASIAN ALONE** 2023 21,830 2,979 273 13.6 1.2 4,285 601 2022 21,600 2,502 237 11.6 1.1 4,275 423 U.S. Census Bureau 2021 20,700 1,956 178 9.5 0.9 4,223 217 2020
+**ASIAN ALONE** 2023 21,830 2,979 273 13.6 1.2 4,285 601 111 14.0 2.5 14,410 1,838 162 12.8 1.1 3,132 540 71 17.2 2.2 2022 21,600 2,502 237 11.6 1.1 4,275 423 84 9.9 1.9 14,290 1,529 173 10.7 1.2 3,034 550 76 18.1 2.5 U.S. Census Bureau 2021 20,700 1,956 178 9.5 0.9 4,223 217 58 5.1 1.4 13,580 1,295 134 9.5 1.0 2,900 444 56 15.3 1.9
 
 3
 
-20,350 1,788 204 8.8 1.0 4,286 288
+2020 20,350 1,788 204 8.8 1.0 4,286 288 70 6.7 1.6 13,420 1,118 139 8.3 1.0 2,646 381 58 14.4 2.2
 
-| 2019 | 19,940 | 2,257 | 189 | 11.3 | 0.9 | 3,930 | 371 |
-| ---- | ------ | ----- | --- | ---- | --- | ----- | --- |
-| 2019 | 19,940 | 2,327 | 191 | 11.7 | 1.0 | 3,930 | 383 |
-| 2018 | 19,790 | 2,749 | 220 | 13.9 | 1.1 | 4,019 | 484 |
+| 2019 | 19,940 | 2,257 | 189 | 11.3 | 0.9 | 3,930 | 371 | 63  | 9.5  | 1.6 | 13,370 | 1,441 | 138 | 10.8 | 1.0 | 2,638 | 445 | 68  | 16.9 | 2.5 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2019 | 19,940 | 2,327 | 191 | 11.7 | 1.0 | 3,930 | 383 | 63  | 9.8  | 1.6 | 13,370 | 1,481 | 140 | 11.1 | 1.0 | 2,638 | 462 | 67  | 17.5 | 2.5 |
+| 2018 | 19,790 | 2,749 | 220 | 13.9 | 1.1 | 4,019 | 484 | 75  | 12.0 | 1.8 | 13,290 | 1,762 | 146 | 13.3 | 1.1 | 2,479 | 503 | 58  | 20.3 | 2.2 |
 
 Footnotes available at end of table.
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
-
-18 to 64 years 65 years and over
-
-Below poverty Below poverty
-
-Margin Margin Margin Margin Margin of of of of of of error
-
-2 error2 error2 error2 error2 error2
-
-(±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
-
-| 277 | 26.1 | 2.7 | 24,080 | 5,517 | 397 | 22.9 | 1.6 | 3,836 | 981 | 126 | 25.6 | 3.3 |
-| --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
-| 201 | 27.8 | 2.0 | 23,830 | 5,633 | 304 | 23.6 | 1.3 | 3,841 | 860 | 76  | 22.4 | 2.0 |
-| 188 | 28.5 | 1.8 | 23,670 | 5,862 | 241 | 24.8 | 1.0 | 3,750 | 834 | 62  | 22.2 | 1.7 |
-| 190 | 28.7 | 1.9 | 23,350 | 5,586 | 244 | 23.9 | 1.0 | 3,559 | 842 | 60  | 23.7 | 1.7 |
-| 167 | 28.3 | 1.6 | 23,130 | 5,433 | 231 | 23.5 | 1.0 | 3,329 | 832 | 57  | 25.0 | 1.7 |
-
-165 25.0 1.6 22,820 4,840 219 21.2 0.9 3,265 821 55 25.1 1.7
-
-| 120 | 12.4 | 2.0 | 15,690 | 1,995 | 169 | 12.7 | 1.1 | 3,219 | 545 | 71  | 16.9 | 2.1 |
-| --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
-| 90  | 8.9  | 1.6 | 15,510 | 1,637 | 177 | 10.6 | 1.1 | 3,127 | 559 | 77  | 17.9 | 2.4 |
-| 61  | 4.6  | 1.1 | 14,830 | 1,374 | 134 | 9.3  | 0.9 | 3,011 | 465 | 59  | 15.5 | 1.9 |
-| 73  | 6.3  | 1.3 | 14,610 | 1,207 | 143 | 8.3  | 1.0 | 2,747 | 392 | 58  | 14.3 | 2.1 |
-| 69  | 8.0  | 1.3 | 14,480 | 1,534 | 138 | 10.6 | 0.9 | 2,724 | 457 | 67  | 16.8 | 2.4 |
-| 70  | 8.3  | 1.3 | 14,480 | 1,577 | 140 | 10.9 | 1.0 | 2,724 | 474 | 67  | 17.4 | 2.4 |
-| 86  | 11.0 | 1.6 | 14,350 | 1,859 | 144 | 13.0 | 1.0 | 2,539 | 509 | 58  | 20.1 | 2.2 |
-| 83  | 12.1 | 1.6 | 13,990 | 1,844 | 144 | 13.2 | 1.0 | 2,392 | 457 | 59  | 19.1 | 2.4 |
-| 90  | 13.3 | 1.7 | 13,970 | 1,974 | 141 | 14.1 | 1.0 | 2,408 | 471 | 57  | 19.6 | 2.3 |
-| 85  | 11.8 | 1.7 | 13,580 | 1,942 | 160 | 14.3 | 1.2 | 2,253 | 453 | 57  | 20.1 | 2.5 |
-| 80  | 12.7 | 1.7 | 13,130 | 2,064 | 161 | 15.7 | 1.2 | 2,176 | 445 | 56  | 20.4 | 2.6 |
-| 87  | 14.0 | 1.8 | 12,830 | 2,095 | 169 | 16.3 | 1.3 | 2,059 | 483 | 59  | 23.5 | 2.8 |
-| 151 | 13.7 | 3.0 | 12,390 | 1,921 | 247 | 15.5 | 2.0 | 1,889 | 381 | 88  | 20.2 | 4.5 |
-| 93  | 12.8 | 1.9 | 12,370 | 2,022 | 186 | 16.3 | 1.4 | 1,910 | 391 | 55  | 20.5 | 2.7 |
-| 90  | 15.8 | 1.9 | 11,910 | 1,891 | 147 | 15.9 | 1.2 | 1,703 | 312 | 43  | 18.3 | 2.5 |
-| 83  | 13.9 | 1.8 | 11,660 | 1,985 | 169 | 17.0 | 1.4 | 1,581 | 328 | 44  | 20.8 | 2.8 |
-| 90  | 13.7 | 2.0 | 11,410 | 1,807 | 142 | 15.8 | 1.3 | 1,515 | 374 | 50  | 24.7 | 3.2 |
-
-85 16.5 1.9 11,020 1,929 139 17.5 1.2 1,400 331 46 23.6 3.2
-
-| 111 | 14.0 | 2.5 | 14,410 | 1,838 | 162 | 12.8 | 1.1 | 3,132 | 540 | 71  | 17.2 | 2.2 |
-| --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
-| 84  | 9.9  | 1.9 | 14,290 | 1,529 | 173 | 10.7 | 1.2 | 3,034 | 550 | 76  | 18.1 | 2.5 |
-| 58  | 5.1  | 1.4 | 13,580 | 1,295 | 134 | 9.5  | 1.0 | 2,900 | 444 | 56  | 15.3 | 1.9 |
-| 70  | 6.7  | 1.6 | 13,420 | 1,118 | 139 | 8.3  | 1.0 | 2,646 | 381 | 58  | 14.4 | 2.2 |
-| 63  | 9.5  | 1.6 | 13,370 | 1,441 | 138 | 10.8 | 1.0 | 2,638 | 445 | 68  | 16.9 | 2.5 |
-| 63  | 9.8  | 1.6 | 13,370 | 1,481 | 140 | 11.1 | 1.0 | 2,638 | 462 | 67  | 17.5 | 2.5 |
-| 75  | 12.0 | 1.8 | 13,290 | 1,762 | 146 | 13.3 | 1.1 | 2,479 | 503 | 58  | 20.3 | 2.2 |
 
 U.S. Census Bureau
 
 Table B-2. **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2023**—Con.
 
-(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <
+(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Under 18 years
+All people Under 18 years 18 to 64 years 65 years and over
 
-Below poverty Below poverty
+Below poverty Below poverty Below poverty Below poverty
 
-Race, Hispanic origin, and Margin Margin Margin year
+Race, Hispanic origin, and Margin Margin Margin Margin Margin Margin Margin Margin
 
-1 of of error
+1
 
-2 error2
+year of of of of of of of of
 
-Total Number (±) Percent (±) Total Number
+2 2 2 2 2 2 2 2
 
-#### 2017
+error error error error error error error error Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
 
 5
 
-|      | 19,540 | 2,743 | 210 | 14.0 | 1.1 | 4,069 | 527 |
-| ---- | ------ | ----- | --- | ---- | --- | ----- | --- |
-| 2017 | 19,480 | 2,948 | 204 | 15.1 | 1.0 | 4,028 | 593 |
-| 2016 | 18,900 | 2,774 | 204 | 14.7 | 1.1 | 3,892 | 507 |
-| 2015 | 18,250 | 2,929 | 221 | 16.1 | 1.2 | 3,794 | 536 |
-| 2014 | 17,800 | 3,075 | 243 | 17.3 | 1.3 | 3,755 | 606 |
-| 2013 |        |       |     |      |     |       |     |
+| 2017 | 19,540 | 2,743 | 210 | 14.0 | 1.1 | 4,069 | 527 | 76  | 13.0 | 1.9 | 13,120 | 1,767 | 143 | 13.5 | 1.1 | 2,348 | 448 | 57  | 19.1 | 2.4 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2017 | 19,480 | 2,948 | 204 | 15.1 | 1.0 | 4,028 | 593 | 79  | 14.7 | 1.9 | 13,100 | 1,894 | 138 | 14.5 | 1.0 | 2,358 | 461 | 55  | 19.5 | 2.3 |
+| 2016 | 18,900 | 2,774 | 204 | 14.7 | 1.1 | 3,892 | 507 | 76  | 13.0 | 1.9 | 12,800 | 1,818 | 152 | 14.2 | 1.2 | 2,209 | 448 | 56  | 20.3 | 2.5 |
+| 2015 | 18,250 | 2,929 | 221 | 16.1 | 1.2 | 3,794 | 536 | 80  | 14.1 | 2.1 | 12,320 | 1,958 | 154 | 15.9 | 1.2 | 2,130 | 436 | 56  | 20.5 | 2.6 |
+| 2014 | 17,800 | 3,075 | 243 | 17.3 | 1.3 | 3,755 | 606 | 84  | 16.1 | 2.2 | 12,010 | 1,992 | 169 | 16.6 | 1.4 | 2,029 | 477 | 58  | 23.5 | 2.8 |
 
 6
 
-17,260 2,747 350 15.9 2.0 3,770 559 2013
+2013 17,260 2,747 350 15.9 2.0 3,770 559 138 14.8 3.7 11,650 1,815 232 15.6 2.0 1,845 373 89 20.2 4.6
 
 7
 
-|      | 17,070 | 2,800 | 260 | 16.4 | 1.5 | 3,658 | 507 |
-| ---- | ------ | ----- | --- | ---- | --- | ----- | --- |
-| 2012 | 16,430 | 2,737 | 213 | 16.7 | 1.2 | 3,611 | 633 |
-| 2011 | 16,090 | 2,715 | 215 | 16.9 | 1.3 | 3,665 | 533 |
-| 2010 | 15,620 | 2,590 | 210 | 16.6 | 1.3 | 3,439 | 516 |
-
-#### 2009
+| 2013 | 17,070 | 2,800 | 260 | 16.4 | 1.5 | 3,658 | 507 | 85  | 13.9 | 2.3 | 11,530 | 1,907 | 183 | 16.5 | 1.5 | 1,881 | 386 | 54  | 20.5 | 2.7 |
+| ---- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
+| 2012 | 16,430 | 2,737 | 213 | 16.7 | 1.2 | 3,611 | 633 | 84  | 17.5 | 2.3 | 11,150 | 1,798 | 141 | 16.1 | 1.2 | 1,669 | 305 | 43  | 18.3 | 2.5 |
+| 2011 | 16,090 | 2,715 | 215 | 16.9 | 1.3 | 3,665 | 533 | 74  | 14.5 | 2.0 | 10,870 | 1,861 | 159 | 17.1 | 1.4 | 1,555 | 322 | 44  | 20.7 | 2.9 |
+| 2010 | 15,620 | 2,590 | 210 | 16.6 | 1.3 | 3,439 | 516 | 85  | 15.0 | 2.3 | 10,700 | 1,702 | 141 | 15.9 | 1.3 | 1,484 | 372 | 50  | 25.1 | 3.2 |
 
 8
 
-15,240 2,782 199 18.3 1.3 3,480 636
+2009 15,240 2,782 199 18.3 1.3 3,480 636 77 18.3 2.1 10,390 1,821 135 17.5 1.3 1,372 326 46 23.8 3.2
 
-AMERICAN INDIAN AND ALASKA NATIVE ALONE OR IN COMBINATION 2023 7,113 1,222 165 17.2 2.1 2,013 367 2022 7,122 1,280 210 18.0 2.5 2,090 386 2021 7,092 835 134 11.8 1.8 2,173 176 2020
+AMERICAN INDIAN AND ALASKA NATIVE ALONE OR IN COMBINATION 2023 7,113 1,222 165 17.2 2.1 2,013 367 80 18.2 3.6 4,231 696 102 16.4 2.1 869 159 39 18.3 4.1 2022 7,122 1,280 210 18.0 2.5 2,090 386 96 18.5 3.9 4,224 744 131 17.6 2.7 808 149 36 18.5 3.9 2021 7,092 835 134 11.8 1.8 2,173 176 59 8.1 2.7 4,111 553 91 13.5 2.1 807 106 26 13.1 3.0
 
 3
 
-6,769 836 125 12.3 1.8 1,987 250 Poverty in the United States: 2023 2019
+2020 6,769 836 125 12.3 1.8 1,987 250 72 12.6 3.4 4,079 493 68 12.1 1.6 703 93 23 13.2 3.2 Poverty in the United States: 2023
 
 4
 
-6,562 977 123 14.9 1.8 1,917 263 2019 6,562 935 120 14.3 1.8 1,917 253 2018 6,842 1,217 149 17.8 2.0 2,049 347 2017
+| 2019 | 6,562 | 977   | 123 | 14.9 | 1.8 | 1,917 | 263 | 57  | 13.7 | 2.9 | 3,926 | 605 | 78  | 15.4 | 1.9 | 719 | 109 | 26  | 15.2 | 3.5 |
+| ---- | ----- | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2019 | 6,562 | 935   | 120 | 14.3 | 1.8 | 1,917 | 253 | 57  | 13.2 | 2.8 | 3,926 | 581 | 77  | 14.8 | 1.9 | 719 | 101 | 26  | 14.1 | 3.5 |
+| 2018 | 6,842 | 1,217 | 149 | 17.8 | 2.0 | 2,049 | 347 | 73  | 17.0 | 3.4 | 4,072 | 735 | 92  | 18.0 | 2.0 | 721 | 135 | 25  | 18.7 | 3.1 |
 
 5
 
-|      | 6,940 | 1,227 | 140 | 17.7 | 1.9 | 2,042 | 342 |
-| ---- | ----- | ----- | --- | ---- | --- | ----- | --- |
-| 2017 | 6,939 | 1,251 | 149 | 18.0 | 2.0 | 2,027 | 332 |
-| 2016 | 6,857 | 1,249 | 153 | 18.2 | 2.0 | 2,088 | 380 |
-| 2015 | 7,150 | 1,389 | 152 | 19.4 | 1.9 | 2,234 | 446 |
-| 2014 | 6,700 | 1,379 | 134 | 20.6 | 1.9 | 2,159 | 472 |
-| 2013 |       |       |     |      |     |       |     |
+| 2017 | 6,940 | 1,227 | 140 | 17.7 | 1.9 | 2,042 | 342 | 67  | 16.7 | 3.2 | 4,193 | 732 | 87  | 17.5 | 1.9 | 706 | 153 | 28  | 21.7 | 3.8 |
+| ---- | ----- | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2017 | 6,939 | 1,251 | 149 | 18.0 | 2.0 | 2,027 | 332 | 70  | 16.4 | 3.3 | 4,210 | 752 | 92  | 17.9 | 2.0 | 702 | 167 | 31  | 23.8 | 4.1 |
+| 2016 | 6,857 | 1,249 | 153 | 18.2 | 2.0 | 2,088 | 380 | 66  | 18.2 | 3.0 | 4,090 | 729 | 96  | 17.8 | 2.1 | 679 | 140 | 31  | 20.5 | 4.1 |
+| 2015 | 7,150 | 1,389 | 152 | 19.4 | 1.9 | 2,234 | 446 | 75  | 20.0 | 3.1 | 4,281 | 808 | 87  | 18.9 | 1.8 | 636 | 136 | 29  | 21.4 | 4.4 |
+| 2014 | 6,700 | 1,379 | 134 | 20.6 | 1.9 | 2,159 | 472 | 70  | 21.9 | 3.1 | 3,937 | 820 | 90  | 20.8 | 2.1 | 604 | 87  | 26  | 14.4 | 3.9 |
 
 6
 
-5,834 1,263 249 21.7 3.8 1,797 406 2013
+2013 5,834 1,263 249 21.7 3.8 1,797 406 109 22.6 5.5 3,518 754 168 21.4 4.3 519 104 38 20.0 6.6
 
 7
 
-|      | 6,396 | 1,359 | 212 | 21.3 | 2.7 | 1,999 | 441 |
-| ---- | ----- | ----- | --- | ---- | --- | ----- | --- |
-| 2012 | 6,308 | 1,615 | 204 | 25.6 | 2.6 | 1,947 | 579 |
-| 2011 | 6,234 | 1,419 | 167 | 22.8 | 2.4 | 1,976 | 447 |
-| 2010 | 6,101 | 1,466 | 192 | 24.0 | 2.7 | 2,050 | 561 |
+| 2013 | 6,396 | 1,359 | 212 | 21.3 | 2.7 | 1,999 | 441 | 102 | 22.1 | 4.7 | 3,841 | 815 | 121 | 21.2 | 2.7 | 556 | 103 | 39  | 18.5 | 6.4 |
+| ---- | ----- | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2012 | 6,308 | 1,615 | 204 | 25.6 | 2.6 | 1,947 | 579 | 98  | 29.7 | 4.0 | 3,831 | 940 | 126 | 24.5 | 2.7 | 529 | 96  | 23  | 18.2 | 3.8 |
+| 2011 | 6,234 | 1,419 | 167 | 22.8 | 2.4 | 1,976 | 447 | 82  | 22.6 | 3.7 | 3,808 | 883 | 108 | 23.2 | 2.5 | 450 | 89  | 19  | 19.8 | 4.1 |
+| 2010 | 6,101 | 1,466 | 192 | 24.0 | 2.7 | 2,050 | 561 | 88  | 27.4 | 3.8 | 3,617 | 824 | 119 | 22.8 | 2.9 | 434 | 81  | 16  | 18.6 | 3.6 |
 
-2009 6,279 1,321 174 21.0 2.2 2,082 452
+2009 6,279 1,321 174 21.0 2.2 2,082 452 73 21.7 3.0 3,786 794 114 21.0 2.3 411 75 20 18.2 4.3
 
 Footnotes available at end of table.
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
-
-18 to 64 years 65 years and over
-
-Below poverty Below poverty
-
-Margin Margin Margin Margin Margin of of of of of of error
-
-2 error2 error2 error2 error2 error2
-
-(±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
-
-| 76  | 13.0 | 1.9 | 13,120 | 1,767 | 143 | 13.5 | 1.1 | 2,348 | 448 | 57  | 19.1 | 2.4 |
-| --- | ---- | --- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- |
-| 79  | 14.7 | 1.9 | 13,100 | 1,894 | 138 | 14.5 | 1.0 | 2,358 | 461 | 55  | 19.5 | 2.3 |
-| 76  | 13.0 | 1.9 | 12,800 | 1,818 | 152 | 14.2 | 1.2 | 2,209 | 448 | 56  | 20.3 | 2.5 |
-| 80  | 14.1 | 2.1 | 12,320 | 1,958 | 154 | 15.9 | 1.2 | 2,130 | 436 | 56  | 20.5 | 2.6 |
-| 84  | 16.1 | 2.2 | 12,010 | 1,992 | 169 | 16.6 | 1.4 | 2,029 | 477 | 58  | 23.5 | 2.8 |
-| 138 | 14.8 | 3.7 | 11,650 | 1,815 | 232 | 15.6 | 2.0 | 1,845 | 373 | 89  | 20.2 | 4.6 |
-| 85  | 13.9 | 2.3 | 11,530 | 1,907 | 183 | 16.5 | 1.5 | 1,881 | 386 | 54  | 20.5 | 2.7 |
-| 84  | 17.5 | 2.3 | 11,150 | 1,798 | 141 | 16.1 | 1.2 | 1,669 | 305 | 43  | 18.3 | 2.5 |
-| 74  | 14.5 | 2.0 | 10,870 | 1,861 | 159 | 17.1 | 1.4 | 1,555 | 322 | 44  | 20.7 | 2.9 |
-| 85  | 15.0 | 2.3 | 10,700 | 1,702 | 141 | 15.9 | 1.3 | 1,484 | 372 | 50  | 25.1 | 3.2 |
-
-77 18.3 2.1 10,390 1,821 135 17.5 1.3 1,372 326 46 23.8 3.2
-
-| 80  | 18.2 | 3.6 | 4,231 | 696 | 102 | 16.4 | 2.1 | 869 | 159 | 39  | 18.3 | 4.1 |
-| --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
-| 96  | 18.5 | 3.9 | 4,224 | 744 | 131 | 17.6 | 2.7 | 808 | 149 | 36  | 18.5 | 3.9 |
-| 59  | 8.1  | 2.7 | 4,111 | 553 | 91  | 13.5 | 2.1 | 807 | 106 | 26  | 13.1 | 3.0 |
-| 72  | 12.6 | 3.4 | 4,079 | 493 | 68  | 12.1 | 1.6 | 703 | 93  | 23  | 13.2 | 3.2 |
-| 57  | 13.7 | 2.9 | 3,926 | 605 | 78  | 15.4 | 1.9 | 719 | 109 | 26  | 15.2 | 3.5 |
-| 57  | 13.2 | 2.8 | 3,926 | 581 | 77  | 14.8 | 1.9 | 719 | 101 | 26  | 14.1 | 3.5 |
-| 73  | 17.0 | 3.4 | 4,072 | 735 | 92  | 18.0 | 2.0 | 721 | 135 | 25  | 18.7 | 3.1 |
-| 67  | 16.7 | 3.2 | 4,193 | 732 | 87  | 17.5 | 1.9 | 706 | 153 | 28  | 21.7 | 3.8 |
-| 70  | 16.4 | 3.3 | 4,210 | 752 | 92  | 17.9 | 2.0 | 702 | 167 | 31  | 23.8 | 4.1 |
-| 66  | 18.2 | 3.0 | 4,090 | 729 | 96  | 17.8 | 2.1 | 679 | 140 | 31  | 20.5 | 4.1 |
-| 75  | 20.0 | 3.1 | 4,281 | 808 | 87  | 18.9 | 1.8 | 636 | 136 | 29  | 21.4 | 4.4 |
-| 70  | 21.9 | 3.1 | 3,937 | 820 | 90  | 20.8 | 2.1 | 604 | 87  | 26  | 14.4 | 3.9 |
-| 109 | 22.6 | 5.5 | 3,518 | 754 | 168 | 21.4 | 4.3 | 519 | 104 | 38  | 20.0 | 6.6 |
-| 102 | 22.1 | 4.7 | 3,841 | 815 | 121 | 21.2 | 2.7 | 556 | 103 | 39  | 18.5 | 6.4 |
-| 98  | 29.7 | 4.0 | 3,831 | 940 | 126 | 24.5 | 2.7 | 529 | 96  | 23  | 18.2 | 3.8 |
-| 82  | 22.6 | 3.7 | 3,808 | 883 | 108 | 23.2 | 2.5 | 450 | 89  | 19  | 19.8 | 4.1 |
-| 88  | 27.4 | 3.8 | 3,617 | 824 | 119 | 22.8 | 2.9 | 434 | 81  | 16  | 18.6 | 3.6 |
-
-73 21.7 3.0 3,786 794 114 21.0 2.3 411 75 20 18.2 4.3
 
 40 Table B-2. Poverty in the United States: 2023 **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2023**—Con.
 
-(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <
+(Populations in thousands. Margins of error in thousands or percentage points as appropriate. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Under 18 years
+All people Under 18 years 18 to 64 years 65 years and over
 
-Below poverty Below poverty
+Below poverty Below poverty Below poverty Below poverty
 
-Race, Hispanic origin, and Margin Margin Margin year
+Race, Hispanic origin, and Margin Margin Margin Margin Margin Margin Margin Margin
 
-1 of of error
+1
 
-2 error2
+year of of of of of of of of
 
-Total Number (±) Percent (±) Total Number
+2 2 2 2 2 2 2 2
 
-AMERICAN INDIAN AND ALASKA NATIVE ALONE 2023 4,052 768 155 19.0 3.2 1,085 214 2022 4,003 930 194 23.2 4.0 1,061 275 2021 4,127 512 110 12.4 2.4 1,172 87 2020
+error error error error error error error error Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
+
+AMERICAN INDIAN AND ALASKA NATIVE ALONE 2023 4,052 768 155 19.0 3.2 1,085 214 70 19.7 5.6 2,486 432 95 17.4 3.2 481 122 34 25.4 5.8 2022 4,003 930 194 23.2 4.0 1,061 275 84 25.9 6.4 2,509 567 122 22.6 4.1 433 88 25 20.4 5.1 2021 4,127 512 110 12.4 2.4 1,172 87 34 7.4 2.7 2,539 363 84 14.3 3.0 415 62 19 14.8 4.1
 
 3
 
-3,959 613 113 15.5 2.7 1,107 168
-
-#### 2019
+2020 3,959 613 113 15.5 2.7 1,107 168 58 15.2 5.1 2,466 377 68 15.3 2.5 386 68 21 17.7 5.1
 
 4
 
-3,744 622 105 16.6 2.3 1,045 147 2019 3,744 591 102 15.8 2.3 1,045 139 2018 3,684 735 127 20.0 2.7 1,008 211 2017
+| 2019 | 3,744 | 622 | 105 | 16.6 | 2.3 | 1,045 | 147 | 40  | 14.0 | 3.3 | 2,301 | 391 | 68  | 17.0 | 2.5 | 398 | 84  | 24  | 21.1 | 5.3 |
+| ---- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2019 | 3,744 | 591 | 102 | 15.8 | 2.3 | 1,045 | 139 | 39  | 13.3 | 3.2 | 2,301 | 373 | 66  | 16.2 | 2.4 | 398 | 79  | 25  | 19.9 | 5.7 |
+| 2018 | 3,684 | 735 | 127 | 20.0 | 2.7 | 1,008 | 211 | 50  | 20.9 | 4.3 | 2,325 | 446 | 81  | 19.2 | 2.8 | 351 | 79  | 22  | 22.4 | 4.4 |
 
 5
 
-|      | 3,630 | 664 | 105 | 18.3 | 2.6 | 972   | 162 |
-| ---- | ----- | --- | --- | ---- | --- | ----- | --- |
-| 2017 | 3,632 | 672 | 106 | 18.5 | 2.6 | 961   | 165 |
-| 2016 | 3,718 | 757 | 130 | 20.4 | 2.9 | 1,059 | 223 |
-| 2015 | 4,300 | 877 | 126 | 20.4 | 2.5 | 1,329 | 289 |
-| 2014 | 3,819 | 881 | 116 | 23.1 | 2.7 | 1,187 | 287 |
-| 2013 |       |     |     |      |     |       |     |
+| 2017 | 3,630 | 664 | 105 | 18.3 | 2.6 | 972   | 162 | 40  | 16.7 | 4.0 | 2,323 | 422 | 72  | 18.2 | 2.7 | 335 | 80  | 21  | 23.9 | 5.7 |
+| ---- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2017 | 3,632 | 672 | 106 | 18.5 | 2.6 | 961   | 165 | 39  | 17.2 | 4.0 | 2,335 | 417 | 72  | 17.9 | 2.7 | 336 | 91  | 24  | 27.0 | 5.9 |
+| 2016 | 3,718 | 757 | 130 | 20.4 | 2.9 | 1,059 | 223 | 50  | 21.1 | 4.3 | 2,326 | 448 | 83  | 19.3 | 2.9 | 333 | 85  | 25  | 25.6 | 5.9 |
+| 2015 | 4,300 | 877 | 126 | 20.4 | 2.5 | 1,329 | 289 | 63  | 21.7 | 4.3 | 2,649 | 520 | 73  | 19.6 | 2.3 | 323 | 69  | 20  | 21.4 | 5.7 |
+| 2014 | 3,819 | 881 | 116 | 23.1 | 2.7 | 1,187 | 287 | 57  | 24.2 | 4.0 | 2,317 | 536 | 78  | 23.1 | 3.0 | 315 | 58  | 22  | 18.5 | 6.2 |
 
 6
 
-3,077 645 188 21.0 5.1 961 178 2013
+2013 3,077 645 188 21.0 5.1 961 178 76 18.6 7.6 1,868 404 134 21.7 5.9 249 62 35 25.1 11.0
 
 7
 
-|      | 3,369 | 789   | 183 | 23.4 | 4.0 | 989   | 236 |
-| ---- | ----- | ----- | --- | ---- | --- | ----- | --- |
-| 2012 | 3,475 | 1,052 | 193 | 30.3 | 3.8 | 1,064 | 357 |
-| 2011 | 3,216 | 851   | 132 | 26.5 | 3.3 | 949   | 270 |
-| 2010 | 3,093 | 808   | 181 | 26.1 | 4.7 | 955   | 294 |
-
-#### 2009
+| 2013 | 3,369 | 789   | 183 | 23.4 | 4.0 | 989   | 236 | 82  | 23.9 | 7.2 | 2,114 | 505 | 112 | 23.9 | 4.0 | 266 | 48  | 25  | 18.0 | 8.2 |
+| ---- | ----- | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2012 | 3,475 | 1,052 | 193 | 30.3 | 3.8 | 1,064 | 357 | 77  | 33.5 | 5.2 | 2,135 | 630 | 126 | 29.5 | 4.1 | 276 | 65  | 22  | 23.5 | 6.6 |
+| 2011 | 3,216 | 851   | 132 | 26.5 | 3.3 | 949   | 270 | 70  | 28.4 | 6.1 | 2,060 | 543 | 85  | 26.4 | 3.4 | 207 | 38  | 12  | 18.5 | 5.8 |
+| 2010 | 3,093 | 808   | 181 | 26.1 | 4.7 | 955   | 294 | 80  | 30.7 | 6.5 | 1,964 | 486 | 111 | 24.8 | 4.7 | 174 | 28  | 9   | 16.0 | 5.0 |
 
 8
 
-3,238 799 188 24.7 3.8 1,043 245
+2009 3,238 799 188 24.7 3.8 1,043 245 66 23.5 4.5 2,025 510 124 25.2 4.0 170 44 14 26.0 6.8
 
-TWO OR MORE RACES 2023 10,290 1,375 149 13.4 1.4 4,639 587 2022 9,711 1,106 139 11.4 1.4 4,537 523 2021 9,203 669 121 7.3 1.3 4,385 220 2020
+| TWO OR MORE |        |       |     |      |     |       |     |     |      |     |       |     |     |      |     |     |     |     |      |     |
+| ----------- | ------ | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| RACES       |        |       |     |      |     |       |     |     |      |     |       |     |     |      |     |     |     |     |      |     |
+| 2023        | 10,290 | 1,375 | 149 | 13.4 | 1.4 | 4,639 | 587 | 94  | 12.7 | 2.1 | 4,984 | 720 | 90  | 14.4 | 1.7 | 663 | 68  | 25  | 10.3 | 3.5 |
+| 2022        | 9,711  | 1,106 | 139 | 11.4 | 1.4 | 4,537 | 523 | 97  | 11.5 | 2.1 | 4,564 | 492 | 79  | 10.8 | 1.7 | 609 | 91  | 29  | 15.0 | 4.7 |
+| 2021        | 9,203  | 669   | 121 | 7.3  | 1.3 | 4,385 | 220 | 68  | 5.0  | 1.5 | 4,230 | 381 | 67  | 9.0  | 1.5 | 587 | 69  | 23  | 11.7 | 3.7 |
 
 3
 
-9,258 830 121 9.0 1.3 4,331 369
-
-#### 2019
+2020 9,258 830 121 9.0 1.3 4,331 369 76 8.5 1.7 4,424 409 66 9.3 1.4 503 52 18 10.3 3.2
 
 4
 
-8,967 1,080 145 12.0 1.5 4,131 478 2019 8,967 1,065 144 11.9 1.5 4,131 473 2018 8,822 1,197 153 13.6 1.7 4,156 543 U.S. Census Bureau 2017
+2019 8,967 1,080 145 12.0 1.5 4,131 478 86 11.6 2.1 4,330 556 87 12.8 1.8 506 47 21 9.2 4.0 2019 8,967 1,065 144 11.9 1.5 4,131 473 85 11.4 2.0 4,330 549 86 12.7 1.8 506 43 20 8.6 3.9 2018 8,822 1,197 153 13.6 1.7 4,156 543 102 13.1 2.4 4,159 586 77 14.1 1.8 508 68 20 13.3 3.8 U.S. Census Bureau 5
 
-5
-
-|      | 8,486 | 1,313 | 160 | 15.5 | 1.7 | 4,044 | 601 |
-| ---- | ----- | ----- | --- | ---- | --- | ----- | --- |
-| 2017 | 8,541 | 1,317 | 152 | 15.4 | 1.6 | 4,077 | 569 |
-| 2016 | 8,119 | 1,135 | 137 | 14.0 | 1.6 | 3,904 | 503 |
-| 2015 | 7,650 | 1,255 | 127 | 16.4 | 1.6 | 3,686 | 557 |
-| 2014 | 7,490 | 1,257 | 138 | 16.8 | 1.6 | 3,597 | 609 |
+| 2017 | 8,486 | 1,313 | 160 | 15.5 | 1.7 | 4,044 | 601 | 99  | 14.9 | 2.3 | 3,975 | 621 | 82  | 15.6 | 1.8 | 467 | 91  | 22  | 19.5 | 4.2 |
+| ---- | ----- | ----- | --- | ---- | --- | ----- | --- | --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
+| 2017 | 8,541 | 1,317 | 152 | 15.4 | 1.6 | 4,077 | 569 | 90  | 14.0 | 2.2 | 3,995 | 656 | 84  | 16.4 | 1.9 | 469 | 91  | 23  | 19.5 | 4.5 |
+| 2016 | 8,119 | 1,135 | 137 | 14.0 | 1.6 | 3,904 | 503 | 78  | 12.9 | 1.9 | 3,764 | 563 | 79  | 15.0 | 2.0 | 451 | 69  | 20  | 15.3 | 4.2 |
+| 2015 | 7,650 | 1,255 | 127 | 16.4 | 1.6 | 3,686 | 557 | 75  | 15.1 | 2.0 | 3,556 | 609 | 78  | 17.1 | 2.1 | 408 | 89  | 27  | 21.8 | 5.6 |
+| 2014 | 7,490 | 1,257 | 138 | 16.8 | 1.6 | 3,597 | 609 | 81  | 16.9 | 2.2 | 3,521 | 603 | 79  | 17.1 | 1.9 | 372 | 45  | 15  | 12.1 | 3.8 |
 
 Footnotes available at end of table.
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
-
-18 to 64 years 65 years and over
-
-Below poverty Below poverty
-
-Margin Margin Margin Margin Margin of of of of of of error
-
-2 error2 error2 error2 error2 error2
-
-(±) Percent (±) Total Number (±) Percent (±) Total Number (±) Percent (±)
-
-| 70  | 19.7 | 5.6 | 2,486 | 432 | 95  | 17.4 | 3.2 | 481 | 122 | 34  | 25.4 | 5.8  |
-| --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | ---- |
-| 84  | 25.9 | 6.4 | 2,509 | 567 | 122 | 22.6 | 4.1 | 433 | 88  | 25  | 20.4 | 5.1  |
-| 34  | 7.4  | 2.7 | 2,539 | 363 | 84  | 14.3 | 3.0 | 415 | 62  | 19  | 14.8 | 4.1  |
-| 58  | 15.2 | 5.1 | 2,466 | 377 | 68  | 15.3 | 2.5 | 386 | 68  | 21  | 17.7 | 5.1  |
-| 40  | 14.0 | 3.3 | 2,301 | 391 | 68  | 17.0 | 2.5 | 398 | 84  | 24  | 21.1 | 5.3  |
-| 39  | 13.3 | 3.2 | 2,301 | 373 | 66  | 16.2 | 2.4 | 398 | 79  | 25  | 19.9 | 5.7  |
-| 50  | 20.9 | 4.3 | 2,325 | 446 | 81  | 19.2 | 2.8 | 351 | 79  | 22  | 22.4 | 4.4  |
-| 40  | 16.7 | 4.0 | 2,323 | 422 | 72  | 18.2 | 2.7 | 335 | 80  | 21  | 23.9 | 5.7  |
-| 39  | 17.2 | 4.0 | 2,335 | 417 | 72  | 17.9 | 2.7 | 336 | 91  | 24  | 27.0 | 5.9  |
-| 50  | 21.1 | 4.3 | 2,326 | 448 | 83  | 19.3 | 2.9 | 333 | 85  | 25  | 25.6 | 5.9  |
-| 63  | 21.7 | 4.3 | 2,649 | 520 | 73  | 19.6 | 2.3 | 323 | 69  | 20  | 21.4 | 5.7  |
-| 57  | 24.2 | 4.0 | 2,317 | 536 | 78  | 23.1 | 3.0 | 315 | 58  | 22  | 18.5 | 6.2  |
-| 76  | 18.6 | 7.6 | 1,868 | 404 | 134 | 21.7 | 5.9 | 249 | 62  | 35  | 25.1 | 11.0 |
-| 82  | 23.9 | 7.2 | 2,114 | 505 | 112 | 23.9 | 4.0 | 266 | 48  | 25  | 18.0 | 8.2  |
-| 77  | 33.5 | 5.2 | 2,135 | 630 | 126 | 29.5 | 4.1 | 276 | 65  | 22  | 23.5 | 6.6  |
-| 70  | 28.4 | 6.1 | 2,060 | 543 | 85  | 26.4 | 3.4 | 207 | 38  | 12  | 18.5 | 5.8  |
-| 80  | 30.7 | 6.5 | 1,964 | 486 | 111 | 24.8 | 4.7 | 174 | 28  | 9   | 16.0 | 5.0  |
-
-66 23.5 4.5 2,025 510 124 25.2 4.0 170 44 14 26.0 6.8
-
-| 94  | 12.7 | 2.1 | 4,984 | 720 | 90  | 14.4 | 1.7 | 663 | 68  | 25  | 10.3 | 3.5 |
-| --- | ---- | --- | ----- | --- | --- | ---- | --- | --- | --- | --- | ---- | --- |
-| 97  | 11.5 | 2.1 | 4,564 | 492 | 79  | 10.8 | 1.7 | 609 | 91  | 29  | 15.0 | 4.7 |
-| 68  | 5.0  | 1.5 | 4,230 | 381 | 67  | 9.0  | 1.5 | 587 | 69  | 23  | 11.7 | 3.7 |
-| 76  | 8.5  | 1.7 | 4,424 | 409 | 66  | 9.3  | 1.4 | 503 | 52  | 18  | 10.3 | 3.2 |
-| 86  | 11.6 | 2.1 | 4,330 | 556 | 87  | 12.8 | 1.8 | 506 | 47  | 21  | 9.2  | 4.0 |
-| 85  | 11.4 | 2.0 | 4,330 | 549 | 86  | 12.7 | 1.8 | 506 | 43  | 20  | 8.6  | 3.9 |
-| 102 | 13.1 | 2.4 | 4,159 | 586 | 77  | 14.1 | 1.8 | 508 | 68  | 20  | 13.3 | 3.8 |
-| 99  | 14.9 | 2.3 | 3,975 | 621 | 82  | 15.6 | 1.8 | 467 | 91  | 22  | 19.5 | 4.2 |
-| 90  | 14.0 | 2.2 | 3,995 | 656 | 84  | 16.4 | 1.9 | 469 | 91  | 23  | 19.5 | 4.5 |
-| 78  | 12.9 | 1.9 | 3,764 | 563 | 79  | 15.0 | 2.0 | 451 | 69  | 20  | 15.3 | 4.2 |
-| 75  | 15.1 | 2.0 | 3,556 | 609 | 78  | 17.1 | 2.1 | 408 | 89  | 27  | 21.8 | 5.6 |
-| 81  | 16.9 | 2.2 | 3,521 | 603 | 79  | 17.1 | 1.9 | 372 | 45  | 15  | 12.1 | 3.8 |
 
 U.S. Census Bureau
 
@@ -3606,125 +3353,73 @@ Table B-3. **Number and Percentage of People in Poverty Using the Supplemental P
 
 (Numbers in thousands. Margins of error in thousands or percentage points as appropriate. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-Characteristic of error¹ Number
+Difference SPM 2022 SPM 2023 (2023 less 2022) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Number (±) Percent (±) Number (±) Percent (±) Number Percent
 
-| All people              | 40,900 |
-| ----------------------- | ------ |
-| Sex                     |        |
-| Male                    | 19,450 |
-| Female                  | 21,450 |
-| Age                     |        |
-| Under 18 years          | 8,983  |
-| 18 to 64 years          | 23,730 |
-| 65 years and older      | 8,187  |
-| Type of Unit            |        |
-| Married couple          | 14,910 |
-| Cohabiting partners     | 3,480  |
-| Female reference person | 9,419  |
-| Male reference person   | 2,405  |
-| Unrelated individuals   |        |
+| All people              | 40,900 | 927 | 12.4 | 0.3 | 42,840 | 1,003 | 12.9 | 0.3 | \*1,936 | \*0.5 |
+| ----------------------- | ------ | --- | ---- | --- | ------ | ----- | ---- | --- | ------- | ----- |
+| Sex                     |        |     |      |     |        |       |      |     |         |       |
+| Male                    | 19,450 | 502 | 11.9 | 0.3 | 20,340 | 526   | 12.4 | 0.3 | \*882   | \*0.5 |
+| Female                  | 21,450 | 538 | 12.8 | 0.3 | 22,500 | 601   | 13.4 | 0.4 | \*1,055 | \*0.5 |
+| Age                     |        |     |      |     |        |       |      |     |         |       |
+| Under 18 years          | 8,983  | 371 | 12.4 | 0.5 | 9,962  | 407   | 13.7 | 0.6 | \*979   | \*1.3 |
+| 18 to 64 years          | 23,730 | 648 | 11.9 | 0.3 | 24,500 | 657   | 12.2 | 0.3 | 761     | 0.4   |
+| 65 years and older      | 8,187  | 288 | 14.1 | 0.5 | 8,384  | 305   | 14.2 | 0.5 | 197     | Z     |
+| Type of Unit            |        |     |      |     |        |       |      |     |         |       |
+| Married couple          | 14,910 | 605 | 7.6  | 0.3 | 15,710 | 664   | 8.0  | 0.3 | 808     | 0.4   |
+| Cohabiting partners     | 3,480  | 359 | 12.3 | 1.2 | 3,913  | 354   | 13.2 | 1.1 | 433     | 0.9   |
+| Female reference person | 9,419  | 530 | 22.6 | 1.1 | 9,940  | 501   | 23.9 | 1.1 | 521     | 1.2   |
+| Male reference person   | 2,405  | 221 | 14.7 | 1.2 | 2,414  | 264   | 14.9 | 1.4 | 9       | 0.2   |
 
 2
 
-#### 10,690
-
-#### Race
+Unrelated individuals 10,690 401 22.4 0.7 10,860 352 22.6 0.6 165 0.2
 
 3
 
-| and Hispanic Origin               |        |
-| --------------------------------- | ------ |
-| White                             | 28,520 |
-| White, not Hispanic               | 17,680 |
-| Black                             | 7,671  |
-| Asian                             | 2,502  |
-| American Indian and Alaska Native | 930    |
-| Two or More Races                 | 1,106  |
-| Hispanic (any race)               | 12,350 |
-| Nativity                          |        |
-| Native-born                       | 31,610 |
-| Foreign-born                      | 9,289  |
-| Naturalized citizen               | 3,237  |
-| Not a citizen                     | 6,052  |
-| Educational Attainment            |        |
-| Total, 25 years old and older     | 26,530 |
-| No high school diploma            | 5,446  |
-| High school, no college           | 10,000 |
-| Some college                      | 6,053  |
-| Bachelor’s degree or higher       | 5,024  |
-| Tenure                            |        |
-| Owner/mortgage                    | 7,726  |
-| Owner/no mortgage/rent-free       | 10,970 |
-| Renter                            | 22,210 |
-
-#### Residence
+| Race and Hispanic Origin          |        |     |      |     |        |     |      |     |         |       |
+| --------------------------------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| White                             | 28,520 | 777 | 11.4 | 0.3 | 29,170 | 791 | 11.7 | 0.3 | 643     | 0.2   |
+| White, not Hispanic               | 17,680 | 587 | 9.1  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | –647    | –0.3  |
+| Black                             | 7,671  | 417 | 17.2 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | \*641   | 1.3   |
+| Asian                             | 2,502  | 237 | 11.6 | 1.1 | 2,979  | 273 | 13.6 | 1.2 | \*477   | \*2.1 |
+| American Indian and Alaska Native | 930    | 194 | 23.2 | 4.0 | 768    | 155 | 19.0 | 3.2 | –162    | –4.3  |
+| Two or More Races                 | 1,106  | 139 | 11.4 | 1.4 | 1,375  | 149 | 13.4 | 1.4 | \*269   | \*2.0 |
+| Hispanic (any race)               | 12,350 | 485 | 19.3 | 0.8 | 13,710 | 531 | 20.9 | 0.8 | \*1,351 | \*1.6 |
+| Nativity                          |        |     |      |     |        |     |      |     |         |       |
+| Native-born                       | 31,610 | 811 | 11.2 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | 316     | 0.1   |
+| Foreign-born                      | 9,289  | 426 | 19.0 | 0.8 | 10,910 | 443 | 21.3 | 0.8 | \*1,620 | \*2.2 |
+| Naturalized citizen               | 3,237  | 197 | 13.5 | 0.8 | 3,813  | 252 | 15.3 | 0.9 | \*577   | \*1.8 |
+| Not a citizen                     | 6,052  | 358 | 24.4 | 1.2 | 7,096  | 367 | 26.9 | 1.2 | \*1,044 | \*2.5 |
+| Educational Attainment            |        |     |      |     |        |     |      |     |         |       |
+| Total, 25 years old and older     | 26,530 | 608 | 11.7 | 0.3 | 27,740 | 654 | 12.1 | 0.3 | \*1,213 | \*0.4 |
+| No high school diploma            | 5,446  | 264 | 27.9 | 1.2 | 6,070  | 285 | 30.9 | 1.1 | \*624   | \*3.0 |
+| High school, no college           | 10,000 | 375 | 15.6 | 0.5 | 10,310 | 336 | 16.1 | 0.5 | 304     | 0.5   |
+| Some college                      | 6,053  | 274 | 10.7 | 0.4 | 6,140  | 295 | 10.7 | 0.5 | 87      | 0.1   |
+| Bachelor’s degree or higher       | 5,024  | 220 | 5.8  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | 198     | 0.1   |
+| Tenure                            |        |     |      |     |        |     |      |     |         |       |
+| Owner/mortgage                    | 7,726  | 428 | 5.6  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | 201     | 0.2   |
+| Owner/no mortgage/rent-free       | 10,970 | 490 | 12.0 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | –359    | –0.5  |
+| Renter                            | 22,210 | 746 | 22.2 | 0.6 | 24,300 | 825 | 23.9 | 0.7 | \*2,094 | \*1.7 |
 
 4
 
-| Inside metropolitan statistical areas  | 35,610 |
-| -------------------------------------- | ------ |
-| Inside principal cities                | 15,810 |
-| Outside principal cities               | 19,800 |
-| Outside metropolitan statistical areas | 5,299  |
-| Region                                 |        |
-| Northeast                              | 6,737  |
-| Midwest                                | 6,189  |
-| South                                  | 17,540 |
-| West                                   | 10,440 |
-| Health Insurance Coverage              |        |
-| With private insurance                 | 12,770 |
-| With public, no private insurance      | 21,130 |
-| Not insured                            | 7,004  |
+| Residence                              |        |     |      |     |        |     |      |     |         |       |
+| -------------------------------------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| Inside metropolitan statistical areas  | 35,610 | 941 | 12.4 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*2,119 | \*0.6 |
+| Inside principal cities                | 15,810 | 644 | 15.2 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | \*1,339 | \*1.1 |
+| Outside principal cities               | 19,800 | 714 | 10.8 | 0.3 | 20,580 | 764 | 11.2 | 0.4 | 780     | 0.4   |
+| Outside metropolitan statistical areas | 5,299  | 484 | 12.2 | 0.7 | 5,116  | 512 | 11.9 | 0.7 | –182    | –0.3  |
+| Region                                 |        |     |      |     |        |     |      |     |         |       |
+| Northeast                              | 6,737  | 408 | 11.9 | 0.7 | 6,699  | 407 | 11.9 | 0.7 | –38     | Z     |
+| Midwest                                | 6,189  | 367 | 9.1  | 0.5 | 6,698  | 453 | 9.8  | 0.7 | 509     | 0.7   |
+| South                                  | 17,540 | 604 | 13.7 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | 110     | –0.1  |
+| West                                   | 10,440 | 421 | 13.4 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | \*1,355 | \*1.7 |
+| Health Insurance Coverage              |        |     |      |     |        |     |      |     |         |       |
+| With private insurance                 | 12,770 | 471 | 5.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | 283     | 0.1   |
+| With public, no private insurance      | 21,130 | 655 | 24.1 | 0.6 | 22,740 | 723 | 25.7 | 0.7 | \*1,610 | \*1.6 |
+| Not insured                            | 7,004  | 377 | 26.3 | 1.2 | 7,048  | 394 | 26.0 | 1.2 | 44      | –0.4  |
 
 Footnotes available at end of table.
-
-Difference SPM 2022 SPM 2023 (2023 less 2022)
-
-Margin Margin Margin Margin of error¹ of error¹ of error¹ (±) Percent (±) Number (±) Percent (±) Number Percent
-
-927 12.4 0.3 42,840 1,003 12.9 0.3 \*1,936 \*0.5
-
-| 502 | 11.9 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | \*882   | \*0.5 |
-| --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
-| 538 | 12.8 | 0.3 | 22,500 | 601 | 13.4 | 0.4 | \*1,055 | \*0.5 |
-| 371 | 12.4 | 0.5 | 9,962  | 407 | 13.7 | 0.6 | \*979   | \*1.3 |
-| 648 | 11.9 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | 761     | 0.4   |
-| 288 | 14.1 | 0.5 | 8,384  | 305 | 14.2 | 0.5 | 197     | Z     |
-| 605 | 7.6  | 0.3 | 15,710 | 664 | 8.0  | 0.3 | 808     | 0.4   |
-| 359 | 12.3 | 1.2 | 3,913  | 354 | 13.2 | 1.1 | 433     | 0.9   |
-| 530 | 22.6 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | 521     | 1.2   |
-| 221 | 14.7 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | 9       | 0.2   |
-| 401 | 22.4 | 0.7 | 10,860 | 352 | 22.6 | 0.6 | 165     | 0.2   |
-| 777 | 11.4 | 0.3 | 29,170 | 791 | 11.7 | 0.3 | 643     | 0.2   |
-| 587 | 9.1  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | –647    | –0.3  |
-| 417 | 17.2 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | \*641   | 1.3   |
-| 237 | 11.6 | 1.1 | 2,979  | 273 | 13.6 | 1.2 | \*477   | \*2.1 |
-| 194 | 23.2 | 4.0 | 768    | 155 | 19.0 | 3.2 | –162    | –4.3  |
-| 139 | 11.4 | 1.4 | 1,375  | 149 | 13.4 | 1.4 | \*269   | \*2.0 |
-| 485 | 19.3 | 0.8 | 13,710 | 531 | 20.9 | 0.8 | \*1,351 | \*1.6 |
-| 811 | 11.2 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | 316     | 0.1   |
-| 426 | 19.0 | 0.8 | 10,910 | 443 | 21.3 | 0.8 | \*1,620 | \*2.2 |
-| 197 | 13.5 | 0.8 | 3,813  | 252 | 15.3 | 0.9 | \*577   | \*1.8 |
-| 358 | 24.4 | 1.2 | 7,096  | 367 | 26.9 | 1.2 | \*1,044 | \*2.5 |
-| 608 | 11.7 | 0.3 | 27,740 | 654 | 12.1 | 0.3 | \*1,213 | \*0.4 |
-| 264 | 27.9 | 1.2 | 6,070  | 285 | 30.9 | 1.1 | \*624   | \*3.0 |
-| 375 | 15.6 | 0.5 | 10,310 | 336 | 16.1 | 0.5 | 304     | 0.5   |
-| 274 | 10.7 | 0.4 | 6,140  | 295 | 10.7 | 0.5 | 87      | 0.1   |
-| 220 | 5.8  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | 198     | 0.1   |
-| 428 | 5.6  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | 201     | 0.2   |
-| 490 | 12.0 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | –359    | –0.5  |
-| 746 | 22.2 | 0.6 | 24,300 | 825 | 23.9 | 0.7 | \*2,094 | \*1.7 |
-| 941 | 12.4 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*2,119 | \*0.6 |
-| 644 | 15.2 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | \*1,339 | \*1.1 |
-| 714 | 10.8 | 0.3 | 20,580 | 764 | 11.2 | 0.4 | 780     | 0.4   |
-| 484 | 12.2 | 0.7 | 5,116  | 512 | 11.9 | 0.7 | –182    | –0.3  |
-| 408 | 11.9 | 0.7 | 6,699  | 407 | 11.9 | 0.7 | –38     | Z     |
-| 367 | 9.1  | 0.5 | 6,698  | 453 | 9.8  | 0.7 | 509     | 0.7   |
-| 604 | 13.7 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | 110     | –0.1  |
-| 421 | 13.4 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | \*1,355 | \*1.7 |
-| 471 | 5.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | 283     | 0.1   |
-| 655 | 24.1 | 0.6 | 22,740 | 723 | 25.7 | 0.7 | \*1,610 | \*1.6 |
-| 377 | 26.3 | 1.2 | 7,048  | 394 | 26.0 | 1.2 | 44      | –0.4  |
 
 Table B-3. **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2022 and 2023**—Con.
 
@@ -3756,15 +3451,11 @@ Table B-4. **Number and Percentage of People in Poverty by Different Poverty Mea
 
 (Numbers in thousands. Margins of error in thousands or percentage points as appropriate. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-#### Official
-
 \+
 
-Difference SPM (SPM – Official
+Difference Official SPM +
 
-\+
-
-) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Number (±) Percent (±) Number Percent
+(SPM – Official ) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Number (±) Percent (±) Number Percent
 
 All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 
@@ -3781,17 +3472,14 @@ All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 | Cohabiting partners     | 29,570  | 6,538  | 407 | 22.1 | 1.1 | 3,913  | 354 | 13.2 | 1.1 | \*–2,624 | \*–8.9 |
 | Female reference person | 41,670  | 9,190  | 503 | 22.1 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | \*750    | \*1.8  |
 | Male reference person   | 16,230  | 1,642  | 223 | 10.1 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | \*772    | \*4.8  |
-| Unrelated individuals   |         |        |     |      |     |        |     |      |     |          |        |
 
 2
 
-48,030 9,248 304 19.3 0.6 10,860 352 22.6 0.6 \*1,610 \*3.4
-
-#### Race
+Unrelated individuals 48,030 9,248 304 19.3 0.6 10,860 352 22.6 0.6 \*1,610 \*3.4
 
 3
 
-| and Hispanic Origin               |         |        |     |      |     |        |     |      |     |         |       |
+| Race and Hispanic Origin          |         |        |     |      |     |        |     |      |     |         |       |
 | --------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
 | White                             | 249,900 | 24,330 | 709 | 9.7  | 0.3 | 29,170 | 791 | 11.7 | 0.3 | \*4,841 | \*1.9 |
 | White, not Hispanic               | 192,900 | 14,900 | 518 | 7.7  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | \*2,135 | \*1.1 |
@@ -3815,12 +3503,12 @@ All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 | Owner/mortgage                    | 138,300 | 5,352  | 376 | 3.9  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | \*2,575 | \*1.9 |
 | Owner/no mortgage/rent-free       | 92,470  | 9,483  | 477 | 10.3 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | \*1,127 | \*1.2 |
 | Renter                            | 101,600 | 22,010 | 771 | 21.7 | 0.7 | 24,300 | 825 | 23.9 | 0.7 | \*2,296 | \*2.3 |
-| Residence                         |         |        |     |      |     |        |     |      |     |         |       |
 
 4
 
-| Inside metropolitan statistical areas  | 289,400 | 31,030 | 849 | 10.7 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*6,693 | \*2.3  |
+| Residence                              |         |        |     |      |     |        |     |      |     |         |        |
 | -------------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ------ |
+| Inside metropolitan statistical areas  | 289,400 | 31,030 | 849 | 10.7 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*6,693 | \*2.3  |
 | Inside principal cities                | 105,300 | 14,510 | 609 | 13.8 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | \*2,640 | \*2.5  |
 | Outside principal cities               | 184,100 | 16,520 | 621 | 9.0  | 0.3 | 20,580 | 764 | 11.2 | 0.4 | \*4,053 | \*2.2  |
 | Outside metropolitan statistical areas | 42,980  | 5,811  | 556 | 13.5 | 0.8 | 5,116  | 512 | 11.9 | 0.7 | \*–695  | \*–1.6 |
@@ -3874,13 +3562,15 @@ Note: Official includes unrelated individuals under the age of 15. SPM is the Su
 
 Table B-5. **Percentage of People by Ratio of Income/Resources to Poverty Threshold: 2022 and 2023**—Con.
 
-(Margins of error in percentage points. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at < [cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>) [https://www2.census.gov/programs-surveys/cps/techdocs/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)
+(Margins of error in percentage points. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
 Less Margin 0.50 Margin 1.00 Margin 1.50 Margin 2.00 Margin 4.00 Margin Characteristic than of error¹ to of error¹ to of error¹ to of error¹ to of error¹ or of error¹ 0.50 (±) 0.99 (±) 1.49 (±) 1.99 (±) 3.99 (±) more (±)
 
-#### 2023 Official
+#### 2023
 
 \+
+
+#### Official
 
 All people . . . . . . 5.2 0.2 5.9 0.2 7.6 0.2 8.2 0.3 28.6 0.4 44.5 0.5
 
@@ -3926,9 +3616,11 @@ All people . . . . . 4.4 0.2 8.5 0.2 14.8 0.3 13.6 0.3 36.3 0.4 22.5 0.4
 | Two or More Races   | 4.2 | 0.9 | 9.2  | 1.3 | 18.9 | 1.8 | 15.5 | 1.4 | 35.1 | 2.1 | 17.1 | 1.3 |
 | Hispanic (any race) | 5.8 | 0.4 | 15.1 | 0.7 | 23.5 | 0.9 | 17.2 | 0.7 | 28.8 | 1.0 | 9.6  | 0.5 |
 
-## 2022 Official
+#### 2022
 
 \+
+
+#### Official
 
 All people . . . . . 5.5 0.2 6.0 0.2 7.6 0.2 8.4 0.2 29.7 0.4 42.8 0.5 Age
 
@@ -3937,7 +3629,7 @@ All people . . . . . 5.5 0.2 6.0 0.2 7.6 0.2 8.4 0.2 29.7 0.4 42.8 0.5 Age
 | 18 to 64 years     | 5.4 | 0.2 | 5.2 | 0.2 | 6.2  | 0.2 | 7.5 | 0.2 | 29.0 | 0.4 | 46.7 | 0.6 |
 | 65 years and older | 4.4 | 0.3 | 5.8 | 0.3 | 9.5  | 0.4 | 9.7 | 0.4 | 31.0 | 0.7 | 39.6 | 0.9 |
 
-### Race² and Hispanic Origin
+#### Race² and Hispanic Origin
 
 | White               | 4.9 | 0.2 | 5.5  | 0.2 | 7.1  | 0.2 | 8.2  | 0.2 | 29.5 | 0.4 | 44.6 | 0.5 |
 | ------------------- | --- | --- | ---- | --- | ---- | --- | ---- | --- | ---- | --- | ---- | --- |
@@ -3957,7 +3649,7 @@ Table B-5. **Percentage of People by Ratio of Income/Resources to Poverty Thresh
 
 Less Margin 0.50 Margin 1.00 Margin 1.50 Margin 2.00 Margin 4.00 Margin Characteristic than of error¹ to of error¹ to of error¹ to of error¹ to of error¹ or of error¹ 0.50 (±) 0.99 (±) 1.49 (±) 1.99 (±) 3.99 (±) more (±)
 
-### SPM
+#### SPM
 
 All people . . . . . 4.4 0.2 8.0 0.2 14.7 0.3 14.0 0.3 37.1 0.4 21.9 0.4
 
@@ -3988,13 +3680,9 @@ Note: Official includes unrelated individuals under the age of 15. SPM is the Su
 
 Table B-6. **Effect of Individual Elements on Supplemental Poverty Measure Rates: 2022 and 2023**
 
-(Margins of error in percentage points. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at < [cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
+(Margins of error in percentage points. People as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people
-
-[https://www2.census.gov/programs-surveys/cps/techdocs/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)
-
-Under 18 years old 18 to 64 years old 65 years and older Element Margin of Margin of Margin of Margin of Estimate error¹ (±) Estimate error¹ (±) Estimate error¹ (±) Estimate error¹ (±)
+All people Under 18 years old 18 to 64 years old 65 years and older Element Margin of Margin of Margin of Margin of Estimate error¹ (±) Estimate error¹ (±) Estimate error¹ (±) Estimate error¹ (±)
 
 | 2023                        |       |      |       |      |       |      |        |      |
 | --------------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ------ | ---- |
@@ -4008,20 +3696,18 @@ Under 18 years old 18 to 64 years old 65 years and older Element Margin of Margi
 | Refundable Child Tax Credit | –0.71 | 0.09 | –1.90 | 0.26 | –0.47 | 0.07 | –0.04  | 0.02 |
 | School lunch                | –0.35 | 0.06 | –0.90 | 0.16 | –0.25 | 0.04 | –0.04  | 0.03 |
 | Child support received      | –0.17 | 0.04 | –0.47 | 0.13 | –0.11 | 0.03 | Z      | Z    |
-| TANF/general assistance     |       |      |       |      |       |      |        |      |
 
 3
 
-|                        | –0.15 | 0.04 | –0.36 | 0.10 | –0.10 | 0.03 | –0.07 | 0.04 |
-| ---------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ----- | ---- |
-| Unemployment insurance | –0.09 | 0.03 | –0.09 | 0.04 | –0.10 | 0.03 | –0.08 | 0.04 |
-| Utility assistance⁴    | –0.07 | 0.02 | –0.05 | 0.03 | –0.06 | 0.02 | –0.13 | 0.04 |
-| Workers’ compensation  | –0.07 | 0.02 | –0.06 | 0.03 | –0.08 | 0.03 | –0.03 | 0.03 |
-| WIC                    |       |      |       |      |       |      |       |      |
+| TANF/general assistance | –0.15 | 0.04 | –0.36 | 0.10 | –0.10 | 0.03 | –0.07 | 0.04 |
+| ----------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ----- | ---- |
+| Unemployment insurance  | –0.09 | 0.03 | –0.09 | 0.04 | –0.10 | 0.03 | –0.08 | 0.04 |
+| Utility assistance⁴     | –0.07 | 0.02 | –0.05 | 0.03 | –0.06 | 0.02 | –0.13 | 0.04 |
+| Workers’ compensation   | –0.07 | 0.02 | –0.06 | 0.03 | –0.08 | 0.03 | –0.03 | 0.03 |
 
 3
 
-|                             | –0.06 | 0.03 | –0.14 | 0.07 | –0.05 | 0.03 | Z      | Z    |
+| WIC                         | –0.06 | 0.03 | –0.14 | 0.07 | –0.05 | 0.03 | Z      | Z    |
 | --------------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ------ | ---- |
 | Energy assistance           | –0.06 | 0.02 | –0.05 | 0.03 | –0.04 | 0.02 | –0.11  | 0.04 |
 | Broadband assistance        | –0.02 | 0.01 | –0.01 | 0.01 | –0.02 | 0.01 | –0.03  | 0.02 |
@@ -4042,20 +3728,18 @@ Under 18 years old 18 to 64 years old 65 years and older Element Margin of Margi
 | Refundable Child Tax Credit | –0.72 | 0.09 | –1.95 | 0.26 | –0.48 | 0.06 | –0.03  | 0.02 |
 | School lunch                | –0.44 | 0.07 | –1.14 | 0.20 | –0.30 | 0.05 | –0.02  | 0.02 |
 | Child support received      | –0.17 | 0.04 | –0.47 | 0.12 | –0.10 | 0.02 | –0.01  | 0.01 |
-| TANF/general assistance     |       |      |       |      |       |      |        |      |
 
 3
 
-|                        | –0.17 | 0.04 | –0.39 | 0.10 | –0.13 | 0.03 | –0.04 | 0.02 |
-| ---------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ----- | ---- |
-| Unemployment insurance | –0.12 | 0.03 | –0.16 | 0.05 | –0.13 | 0.03 | –0.05 | 0.03 |
-| Utility assistance⁴    | –0.08 | 0.02 | –0.06 | 0.03 | –0.07 | 0.02 | –0.11 | 0.04 |
-| Workers’ compensation  | –0.05 | 0.02 | –0.07 | 0.03 | –0.06 | 0.03 | –0.02 | 0.02 |
-| WIC                    |       |      |       |      |       |      |       |      |
+| TANF/general assistance | –0.17 | 0.04 | –0.39 | 0.10 | –0.13 | 0.03 | –0.04 | 0.02 |
+| ----------------------- | ----- | ---- | ----- | ---- | ----- | ---- | ----- | ---- |
+| Unemployment insurance  | –0.12 | 0.03 | –0.16 | 0.05 | –0.13 | 0.03 | –0.05 | 0.03 |
+| Utility assistance⁴     | –0.08 | 0.02 | –0.06 | 0.03 | –0.07 | 0.02 | –0.11 | 0.04 |
+| Workers’ compensation   | –0.05 | 0.02 | –0.07 | 0.03 | –0.06 | 0.03 | –0.02 | 0.02 |
 
 3
 
- … –0.05 0.02 –0.13 0.07 –0.03 0.02 Z Z Energy assistance … –0.06 0.02 –0.05 0.03 –0.05 0.02 –0.08 0.03 Broadband assistance … –0.02 0.01 –0.01 0.01 –0.02 0.01 –0.02 0.02 **SUBTRACTIONS** Child support paid … 0.08 0.02 0.10 0.04 0.09 0.03 0.03 0.02 Federal income tax … 0.33 0.05 0.19 0.06 0.43 0.06 0.12 0.04 Work expenses … 1.10 0.10 1.56 0.21 1.16 0.11 0.34 0.09 FICA³ … 1.23 0.10 1.58 0.19 1.35 0.11 0.37 0.09 Medical expenses … 2.16 0.11 1.89 0.18 1.83 0.13 3.62 0.26 Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable portion of the Child Tax Credit. ³ SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act. ⁴ Utility assistance includes the Affordable Connectivity Program and other noncash energy benefits. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
+WIC … –0.05 0.02 –0.13 0.07 –0.03 0.02 Z Z Energy assistance … –0.06 0.02 –0.05 0.03 –0.05 0.02 –0.08 0.03 Broadband assistance … –0.02 0.01 –0.01 0.01 –0.02 0.01 –0.02 0.02 **SUBTRACTIONS** Child support paid … 0.08 0.02 0.10 0.04 0.09 0.03 0.03 0.02 Federal income tax … 0.33 0.05 0.19 0.06 0.43 0.06 0.12 0.04 Work expenses … 1.10 0.10 1.56 0.21 1.16 0.11 0.34 0.09 FICA³ … 1.23 0.10 1.58 0.19 1.35 0.11 0.37 0.09 Medical expenses … 2.16 0.11 1.89 0.18 1.83 0.13 3.62 0.26 Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable portion of the Child Tax Credit. ³ SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act. ⁴ Utility assistance includes the Affordable Connectivity Program and other noncash energy benefits. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
 Table B-7. **Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty Measure: 2022 and 2023**
 
@@ -4075,20 +3759,19 @@ All people Under 18 years old 18 to 64 years old 65 years and older Element Marg
 | Refundable Child Tax Credit | –2,353  | 308   | –1,382 | 185 | –948   | 131 | –22     | 14  |
 | School lunch                | –1,175  | 200   | –651   | 118 | –501   | 89  | –22     | 17  |
 | Child support received      | –574    | 143   | –345   | 96  | –229   | 57  | Z       | Z   |
-| TANF/general assistance     |         |       |        |     |        |     |         |     |
 
 3
 
-|                        | –512 | 121 | –261 | 76  | –207 | 57  | –43 | 22  |
-| ---------------------- | ---- | --- | ---- | --- | ---- | --- | --- | --- |
-| Unemployment insurance | –308 | 87  | –66  | 30  | –196 | 63  | –46 | 23  |
-| Utility assistance⁴    | –240 | 59  | –40  | 22  | –123 | 38  | –78 | 26  |
-| Workers’ compensation  | –218 | 74  | –46  | 25  | –154 | 52  | –18 | 16  |
-| WIC                    |      |     |      |     |      |     |     |     |
+| TANF/general assistance | –512 | 121 | –261 | 76  | –207 | 57  | –43 | 22  |
+| ----------------------- | ---- | --- | ---- | --- | ---- | --- | --- | --- |
+| Unemployment insurance  | –308 | 87  | –66  | 30  | –196 | 63  | –46 | 23  |
+| Utility assistance⁴     | –240 | 59  | –40  | 22  | –123 | 38  | –78 | 26  |
+| Workers’ compensation   | –218 | 74  | –46  | 25  | –154 | 52  | –18 | 16  |
 
 3
 
-- . . . . . . . . . . . . . . . . . . . . . . . –203 92 –102 49 –101 52 Z Z Energy assistance
+- WIC
+- 203 92 –102 49 –101 52 Z Z Energy assistance
 - 184 54 –34 21 –83 35 –68 26 Broadband assistance
 - 68 26 –4 5 –47 22 –17 9 SUBTRACTIONS Child support paid — 185
 - 71 23 15 146 55 16 18 Federal income tax
@@ -4109,20 +3792,19 @@ All people Under 18 years old 18 to 64 years old 65 years and older Element Marg
 | Refundable Child Tax Credit | –2,392  | 296 | –1,411 | 189 | –963   | 117 | –18     | 12  |
 | School lunch                | –1,449  | 238 | –828   | 143 | –607   | 104 | –14     | 10  |
 | Child support received      | –551    | 116 | –338   | 84  | –209   | 46  | –5      | 5   |
-| TANF/general assistance     |         |     |        |     |        |     |         |     |
 
 3
 
-|                        | –570 | 121 | –286 | 71  | –261 | 64  | –23 | 13  |
-| ---------------------- | ---- | --- | ---- | --- | ---- | --- | --- | --- |
-| Unemployment insurance | –404 | 95  | –116 | 39  | –256 | 67  | –32 | 17  |
-| Utility assistance⁴    | –254 | 64  | –46  | 23  | –144 | 48  | –65 | 23  |
-| Workers’ compensation  | –178 | 66  | –49  | 25  | –116 | 51  | –12 | 10  |
-| WIC                    |      |     |      |     |      |     |     |     |
+| TANF/general assistance | –570 | 121 | –286 | 71  | –261 | 64  | –23 | 13  |
+| ----------------------- | ---- | --- | ---- | --- | ---- | --- | --- | --- |
+| Unemployment insurance  | –404 | 95  | –116 | 39  | –256 | 67  | –32 | 17  |
+| Utility assistance⁴     | –254 | 64  | –46  | 23  | –144 | 48  | –65 | 23  |
+| Workers’ compensation   | –178 | 66  | –49  | 25  | –116 | 51  | –12 | 10  |
 
 3
 
-- . . . . . . . . . . . . . . . . . . . . . . . –164 81 –98 48 –66 36 Z Z Energy assistance
+- WIC
+- 164 81 –98 48 –66 36 Z Z Energy assistance
 - 190 57 –34 23 –108 43 –48 20 Broadband assistance
 - 53 31 –10 9 –34 24 –9 9 SUBTRACTIONS Child support paid — 258
 - 82 69 31 174 53 15 13 Federal income tax
