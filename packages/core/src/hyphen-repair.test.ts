@@ -205,10 +205,15 @@ describe("lineEndHyphen stays linear", () => {
   });
 
   it("builds the vocabulary in linear time for long punctuation runs", () => {
-    const ratio = bestRatio(() =>
-      scalingRatio((n) => {
-        buildHyphenVocabulary([{ str: `${"-".repeat(n)}a ${"x".repeat(n)}` }]);
-      }, 20_000),
+    // The work takes microseconds, so one busy moment on the machine swings the ratio:
+    // allow more attempts than the default. A quadratic path fails every one of them.
+    const ratio = bestRatio(
+      () =>
+        scalingRatio((n) => {
+          buildHyphenVocabulary([{ str: `${"-".repeat(n)}a ${"x".repeat(n)}` }]);
+        }, 20_000),
+      6,
+      15,
     );
     expect(ratio).toBeLessThan(8);
   });
