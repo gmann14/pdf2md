@@ -79,10 +79,9 @@ describe("reading order floors on generated fixtures", () => {
     expect(await wordNid("two-columns")).toBeGreaterThanOrEqual(0.95);
   });
 
-  // Known failing at 54b7fe4: NID is 0.6160, the three columns are interleaved.
-  // Owner: Part 6 (reading order). When that is fixed this test "passes
-  // unexpectedly" and Vitest fails it: change it.fails to it.
-  it.fails("three columns are read column by column", async () => {
+  // Was known failing (NID 0.6160, the three columns interleaved) until TB-4
+  // read prose columns one after the other.
+  it("three columns are read column by column", async () => {
     expect(await wordNid("three-columns")).toBeGreaterThanOrEqual(0.95);
   });
 });
