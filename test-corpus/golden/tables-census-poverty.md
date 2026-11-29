@@ -156,7 +156,7 @@ Deputy Director and Chief Operating Officer
 
 ### INTRODUCTION
 
-The U.S. Census Bureau produces annual poverty estimates to measure the economic wellbeing of households, families, and individuals in the United States. This report provides estimates of two measures of poverty: the official poverty measure and the Supplemental Poverty Measure (SPM). The official poverty measure, produced since the 1960s, defines poverty by comparing pretax money income to a national poverty threshold adjusted by
+The U.S. Census Bureau produces annual poverty estimates to measure the economic well-being of households, families, and individuals in the United States. This report provides estimates of two measures of poverty: the official poverty measure and the Supplemental Poverty Measure (SPM). The official poverty measure, produced since the 1960s, defines poverty by comparing pretax money income to a national poverty threshold adjusted by
 
 1,
 
@@ -168,7 +168,7 @@ The official poverty measure is used as an input to determine eligibility for se
 
 The SPM, produced in collaboration with the Bureau of Labor Statistics (BLS), extends the official poverty measure by accounting for several government programs that are designed to assist low-income families but are not included in official poverty measure calculations. The SPM also accounts for geographic variation in housing expenses when calculating poverty thresholds and includes federal and state taxes, work expenses, and medical expenses. The SPM has been released annually since 2011, with estimates going back to 2009. It does not replace the official poverty measure, but rather provides a different metric of economic well-being that includes resources
 
-from government programs and full-time, year-round workers; tax credits to low-income families.* and those with some college. The only group to experience a The estimates in this report statistically significant increase are based on data collected in in their official poverty rate was the 2024 and earlier Current the Two or More Races popula- Population Survey Annual Social tion (Figure 2 and Tables A-1 and Economic Supplements (CPS and A-2). ASEC) conducted by the Census Bureau. This report is released *The Supplemental Poverty* alongside two other reports *Measure (SPM*) focused on household income • The SPM rate in 2023 was 12.9 and health insurance coverage in percent, an increase of 0.5 the United States: “Income in the percentage points from 2022 United States: 2023” and “Health (Figure 4 and Table B-3). Insurance in the United States:
+from government programs and full-time, year-round workers; tax credits to low-income families.* and those with some college. The only group to experience a The estimates in this report statistically significant increase are based on data collected in in their official poverty rate was the 2024 and earlier Current the Two or More Races popula-Population Survey Annual Social tion (Figure 2 and Tables A-1 and Economic Supplements (CPS and A-2). ASEC) conducted by the Census Bureau. This report is released *The Supplemental Poverty* alongside two other reports *Measure (SPM*) focused on household income • The SPM rate in 2023 was 12.9 and health insurance coverage in percent, an increase of 0.5 the United States: “Income in the percentage points from 2022 United States: 2023” and “Health (Figure 4 and Table B-3). Insurance in the United States:
 
 3 • The SPM child poverty rate 2023.” increased 1.3 percentage points
 
@@ -184,7 +184,7 @@ statistically different from 2022 Hispanic (any race) individuals
 
 (Figure 1 and Table A-1).
 
-4 and for those reporting Two or More Races. SPM rates did not • Between 2022 and 2023, the change significantly for White, official poverty rate decreased non-Hispanic White, Black, or for White and non-Hispanic American Indian and Alaska White individuals; women; 18- to Native individuals (Figure 4 and 64-year-olds; unrelated indi- Table B-3).
+4 and for those reporting Two or More Races. SPM rates did not • Between 2022 and 2023, the change significantly for White, official poverty rate decreased non-Hispanic White, Black, or for White and non-Hispanic American Indian and Alaska White individuals; women; 18- to Native individuals (Figure 4 and 64-year-olds; unrelated indi-Table B-3).
 
 6
 
@@ -298,7 +298,7 @@ Official poverty measure universe, plus unrelated individuals under the age of 1
 
 2009–present.
 
-partners and their relatives, coresiunder the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
+partners and their relatives, coresi- under the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
 
 10
 
@@ -318,7 +318,7 @@ lated children under the age of 15, Additional details are available in not stat
 
 while the official poverty measure the SPM technical documentation 2022. Of the demographic groups
 
-does not. To account for this differat <[https://www2.census.gov/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) presented in Figure 2, only one—
+does not. To account for this differ- at <[https://www2.census.gov/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) presented in Figure 2, only one—
 
 ence, this report uses the designa- [programs-surveys/supplemental-](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) individuals reporting Two or More
 
@@ -425,7 +425,7 @@ The poverty rate was lowest for elor’s degree had the lowest rate
 
 non-Hispanic White individuals (7.7 (4.0 percent).
 
-percent). **Work Experience** Figure 3 shows the composition of From 2022 to 2023, the official the total population by race and poverty rate for all 18- to 64-year- Hispanic origin. This figure highold workers declined by 0.3 lights which groups were overpercentage points to 4.5 percent. represented or underrepresented The poverty rate fell 1.1 percentage among the population in poverty points for those who worked less by comparing the share of a parthan full-time, year-round to 11.7 ticular group in poverty to that percent. In 2023, full-time, yeargroup’s share of the overall popuround workers had the lowest povlation. Groups with a ratio of less erty rate (1.8 percent), while those than 1.0 were underrepresented who did not work had the highest in poverty while groups above (29.7 percent). Neither rate was 1.0 were overrepresented. For significantly different from 2022. example, while non-Hispanic White individuals made up 58.1 percent **THE SUPPLEMENTAL** of the total population, they only **POVERTY MEASURE (SPM**) made up 40.5 percent of the population classified as poor by the offi- The official poverty measure
+percent). **Work Experience** Figure 3 shows the composition of From 2022 to 2023, the official the total population by race and poverty rate for all 18- to 64-year-Hispanic origin. This figure highold workers declined by 0.3 lights which groups were overpercentage points to 4.5 percent. represented or underrepresented The poverty rate fell 1.1 percentage among the population in poverty points for those who worked less by comparing the share of a parthan full-time, year-round to 11.7 ticular group in poverty to that percent. In 2023, full-time, yeargroup’s share of the overall popuround workers had the lowest povlation. Groups with a ratio of less erty rate (1.8 percent), while those than 1.0 were underrepresented who did not work had the highest in poverty while groups above (29.7 percent). Neither rate was 1.0 were overrepresented. For significantly different from 2022. example, while non-Hispanic White individuals made up 58.1 percent **THE SUPPLEMENTAL** of the total population, they only **POVERTY MEASURE (SPM**) made up 40.5 percent of the population classified as poor by the offi- The official poverty measure
 
 cial poverty measure. As shown in provides a consistent definition
 
@@ -433,11 +433,11 @@ the bottom panel of Figure 3, this of poverty over long periods by
 
 results in a ratio of 0.7, indicating considering pretax money income
 
-that non-Hispanic White individualone and using thresholds that are
+that non-Hispanic White individu- alone and using thresholds that are
 
 als were underrepresented in the only inflation-adjusted. It does not
 
-poverty population. Asian individucapture tax policy, noncash assis-
+poverty population. Asian individu- capture tax policy, noncash assis-
 
 als were also underrepresented tance, geographic cost-of-living
 
@@ -592,11 +592,11 @@ American Indian and * Alaska Native ‘’“
 
 percent.
 
-SPM thresholds are adjusted sepa- *Housing Tenure* rately for the three housing tenure Between 2022 and 2023, SPM rates groups. SPM thresholds for rentincreased for renters, but were not ers increased 8.6 percent between statistically different for owners, 2022 and 2023, compared to 7.8 regardless of whether they had a percent for owners with a mortmortgage. The SPM rate for renters gage and 6.8 percent for owners increased 1.7 percentage points to without a mortgage.
+SPM thresholds are adjusted sepa-*Housing Tenure* rately for the three housing tenure Between 2022 and 2023, SPM rates groups. SPM thresholds for rentincreased for renters, but were not ers increased 8.6 percent between statistically different for owners, 2022 and 2023, compared to 7.8 regardless of whether they had a percent for owners with a mortmortgage. The SPM rate for renters gage and 6.8 percent for owners increased 1.7 percentage points to without a mortgage.
 
 23
 
-SPM thresh- 23.9 percent, the highest SPM rate olds for 2022 and 2023 are availamong the three groups. The SPM able in Table B-1. rate for owners with a mortgage
+SPM thresh-23.9 percent, the highest SPM rate olds for 2022 and 2023 are availamong the three groups. The SPM able in Table B-1. rate for owners with a mortgage
 
 Figure 4. **Change in Percentage of People in Poverty Using the Supplemental Poverty Measure: 2022 to 2023**
 
@@ -669,11 +669,11 @@ Z Rounds to zero. * An asterisk indicates change is statistically different from
 
 2 Population limited to 18- to 64-year-olds. In 2023, the overall SPM rate for this group was 12.2 percent. Note: Population as of March of the following year. Details may not sum to totals due to rounding. More details are available in Table B-3. More information on confidentiality protection, sampling error, nonsampling error, and definitions is avaiable at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
-*Race and Hispanic Origin* pandemic-era policies that tarrate (5.9 percent). SPM rates for geted families with children, SPM those with a high school diploma SPM rates increased between 2022 rates for children of all races in (16.1 percent), some college (10.7 and 2023 for three of the race and the figure began to rise in 2022 as percent), and a bachelor’s degree Hispanic origin groups presented 26
+*Race and Hispanic Origin* pandemic-era policies that tar- rate (5.9 percent). SPM rates for geted families with children, SPM those with a high school diploma SPM rates increased between 2022 rates for children of all races in (16.1 percent), some college (10.7 and 2023 for three of the race and the figure began to rise in 2022 as percent), and a bachelor’s degree Hispanic origin groups presented 26
 
 those policies ended. They rose or higher did not change signifiin Figure 4: Asian, Two or More further for Hispanic (any race), cantly from year to year. Races, and Hispanic (any race). Black, and Asian children between SPM rates for White, non-Hispanic 27
 
-2022 and 2023. The SPM rate for *Work Experience* White, Black, and American Indian non-Hispanic White children did and Alaska Native individuals did From 2022 to 2023, SPM rates not change significantly between not change significantly. Nonincreased for all workers 18 to 64 2022 and 2023. Hispanic White individuals had years old; those who worked full-
+2022 and 2023. The SPM rate for *Work Experience* White, Black, and American Indian non-Hispanic White children did and Alaska Native individuals did From 2022 to 2023, SPM rates not change significantly between not change significantly. Non- increased for all workers 18 to 64 2022 and 2023. Hispanic White individuals had years old; those who worked full-
 
 | the lowest SPM rate (8.8 percent), | time, year-round; and those who |
 | ---------------------------------- | ------------------------------- |
@@ -694,7 +694,7 @@ Native (19.0 percent) and Hispanic Between 2022 and 2023, the SPM those working 
 
 25
 
-origin (Table B-2). After povamong the presented education (31.1 percent). The SPM rate for all erty rates for non-Hispanic White, groups. Those with at least a bach- 18- to 64-year-old workers was 7.0 Black, and Hispanic children fell elor’s degree had the lowest SPM percent in 2023. to historic lows in 2021 due to
+origin (Table B-2). After pov- among the presented education (31.1 percent). The SPM rate for all erty rates for non-Hispanic White, groups. Those with at least a bach- 18- to 64-year-old workers was 7.0 Black, and Hispanic children fell elor’s degree had the lowest SPM percent in 2023. to historic lows in 2021 due to
 
 Figure 5. **Child Supplemental Poverty Rates by Race and Hispanic Origin: 2009 to 2023**
 
@@ -934,7 +934,7 @@ The methodological differences between the official poverty measure and the SPM 
 
 Figure 9.
 
-threshold. If the resulting ratio is A smaller share of the total popubelow 0.5, for example, it indilation had incomes below half of cates that income or resources fall their poverty threshold using the below 50 percent of the poverty SPM (4.4 percent) than the official
+threshold. If the resulting ratio is A smaller share of the total popubelow 0.5, for example, it indi- lation had incomes below half of cates that income or resources fall their poverty threshold using the below 50 percent of the poverty SPM (4.4 percent) than the official
 
 +
 
@@ -1004,7 +1004,7 @@ the SPM than the official measure below 50 percent of their SPM Receiving govern
 
 +
 
-but was higher when using the accounts for but the official meth- SPM for those 65 years and older. **THE EFFECT OF CASH AND** odology does not, pulls incomes Many of the noncash benefits **NONCASH TRANSFERS**, up at the bottom of the income included in the SPM are targeted **TAXES, AND OTHER** distribution. Paying out taxes and at families with children or pro- **NONDISCRETIONARY** other necessary expenses—also vide a larger benefit when chil- **EXPENSES ON THE SPM** accounted for in the SPM but
+but was higher when using the accounts for but the official meth-SPM for those 65 years and older. **THE EFFECT OF CASH AND** odology does not, pulls incomes Many of the noncash benefits **NONCASH TRANSFERS**, up at the bottom of the income included in the SPM are targeted **TAXES, AND OTHER** distribution. Paying out taxes and at families with children or pro- **NONDISCRETIONARY** other necessary expenses—also vide a larger benefit when chil- **EXPENSES ON THE SPM** accounted for in the SPM but
 
 +
 
@@ -1076,7 +1076,7 @@ Of the additions to the SPM The SPM rate increased 0.5 perresources calculation,
 
 35
 
-Of the poverty consistently going back subtractions, medical expenses to the 1960s. The downside of had the largest effect, pushing 7.4 this approach is that it does million individuals into poverty in not capture changes to tax and 2023. This effect varied by age. transfer programs that can affect For those 65 years and older, subfamily and household resources, tracting medical expenses raised nor does it account for geographic the poverty rate by 3.8 percentdifferences in cost-of-living. age points. The effect was smaller In contrast, the SPM accounts among children (1.9 percentage for income and payroll taxes, tax points) and 18- to 64-year-olds (1.9 percentage points).
+Of the poverty consistently going back subtractions, medical expenses to the 1960s. The downside of had the largest effect, pushing 7.4 this approach is that it does million individuals into poverty in not capture changes to tax and 2023. This effect varied by age. transfer programs that can affect For those 65 years and older, sub- family and household resources, tracting medical expenses raised nor does it account for geographic the poverty rate by 3.8 percent- differences in cost-of-living. age points. The effect was smaller In contrast, the SPM accounts among children (1.9 percentage for income and payroll taxes, tax points) and 18- to 64-year-olds (1.9 percentage points).
 
 36
 
@@ -1112,7 +1112,7 @@ Of the poverty consistently going back subtractions, medical expenses to the 196
 
 3 Gloria Guzman and Melissa Kollar, “Income in the United States: 2023,” *Current Population Reports*, P60-282, U.S. Census Bureau, Washington, DC, September 2024, available at <[www.census.gov/library/ publications/2024/demo/p60-282.html](http://www.census.gov/library/publications/2024/demo/p60-282.html)>. Katherine Keisler-Starkey and Lisa N. Bunch, “Health Insurance in the United States: 2023,” *Current Population Reports*, P60-284, U.S. Census Bureau, Washington, DC, September 2024, available at <[www.census. gov/library/publications/2024/demo/p60- 284.html](http://www.census.gov/library/publications/2024/demo/p60-284.html)>.
 
-4 Because unrelated individuals under the age of 15 are excluded from the official poverty universe, there were 550,400 fewer children in the official poverty universe than in the total civilian noninstitutionalized population and the SPM universe in 2023. More information on this difference is provided later in the report and in the SPM technical documentation available at <[https://www2.census.gov/programssurveys/supplemental-poverty-measure/ datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>.
+4 Because unrelated individuals under the age of 15 are excluded from the official poverty universe, there were 550,400 fewer children in the official poverty universe than in the total civilian noninstitutionalized population and the SPM universe in 2023. More information on this difference is provided later in the report and in the SPM technical documentation available at <[https://www2.census.gov/programs- surveys/supplemental-poverty-measure/ datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>.
 
 5 SPM rates for children and those 65 years and older were not statistically different in 2023.
 
@@ -1122,7 +1122,7 @@ Of the poverty consistently going back subtractions, medical expenses to the 196
 
 +
 
-includes these individuals for a consistent universe with the SPM. More information can be found in the SPM technical documentation, available at <[https://www2.census.gov/programssurveys/supplemental-poverty-measure/ datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)> and in Liana Fox, “Revising Poverty Assignments of Unrelated Children Under Age 15 in the Supplemental Poverty Measure,” SEHSD Working Paper #2017-15, U.S. Census Bureau, Washington, DC, <[www.census. gov/library/working-papers/2017/demo/ SEHSD-WP2017-42.html](http://www.census.gov/library/working-papers/2017/demo/SEHSD-WP2017-42.html)>.
+includes these individuals for a consistent universe with the SPM. More information can be found in the SPM technical documentation, available at <[https://www2.census.gov/programs- surveys/supplemental-poverty-measure/ datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)> and in Liana Fox, “Revising Poverty Assignments of Unrelated Children Under Age 15 in the Supplemental Poverty Measure,” SEHSD Working Paper #2017-15, U.S. Census Bureau, Washington, DC, <[www.census. gov/library/working-papers/2017/demo/ SEHSD-WP2017-42.html](http://www.census.gov/library/working-papers/2017/demo/SEHSD-WP2017-42.html)>.
 
 8 Thresholds for the SPM are produced by the BLS Division of Price and Index Number Research. The 2022 and 2023 thresholds are in Table B-1.
 
@@ -1175,7 +1175,7 @@ Official poverty rates for White and people (not necessarily including the Asian
 
 20
 
-Information on educational attainment with a female householder with no spouse in the CPS ASEC is available at <[www.](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html) present are be referred to as female- [census.gov/programs-surveys/cps/technical-](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html) householder families. Families with a male [documentation/subject-definitions.html](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html)>. householder with no spouse present are Those with an associate degree are included referred to as male-householder families. in the “some college” category.
+Information on educational attainment with a female householder with no spouse in the CPS ASEC is available at <[www.](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html) present are be referred to as female- [census.gov/programs-surveys/cps/technical-](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html)householder families. Families with a male [documentation/subject-definitions.html](http://www.census.gov/programs-surveys/cps/technical-documentation/subject-definitions.html)>. householder with no spouse present are Those with an associate degree are included referred to as male-householder families. in the “some college” category.
 
 14 Federal surveys give respondents the
 
@@ -1189,7 +1189,7 @@ SPM rates for children and those may be defined as those who reported 65 years a
 
 23
 
-The year-to-year increase in the SPM reported Asian regardless of whether they thresholds was not statistically different also reported another race (the race-alonebetween the three housing tenure groups. or-in-combination concept). The body of
+The year-to-year increase in the SPM reported Asian regardless of whether they thresholds was not statistically different also reported another race (the race-alone- between the three housing tenure groups. or-in-combination concept). The body of
 
 24
 
@@ -1251,7 +1251,7 @@ If a family’s total money income is less than the applicable threshold, then t
 
 Example: Consider a five-person family with two children, their mother, their father, and their
 
-great-aunt. This family’s 2023 thresholds from previous years, curpoverty threshold is $37,275. Each rent poverty rates would be lower. family member had the following This is because the R-CPI-U-RS income in 2023: results in a smaller cost-of-living adjustment over longer periods Mother $14,000 than the CPI-U. Father $13,500 Great-aunt $11,000 While the thresholds, in some First child $0 sense, represent the needs of Second child $0 families, they should be interpreted Total: $38,500 as a statistical yardstick rather than as a complete description of what Since their total family income people and families need to live. ($38,500) was higher than their There are other ways to measure a threshold ($37,275), this famfamily’s needs; many government ily would not be considered “in assistance programs use different poverty.” income eligibility cutoffs, while the Supplemental Poverty Measure The OMB Statistical Policy Directive (SPM) uses a different approach 14 directed the Census Bureau to for setting thresholds and defining consistently update the poverty resources. Additional information thresholds each year for cost of on SPM methodology is available in living changes. Thresholds in this the SPM technical documentation report series are adjusted using the at <[https://www2.census.gov/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) CPI-U and are compared to cur- [programs-surveys/supplemental-](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) rent year (unadjusted for inflation) [poverty-measure/datasets/spm/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) money income. If, alternatively, the [spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. Consumer Price Index Retroactive Series for all Urban Consumers All For a history of the official poverty Items (R-CPI-U-RS) index had been measure, refer to “Poverty: The used to inflation-adjust poverty History of the Official Poverty
+great-aunt. This family’s 2023 thresholds from previous years, curpoverty threshold is $37,275. Each rent poverty rates would be lower. family member had the following This is because the R-CPI-U-RS income in 2023: results in a smaller cost-of-living adjustment over longer periods Mother $14,000 than the CPI-U. Father $13,500 Great-aunt $11,000 While the thresholds, in some First child $0 sense, represent the needs of Second child $0 families, they should be interpreted Total: $38,500 as a statistical yardstick rather than as a complete description of what Since their total family income people and families need to live. ($38,500) was higher than their There are other ways to measure a threshold ($37,275), this fam- family’s needs; many government ily would not be considered “in assistance programs use different poverty.” income eligibility cutoffs, while the Supplemental Poverty Measure The OMB Statistical Policy Directive (SPM) uses a different approach 14 directed the Census Bureau to for setting thresholds and defining consistently update the poverty resources. Additional information thresholds each year for cost of on SPM methodology is available in living changes. Thresholds in this the SPM technical documentation report series are adjusted using the at <[https://www2.census.gov/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) CPI-U and are compared to cur[programs-surveys/supplemental-](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)rent year (unadjusted for inflation) [poverty-measure/datasets/spm/](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf) money income. If, alternatively, the [spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. Consumer Price Index Retroactive Series for all Urban Consumers All For a history of the official poverty Items (R-CPI-U-RS) index had been measure, refer to “Poverty: The used to inflation-adjust poverty History of the Official Poverty
 
 #### Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years Old: 2023
 
@@ -1280,7 +1280,7 @@ Eight or None One Two Three Four Five Six Seven more
 
 23,834 24,526 24,549 31,428 31,942 30,900 31,008 37,901 38,452 37,275 36,363 35,807 43,593 43,766 42,864 41,999 40,714 39,952 50,159 50,472 49,393 48,640 47,238 45,602 43,808 56,099 56,594 55,575 54,683 53,416 51,809 50,136 49,710 67,483 67,810 66,908 66,151 64,908 63,198 61,651 61,268 58,907
 
-Measure,” available at <[www. census.gov/topics/income-poverty/ poverty/about/history-of-thepoverty-measure.html](http://www.census.gov/topics/income-poverty/poverty/about/history-of-the-poverty-measure.html)>, or “The Development of the Orshansky Poverty Thresholds and Their Subsequent History as the Official U.S. Poverty Measure” by Gordon M. Fischer, available at <[http:// www.census.gov/library/workingpapers/1997/demo/fisher-02.html](http://www.census.gov/library/working-papers/1997/demo/fisher-02.html)>.
+Measure,” available at <[www. census.gov/topics/income-poverty/ poverty/about/history-of-the-poverty-measure.html](http://www.census.gov/topics/income-poverty/poverty/about/history-of-the-poverty-measure.html)>, or “The Development of the Orshansky Poverty Thresholds and Their Subsequent History as the Official U.S. Poverty Measure” by Gordon M. Fischer, available at <[http:// www.census.gov/library/working- papers/1997/demo/fisher-02.html](http://www.census.gov/library/working-papers/1997/demo/fisher-02.html)>.
 
 #### Weighted Average Thresholds
 
@@ -1309,7 +1309,7 @@ Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Ec
 
 A family’s money income is used to determine the poverty status of the family and all individuals in it. Money income is calculated for each person 15 years and older in the Current Population Survey Annual Social and Economic Supplement (CPS ASEC) sample. Respondents are asked questions on the amount of money income received in the preceding calendar
 
-year from each of the following if these people no longer resided sources: in the household at the time of the interview. However, the CPS ASEC 1. Earnings. includes income data for people 2. Unemployment compensation. who are current residents but did 3. Workers’ compensation. not reside in the household dur- 4. Social Security. ing the previous year. It should be
+year from each of the following if these people no longer resided sources: in the household at the time of the interview. However, the CPS ASEC 1. Earnings. includes income data for people 2. Unemployment compensation. who are current residents but did 3. Workers’ compensation. not reside in the household dur-4. Social Security. ing the previous year. It should be
 
 | 5.  | Supplemental Security Income. | noted that although the income      |
 | --- | ----------------------------- | ----------------------------------- |
@@ -1329,11 +1329,11 @@ year from each of the following if these people no longer resided sources: in th
 
 2
 
-Income earned from 16. Child support. wages or salaries, the largest com- 17. Financial assistance from ponent of money income, tends to outside the household. be more accurately reported and 18. Other income. weighted totals are in line with other aggregate benchmarks.
+Income earned from 16. Child support. wages or salaries, the largest com-17. Financial assistance from ponent of money income, tends to outside the household. be more accurately reported and 18. Other income. weighted totals are in line with other aggregate benchmarks.
 
 3
 
-Data on income collected in the Still, estimates in this report are CPS ASEC cover money income affected by ongoing challenges received (exclusive of certain of nonresponse and misreportmoney receipts such as capital ing. More details on the impact of gains) before payments for pernonresponse bias are available in sonal income taxes, Social Security, Appendix C. union dues, Medicare deductions, etc. Money income also excludes **ENDNOTES** tax credits such as the Earned
+Data on income collected in the Still, estimates in this report are CPS ASEC cover money income affected by ongoing challenges received (exclusive of certain of nonresponse and misreport- money receipts such as capital ing. More details on the impact of gains) before payments for pernonresponse bias are available in sonal income taxes, Social Security, Appendix C. union dues, Medicare deductions, etc. Money income also excludes **ENDNOTES** tax credits such as the Earned
 
 1
 
@@ -1345,7 +1345,7 @@ Tax Credit. Money income does not householder, related by birth, marriage,
 
 reflect that some families receive or adoption and residing together. All such people (including related subfamily
 
-noncash benefits such as nutrimembers) are considered members of one
+noncash benefits such as nutri- members) are considered members of one
 
 tional assistance programs, health family.
 
@@ -1365,7 +1365,7 @@ use of business transportation and
 
 02, U.S. Census Bureau, Washington, DC,
 
-facilities, full or partial payments by 2023, <[www.census.gov/library/workingpapers/2023/demo/SEHSD-WP2023-02.](http://www.census.gov/library/working-papers/2023/demo/SEHSD-WP2023-02.html)
+facilities, full or partial payments by 2023, <[www.census.gov/library/working- papers/2023/demo/SEHSD-WP2023-02.](http://www.census.gov/library/working-papers/2023/demo/SEHSD-WP2023-02.html)
 
 businesses for retirement programs,
 
@@ -1385,7 +1385,7 @@ not include amounts received by and Product Accounts, 2007–2012,” SEHSD Work
 
 people who were members dur- Washington, DC, 2015, <[www.census.gov/](http://www.census.gov/content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf)
 
-ing all or part of the previous year [content/dam/Census/library/workingpapers/2015/demo/SEHSD-WP2015-01.pdf](http://www.census.gov/content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf)>.
+ing all or part of the previous year [content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf](http://www.census.gov/content/dam/Census/library/working-papers/2015/demo/SEHSD-WP2015-01.pdf)>.
 
 19 Table A-1. Poverty in the United States: 2023 **People in Poverty by Selected Characteristics: 2022 and 2023**—Con.
 
@@ -1481,7 +1481,7 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 | Some college                  | 56,730  | 5,286  | 256 | 9.3  | 0.4 | 57,230  | 4,846  | 217 | 8.5  | 0.4 | *–440 | *–0.9 |
 | Bachelor’s degree or higher   | 87,310  | 3,742  | 186 | 4.3  | 0.2 | 88,890  | 3,598  | 197 | 4.0  | 0.2 | –144  | –0.2  |
 
-* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-orin-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
+* An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
 
 Poverty in the United States: 2023 separately due to sample size. ³ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>. ⁴ The sum of those with and without a disability does not equal the total because disability status is not defined for individuals in the U.S. armed forces. Note: Details may not sum to totals due to rounding. Estimates may differ from previous publications due to additional rounding implemented to protect respondent privacy. Source: U.S. Census Bureau, Current Population Survey, 2023 and 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -2876,7 +2876,7 @@ With the **the SPM** end of pandemic flexibilities, the In 2020, the U.S. Census
 
 2
 
-In states with universal to work on in the coming years. free lunches, those who reported The panel’s report can be found at receiving free or reduced price <[https://nap.nationalacademies.](https://nap.nationalacademies.org/catalog/26825/an-updated-measure-of-poverty-redrawing-the-line) lunches were assigned the free [org/catalog/26825/an-updated-](https://nap.nationalacademies.org/catalog/26825/an-updated-measure-of-poverty-redrawing-the-line) lunch value for the year.
+In states with universal to work on in the coming years. free lunches, those who reported The panel’s report can be found at receiving free or reduced price <[https://nap.nationalacademies.](https://nap.nationalacademies.org/catalog/26825/an-updated-measure-of-poverty-redrawing-the-line) lunches were assigned the free [org/catalog/26825/an-updated-](https://nap.nationalacademies.org/catalog/26825/an-updated-measure-of-poverty-redrawing-the-line)lunch value for the year.
 
 3
 
@@ -2904,7 +2904,7 @@ P-EBT benefits. would be made to the SPM, the Census Bureau will continue to **U
 
 #### Interagency Technical Working Group Statement of Duties
 
-The ITWG on the SPM meets quarterly to review major and minor methodological changes to the SPM. The ITWG ensures that the SPM captures year-toyear changes in governmental policy and discusses potential measurement improvements. The ITWG will continue to advise the Census Bureau and BLS on potential changes and updates to the SPM methodology.
+The ITWG on the SPM meets quarterly to review major and minor methodological changes to the SPM. The ITWG ensures that the SPM captures year-to-year changes in governmental policy and discusses potential measurement improvements. The ITWG will continue to advise the Census Bureau and BLS on potential changes and updates to the SPM methodology.
 
 **ENDNOTES** Six states offered universal free lunches in the 2022–2023 school year: California,
 
@@ -4253,7 +4253,7 @@ represent residents of Puerto and changes to the CPS ASEC Rico or the U.S. Islan
 
 1
 
-The data file from the prior year is 2024 CPS ASEC sample consists available at <[https://www2.](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf) of about 89,500 addresses. The [census.gov/programs-surveys/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf) CPS ASEC includes military [cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. personnel who live in a household with at least one civilian adult, **Nonresponse Bias in the CPS ASEC** regardless of whether they live onor off-post. All other armed The Census Bureau administers forces personnel are excluded. the CPS ASEC each year between The estimates in this report February and April by telephone are controlled to March 2024 and in-person interviews, with independent national population most data collected in March. In estimates by age, sex, race, and 2020, normal data collection was Hispanic origin. Beginning with interrupted due to the COVID-19 the data for 2020, population pandemic. The response rate fell estimates are based on 2020 to 73 percent in March 2020, down Census population counts and are from 82 percent in March 2019. updated annually after accounting Response rates were regularly for births, deaths, emigration, and above 80 percent before the immigration. pandemic.
+The data file from the prior year is 2024 CPS ASEC sample consists available at <[https://www2.](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf) of about 89,500 addresses. The [census.gov/programs-surveys/](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf) CPS ASEC includes military [cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. personnel who live in a household with at least one civilian adult, **Nonresponse Bias in the CPS ASEC** regardless of whether they live on- or off-post. All other armed The Census Bureau administers forces personnel are excluded. the CPS ASEC each year between The estimates in this report February and April by telephone are controlled to March 2024 and in-person interviews, with independent national population most data collected in March. In estimates by age, sex, race, and 2020, normal data collection was Hispanic origin. Beginning with interrupted due to the COVID-19 the data for 2020, population pandemic. The response rate fell estimates are based on 2020 to 73 percent in March 2020, down Census population counts and are from 82 percent in March 2019. updated annually after accounting Response rates were regularly for births, deaths, emigration, and above 80 percent before the immigration. pandemic.
 
 The estimates in this report (which Although standard collection may be shown in text, figures, and procedures have resumed, tables) are based on responses response rates remain lower than from a sample of the population they were before the pandemic. and may differ from actual values The response rate for the CPS because of sampling variability basic household survey was 67 or other factors. As a result, percent in March 2024. Lower apparent differences between the response rates could affect estimates for two or more groups estimates if respondents differ may not be statistically significant. from nonrespondents. More All comparative statements have information on how sample undergone statistical testing and differences and nonresponse are statistically significant at the bias affected income and 90 percent confidence level unless poverty estimates in the 2024 otherwise noted. CPS ASEC is available at <[www. census.gov/newsroom/blogs/](http://www.census.gov/newsroom/blogs/research-matters/2024/09/administrative-data-nonresponse-bias-cps-asec.html) In this report, the variances of [research-matters/2024/09/](http://www.census.gov/newsroom/blogs/research-matters/2024/09/administrative-data-nonresponse-bias-cps-asec.html) estimates were calculated using [administrative-data-nonresponse-](http://www.census.gov/newsroom/blogs/research-matters/2024/09/administrative-data-nonresponse-bias-cps-asec.html) replication methods. For estimates [bias-cps-asec.html](http://www.census.gov/newsroom/blogs/research-matters/2024/09/administrative-data-nonresponse-bias-cps-asec.html)>. Information prior to 2010, or as noted in on how data collection issues in historical tables, the Generalized 2020 affected health insurance Variance Function (GVF) method coverage estimates is available was used. More information on at <[www.census.gov/library/](https://www.census.gov/library/working-papers/2020/demo/SEHSD-WP2020-13.html) replicate weights, standard errors, [working-papers/2020/demo/](https://www.census.gov/library/working-papers/2020/demo/SEHSD-WP2020-13.html) income top-coding and data [SEHSD-WP2020-13.html](https://www.census.gov/library/working-papers/2020/demo/SEHSD-WP2020-13.html)>. swapping on the public-use file,
 
@@ -4305,7 +4305,7 @@ administrative data to correct for Business cycle peaks and troughs misreporting
 
 #### Additional CPS ASEC Estimates
 
-Additional estimates from the CPS ASEC are available on the Census Bureau’s poverty websites. This includes detailed and historical tables, press releases, briefings, and working papers. The websites may be accessed through the Census Bureau’s homepage at <[www.census.gov](http://www.census.gov/)> or directly at <[www.census.gov/topics/ income-poverty/poverty.html](http://www.census.gov/topics/income-poverty/poverty.html)> and <[www.census.gov/topics/incomepoverty/supplemental-povertymeasure.html](http://www.census.gov/topics/income-poverty/supplemental-poverty-measure.html)>.
+Additional estimates from the CPS ASEC are available on the Census Bureau’s poverty websites. This includes detailed and historical tables, press releases, briefings, and working papers. The websites may be accessed through the Census Bureau’s homepage at <[www.census.gov](http://www.census.gov/)> or directly at <[www.census.gov/topics/ income-poverty/poverty.html](http://www.census.gov/topics/income-poverty/poverty.html)> and <[www.census.gov/topics/income- poverty/supplemental-poverty-measure.html](http://www.census.gov/topics/income-poverty/supplemental-poverty-measure.html)>.
 
 #### Public-Use Microdata
 
@@ -4315,7 +4315,7 @@ Data users can create custom statistics from public-use microdata files using th
 
 Microdata for the 2024 CPS ASEC and earlier years are available online at <[www.census.gov/data/ datasets/time-series/demo/ cps/cps-asec.html](http://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html)>. Technical methods have been applied to CPS microdata to avoid disclosing respondents’ identities.
 
-The Census Data Application Programming Interface (API) gives the public access to raw statistical data from various Census Bureau data programs. It is an efficient way to query data directly from Census Bureau servers. The historical poverty data found in Table HSTPOV2 are available in the API at <[www.census.gov/data/ developers/data-sets/Poverty- Statistics.html](http://www.census.gov/data/developers/data-sets/Poverty-Statistics.html)>.
+The Census Data Application Programming Interface (API) gives the public access to raw statistical data from various Census Bureau data programs. It is an efficient way to query data directly from Census Bureau servers. The historical poverty data found in Table HSTPOV2 are available in the API at <[www.census.gov/data/ developers/data-sets/Poverty-Statistics.html](http://www.census.gov/data/developers/data-sets/Poverty-Statistics.html)>.
 
 2
 

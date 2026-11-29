@@ -2522,7 +2522,7 @@ If we remove the signature declaration, the type of f will be inferred as T Int 
 
 A fixity declaration gives the fixity and binding precedence of one or more operators. The *integer* in a fixity declaration must be in the range 0 to 9 . A fixity declaration may appear anywhere that a type signature appears and, like a type signature, declares a property of a particular operator. Also like a type signature, a fixity declaration can only occur in the same sequence of declarations as the declaration of the operator itself, and at most one fixity declaration may be given for any operator. (Class methods are a minor exception; their fixity declarations can occur either in the class declaration itself or at top level.)
 
-There are three kinds of fixity, non-, leftand right-associativity (infix, infixl, and infixr, respectively), and ten precedence levels, 0 to 9 inclusive (level 0 binds least tightly, and level 9 binds most tightly). If
+There are three kinds of fixity, non-, left- and right-associativity (infix, infixl, and infixr, respectively), and ten precedence levels, 0 to 9 inclusive (level 0 binds least tightly, and level 9 binds most tightly). If
 
 ### 4.4. NESTED DECLARATIONS
 
@@ -3581,7 +3581,7 @@ The standard numeric types are listed in Table 6.1. The finite-precision integer
 
 29 29
 
-the range [ − 2 , 2 − 1 ]. As Int is an instance of the Bounded class, maxBound and minBound can be used to determine the exact Int range defined by an implementation. Float is implementationdefined; it is desirable that this type be at least equal in range and precision to the IEEE single-precision type. Similarly, Double should cover IEEE double-precision. The results of exceptional conditions (such as overflow or underflow) on the fixed-precision numeric types are undefined; an implementation may choose error (⊥, semantically), a truncated value, or a special value such as infinity, indefinite, etc.
+the range [ − 2 , 2 − 1 ]. As Int is an instance of the Bounded class, maxBound and minBound can be used to determine the exact Int range defined by an implementation. Float is implementation-defined; it is desirable that this type be at least equal in range and precision to the IEEE single-precision type. Similarly, Double should cover IEEE double-precision. The results of exceptional conditions (such as overflow or underflow) on the fixed-precision numeric types are undefined; an implementation may choose error (⊥, semantically), a truncated value, or a special value such as infinity, indefinite, etc.
 
 The standard numeric classes and other numeric functions defined in the Prelude are shown in Figures 6.2– 6.3. Figure 6.1 shows the class dependencies and built-in types that are instances of the numeric classes.
 
@@ -3788,7 +3788,7 @@ The following program simply removes all non-ASCII characters from its standard 
 
 main = interact (filter isAscii)
 
-**Files** These functions operate on files of characters. Files are named by strings using some implementationspecific method to resolve strings as file names.
+**Files** These functions operate on files of characters. Files are named by strings using some implementation-specific method to resolve strings as file names.
 
 The writeFile and appendFile functions write or append the string, their second argument, to the file, their first argument. The readFile function reads a file and returns the contents of the file as a string. The file is read lazily, on demand, as with getContents.
 
@@ -4231,7 +4231,7 @@ Table 8.2: C Interface to Basic Haskell Types
 
 Consequently, the Haskell FFI emphasises Haskell-side marshalling.
 
-The interface to the marshalling libraries is provided by the module Foreign (Chapter 24) plus a languagedependent module per supported language. In particular, the standard requires the availability of the module Foreign.C (Chapter 25), which simplifies portable interfacing with external C code. Language-dependent modules, such as Foreign.C, generally provide Haskell types representing the basic types of the foreign language using a representation that is compatible with the foreign types as implemented by the default implementation of the foreign language on the present architecture. This is especially important for languages where the standard leaves some aspects of the implementation of basic types open. For example, in C, the size of the various integral types is not fixed. Thus, to represent C interfaces faithfully in Haskell, for each integral type in C, we need to have an integral type in Haskell that is guaranteed to have the same size as the corresponding C type.
+The interface to the marshalling libraries is provided by the module Foreign (Chapter 24) plus a language-dependent module per supported language. In particular, the standard requires the availability of the module Foreign.C (Chapter 25), which simplifies portable interfacing with external C code. Language-dependent modules, such as Foreign.C, generally provide Haskell types representing the basic types of the foreign language using a representation that is compatible with the foreign types as implemented by the default implementation of the foreign language on the present architecture. This is especially important for languages where the standard leaves some aspects of the implementation of basic types open. For example, in C, the size of the various integral types is not fixed. Thus, to represent C interfaces faithfully in Haskell, for each integral type in C, we need to have an integral type in Haskell that is guaranteed to have the same size as the corresponding C type.
 
 ## 8.7 The External C Interface
 
@@ -4295,7 +4295,7 @@ Primitives that are not definable in Haskell, indicated by names starting with �
 
 Declarations for special types such as Integer, or () are included in the Prelude for completeness even though the declaration may be incomplete or syntactically invalid. An ellipsis “...” is often used in places where the remainder of a definition cannot be given in Haskell.
 
-To reduce the occurrence of unexpected ambiguity errors, and to improve efficiency, a number of commonlyused functions over lists use the Int type rather than using a more general numeric type, such as Integral a or Num a. These functions are: take, drop, !!, length, splitAt, and replicate. The more general versions are given in the Data.List library, with the prefix “generic”; for example genericLength.
+To reduce the occurrence of unexpected ambiguity errors, and to improve efficiency, a number of commonly-used functions over lists use the Int type rather than using a more general numeric type, such as Integral a or Num a. These functions are: take, drop, !!, length, splitAt, and replicate. The more general versions are given in the Data.List library, with the prefix “generic”; for example genericLength.
 
 105
 
@@ -7395,7 +7395,7 @@ A strict version of foldl.
 
 foldl1 :: (a -> a -> a) -> [a] -> a
 
-foldl1 is a variant of foldl that has no starting value argument, and thus must be applied to nonempty lists.
+foldl1 is a variant of foldl that has no starting value argument, and thus must be applied to non-empty lists.
 
 foldl1’ :: (a -> a -> a) -> [a] -> a
 
@@ -7409,7 +7409,7 @@ foldr f z [x1, x2, ..., xn] == x1 ‘f‘ (x2 ‘f‘ ... (xn ‘f‘ z)...)
 
 foldr1 :: (a -> a -> a) -> [a] -> a
 
-foldr1 is a variant of foldr that has no starting value argument, and thus must be applied to nonempty lists.
+foldr1 is a variant of foldr that has no starting value argument, and thus must be applied to non-empty lists.
 
 CHAPTER 20. DATA.LIST
 
@@ -10823,7 +10823,7 @@ hSeek :: Handle -> SeekMode -> Integer -> IO ()
 
 Computation hSeek hdl mode i sets the position of handle hdl depending on mode. The offset i is given in terms of 8-bit bytes.
 
-If hdl is blockor line-buffered, then seeking to a position which is not in the current buffer will first cause any items in the output buffer to be written to the device, and then cause the input buffer to be discarded. Some handles may not be seekable (see hIsSeekable), or only support a subset of the possible positioning operations (for instance, it may only be possible to seek to the end of a tape, or to a positive offset from the beginning or current position). It is not possible to set a negative I/O position, or for a physical file, an I/O position beyond the current end-of-file.
+If hdl is block- or line-buffered, then seeking to a position which is not in the current buffer will first cause any items in the output buffer to be written to the device, and then cause the input buffer to be discarded. Some handles may not be seekable (see hIsSeekable), or only support a subset of the possible positioning operations (for instance, it may only be possible to seek to the end of a tape, or to a positive offset from the beginning or current position). It is not possible to set a negative I/O position, or for a physical file, an I/O position beyond the current end-of-file.
 
 This operation may fail with:
 
@@ -11312,7 +11312,7 @@ The construct try comp exposes IO errors which occur within a computation, and w
 
 - [4] Luis Damas and Robin Milner. Principal type-schemes for functional programs. In *Conference Record of the 9th Annual ACM Symposium on Principles of Programming Languages*, pages 207–12, New York, 1982. ACM Press.
 
-- [5] James Gosling, Bill Joy, and Guy Steele. *The Java Language Specification*. The Java Series. Addison- Wesley, 1997.
+- [5] James Gosling, Bill Joy, and Guy Steele. *The Java Language Specification*. The Java Series. Addison-Wesley, 1997.
 
 - [6] R. Hindley. The principal type scheme of an object in combinatory logic. *Transactions of the American Mathematical Society*, 146:29–60, December 1969.
 
@@ -11352,7 +11352,7 @@ Array, 163 *char*, 12, 131 array, 162, 163 character, 73 as-pattern (@), 29, 30 
 
 INDEX
 
-*dashes*, 8, 130 elemIndex, 198 Data (module), 123 elemIndices, 198 data constructor, 41 encodeFloat, 84, 85 data declaration, 25, 41 entity, 61 datatype, 40 Enum, 181, 213, 236, 242 abstract, *see* abstract datatype Enum (class), 48, 79 algebraic, *see* algebraic datatype derived instance, 47, 146 declaration, *see* data declaration enumFrom, 79 recursive, *see* recursive datatype enumFromThen, 79 renaming, *see* newtype declaration enumFromThenTo, 79 *dclass*, 41, 138 enumFromTo, 79 *decimal*, 11, 131 environment *decl*, 36, 52, 137 class, *see* class environment declaration, 35 type, *see* type environment class, *see* class declaration eOK, 225 datatype, *see* data declaration EQ, 75 default, *see* default declaration Eq, 225, 236, 242, 282 fixity, *see* fixity declaration Eq (class), 77, 81 import, *see* import declaration derived instance, 47, 146 instance, *see* instance declaration Errno, 222, 225 within a class declaration, 44 error, 4, 16 within a let expression, 22 error, 205 within an instance declaration, 46 error, 16, 116 *decls*, 36, 137 *escape*, 12, 131 decodeFloat, 84, 85 even, 83, 110 default class method, 45, 46, 149 eWOULDBLOCK, 227 default declaration, 48 exception handling, 90 delete, 201, 202 ExitFailure, 279 deleteBy, 201, 202 exitFailure, 279 deleteFirstsBy, 201, 202 ExitSuccess, 279, 280 deRefStablePtr, 267, 268 exitSuccess, 280 derived instance, 47, 145, *see also* instance declaexitWith, 279, 280 ration *exp*, 16, 18, 19, 22, 23, 25, 28, 139 *deriving*, 41, 138 exp, 83, 84 *digit*, 8, 130 *expent*, 139 div, 51, 82, 83, 106 exponent, 84, 85 divMod, 83 exponentiation, 84 do expression, 25, 89 *export*, 63, 137 Double, 242, 264 export list, 63 Double (datatype), 82, 84, 115 *exports*, 63, 137 drop, 195, 203 expression, 4, 15 drop, 120 case, *see* case expression dropWhile, 195 conditional, *see* conditional expression dropWhile, 120 let, *see* let expression simple case, *see* simple case expression eAGAIN, 227 type, *see* type expression eINTR, 226 unit, *see* unit expression Either (datatype), 75, 113 expression type-signature, 28, 48 either, 75, 113 elem, 197 fail, 293 elem, 51, 117, 121 fail, 80, 90
+*dashes*, 8, 130 elemIndex, 198 Data (module), 123 elemIndices, 198 data constructor, 41 encodeFloat, 84, 85 data declaration, 25, 41 entity, 61 datatype, 40 Enum, 181, 213, 236, 242 abstract, *see* abstract datatype Enum (class), 48, 79 algebraic, *see* algebraic datatype derived instance, 47, 146 declaration, *see* data declaration enumFrom, 79 recursive, *see* recursive datatype enumFromThen, 79 renaming, *see* newtype declaration enumFromThenTo, 79 *dclass*, 41, 138 enumFromTo, 79 *decimal*, 11, 131 environment *decl*, 36, 52, 137 class, *see* class environment declaration, 35 type, *see* type environment class, *see* class declaration eOK, 225 datatype, *see* data declaration EQ, 75 default, *see* default declaration Eq, 225, 236, 242, 282 fixity, *see* fixity declaration Eq (class), 77, 81 import, *see* import declaration derived instance, 47, 146 instance, *see* instance declaration Errno, 222, 225 within a class declaration, 44 error, 4, 16 within a let expression, 22 error, 205 within an instance declaration, 46 error, 16, 116 *decls*, 36, 137 *escape*, 12, 131 decodeFloat, 84, 85 even, 83, 110 default class method, 45, 46, 149 eWOULDBLOCK, 227 default declaration, 48 exception handling, 90 delete, 201, 202 ExitFailure, 279 deleteBy, 201, 202 exitFailure, 279 deleteFirstsBy, 201, 202 ExitSuccess, 279, 280 deRefStablePtr, 267, 268 exitSuccess, 280 derived instance, 47, 145, *see also* instance decla- exitWith, 279, 280 ration *exp*, 16, 18, 19, 22, 23, 25, 28, 139 *deriving*, 41, 138 exp, 83, 84 *digit*, 8, 130 *expent*, 139 div, 51, 82, 83, 106 exponent, 84, 85 divMod, 83 exponentiation, 84 do expression, 25, 89 *export*, 63, 137 Double, 242, 264 export list, 63 Double (datatype), 82, 84, 115 *exports*, 63, 137 drop, 195, 203 expression, 4, 15 drop, 120 case, *see* case expression dropWhile, 195 conditional, *see* conditional expression dropWhile, 120 let, *see* let expression simple case, *see* simple case expression eAGAIN, 227 type, *see* type expression eINTR, 226 unit, *see* unit expression Either (datatype), 75, 113 expression type-signature, 28, 48 either, 75, 113 elem, 197 fail, 293 elem, 51, 117, 121 fail, 80, 90
 
 INDEX
 
@@ -11360,7 +11360,7 @@ False, 159, 192, 197, 285, 287, 288 *fpats*, 28 False, 73 Fractional, 236, 242 *
 
 INDEX
 
-groupBy, 196, 202 index, 185 GT, 75 *infixexp*, 16, 19, 139 *gtycon*, 37, 46, 138 init, 118 guard, 23 inits, 196 *guard*, 23, 52, 139 inlining, 151 guards, 23, 31 inRange, 185 *guards*, 23, 52, 139 insert, 202, 203 insertBy, 202 Handle, 288 *inst*, 46, 138 HandlePosn, 286 instance declaration, 45, 46, *see also* derived in- Haskell, iii, 3 stance Haskell kernel, 4 importing and exporting, 67 hClose, 283 with an empty where part, 45 head, 117 Int, 172, 175, 181, 190, 203, 213, 264, 275 *hexadecimal*, 11, 131 Int (datatype), 82, 84, 114 *hexit*, 8, 130 Int16, 181, 269 hFileSize, 284 Int32, 181, 269 hFlush, 283, 286 Int64, 181, 269 hGetBuffering, 286 Int8, 181, 269 hGetChar, 289, 291 Integer, 168, 209 hGetContents, 289, 291 Integer (datatype), 84, 114 hGetLine, 289, 291 *integer*, 11 hGetPosn, 286 integer literal pattern, 30 hiding, 65 Integral, 203, 204, 209, 236, 273–275 Hindley-Milner type system, 4, 36, 54 Integral (class), 81, 83 hIsEOF, 285 interact, 290 hIsSeekable, 287 interact, 88, 128 hLookAhead, 289 intercalate, 190 hPrint, 290 intersect, 201, 202 hPutChar, 290 intersectBy, 201, 202 hPutStr, 290 intersperse, 190 hReady, 288 IO, 158, 226, 227, 246, 259, 281, 288, 291, 293– hSeek, 287 295 hSetBuffering, 286 IO (datatype), 75, 114 hSetFileSize, 284 IOError, 225–227, 293–296 hSetPosn, 286 IOError (datatype), 75, 127 hShow, 288 ioError, 90, 127 hTell, 287 irrefutable pattern, 23, 30, 31, 53 hWaitForInput, 288 isAscii, 174 isDigit, 173 id, 74, 112 isEOF, 285 *idecl*, 36, 46, 137 isEOFError, 289, 296 *idecls*, 36, 46, 137 isFullError, 290 identifier, 9 isHexDigit, 175 if-then-else expression, *see* conditional expression isIllegalOperation, 294 *impdecl*, 65, 137 isInfixOf, 197 *impdecls*, 62, 137 isJust, 206 *impent*, 139 isLower, 174 *import*, 65, 137 isNothing, 206 import declaration, 64 isPermissionError, 290 *impspec*, 65, 137 isPrefixOf, 197
+groupBy, 196, 202 index, 185 GT, 75 *infixexp*, 16, 19, 139 *gtycon*, 37, 46, 138 init, 118 guard, 23 inits, 196 *guard*, 23, 52, 139 inlining, 151 guards, 23, 31 inRange, 185 *guards*, 23, 52, 139 insert, 202, 203 insertBy, 202 Handle, 288 *inst*, 46, 138 HandlePosn, 286 instance declaration, 45, 46, *see also* derived in-Haskell, iii, 3 stance Haskell kernel, 4 importing and exporting, 67 hClose, 283 with an empty where part, 45 head, 117 Int, 172, 175, 181, 190, 203, 213, 264, 275 *hexadecimal*, 11, 131 Int (datatype), 82, 84, 114 *hexit*, 8, 130 Int16, 181, 269 hFileSize, 284 Int32, 181, 269 hFlush, 283, 286 Int64, 181, 269 hGetBuffering, 286 Int8, 181, 269 hGetChar, 289, 291 Integer, 168, 209 hGetContents, 289, 291 Integer (datatype), 84, 114 hGetLine, 289, 291 *integer*, 11 hGetPosn, 286 integer literal pattern, 30 hiding, 65 Integral, 203, 204, 209, 236, 273–275 Hindley-Milner type system, 4, 36, 54 Integral (class), 81, 83 hIsEOF, 285 interact, 290 hIsSeekable, 287 interact, 88, 128 hLookAhead, 289 intercalate, 190 hPrint, 290 intersect, 201, 202 hPutChar, 290 intersectBy, 201, 202 hPutStr, 290 intersperse, 190 hReady, 288 IO, 158, 226, 227, 246, 259, 281, 288, 291, 293– hSeek, 287 295 hSetBuffering, 286 IO (datatype), 75, 114 hSetFileSize, 284 IOError, 225–227, 293–296 hSetPosn, 286 IOError (datatype), 75, 127 hShow, 288 ioError, 90, 127 hTell, 287 irrefutable pattern, 23, 30, 31, 53 hWaitForInput, 288 isAscii, 174 isDigit, 173 id, 74, 112 isEOF, 285 *idecl*, 36, 46, 137 isEOFError, 289, 296 *idecls*, 36, 46, 137 isFullError, 290 identifier, 9 isHexDigit, 175 if-then-else expression, *see* conditional expression isIllegalOperation, 294 *impdecl*, 65, 137 isInfixOf, 197 *impdecls*, 62, 137 isJust, 206 *impent*, 139 isLower, 174 *import*, 65, 137 isNothing, 206 import declaration, 64 isPermissionError, 290 *impspec*, 65, 137 isPrefixOf, 197
 
 INDEX
 
@@ -11390,7 +11390,7 @@ type renaming, *see* newtype declaration *whitestuff*, 8, 130
 
 type signature, 40, 46, 49 wildcard pattern (_), 29
 
-for an expression, *see* expression typewithArray, 257
+for an expression, *see* expression type- withArray, 257
 
 signature withArrayLen, 257
 

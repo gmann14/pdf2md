@@ -53,3 +53,30 @@ describe("glyphs the text layer could not read", () => {
     expect(m.validity["replacement-character"]).toBe(1);
   });
 });
+
+describe("a word hyphenated across a line break", () => {
+  it("is fine whether the output joined it or left the halves where the text layer has them", () => {
+    const source = "the very im-\nportant result";
+    const joined = computeFidelity(layer(source), "the very important result");
+    expect(joined.wordRecall).toBe(1);
+    expect(joined.extraWords).toBe(0);
+    // Two interleaved columns: the converter cannot join the halves, and says what it saw.
+    const apart = computeFidelity(layer(source), "the very im- result portant");
+    expect(apart.wordRecall).toBe(1);
+    expect(apart.extraWords).toBe(0);
+    expect(apart.fragmentRatePer10k).toBe(0);
+  });
+
+  it("still counts a word the output got wrong", () => {
+    const m = computeFidelity(layer("the very im-\nportant result"), "the very impor tant result");
+    expect(m.extraWords).toBe(2);
+  });
+});
+
+describe("a hyphenated word the output lacks", () => {
+  it("counts as one lost word, not two", () => {
+    const m = computeFidelity(layer("the very im-\nportant result"), "the very result");
+    expect(m.sourceWords).toBe(4);
+    expect(m.wordRecall).toBe(0.75);
+  });
+});

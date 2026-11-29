@@ -1099,7 +1099,7 @@ Learning to debug can be frustrating, but it is a valuable skill that is useful 
 
 **value**: One of the basic units of data, like a number or string, that a program manipulates.
 
-**type**: A category of values. The types we have seen so far are integers (type int), floatingpoint numbers (type float), and strings (type str).
+**type**: A category of values. The types we have seen so far are integers (type int), floating-point numbers (type float), and strings (type str).
 
 **integer**: A type that represents whole numbers.
 
@@ -1488,7 +1488,7 @@ The second example finds the sine of radians. The variable name radians is a hin
 
 >>> degrees = 45 >>> radians = degrees / 180.0 * math.pi >>> math.sin(radians) 0.707106781187
 
-The expression math.pi gets the variable pi from the math module. Its value is a floatingpoint approximation of π, accurate to about 15 digits.
+The expression math.pi gets the variable pi from the math module. Its value is a floating-point approximation of π, accurate to about 15 digits.
 
 If you know trigonometry, you can check the previous result by comparing it to the square root of two, divided by two:
 
@@ -1628,7 +1628,7 @@ Chapter 3. Functions
 
 >>> print_twice('Spam') Spam Spam >>> print_twice(42) 42 42 >>> print_twice(math.pi) 3.14159265359 3.14159265359
 
-The same rules of composition that apply to built-in functions also apply to programmerdefined functions, so we can use any kind of expression as an argument for print_twice:
+The same rules of composition that apply to built-in functions also apply to programmer-defined functions, so we can use any kind of expression as an argument for print_twice:
 
 >>> print_twice('Spam '*4) Spam Spam Spam Spam Spam Spam Spam Spam >>> print_twice(math.cos(math.pi)) -1.0 -1.0
 
@@ -2040,7 +2040,7 @@ polygon(bob, 7, 70)
 
 This example draws a 7-sided polygon with side length 70.
 
-If you are using Python 2, the value of angle might be off because of integer division. A simple solution is to compute angle = 360.0 / n. Because the numerator is a floatingpoint number, the result is floating point.
+If you are using Python 2, the value of angle might be off because of integer division. A simple solution is to compute angle = 360.0 / n. Because the numerator is a floating-point number, the result is floating point.
 
 When a function has more than a few numeric arguments, it is easy to forget what they are, or what order they should be in. In that case it is often a good idea to include the names of the parameters in the argument list:
 
@@ -2168,7 +2168,7 @@ Chapter 4. Case study: interface design
 
 It is terse, but it contains the essential information someone would need to use this function. It explains concisely what the function does (without getting into the details of how it does it). It explains what effect each parameter has on the behavior of the function and what type each parameter should be (if it is not obvious).
 
-Writing this kind of documentation is an important part of interface design. A welldesigned interface should be simple to explain; if you have a hard time explaining one of your functions, maybe the interface could be improved.
+Writing this kind of documentation is an important part of interface design. A well-designed interface should be simple to explain; if you have a hard time explaining one of your functions, maybe the interface could be improved.
 
 ## 4.10 Debugging
 
@@ -2180,7 +2180,7 @@ These requirements are called **preconditions** because they are supposed to be 
 
 Preconditions are the responsibility of the caller. If the caller violates a (properly documented!) precondition and the function doesn’t work correctly, the bug is in the caller, not the function.
 
-If the preconditions are satisfied and the postconditions are not, the bug is in the function. If your preand postconditions are clear, they can help with debugging.
+If the preconditions are satisfied and the postconditions are not, the bug is in the function. If your pre- and postconditions are clear, they can help with debugging.
 
 ## 4.11 Glossary
 
@@ -4073,7 +4073,7 @@ Chapter 9. Case study: word play
 
 **Exercise 9.7**. *This question is based on a Puzzler that was broadcast on the radio program* Car Talk ([http: // www. cartalk. com/ content/ puzzlers](http://www.cartalk.com/content/puzzlers) ):
 
-*Give me a word with three consecutive double letters. I’ll give you a couple of words that almost qualify, but don’t. For example, the word committee, c-o-m-m-i-t-t-e-e. It would be great except for the ‘i’ that sneaks in there. Or Mississippi: M-i-s-s-i-s-s-ip-p-i. If you could take out those i’s it would work. But there is a word that has three consecutive pairs of letters and to the best of my knowledge this may be the only word. Of course there are probably 500 more but I can only think of one. What is the word*?
+*Give me a word with three consecutive double letters. I’ll give you a couple of words that almost qualify, but don’t. For example, the word committee, c-o-m-m-i-t-t-e-e. It would be great except for the ‘i’ that sneaks in there. Or Mississippi: M-i-s-s-i-s-s-i-p-p-i. If you could take out those i’s it would work. But there is a word that has three consecutive pairs of letters and to the best of my knowledge this may be the only word. Of course there are probably 500 more but I can only think of one. What is the word*?
 
 *Write a program to find it. Solution*: [https: // thinkpython. com/ code/ cartalk1. py](https://thinkpython.com/code/cartalk1.py) . **Exercise 9.8**. *Here’s another* Car Talk *Puzzler* ([http: // www. cartalk. com/ content/ puzzlers](http://www.cartalk.com/content/puzzlers) ):
 
@@ -6526,7 +6526,7 @@ Chapter 14. Files
 
 # Classes and objects
 
-At this point you know how to use functions to organize code and built-in types to organize data. The next step is to learn “object-oriented programming”, which uses programmerdefined types to organize both code and data. Object-oriented programming is a big topic; it will take a few chapters to get there.
+At this point you know how to use functions to organize code and built-in types to organize data. The next step is to learn “object-oriented programming”, which uses programmer-defined types to organize both code and data. Object-oriented programming is a big topic; it will take a few chapters to get there.
 
 Code examples from this chapter are available from [https://thinkpython.com/code/ Point1.py](https://thinkpython.com/code/Point1.py); solutions to the exercises are available from [https://thinkpython.com/code/ Point1_soln.py](https://thinkpython.com/code/Point1_soln.py).
 
@@ -6580,7 +6580,7 @@ Creating a new object is called **instantiation**, and the object is an **instan
 
 When you print an instance, Python tells you what class it belongs to and where it is stored in memory (the prefix 0x means that the following number is in hexadecimal).
 
-Every object is an instance of some class, so “object” and “instance” are interchangeable. But in this chapter I use “instance” to indicate that I am talking about a programmerdefined type.
+Every object is an instance of some class, so “object” and “instance” are interchangeable. But in this chapter I use “instance” to indicate that I am talking about a programmer-defined type.
 
 ## 15.2 Attributes
 
@@ -7043,7 +7043,7 @@ Python is an **object-oriented programming language**, which means that it provi
 
 For example, the Time class defined in Chapter 16 corresponds to the way people record the time of day, and the functions we defined correspond to the kinds of things people do with times. Similarly, the Point and Rectangle classes in Chapter 15 correspond to the mathematical concepts of a point and a rectangle.
 
-So far, we have not taken advantage of the features Python provides to support objectoriented programming. These features are not strictly necessary; most of them provide alternative syntax for things we have already done. But in many cases, the alternative is more concise and more accurately conveys the structure of the program.
+So far, we have not taken advantage of the features Python provides to support object-oriented programming. These features are not strictly necessary; most of them provide alternative syntax for things we have already done. But in many cases, the alternative is more concise and more accurately conveys the structure of the program.
 
 | For example, in                                                                              | Time1.py | there is no obvious connection between the class definition and |
 | -------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------- |
@@ -7417,7 +7417,7 @@ But if you designed the interface carefully, you can change the implementation w
 
 ## 17.12 Glossary
 
-**object-oriented language**: A language that provides features, such as programmerdefined types and methods, that facilitate object-oriented programming.
+**object-oriented language**: A language that provides features, such as programmer-defined types and methods, that facilitate object-oriented programming.
 
 **object-oriented programming**: A style of programming in which data and the operations that manipulate it are organized into classes and methods.
 
