@@ -162,6 +162,17 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   line of its code block. Every cell used to land on a line of its own.
 - A block with a web address and one very long token no longer takes quadratic
   time in the code check.
+- **CLI never overwrites its input.** `pdf2md in.pdf -o in.pdf` now stops with
+  exit 1 and leaves the PDF untouched. The check follows symlinks and hard links.
+  Output files are written to a temporary file and renamed into place, so a crash
+  leaves the old file or the new one, never half of one.
+  A PDF redirected into stdin (`pdf2md - -o in.pdf < in.pdf`) is protected too.
+  The rename keeps the old file's permission bits. `/dev/stdout`, `/dev/stderr`
+  and character devices such as `/dev/null` are written directly when named
+  with `--out`.
+- **CLI never writes through a symlink.** A link at the output path, for example
+  one planted in a shared `--out` folder, is replaced by the new file. The file it
+  pointed at is left alone. Before, the Markdown was written into that file.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold
