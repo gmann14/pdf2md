@@ -211,7 +211,7 @@ To establish to the withholding agent that you are a U.S. person, or resident al
 
 entity owned by an individual
 
-## 7. Grantor trust filing under Optional The grantor* Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))
+## 7. Grantor trust filing under Optional The grantor\* Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))\*\*
 
 | For this type of account:             | Give name and EIN of: |
 | ------------------------------------- | --------------------- |
@@ -230,7 +230,7 @@ entity owned by an individual
 
 14. Account with the Department of The public entity Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments
 
-15. Grantor trust filing Form 1041 or The trust under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))**
+15. Grantor trust filing Form 1041 or The trust under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))\*\*
 
 1 List first and circle the name of the person whose number you furnish. If only one person on a joint account has an SSN, that person’s number must be furnished.
 

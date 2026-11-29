@@ -121,9 +121,7 @@ We will show in section 4.1 that this minimax game has a global optimum for pg =
 
 (i) (i)
 
-∇θd
-
-log D x + log 1 − D G z . m
+∇θd log D x + log 1 − D G z . m
 
 i=1
 
@@ -157,11 +155,13 @@ We first consider the optimal discriminator D for any given generator G.
 
 ∗
 
-p*data*(x) DG
+p*data*(x) DG(x) = (2)
 
-(x) = (2) p*data*(x) + pg (x)
+p*data*(x) + pg (x)
 
-*Proof*. The training criterion for the discriminator D, given any generator G, is to maximize the quantity V (G, D) ∫ ∫ V (G, D) = pdata(x) log(D(x))dx + pz (z) log(1 − D(g(z)))dz ∫
+*Proof*. The training criterion for the discriminator D, given any generator G, is to maximize the quantity V (G, D)
+
+∫ ∫ V (G, D) = pdata(x) log(D(x))dx + pz (z) log(1 − D(g(z)))dz ∫
 
 x z
 
@@ -185,9 +185,7 @@ Note that the training objective for D can be interpreted as maximizing the log-
 
 (with y = 1) or from pg (with y = 0). The minimax game in Eq. 1 can now be reformulated as:
 
-### C(G) = max V (G, D)
-
-D ∗ ∗
+C(G) = max V (G, D) D ∗ ∗
 
 =Ex∼pdata
 
@@ -209,7 +207,9 @@ D ∗ ∗
 
 [log(1 − DG
 
-(x))] [ ] [ ] pdata(x) pg (x) =Ex∼pdata
+(x))] [ ] [ ] pdata(x) pg (x)
+
+=Ex∼pdata
 
 log + Ex∼pg
 
@@ -231,17 +231,11 @@ log Pdata(x) + pg (x) pdata(x) + pg (x)
 
 2 , we 1 1
 
-find C(G) = log
-
-2 + log 2
+find C(G) = log 2 + log 2
 
 = − log 4. To see that this is the best possible value of C(G), reached only for pg = pdata, observe that
 
-Ex∼pdata
-
-[− log 2] + Ex∼pg
-
-### [− log 2] = − log 4
+Ex∼pdata [− log 2] + Ex∼pg [− log 2] = − log 4
 
 ∗
 
@@ -249,13 +243,9 @@ and that by subtracting this expression from C(G) = V (DG
 
 , G), we obtain:
 
-( ∥ ) ( ∥ ) ∥ pdata p ∥ C(G) = − log(4) + KL pdata
+( ∥ ) ( ∥ ) ∥ pdata p ∥ C(G) = − log(4) + KL pdata ∥ + g pdata + pg
 
-∥ + g pdata + pg
-
-∥ + KL pg
-
-∥ (5) 2 ∥ 2
+∥ + KL pg ∥ (5) 2 ∥ 2
 
 where KL is the Kullback–Leibler divergence. We recognize in the previous expression the Jensen– Shannon divergence between the model’s distribution and the data generating process:
 

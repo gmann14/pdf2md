@@ -117,7 +117,7 @@ as natural language inference (Conneau et al., the tensor2tensor library.
 
 Because the use
 
-2017) and machine translation (McCann et al., of Transformers has become common and our im-
+2017\) and machine translation (McCann et al., of Transformers has become common and our im-
 
 2017). Computer vision research has also demon- plementation is almost identical to the original,
 
@@ -169,9 +169,9 @@ H
 
 th
 
-input token the time (2) a random token 10% of the time (3) as Ti ∈ R
+input token the time (2) a random token 10% of the time (3)
 
-H
+as Ti ∈ RH
 
 . the unchanged i-th token 10% of the time. Then, For a given token, its input representation is Ti will be used to predict the original token with constructed by summing the corresponding token, cross entropy loss. We compare variations of this segment, and position embeddings. A visualiza- procedure in Appendix C.2. tion of this construction can be seen in Figure 2. **Task #2: Next Sentence Prediction (NSP) 3.1 Pre-training BERT** Many important downstream tasks such as Ques-
 
@@ -407,7 +407,7 @@ We recognize that it would also be possible to
 
 LTR & No NSP 82.1 84.3 77.5 92.1 77.8 train separate LTR and RTL models and represent
 
-+ BiLSTM 82.1 84.1 75.7 91.6 84.9
+\+ BiLSTM 82.1 84.1 75.7 91.6 84.9
 
 each token as the concatenation of the two models, as ELMo does. However: (a) this is twice as Table 5: Ablation over the pre-training tasks using the BERTBASE architecture. “No NSP” is trained without expensive as a single bidirectional model; (b) this
 

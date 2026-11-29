@@ -68,6 +68,20 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   numbers stays a table even when a label is hyphenated at the line end, and
   so does a table whose columns are each in alphabetical order but do not run
   on from one to the next (abbreviations beside their words).
+- **Output change:** characters from the PDF that Markdown would act on are
+  now backslash-escaped where they would otherwise act: `*`, `_`, `` ` ``, `~~`,
+  `<` before a tag, `&` before an entity, `[` and `]` in links, and `#`, `>`,
+  `-`, `+`, `1.` or a rule at the start of a paragraph or list item. Text such as
+  `<EOS>`, `__init__` or `> 50%` now renders as typed, and `<script>` in a PDF no
+  longer reaches the output as live HTML. Ordinary prose, `my_var`, `2 * 3`
+  and `AT&T` stay as they are.
+- **Output change:** formula lines are no longer turned into list items,
+  headings or emphasis, and a display equation is kept in one paragraph. A line
+  that holds an operator (`=`, `+`, `∑`, `→` and similar) and at most one word
+  is read as maths. Its lines stay together, the pieces of a stacked fraction are
+  written in reading order, and an equation set apart from the prose around it
+  is its own paragraph. Nothing is added to the text: there is no LaTeX and no
+  `$` wrapper. Code in a monospace font, and prose with an equals sign, are left alone.
 - `--help` prints to stdout.
 - **Output change:** Line-end hyphens are kept in suspended and compound words
   (`low- and middle-income`, `state-of-the-art`). Hyphens inside link text and
@@ -89,6 +103,19 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Fixed
 
+- Two fractions side by side in a formula are written left to right. They came
+  out right to left when anything followed them on the line, such as an
+  equation number. A formula made of thousands of fractions, or a line with
+  one very long run of letters, no longer takes cubic or quadratic time.
+- A bare URL followed by an escaped character (`https://x.org/<id>`,
+  `https://x.org/data*`) is linked without the backslash of the escape. The
+  backslash used to end up inside the link and break it.
+- A `*` that opens the text of a list item (`1. * marks a required field`) is
+  escaped, so it is not read as a second list marker.
+- A list item that is a short equation (`• n = 120`, `2. x = 5`) stays a list
+  item. It was read as a formula: the bullet was printed as text and numbered
+  items ran together in one paragraph. A line that opens with a hyphen or a
+  middle dot can still be a formula.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold

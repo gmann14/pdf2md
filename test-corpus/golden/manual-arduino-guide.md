@@ -639,7 +639,7 @@ UNO 电路板是 Arduino 的旗舰产品。无论您是初次接触电路板产�
 
 钮。该电路板包含了您获得良好的 Arduino 初次体验所需的一切。
 
-** 行业标准开发板:** 在工业领域使用 Arduino UNO R3 开发板，有许多公司使用 UNO 开发板作为其 PLC 的大脑。
+\*\* 行业标准开发板:\*\* 在工业领域使用 Arduino UNO R3 开发板，有许多公司使用 UNO 开发板作为其 PLC 的大脑。
 
 教育用途: 尽管我们推出 UNO R3 电路板已有大约十年之久，但它仍被广泛用于各种教育用途和科学项目。该电路板的高标
 
@@ -715,17 +715,17 @@ J-ZU4 ATMEGA328P 模块 ICSP1 引脚接头连接器（通过 6 号孔）
 
 #### 14.1 入门指南 - IDE
 
-如需在离线状态下对 Arduino UNO R3 进行编程，则需要安装 [Arduino Desktop IDE [1]](https://www.arduino.cc/en/Main/Software) 若要将 Arduino UNO 连接到计算
+如需在离线状态下对 Arduino UNO R3 进行编程，则需要安装 [Arduino Desktop IDE \[1\]](https://www.arduino.cc/en/Main/Software) 若要将 Arduino UNO 连接到计算
 
 机，需要使用 USB-B 电缆。如 LED 指示灯所示，该电缆还可以为电路板供电。
 
 #### 14.2 入门指南 - Arduino Cloud Editor
 
-包括本电路板在内的所有 Arduino 电路板，都可以在 [Arduino Cloud Editor [2]](https://create.arduino.cc/editor) 上开箱即用，只需安装一个简单的插件即
+包括本电路板在内的所有 Arduino 电路板，都可以在 [Arduino Cloud Editor \[2\]](https://create.arduino.cc/editor) 上开箱即用，只需安装一个简单的插件即
 
 ##### 可。
 
-Arduino Cloud Editor 是在线托管的，因此它将始终提供最新功能并支持所有电路板。接下来**[3]**开始在浏览器上编码
+Arduino Cloud Editor 是在线托管的，因此它将始终提供最新功能并支持所有电路板。接下来\*\*[3]\*\*开始在浏览器上编码
 
 并将程序上传到您的电路板上。
 
@@ -735,9 +735,9 @@ Arduino UNO R3 的示例程序可以在 Arduino IDE 的“示例”菜单或 [Ar
 
 #### 14.4 在线资源
 
-现在，您已经了解该电路板的基本功能，就可以通过查看 [Arduino Project Hub **[5]**](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending)、[Arduino Library Reference](https://www.arduino.cc/reference/en/) [6]
+现在，您已经了解该电路板的基本功能，就可以通过查看 [Arduino Project Hub \*\*\[5\]\*\*](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending)、[Arduino Library Reference](https://www.arduino.cc/reference/en/) [6]
 
-以及在线 [Arduino 商店](https://store.arduino.cc/) **[7]**上的精彩项目来探索它所提供的无限可能性；在这些项目中，您可以为电路板配备传感
+以及在线 [Arduino 商店](https://store.arduino.cc/) \*\*[7]\*\*上的精彩项目来探索它所提供的无限可能性；在这些项目中，您可以为电路板配备传感
 
 ##### 器、执行器等。
 
@@ -907,11 +907,11 @@ Arduino 电路板完全符合欧盟法规 (EC) 1907/2006 中关于化学品注�
 
 **FCC** 射频辐射暴露声明:
 
-1. 此发射器不得与任何其他天线或发射器放置在同一位置或同时运行。
+1\. 此发射器不得与任何其他天线或发射器放置在同一位置或同时运行。
 
-2. 此设备符合为非受控环境规定的射频辐射暴露限值。
+2\. 此设备符合为非受控环境规定的射频辐射暴露限值。
 
-3. 安装和操作本设备时，辐射源与您的身体之间至少应保持 20 厘米的距离。
+3\. 安装和操作本设备时，辐射源与您的身体之间至少应保持 20 厘米的距离。
 
 English: User manuals for license-exempt radio apparatus shall contain the following or equivalent notice in a
 

@@ -26,7 +26,7 @@ Berkshire has more than three million shareholder accounts. I am charged with wr
 
 Charlie Munger, for decades my partner in managing Berkshire, viewed this obligation identically and would expect me to communicate with you this year in the regular manner. He and I were of one mind regarding our responsibilities to Berkshire shareholders.
 
-* * * * * * * * * * * * Writers find it useful to picture the reader they seek, and often they are hoping to attract a mass audience. At Berkshire, we have a more limited target: investors who trust Berkshire with their savings without any expectation of resale (resembling in attitude people who save in order to buy a farm or rental property rather than people who prefer using their excess funds to purchase lottery tickets or “hot” stocks).
+\* \* \* \* \* \* \* \* \* \* \* \* Writers find it useful to picture the reader they seek, and often they are hoping to attract a mass audience. At Berkshire, we have a more limited target: investors who trust Berkshire with their savings without any expectation of resale (resembling in attitude people who save in order to buy a farm or rental property rather than people who prefer using their excess funds to purchase lottery tickets or “hot” stocks).
 
 Over the years, Berkshire has attracted an unusual number of such “lifetime” shareholders and their heirs. We cherish their presence and believe they are entitled to hear every year both the good and bad news, delivered directly from their CEO and *not* from an investor-relations officer or communications consultant forever serving up optimism and syrupy mush.
 
@@ -58,7 +58,7 @@ We, however, are left uncomfortable. At Berkshire, *our* view is that “earning
 
 The *primary* difference between the mandated figures and the ones Berkshire prefers is that we exclude unrealized capital gains or losses that at times can exceed $5 billion *a day*. Ironically, our preference was pretty much the rule until 2018, when the “improvement” was mandated. Galileo’s experience, several centuries ago, should have taught us not to mess with mandates from on high. But, at Berkshire, we can be stubborn.
 
-* * * * * * * * * * * * Make no mistake about the significance of capital gains: I expect them to be a *very* important component of Berkshire’s value accretion during the decades ahead. Why else would we commit huge dollar amounts of your money (and Bertie’s) to marketable equities just as I have been doing with my own funds throughout my investing lifetime?
+\* \* \* \* \* \* \* \* \* \* \* \* Make no mistake about the significance of capital gains: I expect them to be a *very* important component of Berkshire’s value accretion during the decades ahead. Why else would we commit huge dollar amounts of your money (and Bertie’s) to marketable equities just as I have been doing with my own funds throughout my investing lifetime?
 
 I can’t remember a period since March 11, 1942 – the date of my first stock purchase – that I have *not* had a majority of my net worth in equities, *U.S.-based* equities. And so far, so good. The Dow Jones Industrial Average fell below 100 on that fateful day in 1942 when I “pulled the trigger.” I was down about $5 by the time school was out. Soon, things turned around and now that index hovers around 38,000. America has been a terrific country for investors. All they have needed to do is sit quietly, listening to no one.
 
@@ -86,7 +86,7 @@ There remain only a handful of companies in this country capable of truly moving
 
 Nevertheless, managing Berkshire is mostly fun and always interesting. On the positive side, after 59 years of assemblage, the company now owns either a portion or 100% of various businesses that, on a weighted basis, have somewhat better prospects than exist at most large American companies. By both luck and pluck, a few huge winners have emerged from a great many dozens of decisions. And we now have a small cadre of long-time managers who never muse about going elsewhere and who regard 65 as just another birthday.
 
-* * * * * * * * * * * * Berkshire benefits from an unusual constancy and clarity of purpose. While we emphasize treating our employees, communities and suppliers well – who *wouldn’t* wish to do so? – our allegiance will *always* be to our country and our shareholders. We never forget that, though your money is *comingled* with ours, it does not *belong* to us.
+\* \* \* \* \* \* \* \* \* \* \* \* Berkshire benefits from an unusual constancy and clarity of purpose. While we emphasize treating our employees, communities and suppliers well – who *wouldn’t* wish to do so? – our allegiance will *always* be to our country and our shareholders. We never forget that, though your money is *comingled* with ours, it does not *belong* to us.
 
 With that focus, and with our present mix of businesses, Berkshire *should* do a bit better than the average American corporation and, more important, *should* also operate with materially less risk of permanent loss of capital. Anything beyond “slightly better,” though, is wishful thinking. This modest aspiration wasn’t the case when Bertie went all-in on Berkshire – but it is now.
 
@@ -102,7 +102,7 @@ Occasionally, the scene turns ugly. The politicians then become enraged; the mos
 
 One investment rule at Berkshire has not and will not change: *Never* risk permanent loss of capital. Thanks to the American tailwind and the power of compound interest, the arena in which we operate has been – and will be – rewarding *if* you make a couple of good decisions during a lifetime *and* avoid serious mistakes.
 
-* * * * * * * * * * * * I believe Berkshire can handle *financial* disasters of a magnitude beyond any heretofore experienced. This ability is one we will not relinquish. When economic upsets occur, as they will, Berkshire’s goal will be to function as an *asset* to the country – just as it was in a very minor way in 2008-9 – and to help *extinguish* the financial fire rather than to be among the many companies that, inadvertently or otherwise, ignited the conflagration.
+\* \* \* \* \* \* \* \* \* \* \* \* I believe Berkshire can handle *financial* disasters of a magnitude beyond any heretofore experienced. This ability is one we will not relinquish. When economic upsets occur, as they will, Berkshire’s goal will be to function as an *asset* to the country – just as it was in a very minor way in 2008-9 – and to help *extinguish* the financial fire rather than to be among the many companies that, inadvertently or otherwise, ignited the conflagration.
 
 Our goal is realistic. Berkshire’s strength comes from its Niagara of diverse earnings delivered *after* interest costs, taxes and substantial charges for depreciation and amortization (“EBITDA” is a banned measurement at Berkshire). We also operate with minimal requirements for cash, even if the country encounters a prolonged period of global economic weakness, fear and near-paralysis.
 
@@ -130,7 +130,7 @@ Though Berkshire did not purchase shares of either company in 2023, *your* indir
 
 The lesson from Coke and AMEX? When you find a truly wonderful business, stick with it. *Patience* pays, and one wonderful business can offset the many mediocre decisions that are inevitable.
 
-* * * * * * * * * * * * This year, I would like to describe two other investments that we expect to maintain indefinitely. Like Coke and AMEX, these commitments are not huge relative to our resources. They are worthwhile, however, and we were able to increase both positions during 2023.
+\* \* \* \* \* \* \* \* \* \* \* \* This year, I would like to describe two other investments that we expect to maintain indefinitely. Like Coke and AMEX, these commitments are not huge relative to our resources. They are worthwhile, however, and we were able to increase both positions during 2023.
 
 At yearend, Berkshire owned 27.8% of Occidental Petroleum’s common shares and also owned warrants that, for more than five years, give us the *option* to materially increase our ownership at a fixed price. Though we very much like our ownership, as well as the option, Berkshire has no interest in purchasing or managing Occidental. We particularly like its vast oil and gas holdings in the United States, as well as its leadership in carbon-capture initiatives, though the economic feasibility of this technique has yet to be proven. Both of these activities are very much in our country’s interest.
 
@@ -142,7 +142,7 @@ And then – Hallelujah! – shale economics became feasible in 2011, and our en
 
 Under Vicki Hollub’s leadership, Occidental is doing the right things for both its country *and* its owners. No one knows what oil prices will do over the next month, year, or decade. But Vicki does know how to separate oil from rock, and that’s an uncommon talent, valuable to her shareholders and to her country.
 
-* * * * * * * * * * * * Additionally, Berkshire continues to hold its passive and long-term interest in five very large Japanese companies, each of which operates in a highly-diversified manner somewhat similar to the way Berkshire itself is run. We increased our holdings in all five last year after Greg Abel and I made a trip to Tokyo to talk with their managements.
+\* \* \* \* \* \* \* \* \* \* \* \* Additionally, Berkshire continues to hold its passive and long-term interest in five very large Japanese companies, each of which operates in a highly-diversified manner somewhat similar to the way Berkshire itself is run. We increased our holdings in all five last year after Greg Abel and I made a trip to Tokyo to talk with their managements.
 
 Berkshire now owns about 9% of each of the five. (A minor point: Japanese companies calculate outstanding shares in a manner different from the practice in the U.S.) Berkshire has also pledged to each company that it will not purchase shares that will take our holdings beyond 9.9%. Our cost for the five totals ¥1.6 trillion, and the yearend market value of the five was ¥2.9 trillion. However, the yen has weakened in recent years and our yearend unrealized gain in dollars was 61% or $8 billion.
 
@@ -178,7 +178,7 @@ At Berkshire’s annual gathering on May 6, 2023, I presented the first quarter�
 
 Insurance came through as expected. I erred, however, in my expectations for both BNSF and BHE. Let’s take a look at each.
 
-* * * * * * * * * * * * Rail is essential to America’s economic future. It is clearly the most efficient way – measured by cost, fuel usage and carbon intensity – of moving heavy materials to distant destinations. Trucking wins for short hauls, but many goods that Americans need *must* travel to customers many hundreds or even several thousands of miles away. The country can’t run without rail, and the industry’s capital needs will always be huge. Indeed, compared to most American businesses, railroads *eat* capital.
+\* \* \* \* \* \* \* \* \* \* \* \* Rail is essential to America’s economic future. It is clearly the most efficient way – measured by cost, fuel usage and carbon intensity – of moving heavy materials to distant destinations. Trucking wins for short hauls, but many goods that Americans need *must* travel to customers many hundreds or even several thousands of miles away. The country can’t run without rail, and the industry’s capital needs will always be huge. Indeed, compared to most American businesses, railroads *eat* capital.
 
 BNSF is the largest of six major rail systems that blanket North America. Our railroad carries its 23,759 miles of main track, 99 tunnels, 13,495 bridges, 7,521 locomotives and assorted other fixed assets at $70 billion on its balance sheet. But my guess is that it would cost at least $500 billion to replicate those assets and *decades* to complete the job.
 
@@ -206,7 +206,7 @@ I am particularly proud of both BNSF’s contribution to the country and the peo
 
 A century from now, BNSF will continue to be a major asset of the country and of Berkshire. You can count on that.
 
-* * * * * * * * * * * * Our second and even more severe earnings disappointment last year occurred at BHE. *Most* of its large electric-utility businesses, as well as its extensive gas pipelines, performed about as expected. But the regulatory climate in a few states has raised the specter of zero profitability or even bankruptcy (an actual outcome at California’s largest utility and a current threat in Hawaii). In such jurisdictions, it is difficult to project both earnings and asset values in what was once regarded as among the most stable industries in America.
+\* \* \* \* \* \* \* \* \* \* \* \* Our second and even more severe earnings disappointment last year occurred at BHE. *Most* of its large electric-utility businesses, as well as its extensive gas pipelines, performed about as expected. But the regulatory climate in a few states has raised the specter of zero profitability or even bankruptcy (an actual outcome at California’s largest utility and a current threat in Hawaii). In such jurisdictions, it is difficult to project both earnings and asset values in what was once regarded as among the most stable industries in America.
 
 For more than a century, electric utilities raised huge sums to finance their growth through a state-by-state promise of a fixed return on equity (sometimes with a small bonus for superior performance). With this approach, massive investments were made for capacity that would likely be required a few years down the road. That forward-looking regulation reflected the reality that utilities build generating and transmission assets that often take many years to construct. BHE’s extensive multi-state transmission project in the West was initiated in 2006 and remains some years from completion. Eventually, it will serve 10 states comprising 30% of the acreage in the continental United States.
 
@@ -222,7 +222,7 @@ Whatever the case at Berkshire, the final result for the utility industry may be
 
 When the dust settles, America’s power needs and the consequent capital expenditure will be staggering. I did not anticipate or even consider the adverse developments in regulatory returns and, along with Berkshire’s two partners at BHE, I made a costly mistake in not doing so.
 
-* * * * * * * * * * * * Enough about problems: Our insurance business performed exceptionally well last year, setting records in sales, float and underwriting profits. Property-casualty insurance (“P/C”) provides the core of Berkshire’s well-being and growth. We have been in the business for 57 years and despite our nearly *5,000-fold* increase in volume – from $17 million to $83 *billion* – we have much room to grow.
+\* \* \* \* \* \* \* \* \* \* \* \* Enough about problems: Our insurance business performed exceptionally well last year, setting records in sales, float and underwriting profits. Property-casualty insurance (“P/C”) provides the core of Berkshire’s well-being and growth. We have been in the business for 57 years and despite our nearly *5,000-fold* increase in volume – from $17 million to $83 *billion* – we have much room to grow.
 
 Beyond that, we have learned – too often, painfully – a good deal about what types of insurance business and what sort of people to *avoid*. The most important lesson is that our underwriters can be thin, fat, male, female, young, old, foreign or domestic. But they *can’t* be optimists at the office, however desirable that quality may generally be in life.
 
@@ -258,7 +258,7 @@ Then, in 1980, when 46, and independent of any urgings from her brother, Bertie 
 
 Millions of American investors *could* have followed her reasoning which involved only the common sense she had somehow absorbed as a child in Omaha. And, taking no chances, Bertie returns to Omaha *every* May to be re-energized.
 
-* * * * * * * * * * * *
+\* \* \* \* \* \* \* \* \* \* \* \*
 
 So what is going on? Is it Omaha’s water? Is it Omaha’s air? Is it some strange planetary phenomenon akin to that which has produced Jamaica’s sprinters, Kenya’s marathon runners, or Russia’s chess experts? Must we wait until AI someday yields the answer to this puzzle?
 

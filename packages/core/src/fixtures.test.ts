@@ -152,6 +152,7 @@ describe("emphasize keeps every marker valid CommonMark", () => {
     ["Senate and House of Representatives. \u25A1", "*", "", "GENTLEMEN: You", "*Senate and House of Representatives.* \u25A1"],
     ["A  B|", "**", "dS D |", "du dv.", "**A  B**|"],
     ["training error <", "*", "able to achieve ", "0.1%", "*training error* <"],
+    ["my\\_", "**", "", " x", "**my\\_**"],
   ])("%j (%s) between %j and %j → %j", (text, marker, before, after, expected) => {
     const out = emphasize(text, marker, before, after);
     expect(out).toBe(expected);
