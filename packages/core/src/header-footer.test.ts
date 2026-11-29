@@ -16,7 +16,7 @@ function bookPage(n: number, header: boolean): TestPdfLine[] {
 }
 
 describe("running headers", () => {
-  it("strips a header on even pages only when the chapter title shares its text", async () => {
+  it("strips a header on even pages only and keeps the chapter title that shares its text", async () => {
     // Pages 2, 4 and 6 carry the header at one height; page 1 has the chapter
     // title, with the same text, lower down. That is 4 of 8 pages, but only 3
     // at the header's height.
@@ -24,7 +24,83 @@ describe("running headers", () => {
     pages[0].unshift({ text: "Vector Calculus", x: 72, y: 720, size: 9 });
     const result = await convert(makePdf({ pages }));
     expect(result.markdown).toContain("Section 2 works through one more example in full.");
-    expect(result.markdown.match(/Vector Calculus/g)?.length ?? 0).toBe(0);
+    expect(result.markdown.match(/Vector Calculus/g)?.length ?? 0).toBe(1);
+  });
+
+  it("keeps a title-page byline that is also the running head of later pages", async () => {
+    const PARA = [
+      "Approximately 48.8 million Medicare beneficiaries were enrolled in the",
+      "prescription drug benefit program in 2021, and their claims were used",
+      "to describe how often topical antifungal drugs were prescribed by each",
+      "type of clinician, how much the prescriptions cost, and where they were",
+    ];
+    const para = (top: number, tag: string): TestPdfLine[] =>
+      PARA.map((text, i) => ({ text: i === 0 ? `${tag} ${text}` : text, x: 72, y: top - i * 13, size: 11, font: "Times-Roman" }));
+    const words = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel"];
+    const pages = words.map((w, i): TestPdfLine[] => {
+      const n = i + 1;
+      if (i === 0) {
+        return [
+          { text: "A Counterexample to the Tiling Conjecture", x: 150, y: 700, size: 16 },
+          { text: "RACHEL GREEN AND TERENCE TAN", x: 210, y: 670, size: 10 },
+          ...para(630, w),
+          ...para(550, `${w} more`),
+          { text: "1", x: 300, y: 40, size: 9 },
+        ];
+      }
+      const head: TestPdfLine[] = n % 2 === 0
+        ? [{ text: String(n), x: 72, y: 750, size: 9 }, { text: "RACHEL GREEN AND TERENCE TAN", x: 220, y: 750, size: 9 }]
+        : [{ text: "A COUNTEREXAMPLE TO THE TILING CONJECTURE", x: 190, y: 750, size: 9 }, { text: String(n), x: 530, y: 750, size: 9 }];
+      return [...head, ...para(700, w), ...para(620, `${w} more`)];
+    });
+    const result = await convert(makePdf({ pages }));
+    // The byline on page 1 stays; the four running-head copies go.
+    expect(result.markdown.match(/RACHEL GREEN AND TERENCE TAN/g)?.length ?? 0).toBe(1);
+  });
+
+  it("strips the footer of the few landscape pages in a long report", async () => {
+    // 60 pages, 4 of them landscape (/Rotate 90, every line turned to read left to right on screen).
+    // Their footer sits at its own place on 4 pages: under a tenth of the pages, but a footer all the same.
+    const turned = (text: string, left: number, top: number, size = 11): TestPdfLine =>
+      ({ text, x: top, y: left, size, turn: 1, font: "Times-Roman" });
+    const rotate: Record<number, 90> = {};
+    const pages = Array.from({ length: 60 }, (_, i): TestPdfLine[] => {
+      const n = i + 1;
+      if (n % 15 === 0) {
+        rotate[n] = 90;
+        return [
+          turned(`Wide page ${n} opens with a table that needs the long side of the sheet.`, 72, 80),
+          turned(`Its second line of page ${n} keeps this a paragraph of text.`, 72, 93),
+          turned(`Lower down, page ${n} carries a second paragraph of ordinary prose.`, 72, 300),
+          turned("Acme Holdings Annual Report", 72, 572, 9),
+        ];
+      }
+      return [
+        { text: `Section ${n} works through one more example in full.`, x: 72, y: 720, size: 11 },
+        { text: `The second line of page ${n} keeps this a paragraph of text.`, x: 72, y: 707, size: 11 },
+        { text: `Lower down, page ${n} carries a second paragraph of ordinary prose.`, x: 72, y: 400, size: 11 },
+        { text: "Acme Holdings Annual Report", x: 72, y: 40, size: 9 },
+      ];
+    });
+    const result = await convert(makePdf({ pages, rotate }));
+    expect(result.markdown).toContain("Wide page 15 opens with a table");
+    expect(result.markdown.match(/Acme Holdings Annual Report/g)?.length ?? 0).toBe(0);
+  });
+
+  it("strips a header that swaps sides on the odd and even pages of a five-page document", async () => {
+    // Pages 1, 3 and 5 carry it on the left, pages 2 and 4 on the right: two pages share that place.
+    const pages = Array.from({ length: 5 }, (_, i): TestPdfLine[] => {
+      const n = i + 1;
+      return [
+        { text: "Quarterly Review of Economics", x: n % 2 === 1 ? 72 : 400, y: 750, size: 9 },
+        { text: `Section ${n} works through one more example in full.`, x: 72, y: 690, size: 11 },
+        { text: `The second line of page ${n} keeps this a paragraph of text.`, x: 72, y: 675, size: 11 },
+        { text: `Lower down, page ${n} carries a second paragraph of ordinary prose.`, x: 72, y: 400, size: 11 },
+      ];
+    });
+    const result = await convert(makePdf({ pages }));
+    expect(result.markdown).toContain("Section 4 works through one more example in full.");
+    expect(result.markdown.match(/Quarterly Review of Economics/g)?.length ?? 0).toBe(0);
   });
 
   it("keeps text that opens several pages at a different height each time", async () => {
