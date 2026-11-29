@@ -1,17 +1,17 @@
 {
   "academic-attention-paper.pdf": {
-    "wordRecall": 0.9938,
+    "wordRecall": 0.9935,
     "numericRecall": 0.9709,
     "spaceBeforePunctPer10k": 22.7,
-    "wordPrecision": 0.9912,
-    "fragmentRatePer10k": 74.3,
+    "wordPrecision": 0.9907,
+    "fragmentRatePer10k": 75.9,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {},
     "supportedLinkUrls": 17,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.8714
+    "pageOrderNid": 0.8711
   },
   "academic-footnotes-philosophy.pdf": {
     "wordRecall": 0.9978,
@@ -214,7 +214,7 @@
     "pageOrderNid": 0.9753
   },
   "multicolumn-ieee-paper.pdf": {
-    "wordRecall": 0.9961,
+    "wordRecall": 0.9962,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
     "wordPrecision": 0.9964,
@@ -225,7 +225,7 @@
     "validity": {},
     "supportedLinkUrls": 41,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.9632
+    "pageOrderNid": 0.9633
   },
   "multilingual-udhr-chinese.pdf": {
     "wordRecall": 1,
@@ -305,26 +305,26 @@
     "wordRecall": 0.982,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9957,
-    "fragmentRatePer10k": 41.3,
+    "wordPrecision": 0.9955,
+    "fragmentRatePer10k": 43.2,
     "validity": {},
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.9704
+    "pageOrderNid": 0.9703
   },
   "slides-stanford-ml.pdf": {
-    "wordRecall": 0.9842,
+    "wordRecall": 0.9841,
     "numericRecall": 0.9518,
-    "spaceBeforePunctPer10k": 71.7,
-    "wordPrecision": 0.9822,
-    "fragmentRatePer10k": 166.7,
+    "spaceBeforePunctPer10k": 71.9,
+    "wordPrecision": 0.9811,
+    "fragmentRatePer10k": 177.3,
     "linkPrecision": 1,
     "validity": {
       "stray-pipe-line": 10
     },
     "supportedLinkUrls": 1,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.9224
+    "pageOrderNid": 0.9215
   },
   "tables-cdc-report.pdf": {
     "wordRecall": 0.9722,
@@ -343,33 +343,33 @@
     "pageOrderNid": 0.8431
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9838,
-    "numericRecall": 0.9848,
-    "spaceBeforePunctPer10k": 2.4,
-    "wordPrecision": 0.9912,
-    "fragmentRatePer10k": 34.5,
+    "wordRecall": 0.9841,
+    "numericRecall": 0.9852,
+    "spaceBeforePunctPer10k": 2.3,
+    "wordPrecision": 0.9893,
+    "fragmentRatePer10k": 35.9,
     "linkPrecision": 0.6905,
     "linkRecall": 0.9211,
     "linkTargetAccuracy": 0.9857,
     "validity": {
-      "unpaired-asterisk": 3
+      "unpaired-asterisk": 2
     },
     "supportedLinkUrls": 32,
     "unsupportedLinks": 39,
-    "pageOrderNid": 0.8467
+    "pageOrderNid": 0.8378
   },
   "whitepaper-bitcoin.pdf": {
     "wordRecall": 0.9973,
     "numericRecall": 0.9511,
     "spaceBeforePunctPer10k": 14,
-    "wordPrecision": 0.9995,
-    "fragmentRatePer10k": 0,
+    "wordPrecision": 0.9981,
+    "fragmentRatePer10k": 13.3,
     "linkPrecision": 1,
     "validity": {
       "unpaired-asterisk": 1
     },
     "supportedLinkUrls": 2,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.9531
+    "pageOrderNid": 0.9524
   }
 }

@@ -1359,9 +1359,9 @@ Language Example
 
 Why is the sky blue?
 
-English A) Because the molecules that compose the Earth’s atmosphere have a blue-ish >1B speakers color. B) Because the sky reflects the color of the Earth’s oceans. C) Because the atmosphere preferentially scatters short wavelengths. D) Because the Earth’s atmosphere preferentially absorbs all other colors. aAkAf En kA aAh  ?
+English A) Because the molecules that compose the Earth’s atmosphere have a blue-ish >1B speakers color. B) Because the sky reflects the color of the Earth’s oceans. C) Because the atmosphere preferentially scatters short wavelengths. D) Because the Earth’s atmosphere preferentially absorbs all other colors. aAkAf En� � kA aAh � ?
 
-Marathi A) kArZ p  LvFQyA vAtAvrZAcF rcnA krZAyA r Z  \cA r \g EnA asto 90M speakers B) kArZ aAkAfAt  n p  LvFQyA mhAsAgrA \cA r \g prEtEb \Ebt hoto C) kArZ vAtAvrZ prAm  HyAn lhAn tr \glA \bF EvK  rt  D) kArZ p  LvFc vAtAvrZ itr sv r \gA \nA prADAyAn foq  n G t  K¯ ap¯ ec debesis ir zilas?
+Marathi A) kArZ p � LvFQyA vAtAvrZAcF rcnA krZAyA r �Z � \cA r \g En�A asto 90M speakers B) kArZ aAkAfAt � n p � LvFQyA mhAsAgrA \cA r \g prEtEb \Ebt hoto C) kArZ vAtAvrZ prAm � HyAn � lhAn tr \glA \bF EvK � rt � D) kArZ p � LvFc � vAtAvrZ itr sv r \gA \nA prADA�yAn � foq � n G �t � K¯ ap¯ ec debesis ir zilas?
 
 Latvian A) Jo molekul¯ am, kas veido Zemes atmosf¯ eru, ir zilgana kr¯ asa. 2M speakers B) Jo debesis atspogul , o Zemes oke¯ anu kr¯ asu. C) Jo atmosf¯ era galvenok¯ art izklied¯ e ¯ ısus vil , n , u garumus. D) Jo Zemes atmosf¯ era galvenok¯ art absorb¯ e visas p¯ ar¯ ej¯ as kr¯ asas. Pam mae’r awyr yn las?
 

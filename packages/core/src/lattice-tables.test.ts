@@ -226,3 +226,59 @@ describe("ruled tables: rules drawn by an annotation", () => {
     ]);
   });
 });
+
+describe("ruled tables: glyphs with no Unicode mapping in cells", () => {
+  it("reads glyph names, puts back hidden digits and marks lost glyphs inside ruled cells", async () => {
+    // Font F1 is Type 3 with no /ToUnicode map: only glyph names say what a code is.
+    // "one.tab" (25) and "eight.tab" (7) are read from their names. "three.tab" sits at
+    // code 13, which PDF.js reads as white space, so it comes back from the drawing
+    // operations. "g1" and "g2" say nothing and are shown as U+FFFD.
+    // The wrapped cells are what the rules are needed for: without them the
+    // second line of a cell is read as a row of its own.
+    // The font gives its letters no width, so each Type 3 string starts with a digit.
+    const stream = (data: string) => `<< /Length ${data.length} >>\nstream\n${data}\nendstream`;
+    const xs = [72, 172, 372, 472];
+    const ys = [700, 680, 650, 620];
+    const rules = [
+      ...ys.map((y) => `q 0.5 w ${xs[0]} ${y} m ${xs[3]} ${y} l S Q`),
+      ...xs.map((x) => `q 0.5 w ${x} ${ys[3]} m ${x} ${ys[0]} l S Q`),
+    ];
+    const text = (font: 1 | 2, x: number, y: number, s: string) => `BT /F${font} 10 Tf 1 0 0 1 ${x} ${y} Tm (${s}) Tj ET`;
+    const cell = (font: 1 | 2, col: number, y: number, s: string) => text(font, xs[col] + 4, y, s);
+    const paragraph = (y: number) => [
+      text(2, 72, y, "This report sets out the figures for the year in plain words for readers."),
+      text(2, 72, y - 13, "Each line of this paragraph is long enough to count as body text here."),
+    ];
+    const bytes = makeRawPdf([
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 7 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Font /Subtype /Type3 /FontBBox [0 0 600 700] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << /g1 6 0 R /g2 6 0 R /eight.tab 6 0 R /three.tab 6 0 R /one.tab 6 0 R >> /Encoding << /Type /Encoding /Differences [1 /g1 /g2 7 /eight.tab 13 /three.tab 25 /one.tab] >> /FirstChar 1 /LastChar 25 /Widths [600 600 0 0 0 0 600 0 0 0 0 0 600 0 0 0 0 0 0 0 0 0 0 0 600] >>",
+      stream([
+        ...rules,
+        ...paragraph(740),
+        cell(2, 0, 686, "Group"), cell(2, 1, 686, "Description"), cell(2, 2, 686, "Code"),
+        cell(2, 0, 666, "Children"), cell(1, 1, 666, "\\031\\007 years or under"),
+        cell(2, 1, 654, "on the day of the count."), cell(1, 2, 666, "\\001\\002"),
+        cell(2, 0, 636, "Adults"), cell(1, 1, 636, "\\031\\007 to \\015\\031 years"),
+        cell(2, 1, 624, "on the day of the count."), cell(2, 2, 636, "40"),
+        ...paragraph(590),
+      ].join("\n")),
+      stream("600 0 0 0 500 700 d1\n0 0 500 700 re f"),
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    ]);
+    const result = await convert(bytes);
+
+    expect(tableRows(result.markdown)).toEqual([
+      ["Group", "Description", "Code"],
+      ["Children", "18 years or under on the day of the count.", "\uFFFD\uFFFD"],
+      ["Adults", "18 to 31 years on the day of the count.", "40"],
+    ]);
+    // The paragraphs stay outside the table, on either side of it.
+    expect(result.markdown).toMatch(/for readers\.[\s\S]*\| Group[\s\S]*\| Adults[\s\S]*This report/);
+    const warnings = result.messages.filter((m) => m.code === "garbled_text");
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].message).toMatch(/2 characters on page 1 have no Unicode mapping/);
+    expect(result.messages.some((m) => m.code === "table_fallback")).toBe(false);
+  });
+});

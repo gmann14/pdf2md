@@ -265,7 +265,7 @@ The difference in measurement unit also leads to a difference in universe: the S
 
 poverty add unrelated individuals
 
-#### Figure
+Figure 1.
 
 under the age of 15 to the official poverty universe. These individuals are given the official poverty status
 
@@ -277,25 +277,29 @@ of the household reference person. The SPM does not replace the official poverty
 
 **OFFICIAL POVERTY BY SELECTED CHARACTERISTICS** In 2023, the official poverty rate fell 0.4 percentage points to 11.1 percent, the first statistically significant change in the official poverty rate since 2020 (Figure 1 and Table A-1). There were 36.8 million people in poverty in 2023, not statistically different from 2022. Of the demographic groups presented in Figure 2, only one— individuals reporting Two or More Races—experienced an increase in poverty in 2023. Official poverty rates for the other demographic groups either decreased or were
 
-#### Number in Poverty and Poverty Rate Using the Official Poverty Measure to
+#### Number in Poverty and Poverty Rate Using the Official Poverty Measure: 1959 to 2023
 
-#### Numbers in millions
+#### Numbers in millions 50
 
-#### Percent
+45 40 35 30 25 0
 
-–   —
+#### Percent 25
+
+20 15 10 5
+
+0 1959 1965 1970 1975 1980
 
 #### Recession
 
 #### Number in poverty
 
-–— million
+#### 36.8 million
 
 #### Poverty rate
 
-#### percent
+#### 11.1 percent
 
-—
+1985 1990 1995 2000 2005 2010 2015 2023
 
 Note: Population as of March of the following year. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table A-3 for historical footnotes. The data points are placed at the midpoints of the respective years. Information on recessions is available in Appendix C. Information on confidentially protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 1960 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -387,65 +391,71 @@ Hispanic (any race), Black, Two or changes over time in any of these components.
 
 Figure 2. **People in Poverty Using the Official Poverty Measure: 2022 to 2023**
 
-**ALL PEOPLE**   Change
+2022 2023 **ALL PEOPLE** 2022 2023 Change
 
-Total   \*–
+Total 11.5 11.1 \*–0.4
 
 #### Sex
 
-Male   –
+Male 10.5 10.2 –0.3
 
-Female   \*–
+Female 12.5 11.9 \*–0.5
 
 #### Age
 
-Under years
-
-to years   \*–
-
-years and older   –
+| Under 18 years     | 15.0 | 15.3 | 0.3    |
+| ------------------ | ---- | ---- | ------ |
+| 18 to 64 years     | 10.6 | 10.0 | \*–0.6 |
+| 65 years and older | 10.2 | 9.7  | –0.5   |
 
 #### Type of Unit
 
-| In primary families            | –   |
-| ------------------------------ | --- |
-| In married-couple families     | –   |
-| In female-householder families | –   |
-
-In male-householder families
-
-Unrelated individuals  \*–
+| In primary families            | 9.4  | 9.1  | –0.3   |
+| ------------------------------ | ---- | ---- | ------ |
+| In married-couple families     | 5.4  | 5.2  | –0.3   |
+| In female-householder families | 24.7 | 23.6 | –1.1   |
+| In male-householder families   | 11.6 | 12.4 | 0.7    |
+| Unrelated individuals          | 20.1 | 19.2 | \*–0.9 |
 
 #### Race and Hispanic Origin
 
-White   \*–
+White 10.5 9.7 \*–0.7
 
-White not Hispanic   \*–
+White, not Hispanic 8.6 7.7 \*–0.9
 
-Black
+Black 17.1 17.9 0.7
 
-Asian
+Asian 8.6 9.1 0.4
 
-| American Indian and Alaska Native | –   |
-| --------------------------------- | --- |
-| Two or More Races                 | \*  |
-| Hispanic (any race)               | –   |
+American Indian and Alaska Native 25.0 21.2 –3.8
+
+Two or More Races 12.2 14.4 \*2.2
+
+Hispanic (any race) 16.9 16.6 –0.2
 
 #### Educational Attainment
 
-| No high school diploma      | –   |
-| --------------------------- | --- |
-| High school no college      | -   |
-| Some college                | \*– |
-| Bachelor‘s degree or higher | –   |
+1
+
+| No high school diploma      | 25.2 | 25.1 | –0.1   |
+| --------------------------- | ---- | ---- | ------ |
+| High school, no college     | 13.3 | 13.1 | -0.2   |
+| Some college                | 9.3  | 8.5  | \*–0.9 |
+| Bachelor's degree or higher | 4.3  | 4.0  | –0.2   |
 
 #### Work Experience
 
-| All workers                    | \*- |
-| ------------------------------ | --- |
-| Worked full-time year-round    | –   |
-| Less than full-time year-round | \*– |
-| Did not work                   | –   |
+2
+
+All workers 4.8 4.5 \*-0.3
+
+Worked full-time, year-round 1.9 1.8 –0.1
+
+Less than full-time, year-round 12.8 11.7 \*–1.1
+
+Did not work 30.7 29.7 –0.9
+
+0 5 10 15 20 25 30 35
 
 #### Percent
 
@@ -493,33 +503,33 @@ Figure 3. **Distribution of Total Population and Poverty by Race and Hispanic Or
 
 #### Percent
 
-White, not Hispanic
+## 58.1 White, not Hispanic 40.5
 
-Hispanic (any race)
+## 19.7 Hispanic (any race) 29.6
 
-Black
+## 13.5 Black 21.8
 
-Asian
+## 6.6 Asian 5.4
 
-Two or More Races
+## 3.1 Two or More Races 4.0
 
-American Indian and  Alaska Native
+### American Indian and 1.2 Alaska Native 2.3
 
-#### Ratio of poverty population to total population
+### Ratio of poverty population to total population
 
-#### Ratio
+### Ratio
 
-White, not Hispanic \*
+White, not Hispanic 0.7\*
 
-Hispanic (any race) \*
+Hispanic (any race) 1.5\*
 
-Black \*
+Black 1.6\*
 
-Asian \*
+Asian 0.8\*
 
-Two or More Races \*
+Two or More Races 1.3\*
 
-American Indian and * Alaska Native ‘’“
+American Indian and 1.9\* Alaska Native 1.0
 
 - An asterisk denotes that the ratio is different from 1.0 at the 90 percent confidence level. Note: Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2024 Annual Social and Economic Supplement (CPS ASEC).
 
@@ -542,66 +552,72 @@ Figure 4. **Change in Percentage of People in Poverty Using the Supplemental Pov
 
 Decrease Increase **ALL PEOPLE 2022 2023**
 
-Total   \*
+Total 12.4 12.9 0.5\*
 
-#### Sex
+### Sex
 
-Male   \*
+Male 11.9 12.4 0.5\*
 
-Female   \*
+Female 12.8 13.4 0.5\*
 
-#### Age
+### Age
 
-| Under years     | \*  |
-| --------------- | --- |
-| to years        | 0.4 |
-| years and older | Z   |
+| Under 18 years     | 12.4 | 13.7 | 1.3\* |
+| ------------------ | ---- | ---- | ----- |
+| 18 to 64 years     | 11.9 | 12.2 | 0.4   |
+| 65 years and older | 14.1 | 14.2 | Z     |
 
-#### Housing Tenure
+### Housing Tenure
 
-Ownermortgage
+Owner/mortgage 5.6 5.7 0.2
 
-Ownerno mortgagerent-free   -
+Owner/no mortgage/rent-free 12.0 11.5 -0.5
 
-Renter   ¡\*
+Renter 22.2 23.9 1.¡\*
 
-#### Race and Hispanic Origin
+### Race and Hispanic Origin
 
-White
+White 11.4 11.7 0.2
 
-White not Hispanic   –
+White, not Hispanic 9.1 8.8 –0.3
 
-Black
+Black 17.2 18.5 1.3
 
-Asian   \*
+Asian 11.6 13.6 2.1\*
 
-American Indian and Alaska Native   –
+American Indian and Alaska Native 23.2 19.0 –4.3
 
-Two or More Races   \*
+Two or More Races 11.4 13.4 2.0\*
 
-Hispanic (any race)   ¢\*
+Hispanic (any race) 19.3 20.9 1.¢\*
 
-#### Educational Attainment
+1
 
-No high school diploma  \*
+### Educational Attainment
 
-High school no college
+No high school diploma 27.9 30.9 3.0\*
 
-Some college no degree
+High school, no college 15.6 16.1 0.5
 
-Bachelors degree or higher
+Some college, no degree 10.7 10.7 0.1
 
-#### Work Experience
+Bachelor's degree or higher 5.8 5.9 0.1
 
-All workers   \*
+2
 
-Worked full-time year-round   \*
+### Work Experience
 
-Less than full-time year-round   –
+All workers 6.6 7.0 0.4\*
 
-Did not work   \*
+Worked full-time, year-round 3.6 4.1 0.5\*
 
-#### Percent
+Less than full-time, year-round 15.1 14.7 –0.4
+
+Did not work 29.9 31.1 1.2\*
+
+0 5 10 15 20 25 30 35
+
+### Percent
 
 Z Rounds to zero. * An asterisk indicates change is statistically different from zero at the 90 percent confidence level.
 
@@ -638,11 +654,13 @@ origin (Table B-2). After pov- among the presented education (31.1 percent). The
 
 Figure 5. **Child Supplemental Poverty Rates by Race and Hispanic Origin: 2009 to 2023**
 
-Recession Percent
+Recession Percent 35
 
-Hispanic (any race)   Black      Asian
+Hispanic (any race) 30 291 Black 25 252 220 20 203 Asian 183 15 140
 
-Non-Hispanic White
+10 98 Non-Hispanic White 72 5
+
+0 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
 
 Note: Population as of March of the following year. The Supplemental Poverty Measure (SPM) estimates for 2019 and beyond reflect the implementation of revised SPM methodology. More information is available in the SPM technical documenation at <[https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf](https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf)>. The data for 2017 and beyond reflect the implementation of an updated processing system. The data for 2013 and beyond reflect the implementation of the redesigned income questions. Refer to Table B-2 for historical footnotes. The data points are placed at the midpoints of the respective years. Information on recessions is available in Appendix C. More information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>. Source: U.S. Census Bureau, Current Population Survey, 2010 to 2024 Annual Social and Economic Supplements (CPS ASEC).
 
@@ -676,7 +694,15 @@ Figure 7 displays the difference in poverty rates between the two poverty measur
 
 Figure 6. **Poverty Rates Using the Official**
 
-#### Percent
+#### Percent 18
+
+#### 16 15.1
+
+#### 14 14.4
+
+12 10 8 6 4 2
+
+#### 0 2009 2010 2011 2012
 
 demographic characteristics. SPM only includes money income. The rates were higher than official
 
@@ -722,9 +748,15 @@ The larger gap among those 65 years and older was primarily due to differences i
 
 #### SPM
 
+#### 12.9
+
 #### Official
 
 \+
+
+#### 11.1
+
+2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
 
 #### Note: Official
 
@@ -738,65 +770,60 @@ Figure 7. **Percentage of People in Poverty by Different Poverty Measures: 2023*
 
 ALL PEOPLE Official SPM
 
-**Total   Sex** Male
+Total 11.1 12.9
 
-Female
+#### Sex
+
+Male 10.2 12.4
+
+Female 11.9 13.4
 
 #### Age
 
-Under years
-
-to years
-
-years and older
+| Under 18 years     | 15.2 | 13.7 |
+| ------------------ | ---- | ---- |
+| 18 to 64 years     | 10.0 | 12.2 |
+| 65 years and older | 9.7  | 14.2 |
 
 #### Type of Unit
 
-Married couple
-
-Cohabiting partners
-
-Female reference person
-
-Male reference person
-
-Unrelated individuals
+| Married couple          | 5.2  | 8.0  |
+| ----------------------- | ---- | ---- |
+| Cohabiting partners     | 22.1 | 13.2 |
+| Female reference person | 22.1 | 23.9 |
+| Male reference person   | 10.1 | 14.9 |
+| Unrelated individuals   | 19.3 | 22.6 |
 
 #### Race and Hispanic Origin
 
-White
-
-White not Hispanic
-
-Black
-
-Asian
-
-American Indian and Alaska Native
-
-Two or More Races
-
-Hispanic (any race)
+| White                                  | 9.7  | 11.7 |
+| -------------------------------------- | ---- | ---- |
+| White, not Hispanic                    | 7.7  | 8.8  |
+| Black                                  | 17.8 | 18.5 |
+| Asian                                  | 9.0  | 13.6 |
+| American Indian and Alaska Native 21.1 |      | 19.0 |
+| Two or More Races                      | 14.4 | 13.4 |
+| Hispanic (any race)                    | 16.7 | 20.9 |
 
 #### Educational Attainment
 
-No high school diploma
+1
 
-High school no college
-
-Some college
-
-Bachelor‘s degree or higher
+| No high school diploma      | 25.1 | 30.9 |
+| --------------------------- | ---- | ---- |
+| High school, no college     | 13.1 | 16.1 |
+| Some college                | 8.5  | 10.7 |
+| Bachelor's degree or higher | 4.0  | 5.9  |
 
 #### Work Experience
 
-All workers
+2
 
-Worked full-time year-round
-
-Less than full-time year-round
-
-Did not work
+| All workers                     | 4.5  | 7.0  |
+| ------------------------------- | ---- | ---- |
+| Worked full-time, year-round    | 1.8  | 4.1  |
+| Less than full-time, year-round | 11.7 | 14.7 |
+| Did not work                    | 29.7 | 31.1 |
 
 **Difference** Official
 
@@ -804,9 +831,9 @@ Did not work
 
 (SPM - Official )
 
-\* \* \* \*– \* \* \* \*– \* \* \* \* \*  \* – – \* \* \* \* \* \* \* \* \*
+\*1.8 \*2.2 \*1.4 \*–1.5 \*2.2 \*4.4 \*2.8 \*–8.9 \*1.8 \*4.8 \*3.4 \*1.9 \*1.1 0.6 \*4.6 –2.2 –1.0 \*4.2 \*5.8 \*3.0 \*2.3 \*1.8 \*2.5 \*2.3 \*2.9 \*1.4
 
-Percent
+0 10 20 30 40 Percent
 
 \*
 
@@ -832,29 +859,49 @@ Figure 8.
 
 \+
 
-**Poverty Rates Using the Official and Supplemental Poverty Measures by Age Group: 2009 to 2023 Under 18 Years** Recession Percent
+**Poverty Rates Using the Official and Supplemental Poverty Measures by Age Group: 2009 to 2023 Under 18 Years** Recession Percent 25
 
-\+
+20.7 +
 
-Official children
+Official children 20 17.0
 
-SPM children
+15.2 15 SPM children 13.7
 
-**18 to 64 Years** Percent
+#### 10
 
-#### SPM 18–64
+5
 
-\+
+0 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
 
-Official 18–64
+**18 to 64 Years** Percent 25
 
-## 65 Years and Older Percent
+#### 20
 
-### SPM 65+
+## 14.4 SPM 18–64 15
 
-\+
+13.0 12.2
 
-#### Official 65+
+10 +
+
+Official 18–64 10.0
+
+5
+
+0 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
+
+## 65 Years and Older Percent 25
+
+### 20
+
+## 14.9 SPM 65+ 15 14.2
+
+10 9.7 8.9 +
+
+### Official 65+
+
+5
+
+0 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023
 
 \+
 
@@ -880,31 +927,51 @@ age categories (Table B-5). about twice as many people had their resources by th
 
 Figure 9. **Distribution of People by Income-to-Poverty Ratios and Age: 2023**
 
-#### (In percent)
+### (In percent)
 
-Official Poverty Measure Supplemental Poverty Measure TOTAL POPULATION Less than
+\+
 
-to   to     to
+Official Poverty Measure Supplemental Poverty Measure TOTAL POPULATION Less than 0.50 5.2 4.4
 
-or more
+0.50 to 0.99 5.9 8.5
 
-Under Years Less than
+1.00 to 1.99 15.8 28.6 28.4
 
-to   to    to
+2.00 to 3.99 28.6 37.1 36.3
 
-or more
+4.00 or more 44.5 21.9 22.5
 
-to Years Less than
+Under 18 Years Less than 0.50 6.6 3.6
 
-to   to    to
+0.50 to 0.99 8.6 10.1
 
-or more
+1.00 to 1.99 19.8 28.6 35.3
 
-Years and Older Less than
+2.00 to 3.99 29.1 37.1 35.0
 
-to   to     to
+4.00 or more 35.9 21.9 16.0
 
-or more
+18 to 64 Years Less than 0.50 4.9 4.4
+
+0.50 to 0.99 5.0 7.9
+
+1.00 to 1.99 13.6 26.1
+
+2.00 to 3.99 28.0 37.1 37.4
+
+4.00 or more 48.4 21.9 24.2
+
+## 65 Years and Older Less than 0.50 4.2 5.3
+
+0.50 to 0.99 5.6 8.8
+
+1.00 to 1.99 18.3 28.6 27.4
+
+2.00 to 3.99 30.2 37.1 33.9
+
+4.00 or more 41.8 21.9 24.5
+
+50 40 30 20 10 0 10 20 30 40 50
 
 \+
 
@@ -928,43 +995,43 @@ dren are present, like tax credits A main contribution of the SPM is not the off
 
 Figure 10. **Change in Number of People in Supplemental Poverty After Including Each Element: 2023**
 
-#### (In millions)
+### (In millions)
 
 Under 18 years old 18 to 64 years old 65 years and older
 
-–‘’ Social Security
+–27.6 Social Security
 
-–’‘” Refundable tax credits
+–6.4 Refundable tax credits1
 
-| ––‘” | SNAP              |
+| –3.4 | SNAP              |
 | ---- | ----------------- |
-| –‘“  | Housing subsidies |
-| –‘   | SSI               |
-| –‘”  | Child Tax Credit  |
+| –2.8 | Housing subsidies |
+| –2.5 | SSI               |
+| –2.4 | Child Tax Credit2 |
 
-–‘
+–1.7
 
 3
 
-#### Other noncash benefits
+### Other noncash benefits
 
-–‘–
+–1.3
 
 4
 
-#### Other cash benefits
+### Other cash benefits
 
-–—‘– Unemployment insurance
+–0.3 Unemployment insurance
 
-#### Child support paid —‘
+### Child support paid 0.2
 
-Federal income tax ‘
+Federal income tax 1.2
 
-Work expenses ”‘—
+Work expenses 4.0
 
-### FICA ”‘’
+### FICA 4.6
 
-Medical expenses ‘”
+Medical expenses 7.4
 
 1 Refundable tax credits include the Earned Income Tax Credit and the refundable portion of the Child Tax Credit.
 

@@ -29,6 +29,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - **`maxFileSizeBytes` and `timeoutMs` options.** Both return a failed result
   instead of throwing.
 - **`getPdfInfo()`, `resolvePageSelection()` and `validatePageRange()`.**
+- **`garbled_text` warning and `pageStatus`.** A page whose text is mostly unreadable
+  symbols (a font with no usable character map: 20 or more characters, 30% or more
+  of them U+FFFD, private use or control codes) is reported as `garbled`. The
+  result gets `pageStatus` (one entry per selected page, only when some page is
+  not plain text) and the status is `partial`. This is the first part of page
+  status; scanned, mixed and blank pages are not detected yet.
 - **`@pdf2md/core/compat`.** A drop-in for `@opendocsg/pdf2md`'s default export.
   See `docs/migrating-from-opendocsg.md`.
 - **CLI.** `--pages`, `-o/--out`, stdin (`-`), directory batch mode, `--yaml`,
@@ -60,6 +66,17 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   Each page's drawing is now read on every conversion, which costs time: the 28
   tracked PDFs took about 13 s before and about 21 s after (best of five runs on
   a busy machine; `emphasis: false` no longer skips the read).
+- **Output change:** Private-use characters from symbol fonts are mapped to real
+  characters; bracket pieces are dropped; others become U+FFFD and are reported.
+- **Output change:** Mathematical alphanumeric letters are written as plain
+  letters; ε in CMMI fonts is read; maths pages in MathTime fonts with no
+  `= + ( )` get a warning.
+- **Output change:** Characters with no Unicode mapping are written as U+FFFD and
+  reported with a `garbled_text` warning; digits in fonts with suffixed glyph
+  names are read. A glyph the font keeps at a white-space code (tab, line feed,
+  carriage return) never reaches the text layer; it is put back from the page's
+  drawing operations (`2 .6` is `23.6` again in the census tables). One that
+  cannot be placed is reported with the count, the pages and what it is.
 - **No file-size limit in Node.** It was 15 MB everywhere. Browsers still
   default to 15 MB, and the web app passes it explicitly.
 - **`convert()` no longer rejects** on errors after the PDF is loaded; it
