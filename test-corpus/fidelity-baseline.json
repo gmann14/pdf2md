@@ -263,7 +263,7 @@
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
     "wordPrecision": 0.9728,
-    "fragmentRatePer10k": 154.9,
+    "fragmentRatePer10k": 156,
     "linkPrecision": 0.6452,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
