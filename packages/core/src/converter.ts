@@ -1103,6 +1103,12 @@ interface RepeatedPlacement {
   bottomPoints: RepeatedPoint[];
   /** Pages that must share a copy's position before a letterless copy is stripped. */
   minPagesAtPosition: number;
+  /**
+   * Pages that must share a copy's position before a copy with letters is stripped: three, or two
+   * in a document of up to five pages. Not a share of the pages: the footer of a few landscape
+   * pages sits at its own place on those pages only, and is still a footer.
+   */
+  minPagesAtTextPosition: number;
 }
 
 /** Share of a page's text extent treated as its header band and its footer band. */
@@ -1114,6 +1120,8 @@ const HEADER_FOOTER_X_TOLERANCE = 36;
  * at the same height.
  */
 const HEADER_FOOTER_Y_TOLERANCE = 2;
+/** Lettered running heads may drift further from page to page than page numbers do. */
+const HEADER_FOOTER_TEXT_Y_TOLERANCE = 8;
 /**
  * A running header sits at one of a few fixed heights (odd and even pages,
  * landscape pages), each shared by several pages. A clause reference or
@@ -1273,6 +1281,7 @@ function detectRepeatedText(
     minSameHeight,
     Math.ceil(totalPages * HEADER_FOOTER_LETTERLESS_PAGE_SHARE),
   );
+  const minPagesAtTextPosition = Math.max(2, Math.min(HEADER_FOOTER_MIN_SAME_HEIGHT, Math.floor(threshold)));
   for (const [band, seen] of [["top", topSeen], ["bottom", bottomSeen]] as const) {
     for (const [text, entry] of seen) {
       if (entry.ys.length < threshold) continue;
@@ -1284,6 +1293,7 @@ function detectRepeatedText(
         topPoints: [],
         bottomPoints: [],
         minPagesAtPosition,
+        minPagesAtTextPosition,
       };
       placement[band] = [...new Set(entry.xs.map((x) => Math.round(x)))];
       placement[band === "top" ? "topPoints" : "bottomPoints"] = entry.points;
@@ -1362,8 +1372,13 @@ function filterHeadersFooters(
   const positionIndex = new Map<RepeatedPoint[], PositionIndex>();
   const cellKey = (cx: number, cy: number) => `${cx},${cy}`;
   const cellOf = (x: number, y: number) =>
-    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_Y_TOLERANCE)] as const;
-  const pagesAtPosition = (points: RepeatedPoint[], item: ExtractedItem, minPages: number) => {
+    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_TEXT_Y_TOLERANCE)] as const;
+  const pagesAtPosition = (
+    points: RepeatedPoint[],
+    item: ExtractedItem,
+    minPages: number,
+    yTolerance = HEADER_FOOTER_Y_TOLERANCE,
+  ) => {
     let index = positionIndex.get(points);
     if (!index) {
       index = { cells: new Map(), cellPages: new Map() };
@@ -1398,7 +1413,7 @@ function filterHeadersFooters(
           }
           if (
             Math.abs(p.x - item.x) <= HEADER_FOOTER_X_TOLERANCE &&
-            Math.abs(p.y - item.y) <= HEADER_FOOTER_Y_TOLERANCE
+            Math.abs(p.y - item.y) <= yTolerance
           ) {
             pages.add(p.page);
             if (pages.size >= minPages) return pages.size;
@@ -1559,7 +1574,15 @@ function filterHeadersFooters(
   const strip = (placement: RepeatedPlacement, letterless: boolean, band: "top" | "bottom", item: ExtractedItem) => {
     if (!near(placement[band], item.x)) return false;
     if (letterless && numbersOnLine(item) >= TABLE_ROW_NUMBERS) return false;
-    if (!letterless) return true;
+    if (!letterless) {
+      // A copy is a running head only where other pages have a copy at the same place. The same
+      // words elsewhere in the band (a byline under the title, a chapter title lower down) are content.
+      const copies = band === "top" ? placement.topPoints : placement.bottomPoints;
+      return (
+        pagesAtPosition(copies, item, placement.minPagesAtTextPosition, HEADER_FOOTER_TEXT_Y_TOLERANCE) >=
+        placement.minPagesAtTextPosition
+      );
+    }
     if (onOutermostLine(item, band)) {
       // A contents entry on the page's last (or first) line: text beside it
       // and page numbers right-aligned with it on the lines inside.

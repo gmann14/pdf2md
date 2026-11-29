@@ -219,7 +219,7 @@
     "unsupportedLinks": 0
   },
   "multilingual-udhr-chinese.pdf": {
-    "wordRecall": 0.9702,
+    "wordRecall": 0.9948,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 1,
@@ -312,7 +312,7 @@
     "unsupportedLinks": 0
   },
   "tables-cdc-report.pdf": {
-    "wordRecall": 0.9703,
+    "wordRecall": 0.9716,
     "numericRecall": 0.9617,
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 0.9992,
@@ -327,8 +327,8 @@
     "unsupportedLinks": 0
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9817,
-    "numericRecall": 0.9846,
+    "wordRecall": 0.9819,
+    "numericRecall": 0.9847,
     "spaceBeforePunctPer10k": 2.6,
     "wordPrecision": 0.9887,
     "fragmentRatePer10k": 32.9,

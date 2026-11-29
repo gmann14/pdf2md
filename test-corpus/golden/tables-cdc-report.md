@@ -1,4 +1,4 @@
-Weekly / Vol. 73 / No. 1 January 11, 2024
+Morbidity and Mortality Weekly Report Weekly / Vol. 73 / No. 1 January 11, 2024
 
 # Topical Antifungal Prescribing for Medicare Part D Beneficiaries — United States, 2021
 

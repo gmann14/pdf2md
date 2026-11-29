@@ -28,7 +28,7 @@ The authors also would like to thank the Census Bureau **field representatives**
 
 P60-283
 
-**Robert L. Santos**, Director
+**U.S. Census Bureau Robert L. Santos**, Director
 
 ### Suggested Citation
 
@@ -4396,4 +4396,4 @@ found at <[https://ask.census.](https://ask.census.gov/)
 
 [gov/](https://ask.census.gov/)>. [historical-poverty-people/hstpov2.xlsx](https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-people/hstpov2.xlsx)>.
 
-P60-283 **Current Population Reports** U.S. Census Bureau
+P60-283 Poverty in the United States: 2023 **Current Population Reports** U.S. Census Bureau
