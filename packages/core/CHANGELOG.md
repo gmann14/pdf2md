@@ -52,6 +52,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
 - `--help` prints to stdout.
 
+### Security
+
+- A crafted line of digits after a section number (for example `3.` followed by 30 digits and a
+  word) could hang heading detection for seconds to hours. The section-number pattern now has no
+  nested repeat and a bounded length.
+
 ### Fixed
 
 - **Body-size bold headings.** A line set in a real bold font at about the body
