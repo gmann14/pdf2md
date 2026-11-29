@@ -633,196 +633,295 @@ Mikhail Pavlov, Nick Ryder, Szymon Sidor, Jie Tang, Jerry Tworek, **Core contrib
 
 Dataset contributions
 
-11
+Diogo Almeida, Mo Bavarian, Juan Felipe Cerón Uribe, Tyna Eloundou, Liam Fedus, Tarun Gogineni, Rapha Gontijo-Lopes, Jonathan Gordon, Joost Huizinga, Shawn Jain, Roger Jiang, Łukasz Kaiser, Christina Kim, Jan Leike, Chak Ming Li, Stephanie Lin, Ryan Lowe, Jacob Menick, Luke Metz, Pamela Mishkin, Tong Mu, Oleg Murk, Ashvin Nair, Long Ouyang, Alex Passos, Michael (Rai) Pokorny, Vitchyr Pong, Shibani Santurkar, Daniel Selsam, Sarah Shoker, Carroll Wainwright, Matt Wiethoff, Jeff Wu, Kai Xiao, Kevin Yu, Marvin Zhang, Chong Zhang, William Zhuk, Barret Zoph
 
-Diogo Almeida, Mo Bavarian, Juan Felipe Cerón Uribe, Tyna Eloundou, Liam Fedus, Tarun Gogineni, Rapha Gontijo-Lopes, Jonathan Gordon, Joost Huizinga, Shawn Jain, Roger Jiang, Łukasz Kaiser,
-
-**Acceleration forecasting** Alan Hickey, Daniel Kokotajlo, Cullen O’Keefe, Sarah Shoker
+Data infrastructure
 
 11
 
-Christina Kim, Jan Leike, Chak Ming Li, Stephanie Lin, Ryan Lowe, **ChatGPT evaluations** Jacob Menick, Luke Metz, Pamela Mishkin, Tong Mu, Oleg Murk, Juan Felipe Cerón Uribe, Hyung Won Chung, Rapha Gontijo-Lopes, Ashvin Nair, Long Ouyang, Alex Passos, Michael (Rai) Pokorny, Liam Fedus, Luke Metz, Michael Rai Pokorny, Jason Wei, Shengjia Vitchyr Pong, Shibani Santurkar, Daniel Selsam, Sarah Shoker, Carroll Zhao, Barret Zoph Wainwright, Matt Wiethoff, Jeff Wu, Kai Xiao, Kevin Yu, Marvin
+Irwan Bello, Lenny Bogdonoff, Juan Felipe Cerón Uribe, Joshua Gross, Shawn Jain, Haozhun Jin, Christina Kim, Aris Konstantinidis, Teddy Lee, David Medina, Jacob Menick, Luke Metz, Ashvin Nair, Long Ouyang, Michael (Rai) Pokorny, Vitchyr Pong, John Schulman, Jonathan Ward, Jiayi Weng, Matt Wiethoff, Sarah Yoo, Kevin Yu, Wojciech Zaremba, William Zhuk, Barret Zoph
+
+ChatML format
 
 11
 
-Zhang, Chong Zhang, William Zhuk, Barret Zoph **Capability evaluations** Sully Chen, Tyna Eloundou, Shengli Hu, Roger Jiang, Jamie Kiros,
+Ilge Akkaya, Christina Kim, Chak Ming Li, Rachel Lim, Jacob Menick, Luke Metz, Andrey Mishchenko, Vitchyr Pong, John Schulman, Carroll Wainwright, Barret Zoph
+
+Model safety
 
 11
 
-**Data infrastructure** Teddy Lee, Scott Mayer McKinney, Jakub Pachocki, Alex Paino, Irwan Bello, Lenny Bogdonoff, Juan Felipe Cerón Uribe, Joshua Giambattista Parascandolo, Boris Power, Raul Puri, Jack Rae, Nick Gross, Shawn Jain, Haozhun Jin, Christina Kim, Aris Konstantinidis, Ryder, Ted Sanders, Szymon Sidor, Benjamin Sokolowsky, Chelsea Teddy Lee, David Medina, Jacob Menick, Luke Metz, Ashvin Nair, Voss, Alvin Wang, Rowan Zellers, Juntang Zhuang Long Ouyang, Michael (Rai) Pokorny, Vitchyr Pong, John Schulman,
+Josh Achiam, Steven Adler, Juan Felipe Cerón Uribe, Hyung Won Chung, Tyna Eloundou, Rapha Gontijo-Lopes, Shixiang Shane Gu, Johannes Heidecke, Joost Huizinga, Teddy Lee, Jan Leike, Stephanie Lin, Ryan Lowe, Todor Markov, Luke Metz, Tong Mu, Shibani Santurkar, John Schulman, Andrea Vallone, Carroll Wainwright, Jason Wei, Lilian Weng, Kai Xiao, Chong Zhang, Marvin Zhang, Barret Zoph
+
+Refusals
 
 11
 
-Jonathan Ward, Jiayi Weng, Matt Wiethoff, Sarah Yoo, Kevin Yu, **Coding evaluations** Wojciech Zaremba, William Zhuk, Barret Zoph Ilge Akkaya, Mo Bavarian, Jonathan Gordon, Shawn Jain, Chak Ming Li, Oleg Murk, Vitchyr Pong, Benjamin Sokolowsky, Jerry Tworek,
+Juan Felipe Cerón Uribe, Tyna Eloundou, Johannes Heidecke, Joost Huizinga, Jan Leike, Stephanie Lin, Ryan Lowe, Pamela Mishkin, Tong Mu, Carroll Wainwright, Lilian Weng, Kai Xiao, Chong Zhang, Barret Zoph
+
+Foundational RLHF and InstructGPT work
 
 11
 
-**ChatML format** Kevin Yu, Wojciech Zaremba Ilge Akkaya, Christina Kim, Chak Ming Li, Rachel Lim, Jacob
+Diogo Almeida, Joost Huizinga, Roger Jiang, Jan Leike, Stephanie Lin, Ryan Lowe, Pamela Mishkin, Dan Mossing, Long Ouyang, Katarina Slama, Carroll Wainwright, Jeff Wu, Kai Xiao, Marvin Zhang
+
+Flagship training runs
 
 11
 
-Menick, Luke Metz, Andrey Mishchenko, Vitchyr Pong, John Schulman, Carroll Wainwright, Barret Zoph
-
-**Real-world use case evaluations** Andrew Kondrich, Joe Palermo, Boris Power, Ted Sanders
-
-11 11
-
-**Model safety Contamination investigations** Josh Achiam, Steven Adler, Juan Felipe Cerón Uribe, Hyung Won Adrien Ecoffet, Roger Jiang, Ingmar Kanitscheider, Scott Mayer Chung, Tyna Eloundou, Rapha Gontijo-Lopes, Shixiang Shane Gu, McKinney, Alex Paino, Giambattista Parascandolo, Jack Rae, Qiming Johannes Heidecke, Joost Huizinga, Teddy Lee, Jan Leike, Stephanie Yuan Lin, Ryan Lowe, Todor Markov, Luke Metz, Tong Mu, Shibani
-
-11
-
-Santurkar, John Schulman, Andrea Vallone, Carroll Wainwright, Jason **Instruction following and API evals** Wei, Lilian Weng, Kai Xiao, Chong Zhang, Marvin Zhang, Barret Zoph Diogo Almeida, Carroll Wainwright, Marvin Zhang
-
-11 11
-
-**Refusals** Juan Felipe Cerón Uribe, Tyna Eloundou, Johannes Heidecke, Joost Huizinga, Jan Leike, Stephanie Lin, Ryan Lowe, Pamela Mishkin, Tong Mu, Carroll Wainwright, Lilian Weng, Kai Xiao, Chong Zhang, Barret Zoph
-
-**Novel capability discovery** Filipe de Avila Belbute Peres, Kevin Button, Fotis Chantzis, Mike Heaton, Wade Hickey, Xin Hu, Andrew Kondrich, Matt Knight, Andrew Mayne, Jake McNeil, Vinnie Monaco, Joe Palermo, Joel Parish, Boris Power, Bob Rotsted, Ted Sanders
-
-11 11
-
-**Foundational RLHF and InstructGPT work Vision evaluations** Diogo Almeida, Joost Huizinga, Roger Jiang, Jan Leike, Stephanie Lin, Shixiang Shane Gu, Shengli Hu, Jamie Kiros, Hyeonwoo Noh, Raul Ryan Lowe, Pamela Mishkin, Dan Mossing, Long Ouyang, Katarina Puri, Rowan Zellers Slama, Carroll Wainwright, Jeff Wu, Kai Xiao, Marvin Zhang
-
-11
-
-Economic impact evaluation
-
-11
-
-**Flagship training runs** Tyna Eloundou, Sam Manning, Aalok Mehta, Pamela Mishkin Greg Brockman, Liam Fedus, Johannes Heidecke, Joost Huizinga, Roger Jiang, Kyle Kosic, Luke Metz, Ashvin Nair, Jiayi Weng, Chong **Non-proliferation, international humanitarian law & national**
-
-11
-
-Zhang, Shengjia Zhao, Barret Zoph **security red teaming** Sarah Shoker
-
-11
+Greg Brockman, Liam Fedus, Johannes Heidecke, Joost Huizinga, Roger Jiang, Kyle Kosic, Luke Metz, Ashvin Nair, Jiayi Weng, Chong Zhang, Shengjia Zhao, Barret Zoph
 
 Code capability
 
 11
 
-Ilge Akkaya, Mo Bavarian, Jonathan Gordon, Shawn Jain, Haozhun **Overreliance analysis** Jin, Teddy Lee, Chak Ming Li, Oleg Murk, Ashvin Nair, Vitchyr Miles Brundage, Michael Lampe, Pamela Mishkin Pong, Benjamin Sokolowsky, Jerry Tworek, Matt Wiethoff, Sarah Yoo,
-
-11
-
-Kevin Yu, Wojciech Zaremba, William Zhuk **Privacy and PII evaluations** Michael Lampe, Vinnie Monaco, Ashley Pantuliano
+Ilge Akkaya, Mo Bavarian, Jonathan Gordon, Shawn Jain, Haozhun Jin, Teddy Lee, Chak Ming Li, Oleg Murk, Ashvin Nair, Vitchyr Pong, Benjamin Sokolowsky, Jerry Tworek, Matt Wiethoff, Sarah Yoo, Kevin Yu, Wojciech Zaremba, William Zhuk
 
 #### Evaluation & analysis
 
-11 11
-
-| Core contributors |                                                       | Safety and policy evaluations                                     |
-| ----------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
-| Sandhini Agarwal  | System card co-lead                                   | Josh Achiam, Sandhini Agarwal, Lama Ahmad, Jeff Belgum, Tyna      |
-| Lama Ahmad        | Expert red teaming & adversarial testing program lead | Eloundou, Johannes Heidecke, Shengli Hu, Joost Huizinga, Jamie    |
-| Mo Bavarian       | Capability prediction co-lead                         | Kiros, Gretchen Krueger, Michael Lampe, Stephanie Lin, Ryan Lowe, |
-| Tyna Eloundou     | Safety evaluations co-lead                            | Todor Markov, Vinnie Monaco, Tong Mu, Raul Puri, Girish Sastry,   |
-| Andrew Kondrich   | OpenAI Evals open-sourcing co-lead                    | Andrea Vallone, Carroll Wainwright, CJ Weinmann, Lilian Weng, Kai |
-| Gretchen Krueger  | System card co-lead                                   | Xiao, Chong Zhang                                                 |
-| Michael Lampe     | Privacy and PII evaluations lead                      |                                                                   |
+Core contributors
 
 11
 
-Pamela Mishkin *Economic impact & overreliance evaluations lead* **OpenAI adversarial testers** Benjamin Sokolowsky *Capability prediction co-lead* Josh Achiam, Steven Adler, Lama Ahmad, Shyamal Anadkat, Red Jack Rae *Research benchmark execution lead* Avila, Gabriel Bernadett-Shapiro, Anna-Luisa Brakman, Tim Brooks, Chelsea Voss *Eval execution lead* Miles Brundage, Chelsea Carlson, Derek Chen, Hyung Won Chung, Alvin Wang *OpenAI Evals lead* Jeremiah Currier, Daniel Kokotajlo, David Dohan, Adrien Ecoffet, Kai Xiao *Safety evaluations co-lead* Juston Forte, Vik Goel, Ryan Greene, Johannes Heidecke, Alan Hickey, Marvin Zhang *OpenAI Evals open-sourcing co-lead* Shengli Hu, Joost Huizinga, Janko, Tomer Kaftan, Ali Kamali, Nitish Shirish Keskar, Tabarak Khan, Hendrik Kirchner, Daniel Kokotajlo,
+Sandhini Agarwal *System card co-lead* Lama Ahmad *Expert red teaming & adversarial testing program lead* Mo Bavarian *Capability prediction co-lead* Tyna Eloundou *Safety evaluations co-lead* Andrew Kondrich *OpenAI Evals open-sourcing co-lead* Gretchen Krueger *System card co-lead* Michael Lampe *Privacy and PII evaluations lead* Pamela Mishkin *Economic impact & overreliance evaluations lead* Benjamin Sokolowsky *Capability prediction co-lead* Jack Rae *Research benchmark execution lead* Chelsea Voss *Eval execution lead* Alvin Wang *OpenAI Evals lead* Kai Xiao *Safety evaluations co-lead* Marvin Zhang *OpenAI Evals open-sourcing co-lead*
+
+OpenAI Evals library
 
 11
 
-**OpenAI Evals library** Shixiang Shane Gu, Angela Jiang, Logan Kilpatrick, Andrew Kondrich, Pamela Mishkin, Jakub Pachocki, Ted Sanders, Jessica Shieh, Alvin Wang, Marvin Zhang
+Shixiang Shane Gu, Angela Jiang, Logan Kilpatrick, Andrew Kondrich, Pamela Mishkin, Jakub Pachocki, Ted Sanders, Jessica Shieh, Alvin Wang, Marvin Zhang
 
-Gretchen Krueger, Michael Lampe, Teddy Lee, Molly Lin, Ryan Lowe, Todor Markov, Jake McNeil, Pamela Mishkin, Vinnie Monaco, Daniel Mossing, Tong Mu, Oleg Murk, Cullen O’Keefe, Joe Palermo, Giambattista Parascandolo, Joel Parish, Boris Power, Alethea Power, Cameron Raymond, Francis Real, Bob Rotsted, Mario Salterelli, Sam
-
-11
-
-**Model-graded evaluation infrastructure** Wolrich, Ted Sanders, Girish Sastry, Sarah Shoker, Shyamal Anadkat, Liam Fedus, Rapha Gontijo-Lopes, Shixiang Shane Gu, Andrew Yang Song, Natalie Staudacher, Madeleine Thompson, Elizabeth Kondrich, Michael (Rai) Pokorny, Wojciech Zaremba, Chong Zhang, Tseng, Chelsea Voss, Jason Wei, Chong Zhang Marvin Zhang, Shengjia Zhao, Barret Zoph
+Model-graded evaluation infrastructure
 
 11
 
-**System card & broader impacts analysis** Steven Adler, Sandhini Agarwal, Lama Ahmad, Janko Altenschmidt,
+Liam Fedus, Rapha Gontijo-Lopes, Shixiang Shane Gu, Andrew Kondrich, Michael (Rai) Pokorny, Wojciech Zaremba, Chong Zhang, Marvin Zhang, Shengjia Zhao, Barret Zoph
+
+Acceleration forecasting
 
 11
 
-Jeff Belgum, Gabriel Bernadett-Shapiro, Miles Brundage, Derek Chen, **Trust & safety monitoring and response** Tyna Eloundou, Liam Fedus, Leo Gao, Vik Goel, Johannes Heidecke, Janko Altenschmidt, Anna-Luisa Brakman, Derek Chen, Florencia Alan Hickey, Shengli Hu, Joost Huizinga, Daniel Kokotajlo, Gretchen Leoni Aleman, Molly Lin, Cameron Raymond, CJ Weinmann, Dave Krueger, Michael Lampe, Jade Leung, Stephanie Lin, Ryan Lowe, Willner, Samuel Wolrich Kim Malfacini, Todor Markov, Bianca Martin, Aalok Mehta, Pamela
+Alan Hickey, Daniel Kokotajlo, Cullen O’Keefe, Sarah Shoker
+
+ChatGPT evaluations
 
 11
 
-Mishkin, Tong Mu, Richard Ngo, Cullen O’Keefe, Joel Parish, Rai **Trust & safety policy** Pokorny, Bob Rotsted, Girish Sastry, Sarah Shoker, Andrea Vallone, Rosie Campbell, Kim Malfacini, Andrea Vallone, Dave Willner Carroll Wainwright, CJ Weinmann, Lilian Weng, Dave Willner, Kai
+Juan Felipe Cerón Uribe, Hyung Won Chung, Rapha Gontijo-Lopes, Liam Fedus, Luke Metz, Michael Rai Pokorny, Jason Wei, Shengjia Zhao, Barret Zoph
+
+Capability evaluations
 
 11
 
-Xiao, Chong Zhang **Deployment compute** Peter Hoeschele, Evan Morikawa
+Sully Chen, Tyna Eloundou, Shengli Hu, Roger Jiang, Jamie Kiros, Teddy Lee, Scott Mayer McKinney, Jakub Pachocki, Alex Paino, Giambattista Parascandolo, Boris Power, Raul Puri, Jack Rae, Nick Ryder, Ted Sanders, Szymon Sidor, Benjamin Sokolowsky, Chelsea Voss, Alvin Wang, Rowan Zellers, Juntang Zhuang
+
+Coding evaluations
+
+11
+
+Ilge Akkaya, Mo Bavarian, Jonathan Gordon, Shawn Jain, Chak Ming Li, Oleg Murk, Vitchyr Pong, Benjamin Sokolowsky, Jerry Tworek, Kevin Yu, Wojciech Zaremba
+
+Real-world use case evaluations
+
+11
+
+Andrew Kondrich, Joe Palermo, Boris Power, Ted Sanders
+
+Contamination investigations
+
+11
+
+Adrien Ecoffet, Roger Jiang, Ingmar Kanitscheider, Scott Mayer McKinney, Alex Paino, Giambattista Parascandolo, Jack Rae, Qiming Yuan
+
+Instruction following and API evals
+
+11
+
+Diogo Almeida, Carroll Wainwright, Marvin Zhang
+
+Novel capability discovery
+
+11
+
+Filipe de Avila Belbute Peres, Kevin Button, Fotis Chantzis, Mike Heaton, Wade Hickey, Xin Hu, Andrew Kondrich, Matt Knight, Andrew Mayne, Jake McNeil, Vinnie Monaco, Joe Palermo, Joel Parish, Boris Power, Bob Rotsted, Ted Sanders
+
+Vision evaluations
+
+11
+
+Shixiang Shane Gu, Shengli Hu, Jamie Kiros, Hyeonwoo Noh, Raul Puri, Rowan Zellers
+
+Economic impact evaluation
+
+11
+
+Tyna Eloundou, Sam Manning, Aalok Mehta, Pamela Mishkin
+
+Non-proliferation, international humanitarian law & national security red teaming
+
+11
+
+Sarah Shoker
+
+Overreliance analysis
+
+11
+
+Miles Brundage, Michael Lampe, Pamela Mishkin
+
+Privacy and PII evaluations
+
+11
+
+Michael Lampe, Vinnie Monaco, Ashley Pantuliano
+
+Safety and policy evaluations
+
+11
+
+Josh Achiam, Sandhini Agarwal, Lama Ahmad, Jeff Belgum, Tyna Eloundou, Johannes Heidecke, Shengli Hu, Joost Huizinga, Jamie Kiros, Gretchen Krueger, Michael Lampe, Stephanie Lin, Ryan Lowe, Todor Markov, Vinnie Monaco, Tong Mu, Raul Puri, Girish Sastry, Andrea Vallone, Carroll Wainwright, CJ Weinmann, Lilian Weng, Kai Xiao, Chong Zhang
+
+OpenAI adversarial testers
+
+11
+
+Josh Achiam, Steven Adler, Lama Ahmad, Shyamal Anadkat, Red Avila, Gabriel Bernadett-Shapiro, Anna-Luisa Brakman, Tim Brooks, Miles Brundage, Chelsea Carlson, Derek Chen, Hyung Won Chung, Jeremiah Currier, Daniel Kokotajlo, David Dohan, Adrien Ecoffet, Juston Forte, Vik Goel, Ryan Greene, Johannes Heidecke, Alan Hickey, Shengli Hu, Joost Huizinga, Janko, Tomer Kaftan, Ali Kamali, Nitish Shirish Keskar, Tabarak Khan, Hendrik Kirchner, Daniel Kokotajlo, Gretchen Krueger, Michael Lampe, Teddy Lee, Molly Lin, Ryan Lowe, Todor Markov, Jake McNeil, Pamela Mishkin, Vinnie Monaco, Daniel Mossing, Tong Mu, Oleg Murk, Cullen O’Keefe, Joe Palermo, Giambattista Parascandolo, Joel Parish, Boris Power, Alethea Power, Cameron Raymond, Francis Real, Bob Rotsted, Mario Salterelli, Sam Wolrich, Ted Sanders, Girish Sastry, Sarah Shoker, Shyamal Anadkat, Yang Song, Natalie Staudacher, Madeleine Thompson, Elizabeth Tseng, Chelsea Voss, Jason Wei, Chong Zhang
+
+System card & broader impacts analysis
+
+11
+
+Steven Adler, Sandhini Agarwal, Lama Ahmad, Janko Altenschmidt,
+
+Jeff Belgum, Gabriel Bernadett-Shapiro, Miles Brundage, Derek Chen, Tyna Eloundou, Liam Fedus, Leo Gao, Vik Goel, Johannes Heidecke, Alan Hickey, Shengli Hu, Joost Huizinga, Daniel Kokotajlo, Gretchen Krueger, Michael Lampe, Jade Leung, Stephanie Lin, Ryan Lowe, Kim Malfacini, Todor Markov, Bianca Martin, Aalok Mehta, Pamela Mishkin, Tong Mu, Richard Ngo, Cullen O’Keefe, Joel Parish, Rai Pokorny, Bob Rotsted, Girish Sastry, Sarah Shoker, Andrea Vallone, Carroll Wainwright, CJ Weinmann, Lilian Weng, Dave Willner, Kai Xiao, Chong Zhang
 
 #### Deployment
 
-11 11
-
-**Core contributors Product management** Steven Adler *Early stage program management lead* Jeff Harris, Joanne Jang, Angela Jiang Sandhini Agarwal *Launch safety lead* Derek Chen *Monitoring & response lead* **Additional contributions**
-
-Atty Eleti *GPT-4 API co-lead* Joanne Jang *GPT-4 product co-lead* Sam Altman, Katie Mayer, Bob McGrew, Mira Murati, Ilya Sutskever,
+Core contributors
 
 11
 
-Angela Jiang *GPT-4 product co-lead* Peter Welinder Tomer Kaftan *Inference infrastructure & deployment lead*
+Steven Adler *Early stage program management lead* Sandhini Agarwal *Launch safety lead* Derek Chen *Monitoring & response lead* Atty Eleti *GPT-4 API co-lead* Joanne Jang *GPT-4 product co-lead* Angela Jiang *GPT-4 product co-lead* Tomer Kaftan *Inference infrastructure & deployment lead* Rachel Lim *GPT-4 API co-lead* Kim Malfacini *Usage policy lead* Bianca Martin *Release program management lead* Evan Morikawa *Engineering lead* Henrique Ponde de Oliveira Pinto *Inference workflow lead* Heather Schmidt *GPT-4 infrastructure management* Maddie Simens *Design lead* Felipe Petroski Such *Inference optimization & reliability lead* Andrea Vallone *Detection & refusals policy lead* Lilian Weng *Applied research lead* Dave Willner *Trust & safety lead* Michael Wu *Inference research lead*
+
+Inference research
 
 11
 
-Rachel Lim *GPT-4 API co-lead* **Blog post & paper content** Kim Malfacini *Usage policy lead* Sandhini Agarwal, Greg Brockman, Miles Brundage, Adrien Ecoffet, Bianca Martin *Release program management lead* Tyna Eloundou, David Farhi, Johannes Heidecke, Shengli Hu, Joost Evan Morikawa *Engineering lead* Huizinga, Roger Jiang, Gretchen Krueger, Jan Leike, Daniel Levy, Henrique Ponde de Oliveira Pinto *Inference workflow lead* Stephanie Lin, Ryan Lowe, Tong Mu, Hyeonwoo Noh, Jakub Pa-Heather Schmidt *GPT-4 infrastructure management* chocki, Jack Rae, Kendra Rimbach, Shibani Santurkar, Szymon Sidor, Maddie Simens *Design lead* Benjamin Sokolowsky, Jie Tang, Chelsea Voss, Kai Xiao, Rowan Felipe Petroski Such *Inference optimization & reliability lead* Zellers, Chong Zhang, Marvin Zhang Andrea Vallone *Detection & refusals policy lead*
-
-11
-
-| Lilian Weng  | Applied research lead   | Communications                                                      |
-| ------------ | ----------------------- | ------------------------------------------------------------------- |
-| Dave Willner | Trust & safety lead     | Ruby Chen, Cory Decareaux, Thomas Degry, Steve Dowling, Niko        |
-| Michael Wu   | Inference research lead | Felix, Elie Georges, Anna Makanju, Andrew Mayne, Aalok Mehta,       |
-|              |                         | Elizabeth Proehl, Kendra Rimbach, Natalie Summers, Justin Jay Wang, |
-
-11
-
-**Inference research** Hannah Wong Paul Baltescu, Scott Gray, Yuchen He, Arvind Neelakantan, Michael
-
-11
-
-Wu **Compute allocation support** Theresa Lopez, Elizabeth Tseng
-
-11
+Paul Baltescu, Scott Gray, Yuchen He, Arvind Neelakantan, Michael Wu
 
 GPT-4 API & ChatML deployment
 
 11
 
-Greg Brockman, Brooke Chan, Chester Cho, Atty Eleti, Rachel Lim, **Contracting, revenue, pricing, & finance support** Andrew Peng, Michelle Pokrass, Sherwin Wu Brooke Chan, Denny Jin, Billie Jonn, Patricia Lue, Kyla Sheppard, Lauren Workman
-
-11
+Greg Brockman, Brooke Chan, Chester Cho, Atty Eleti, Rachel Lim, Andrew Peng, Michelle Pokrass, Sherwin Wu
 
 GPT-4 web experience
 
 11
 
-Valerie Balcom, Lenny Bogdonoff, Jason Chen, Dave Cummings, **Launch partners & product operations** Noah Deutsch, Mike Heaton, Paul McMillan, Rajeev Nayak, Joel Filipe de Avila Belbute Peres, Brittany Carey, Simón Posada Fishman, Parish, Adam Perelman, Eric Sigler, Nick Turley, Arun Vijayvergiya, Isabella Fulford, Teddy Lee„ Yaniv Markovski, Tolly Powell, Toki Chelsea Voss Sherbakov, Jessica Shieh, Natalie Staudacher, Preston Tuggle
+Valerie Balcom, Lenny Bogdonoff, Jason Chen, Dave Cummings, Noah Deutsch, Mike Heaton, Paul McMillan, Rajeev Nayak, Joel Parish, Adam Perelman, Eric Sigler, Nick Turley, Arun Vijayvergiya, Chelsea Voss
 
-11 11
-
-| Inference infrastructure                                         | Legal                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- |
-| Brooke Chan, Scott Gray, Chris Hallacy, Kenny Hsu, Tomer Kaftan, | Jake Berdine, Che Chang, Sheila Dunning, Ashley Pantuliano |
-| Rachel Lim, Henrique Ponde de Oliveira Pinto, Raul Puri, Heather |                                                            |
+Inference infrastructure
 
 11
 
-Schmidt, Felipe Petroski Such **Security & privacy engineering** Kevin Button, Fotis Chantzis, Wade Hickey, Xin Hu, Shino Jomoto,
+Brooke Chan, Scott Gray, Chris Hallacy, Kenny Hsu, Tomer Kaftan, Rachel Lim, Henrique Ponde de Oliveira Pinto, Raul Puri, Heather Schmidt, Felipe Petroski Such
+
+Reliability engineering
 
 11
 
-**Reliability engineering** Matt Knight, Jake McNeil, Vinnie Monaco, Joel Parish, Bob Rotsted Haiming Bao, Madelaine Boyd, Ben Chess, Damien Deville, Yufei
+Haiming Bao, Madelaine Boyd, Ben Chess, Damien Deville, Yufei Guo, Vishal Kuo, Ikai Lan, Michelle Pokrass, Carl Ross, David Schnurr, Jordan Sitkin, Felipe Petroski Such
+
+Trust & safety engineering
 
 11
 
-Guo, Vishal Kuo, Ikai Lan, Michelle Pokrass, Carl Ross, David **System administration & on-call support** Schnurr, Jordan Sitkin, Felipe Petroski Such Morgan Grafstein, Francis Real, Mario Saltarelli
+Jeff Belgum, Madelaine Boyd, Vik Goel
 
-11 11
+Trust & safety monitoring and response
 
-| Trust & safety engineering            | Authorship & credit attribution |
-| ------------------------------------- | ------------------------------- |
-| Jeff Belgum, Madelaine Boyd, Vik Goel | David Farhi                     |
+11
+
+Janko Altenschmidt, Anna-Luisa Brakman, Derek Chen, Florencia Leoni Aleman, Molly Lin, Cameron Raymond, CJ Weinmann, Dave Willner, Samuel Wolrich
+
+Trust & safety policy
+
+11
+
+Rosie Campbell, Kim Malfacini, Andrea Vallone, Dave Willner
+
+Deployment compute
+
+11
+
+Peter Hoeschele, Evan Morikawa
+
+Product management
+
+11
+
+Jeff Harris, Joanne Jang, Angela Jiang
+
+#### Additional contributions
+
+Sam Altman, Katie Mayer, Bob McGrew, Mira Murati, Ilya Sutskever, Peter Welinder
+
+11
+
+Blog post & paper content
+
+11
+
+Sandhini Agarwal, Greg Brockman, Miles Brundage, Adrien Ecoffet, Tyna Eloundou, David Farhi, Johannes Heidecke, Shengli Hu, Joost Huizinga, Roger Jiang, Gretchen Krueger, Jan Leike, Daniel Levy, Stephanie Lin, Ryan Lowe, Tong Mu, Hyeonwoo Noh, Jakub Pachocki, Jack Rae, Kendra Rimbach, Shibani Santurkar, Szymon Sidor, Benjamin Sokolowsky, Jie Tang, Chelsea Voss, Kai Xiao, Rowan Zellers, Chong Zhang, Marvin Zhang
+
+Communications
+
+11
+
+Ruby Chen, Cory Decareaux, Thomas Degry, Steve Dowling, Niko Felix, Elie Georges, Anna Makanju, Andrew Mayne, Aalok Mehta, Elizabeth Proehl, Kendra Rimbach, Natalie Summers, Justin Jay Wang, Hannah Wong
+
+Compute allocation support
+
+11
+
+Theresa Lopez, Elizabeth Tseng
+
+Contracting, revenue, pricing, & finance support
+
+11
+
+Brooke Chan, Denny Jin, Billie Jonn, Patricia Lue, Kyla Sheppard, Lauren Workman
+
+Launch partners & product operations
+
+11
+
+Filipe de Avila Belbute Peres, Brittany Carey, Simón Posada Fishman, Isabella Fulford, Teddy Lee„ Yaniv Markovski, Tolly Powell, Toki Sherbakov, Jessica Shieh, Natalie Staudacher, Preston Tuggle
+
+Legal
+
+11
+
+Jake Berdine, Che Chang, Sheila Dunning, Ashley Pantuliano
+
+Security & privacy engineering
+
+11
+
+Kevin Button, Fotis Chantzis, Wade Hickey, Xin Hu, Shino Jomoto, Matt Knight, Jake McNeil, Vinnie Monaco, Joel Parish, Bob Rotsted
+
+System administration & on-call support
+
+11
+
+Morgan Grafstein, Francis Real, Mario Saltarelli
+
+Authorship & credit attribution
+
+11
+
+David Farhi
 
 We also acknowledge and thank every OpenAI team member not explicitly mentioned above, including the amazing people on the executive assistant, finance, go to market, human resources, legal, operations and recruiting teams. From hiring everyone in the company, to making sure we have an amazing office space, to building the administrative, HR, legal, and financial structures that allow us to do our best work, everyone at OpenAI has contributed to GPT-4.
 

@@ -118,6 +118,21 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   written in reading order, and an equation set apart from the prose around it
   is its own paragraph. Nothing is added to the text: there is no LaTeX and no
   `$` wrapper. Code in a monospace font, and prose with an equals sign, are left alone.
+- **Output change:** Column layout is decided per page; a page's output no
+  longer depends on which pages are selected. A page counts as two columns when
+  both columns are mostly full lines of prose (or one is and the other holds a
+  figure or table). Pages that fail this are read as one column in documents of
+  five or more pages. A page of a long paper or report that the old
+  whole-document vote read straight across is now read down each column.
+  A page where one side is mostly rows of bare numbers is a table with a wide
+  gap, not two columns of prose, and is read across in such documents, so each
+  row keeps its label and its numbers.
+- **Output change:** Two-column pages with gutters narrower than 20 points are
+  now read column by column. The gutter must be at least one body font size
+  wide (never under 6 points), each line counts its widest gap, and a
+  three-column page takes its most common gutter. Pages of conference papers
+  set in 9 or 10 point type that were read straight across now read down each
+  column.
 - `--help` prints to stdout.
 - **Output change:** Line-end hyphens are kept in suspended and compound words
   (`low- and middle-income`, `state-of-the-art`). Hyphens inside link text and

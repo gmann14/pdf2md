@@ -105,7 +105,7 @@
     "validity": {},
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.8671
+    "pageOrderNid": 0.9594
   },
   "government-irs-w9.pdf": {
     "wordRecall": 0.9937,
@@ -118,7 +118,7 @@
     },
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.8881
+    "pageOrderNid": 0.9599
   },
   "government-nist-cybersecurity.pdf": {
     "wordRecall": 0.9358,
@@ -225,7 +225,7 @@
     "validity": {},
     "supportedLinkUrls": 41,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.9559
+    "pageOrderNid": 0.9632
   },
   "multilingual-udhr-chinese.pdf": {
     "wordRecall": 1,
@@ -272,20 +272,20 @@
     "pageOrderNid": 0.9509
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.9791,
+    "wordRecall": 0.9933,
     "numericRecall": 1,
-    "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.9729,
-    "fragmentRatePer10k": 154.2,
-    "linkPrecision": 0.6452,
+    "spaceBeforePunctPer10k": 8,
+    "wordPrecision": 0.9867,
+    "fragmentRatePer10k": 115.4,
+    "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
       "unpaired-asterisk": 2
     },
     "supportedLinkUrls": 16,
-    "unsupportedLinks": 11,
-    "pageOrderNid": 0.5608
+    "unsupportedLinks": 0,
+    "pageOrderNid": 0.9242
   },
   "scientific-resnet.pdf": {
     "wordRecall": 0.998,
@@ -299,18 +299,18 @@
     "validity": {},
     "supportedLinkUrls": 4,
     "unsupportedLinks": 1,
-    "pageOrderNid": 0.8996
+    "pageOrderNid": 0.9025
   },
   "scientific-rl-survey.pdf": {
-    "wordRecall": 0.9814,
+    "wordRecall": 0.982,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9947,
-    "fragmentRatePer10k": 42.4,
+    "wordPrecision": 0.9957,
+    "fragmentRatePer10k": 41.3,
     "validity": {},
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0,
-    "pageOrderNid": 0.6514
+    "pageOrderNid": 0.9704
   },
   "slides-stanford-ml.pdf": {
     "wordRecall": 0.9842,
@@ -343,20 +343,20 @@
     "pageOrderNid": 0.8431
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9832,
+    "wordRecall": 0.9838,
     "numericRecall": 0.9848,
-    "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9909,
-    "fragmentRatePer10k": 32.3,
-    "linkPrecision": 0.7068,
-    "linkRecall": 0.9342,
-    "linkTargetAccuracy": 0.9718,
+    "spaceBeforePunctPer10k": 2.4,
+    "wordPrecision": 0.9912,
+    "fragmentRatePer10k": 34.5,
+    "linkPrecision": 0.6905,
+    "linkRecall": 0.9211,
+    "linkTargetAccuracy": 0.9857,
     "validity": {
       "unpaired-asterisk": 3
     },
     "supportedLinkUrls": 32,
     "unsupportedLinks": 39,
-    "pageOrderNid": 0.8189
+    "pageOrderNid": 0.8467
   },
   "whitepaper-bitcoin.pdf": {
     "wordRecall": 0.9973,
