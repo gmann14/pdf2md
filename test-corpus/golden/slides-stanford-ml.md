@@ -449,13 +449,13 @@ Armed with the tools of matrix derivatives, let us now proceed to find in closed
 
 (1) T
 
-- (x ) —  (2) T
+— (x ) —  (2) T
 
  — (x ) —   X =  . .  .  . 
 
 (n) T
 
-- (x ) —
+— (x ) —
 
 Also, let ~ y be the n-dimensional vector containing all the target values from the training set:  
 
@@ -1582,7 +1582,7 @@ The plots above used, respectively, [ ] [ ] [ ] 1 -0.5 1 -0.8 3 0.8
 
 Σ = ; Σ = ; Σ = .
 
-- 0.5 1 -0.8 1 0.8 1
+-0.5 1 -0.8 1 0.8 1
 
 From the leftmost and middle figures, we see that by decreasing the off-diagonal elements of the covariance matrix, the density now becomes “compressed” again, but in the opposite direction. Lastly, as we vary the parameters, more generally the contours will form ellipses (the rightmost figure showing an example). As our last set of examples, fixing Σ = I, by varying μ, we can also move the mean of the density around.
 
@@ -3531,7 +3531,7 @@ wj
 
 —   [1]  [1] >
 
-- w — 
+— w — 
 
 W =  2  m×d
 
@@ -3539,7 +3539,7 @@ W =  2  m×d
 
 - [1]>
 
-- wm —
+— wm —
 
 Now by the definition of matrix vector multiplication, we can write z =
 
@@ -3553,7 +3553,7 @@ Now by the definition of matrix vector multiplication, we can write z =
 
  z1 — w1
 
-- x1
+— x1
 
 b1
 
@@ -6812,9 +6812,9 @@ the i-th row of W , so that  
 
 T
 
-- w1
+— w1
 
--  W = .   . .  .
+—  W = .   . .  .
 
 T — wd —
 
@@ -7677,13 +7677,13 @@ lem set 4), we had a number of trials in the MDP, that proceeded as follows:
 
 (1) a
 
-### −→
+−→
 
 0 (1) a
 
 1 (1) a
 
-### −→
+−→
 
 2 (1) a
 
@@ -7893,7 +7893,7 @@ s1
 
 (n) a a ( ) a
 
-### −→
+−→
 
 0 (n) 1 n 2
 

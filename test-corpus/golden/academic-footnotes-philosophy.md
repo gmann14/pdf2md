@@ -44,7 +44,7 @@ Provincial of the Holy Cross Fathers, without whose friendly prodding I would no
 
 I regret that the pressure of time did not permit me to give more extensive developments to the present book, and, in particular, to make use, in my discussion, of the works of Herbert Butterfield, Isaiah Berlin, Christopher Dawson, and P. A. Sorokin, for whom I have special appreciation.
 
-- \- JACQUES MARITAIN
+-- JACQUES MARITAIN
 
 2 When he asked me to give these lectures he was head of the Department of Philosophy at the University of Notre Dame.
 
