@@ -71,6 +71,40 @@ function readRect(value: unknown): [number, number, number, number] | undefined 
   return [a as number, b as number, c as number, d as number];
 }
 
+/** The box of a widget in the page's reading frame, top-down; undefined when its rect is not usable. */
+function widgetRect(
+  ann: Record<string, unknown>,
+  frame: (x: number, y: number) => [number, number],
+  viewportHeight: number,
+): FormRect | undefined {
+  const box = readRect(ann.rect);
+  if (!box) return undefined;
+  const [ax, ay] = frame(box[0], viewportHeight - box[1]);
+  const [bx, by] = frame(box[2], viewportHeight - box[3]);
+  return [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)];
+}
+
+/**
+ * The boxes of all the widgets of one page, in the same frame as `readWidgets`.
+ * Every widget with a usable rect is here, also the ones `readWidgets` skips
+ * (an empty text field, a hidden field, a push button). A square drawn under
+ * any of them is the field's own box, not a drawn checkbox (TB-24).
+ */
+export function readWidgetRects(
+  annotations: unknown[],
+  frame: (x: number, y: number) => [number, number],
+  viewportHeight: number,
+): FormRect[] {
+  const rects: FormRect[] = [];
+  for (const raw of annotations ?? []) {
+    const ann = asRecord(raw);
+    if (!ann || ann.subtype !== "Widget") continue;
+    const rect = widgetRect(ann, frame, viewportHeight);
+    if (rect) rects.push(rect);
+  }
+  return rects;
+}
+
 /**
  * Read the widget annotations of one page. `frame` and `viewportHeight` are
  * the ones the link loop uses, so a rect lands in the page's reading frame.
@@ -88,11 +122,8 @@ export function readWidgets(
     const ann = asRecord(raw);
     if (!ann || ann.subtype !== "Widget") continue;
     if (ann.hidden === true || ann.pushButton === true || ann.password === true) continue;
-    const box = readRect(ann.rect);
-    if (!box) continue;
-    const [ax, ay] = frame(box[0], viewportHeight - box[1]);
-    const [bx, by] = frame(box[2], viewportHeight - box[3]);
-    const rect: FormRect = [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)];
+    const rect = widgetRect(ann, frame, viewportHeight);
+    if (!rect) continue;
     // A box with no area shows nothing on the page: a field hidden by its size.
     if (rect[2] - rect[0] < MIN_BOX_SIDE || rect[3] - rect[1] < MIN_BOX_SIDE) continue;
 
