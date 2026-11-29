@@ -9574,7 +9574,12 @@ Suppose you have analyzed two algorithms and expressed their run times in terms 
 
 The following table shows the run time of these algorithms for different problem sizes:
 
-Input Run time of Run time of size Algorithm A Algorithm B 10 1 001 111 100 10 001 10 101 1 000 100 001 1 001 001 10 000 1 000 001 100 010 001
+| Input size | Run time of Algorithm A | Run time of Algorithm B |
+| ---------- | ----------------------- | ----------------------- |
+| 10         | 1 001                   | 111                     |
+| 100        | 10 001                  | 10 101                  |
+| 1 000      | 100 001                 | 1 001 001               |
+| 10 000     | 1 000 001               | 100 010 001             |
 
 At n = 10, Algorithm A looks pretty bad; it takes almost 10 times longer than Algorithm B. But for n = 100 they are about the same, and for larger values A is much better.
 
@@ -9972,7 +9977,7 @@ Appendix B. Analysis of Algorithms
 | absolute path, 139, 145              | tuple, 116, 117, 119, 122            |
 | access, 90                           | assignment statement, 9              |
 | accumulator, 100                     | attribute, 153, 169                  |
-| histogram, 127                       | __dict__, 168                        |
+| histogram, 127                       | \_\_dict\_\_, 168                    |
 | list, 93                             | class, 172, 180                      |
 | string, 175                          | initializing, 168                    |
 | sum, 93                              | instance, 148, 153, 172, 180         |
@@ -10154,8 +10159,8 @@ Index
 | metaphor, method invocation, 163 | shelve, 142                                    |
 | metathesis, 123                  | string, 125                                    |
 | method, 36, 75, 161, 169         | structshape, 122                               |
-| __cmp__, 173                     | time, 101                                      |
-| __str__, 165, 174                | module object, 18, 143                         |
+| \_\_cmp\_\_, 173                 | time, 101                                      |
+| \_\_str\_\_, 165, 174            | module object, 18, 143                         |
 | add, 165                         | module, writing, 143                           |
 | append, 92, 97, 101, 174, 175    | modulus operator, 39, 47                       |
 | close, 138, 141, 143             | Monty Python and the Holy Grail, 156           |
