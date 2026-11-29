@@ -22,10 +22,11 @@ import {
   type FidelityRow,
   type TextLayer,
 } from "../../../test-corpus/fidelity";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 function layer(pages: Array<Partial<TextLayer["pages"][number]>>): TextLayer {
   return {
-    pages: pages.map((p) => ({ text: "", bandNumbers: [], annotationUrls: [], ...p })),
+    pages: pages.map((p) => ({ text: "", bandNumbers: [], annotationUrls: [], links: [], internalLinkAnnotations: 0, ...p })),
   };
 }
 
@@ -74,7 +75,7 @@ describe("fidelity markdown handling", () => {
 describe("computeFidelity", () => {
   it("measures recall, link precision and stray spaces", () => {
     const source = layer([
-      { text: "Revenue rose in 2022 to 46,752 dollars\n3", bandNumbers: ["3"], annotationUrls: ["https://a.example"] },
+      { text: "Revenue rose in 2022 to 46,752 dollars\n3", bandNumbers: ["3"], annotationUrls: ["https://a.example"], links: [{ url: "https://a.example", anchor: "2022" }] },
       { text: "See https://b.example for more" },
     ]);
     const md = "Revenue rose in [2022](https://a.example) to dollars .\n\nSee [https://b.example](https://b.example) for more [x](https://a.example)";
@@ -88,6 +89,8 @@ describe("computeFidelity", () => {
     expect(m.linkAnnotations).toBe(1);
     expect(m.bareUrls).toBe(1);
     expect(m.linkPrecision).toBeCloseTo(2 / 3);
+    expect(m.linkRecall).toBe(1);
+    expect(m.linkTargetAccuracy).toBe(1);
     expect(m.spaceBeforePunct).toBe(1);
     expect(m.wordRecall).toBeLessThan(1);
   });
@@ -101,8 +104,10 @@ describe("computeFidelity", () => {
     expect(m.wordRecall).toBe(1);
   });
 
-  it("reports full link precision when there are no links", () => {
-    expect(computeFidelity(layer([{ text: "plain" }]), "plain").linkPrecision).toBe(1);
+  it("reports no link precision or recall when there are no links", () => {
+    const m = computeFidelity(layer([{ text: "plain" }]), "plain");
+    expect(m.linkPrecision).toBeUndefined();
+    expect(m.linkRecall).toBeUndefined();
   });
 });
 
@@ -135,10 +140,15 @@ describe("link helpers run in linear time", () => {
   // `[...]+$` on a long run of dots, and the link pattern on many `[` with no
   // `]`, each took about 2.5 s at 40,000 characters. They must stay linear.
   it("handles long punctuation and bracket runs", () => {
-    const start = performance.now();
     expect(normalizeUrl(`http://a${".".repeat(200_000)}x`)).toHaveLength(200_009);
     expect(extractMarkdownLinks("[".repeat(200_000))).toEqual([]);
-    expect(performance.now() - start).toBeLessThan(1000);
+    const ratio = bestRatio(() =>
+      scalingRatio((n) => {
+        normalizeUrl(`http://a${".".repeat(n)}x`);
+        extractMarkdownLinks("[".repeat(n));
+      }, 400_000),
+    );
+    expect(ratio).toBeLessThan(6);
   });
 });
 
@@ -179,6 +189,16 @@ describe("fidelity ratchet", () => {
     boldSpans: 0,
     italicSpans: 0,
     codeFences: 0,
+    linkRecall: undefined,
+    linkTargetAccuracy: undefined,
+    internalLinkAnnotations: 0,
+    sourceLinks: 0,
+    unsupportedLinks: 0,
+    supportedLinkUrls: 0,
+    validity: {},
+    wordPrecision: 1,
+    extraWords: 0,
+    fragmentRatePer10k: 0,
     ...over,
   });
   const base = { wordRecall: 0.95, numericRecall: 0.9, linkPrecision: 1, spaceBeforePunctPer10k: 0 };
@@ -189,7 +209,7 @@ describe("fidelity ratchet", () => {
 
   it("rejects regressions beyond tolerance", () => {
     const failures = ratchetFailures(
-      row({ wordRecall: 0.94, numericRecall: 0.89, linkPrecision: 0.5, spaceBeforePunctPer10k: 3 }),
+      row({ sourceWords: 10_000, wordRecall: 0.94, numericRecall: 0.89, linkPrecision: 0.5, spaceBeforePunctPer10k: 3 }),
       base,
     );
     expect(failures).toHaveLength(4);

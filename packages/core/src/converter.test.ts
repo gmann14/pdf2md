@@ -16,6 +16,7 @@ import {
   stripCellLeaders,
 } from "./detection.js";
 import { rejoinHyphenatedWords } from "./detection.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 // Helper to create ExtractedItem-like objects for testing
 function makeItem(overrides: {
@@ -1555,21 +1556,24 @@ describe("table-of-contents leaders", () => {
   });
 
   it("parses a long leader run in linear time", () => {
-    const text = "Title " + ". ".repeat(100_000) + "zzz";
-    const start = performance.now();
-    expect(parseTocEntries(text)).toBeNull();
-    collapseLeaders(text);
-    stripCellLeaders(text);
-    // Long whitespace runs with no leader after them, and leaders between them.
-    for (const line of [" ".repeat(100_000) + "text", (" ".repeat(20_000) + ". . . . . . . . . x").repeat(5)]) {
-      collapseLeaders(line + " . . . . . . . . . end");
-      stripCellLeaders(line);
-      parseTocEntries(line);
-      tocToMarkdown(line);
-    }
-    // Many short leaders with no page numbers.
-    expect(parseTocEntries("word . . . . ".repeat(50_000) + "end")).toBeNull();
-    expect(performance.now() - start).toBeLessThan(1000);
+    // `n` is the size of the long runs; the other repeat counts scale with it (100,000 is the original size).
+    const work = (n: number) => {
+      const k = n / 100_000;
+      const text = "Title " + ". ".repeat(n) + "zzz";
+      expect(parseTocEntries(text)).toBeNull();
+      collapseLeaders(text);
+      stripCellLeaders(text);
+      // Long whitespace runs with no leader after them, and leaders between them.
+      for (const line of [" ".repeat(n) + "text", (" ".repeat(Math.round(20_000 * k)) + ". . . . . . . . . x").repeat(5)]) {
+        collapseLeaders(line + " . . . . . . . . . end");
+        stripCellLeaders(line);
+        parseTocEntries(line);
+        tocToMarkdown(line);
+      }
+      // Many short leaders with no page numbers.
+      expect(parseTocEntries("word . . . . ".repeat(Math.round(50_000 * k)) + "end")).toBeNull();
+    };
+    expect(bestRatio(() => scalingRatio(work, 100_000, 3))).toBeLessThan(6);
   });
 });
 

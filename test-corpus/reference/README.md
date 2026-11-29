@@ -70,7 +70,10 @@ pnpm compare:opendocsg              # includes a reference-test section
 ```
 
 `pnpm test:fidelity` (a CI step) runs `packages/core/src/reference.corpus.test.ts`: the
-pass count may not drop below `baseline.json`. After an intended improvement:
+every test id listed in `baseline.json` `passingIds` must still pass (the count alone is not
+enough: breaking one test and fixing another keeps the count the same). A test that must stay
+red for now goes in `knownFailing` with an id, a reason and an ISO date. After an intended
+improvement:
 
 ```bash
 npx tsx --require ./test-corpus/node-polyfills.cjs test-corpus/reference/run.ts --update-baseline

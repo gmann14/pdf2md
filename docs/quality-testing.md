@@ -82,7 +82,7 @@ npx tsx --require ./test-corpus/node-polyfills.cjs test-corpus/evaluate-blind-2.
 npx tsx --require ./test-corpus/node-polyfills.cjs test-corpus/evaluate-blind-3.ts
 ```
 
-Test PDFs are not included in the repository (too large). The evaluation scripts, scoring logic, and generated markdown results are all committed for transparency.
+Test PDFs are not included in the repository (too large). The evaluation scripts and scoring logic are committed. The committed outputs are the golden files in `test-corpus/golden/` (one Markdown file per tracked PDF, default options); CI fails when the converter's output differs from them. A golden diff is a prompt to read what changed, not a verdict: the ratchets (`pnpm test:fidelity`) say whether the change is worse. To accept a change on purpose, run `pnpm --filter @pdf2md/core exec vitest run --config vitest.corpus.config.ts src/golden.corpus.test.ts -u` and read the diff of `test-corpus/golden/` before committing it. The old scorer still writes `test-corpus/results/`, which is git-ignored.
 
 ## Head-to-head comparison with @opendocsg/pdf2md
 
@@ -106,7 +106,8 @@ exits without failing, and the adapter tests skip the opendocsg conversion.
 The comparison script runs each set once per converter on the same machine and writes
 `test-corpus/.h2h/COMPARISON.md` and `comparison.json`: the 9-dimension score per PDF
 and per dimension (with and without metadata), total conversion time, and the text-fidelity
-metrics (word recall, numeric recall, link precision) for both converters.
+metrics (word recall, word precision, numeric recall, link precision) for both converters. Link recall and link target accuracy are in the fidelity report; a link precision of "–" means the output had no links.
+Word precision is the share of output words that pair with a PDF word; it catches repeated or invented text that recall cannot see.
 
 **Read the heuristic score with care.** It counts whether things are present, not whether
 they are correct:
@@ -127,6 +128,19 @@ they are correct:
 
 Timings are single runs on one machine: indicative, not a benchmark (see `pnpm bench`).
 
+## Fidelity ratchet
+
+`pnpm test:fidelity` compares each tracked PDF with `test-corpus/fidelity-baseline.json`. Word recall and
+word precision may lose at most `max(3, 0.05% of the words)` words against the baseline. Both must also stay
+at or above 99%, unless the PDF has a dated entry in `test-corpus/fidelity-waivers.json` with its own lower
+floor and a reason. The number of waivers is pinned in `packages/core/src/eval-ratchet-rules.test.ts`.
+
+The ratchet also counts Markdown validity problems per PDF (`eval/metrics/validity.ts`: stray pipe lines, ragged table rows, unclosed fences, unpaired asterisks, empty headings or links, raw HTML, control and replacement characters). Each count is stored in the baseline and may not rise; when one does, the failure message lists the first ten problems with their lines.
+
+`--update-baseline` keeps the better of the old and new number for every metric. A worse number is refused
+(exit code 1) unless you pass `--allow-regression <pdf> --reason "<at least 10 characters>"`; allowed
+regressions are appended to `test-corpus/fidelity-regressions.log`.
+
 ## Hand-checked reference tests
 
 `test-corpus/reference/` holds 106 known-answer tests (present, absent, order, table,
@@ -139,6 +153,15 @@ On 7 Nov 2026: pdf2md 61/106, @opendocsg/pdf2md 0.3.6 54/106. pdf2md leads on ta
 (9/25 vs 0) and links (6/6 vs 0); opendocsg leads on headings, plain text, reading order
 and emphasis. On 8 Nov 2026, after the heading fixes: pdf2md 94/106, with every heading,
 list, link, order, present and absent check passing; tables 15/25 and emphasis 2/4 remain.
+
+## Corpus snapshot
+
+`packages/core/src/corpus-snapshot.test.ts` hashes the Markdown (and the JSON, pages and chunks) of the 28 tracked PDFs in `test-corpus/real-pdfs/` and compares them with `test-corpus/corpus-snapshot.json`. It fails on a one-character change.
+
+- Refactor step ("output identical"): run the test. It must pass with no update.
+- Behaviour change: the test fails. Compare `test-corpus/.corpus-snapshot/<name>.md` with `<name>.actual.md` (`git diff --no-index` works on any two files) and check every difference is intended. Then run `UPDATE_CORPUS_SNAPSHOT=1 pnpm --filter @pdf2md/core exec vitest run src/corpus-snapshot.test.ts` and commit the new `corpus-snapshot.json` with the fix. Say in the commit body how many PDFs changed.
+- Fresh clone: only the hashes are committed, so the readable `.md` files are absent. To get a diff, check out the last commit where the test passed, run update mode (do not commit), return to your branch and run the test.
+- The hashes are untested across operating systems and Node versions. If CI disagrees with a local run, do not regenerate on CI; report which PDFs differ.
 
 ## Corpus-wide heading check
 
