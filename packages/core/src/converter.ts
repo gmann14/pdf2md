@@ -54,6 +54,8 @@ import {
 } from "./detection.js";
 import { isMathLine, orderMathItems } from "./maths.js";
 
+import { FORM_FONT, FORM_MARK_FONT, isFormFont, readWidgets, widgetItems, type FormWidget } from "./form-fields.js";
+
 // ---------------------------------------------------------------------------
 // Internal types
 // ---------------------------------------------------------------------------
@@ -133,6 +135,8 @@ interface Block {
 interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
+  /** Fill-in form fields (top-down rects); empty unless `formFields` was asked for. */
+  fields: FormWidget[];
   structTree?: StructTreeNode | null;
   /** Ruling lines in the same space as the items (y down, reading frame). */
   rulings: Segment[];
@@ -355,6 +359,7 @@ function readingFrame(turn: 0 | 1 | 2 | 3, width: number, height: number): (x: n
 async function extractPageItems(
   page: PDFPageProxy,
   pageNum: number,
+  formFields = false,
 ): Promise<ExtractedPage> {
   const [textContent, annotations, structTree] = await Promise.all([
     page.getTextContent(),
@@ -429,8 +434,9 @@ async function extractPageItems(
     }
   }
 
+  const fields = formFields ? readWidgets(annotations, frame, viewport.height, pageNum) : [];
   const { segments, skipped } = await readRulings(page, frame, viewport.height);
-  return { items, links, structTree, rulings: segments, rulingsSkipped: skipped };
+  return { items, links, fields, structTree, rulings: segments, rulingsSkipped: skipped };
 }
 
 /**
@@ -1170,7 +1176,31 @@ function isBoldHeadingLine(items: ExtractedItem[], bodySize: number): boolean {
   return true;
 }
 
+/**
+ * The type of a block. Form field values and checkbox markers (TB-23) do not
+ * decide it, and a line that holds one is a row of a form, never a heading:
+ * a typed answer on a line of its own ("SMITH", "1040 Main Street") is a
+ * paragraph, and so is a label with its answer or its box ("[x] 1 Single").
+ * A list item stays one when its printed marker still opens the line.
+ */
 function classifyBlock(
+  items: ExtractedItem[],
+  profile: FontProfile,
+  emphasisFonts?: Set<string>,
+  boldFonts: Set<string> = new Set(),
+  mathItems?: WeakSet<ExtractedItem>,
+): Block {
+  const printed = items.filter((item) => !isFormFont(item.fontName));
+  if (printed.length === items.length) return classifyPrinted(items, profile, emphasisFonts, boldFonts, mathItems);
+  if (printed.length === 0) return { items, type: "paragraph" };
+  const block = classifyPrinted(printed, profile, emphasisFonts, boldFonts, mathItems);
+  if (block.type === "heading" || (block.type === "list-item" && isFormFont(items[0].fontName))) {
+    return { items, type: "paragraph" };
+  }
+  return { ...block, items };
+}
+
+function classifyPrinted(
   items: ExtractedItem[],
   profile: FontProfile,
   emphasisFonts?: Set<string>,
@@ -2811,6 +2841,8 @@ const TOUCHING_OVERLAP = 0.25;
  */
 function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   if (/\s$/.test(prev.str) || /^\s/.test(next.str)) return "";
+  // A form field value or checkbox marker is a word of its own; its width is a guess.
+  if (isFormFont(prev.fontName) || isFormFont(next.fontName)) return " ";
   if (prev.hasEOL || prev.spaceAfter || prev.width <= 0) return " ";
   const sameLine = Math.abs(next.y - prev.y) < Math.max(prev.height, 1) * 0.5;
   if (!sameLine) return " ";
@@ -3933,6 +3965,7 @@ async function convertDocument(
   options: ConvertOptions | undefined,
 ): Promise<ConversionResult> {
   const signal = options?.signal;
+  const formFields = options?.formFields !== false;
   const totalPages = doc.numPages;
   // Pages to output, and pages to read: a `pages` selection also reads up to
   // 10 neighbouring pages so headers/footers and the font profile come from
@@ -3984,6 +4017,7 @@ async function convertDocument(
   // Extract text and links from all pages
   const allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
+  const allFields: FormWidget[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
   // Ruled tables: their text is kept out of allItems (see findLatticeTables).
   const latticeItems: ExtractedItem[] = [];
@@ -4000,8 +4034,8 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const extracted = await abortable(extractPageItems(page, i), signal);
-      const { links, structTree } = extracted;
+      const extracted = await abortable(extractPageItems(page, i, formFields), signal);
+      const { links, fields, structTree } = extracted;
       if (extracted.rulingsSkipped && selectedSet.has(i)) {
         messages.push({
           code: "table_fallback",
@@ -4019,6 +4053,7 @@ async function convertDocument(
       // structure are never output.
       if (selectedSet.has(i)) {
         allLinks.push(...links);
+        for (const field of fields) allFields.push(field);
         structTrees.push(structTree);
       }
     } catch (err) {
@@ -4094,12 +4129,22 @@ async function convertDocument(
   }
   const boldFonts = new Set([...fonts.styles].filter(([, style]) => style.bold).map(([id]) => id));
 
+  // Form field values join the items here, after fonts are resolved: their
+  // font names are not on any operator list. Set their styles after
+  // `boldFonts` is built, so a lone bold value is not read as a heading.
+  const formItems = widgetItems(allFields, reordered, profile.bodySize);
+  if (formItems.length > 0) {
+    fonts.styles.set(FORM_FONT, { bold: true, italic: false, monospace: false });
+    fonts.styles.set(FORM_MARK_FONT, { bold: false, italic: false, monospace: false });
+  }
+  const withFields = formItems.length > 0 ? [...reordered, ...formItems] : reordered;
+
   // Prefer tagged PDF semantics when a usable structure tree maps to text.
   // Empty/malformed trees fall back to the established visual heuristics.
   const taggedBlocks = buildTaggedBlocks(reordered, structTrees, profile);
 
   // Group into blocks (paragraphs, headings, list items)
-  const rawBlocks = taggedBlocks ?? groupIntoBlocks(reordered, profile, emphasisFonts, boldFonts);
+  const rawBlocks = taggedBlocks ?? groupIntoBlocks(withFields, profile, emphasisFonts, boldFonts);
 
   // Merge consecutive very short blocks (diagram labels, formula fragments)
   // Join headings broken at a hyphen; table-of-contents lines become list

@@ -136,6 +136,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 - A crafted line of digits after a section number (for example `3.` followed by 30 digits and a
   word) could hang heading detection for seconds to hours. The section-number pattern now has no
   nested repeat and a bounded length.
+- **Output change:** Filled form fields are written (values in bold, checkboxes
+  as `[x]` and `[ ]`); turn off with `formFields: false`. The text typed into a
+  fill-in field and the state of a checkbox are read from the form, not the page
+  text. Radio buttons are written only when the file states the button's value.
 
 ### Fixed
 

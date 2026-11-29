@@ -18,11 +18,11 @@ Personal name on your social security card? If not, to ensure you get
 
 City or town, state, and ZIP code credit for your earnings, contact SSA at 800-772-1213 or go to *www.ssa.gov*.
 
-(c) Single or Married filing separately
+(c) [ ] Single or Married filing separately
 
-Married filing jointly or Qualifying surviving spouse
+[ ] Married filing jointly or Qualifying surviving spouse
 
-Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)
+[ ] Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)
 
 Caution: To claim certain credits or deductions on your tax return, you (and/or your spouse if married filing jointly) are required to have a social security number valid for employment. See page 2 for more information.
 
@@ -36,7 +36,7 @@ Multiple Jobs also works. The correct amount of withholding depends on income ea
 
 or Spouse Do only one of the following. Works (a) Use the estimator at *www.irs.gov/W4App* for the most accurate withholding for this step (and Steps 3–4). If you or your spouse have self-employment income, use this option; or
 
-(b) Use the Multiple Jobs Worksheet on page 3 and enter the result in Step 4(c) below; or (c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at the higher paying job. Otherwise, Step 2(b) is more accurate …
+(b) Use the Multiple Jobs Worksheet on page 3 and enter the result in Step 4(c) below; or (c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at the higher paying job. Otherwise, Step 2(b) is more accurate … [ ]
 
 Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. Leave those steps blank for the other jobs. (Your withholding will be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
 
@@ -46,7 +46,7 @@ Step 4: (a) Other income (not from jobs). If you want tax withheld for other inc
 
 (c) Extra withholding. Enter any additional tax you want withheld each pay period . . 4(c) $
 
-Exempt from I claim exemption from withholding for 2026, and I certify that I meet both of the conditions for exemption for withholding 2026. See *Exemption from withholding* on page 2. I understand I will need to submit a new Form W-4 for 2027 .
+Exempt from I claim exemption from withholding for 2026, and I certify that I meet both of the conditions for exemption for withholding 2026. See *Exemption from withholding* on page 2. I understand I will need to submit a new Form W-4 for 2027 . [ ]
 
 Step 5: Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete.
 

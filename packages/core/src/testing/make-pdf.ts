@@ -15,7 +15,8 @@
  * - `rotate`       `/Rotate` per page: `{ 1: 90 }`
  * - `cropBox`      `/CropBox` per page: `{ 2: [x0, y0, x1, y1] }`
  * - `info`         the `/Info` dictionary: `{ Title, Author, ... }`
- * - `password`     RC4 40-bit encryption (not combinable with `links`, `outline` or `info`)
+ * - `fields`       AcroForm fields, one widget each: `{ page, name, rect, type: "text" | "checkbox", value?, checked? }`
+ * - `password`     RC4 40-bit encryption (not combinable with `links`, `outline`, `info` or `fields`)
  *
  * Line fields (`TestPdfLine`): `text x y size font turn` and `rise` (Ts), `charSpacing` (Tc), `wordSpacing` (Tw).
  * `text` may use any character of WinAnsiEncoding (Latin-1, curly quotes, dashes, the euro sign); others throw.
@@ -49,6 +50,18 @@ export interface TestPdfOutlineEntry {
   children?: TestPdfOutlineEntry[];
 }
 
+export interface TestPdfField {
+  page: number;
+  /** The field's partial name (`/T`). */
+  name: string;
+  rect: Box;
+  type: "text" | "checkbox";
+  /** Text fields: the typed value (`/V`). Left out: an empty field. */
+  value?: string;
+  /** Checkboxes: ticked (`/V /Yes`) or not (`/V /Off`). */
+  checked?: boolean;
+}
+
 export interface TestPdfOptions {
   /** Lines per page; one array entry per page. */
   pages: TestPdfLine[][];
@@ -64,6 +77,8 @@ export interface TestPdfOptions {
   rotate?: Record<number, 0 | 90 | 180 | 270>;
   cropBox?: Record<number, Box>;
   info?: Record<string, string>;
+  /** Fill-in form fields: an `/AcroForm` with one widget annotation per entry. */
+  fields?: TestPdfField[];
   password?: string;
 }
 
@@ -221,10 +236,11 @@ export function makePdf({
   rotate = {},
   cropBox = {},
   info,
+  fields = [],
   password,
 }: TestPdfOptions): Uint8Array {
-  if (password !== undefined && (links.length > 0 || outline.length > 0 || info)) {
-    throw new Error("makePdf: `password` cannot be combined with `links`, `outline` or `info` (only streams are encrypted)");
+  if (password !== undefined && (links.length > 0 || outline.length > 0 || info || fields.length > 0)) {
+    throw new Error("makePdf: `password` cannot be combined with `links`, `outline`, `info` or `fields` (only streams are encrypted)");
   }
   // Pages are 1-based. An item on a page that does not exist would be left out silently.
   const placedOn: Record<string, number[]> = {
@@ -268,6 +284,7 @@ export function makePdf({
   const fontObject = (name: string) => `<< /Type /Font /Subtype /Type1 /BaseFont /${name} /Encoding /WinAnsiEncoding >>`;
 
   const linkIds = links.map(() => reserve());
+  const fieldIds = fields.map(() => reserve());
   const imageId = images.length > 0 ? reserve() : 0;
   const paddingId = paddingBytes > 0 ? reserve() : 0;
 
@@ -307,7 +324,11 @@ export function makePdf({
 
   set(
     catalogId,
-    `<< /Type /Catalog /Pages ${treeId} 0 R${outlineRootId ? ` /Outlines ${outlineRootId} 0 R` : ""} >>`,
+    `<< /Type /Catalog /Pages ${treeId} 0 R${outlineRootId ? ` /Outlines ${outlineRootId} 0 R` : ""}${
+      fields.length > 0
+        ? ` /AcroForm << /Fields [${fieldIds.map((id) => `${id} 0 R`).join(" ")}] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv ${helveticaId} 0 R >> >> >>`
+        : ""
+    } >>`,
   );
   set(treeId, `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pages.length} >>`);
   set(helveticaId, fontObject("Helvetica"));
@@ -345,7 +366,10 @@ export function makePdf({
     });
     const content = [...drawing, ...text].join("\n");
 
-    const annots = links.flatMap((l, n) => (l.page === pageNumber ? [`${linkIds[n]} 0 R`] : []));
+    const annots = [
+      ...links.flatMap((l, n) => (l.page === pageNumber ? [`${linkIds[n]} 0 R`] : [])),
+      ...fields.flatMap((f, n) => (f.page === pageNumber ? [`${fieldIds[n]} 0 R`] : [])),
+    ];
     const usesImage = images.some((im) => im.page === pageNumber);
     const dict = [
       "/Type /Page",
@@ -366,6 +390,18 @@ export function makePdf({
       linkIds[n],
       `<< /Type /Annot /Subtype /Link /Rect [${l.rect.join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${escapePdfText(l.url)}) >> >>`,
     );
+  });
+  fields.forEach((f, n) => {
+    const page = pageIds[f.page - 1];
+    if (page === undefined) throw new Error(`makePdf: field "${f.name}" points at page ${f.page}, which does not exist`);
+    const common = `/Type /Annot /Subtype /Widget /T (${escapePdfText(f.name)}) /Rect [${f.rect.join(" ")}] /F 4 /P ${page} 0 R`;
+    if (f.type === "checkbox") {
+      const state = f.checked ? "/Yes" : "/Off";
+      set(fieldIds[n], `<< ${common} /FT /Btn /V ${state} /AS ${state} >>`);
+    } else {
+      const value = f.value !== undefined ? ` /V (${escapePdfText(f.value)})` : "";
+      set(fieldIds[n], `<< ${common} /FT /Tx${value} /DA (/Helv 10 Tf 0 g) >>`);
+    }
   });
   if (imageId) {
     set(imageId, stream(imageId, "/Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8 ", "\x80"));
