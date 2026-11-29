@@ -204,7 +204,7 @@
     "unsupportedLinks": 0
   },
   "multicolumn-ieee-paper.pdf": {
-    "wordRecall": 0.996,
+    "wordRecall": 0.9961,
     "numericRecall": 0.9979,
     "spaceBeforePunctPer10k": 22.5,
     "wordPrecision": 0.9964,
@@ -259,10 +259,10 @@
     "unsupportedLinks": 0
   },
   "scientific-bert-paper.pdf": {
-    "wordRecall": 0.9779,
+    "wordRecall": 0.979,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 9.9,
-    "wordPrecision": 0.972,
+    "wordPrecision": 0.9728,
     "fragmentRatePer10k": 154.9,
     "linkPrecision": 0.6452,
     "linkRecall": 1,
@@ -287,10 +287,10 @@
     "unsupportedLinks": 1
   },
   "scientific-rl-survey.pdf": {
-    "wordRecall": 0.9798,
+    "wordRecall": 0.9814,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9935,
+    "wordPrecision": 0.9948,
     "fragmentRatePer10k": 41.8,
     "validity": {},
     "supportedLinkUrls": 0,
@@ -332,14 +332,14 @@
     "spaceBeforePunctPer10k": 2.6,
     "wordPrecision": 0.9908,
     "fragmentRatePer10k": 32.9,
-    "linkPrecision": 0.6889,
-    "linkRecall": 0.9211,
-    "linkTargetAccuracy": 0.9714,
+    "linkPrecision": 0.7068,
+    "linkRecall": 0.9342,
+    "linkTargetAccuracy": 0.9718,
     "validity": {
       "unpaired-asterisk": 190
     },
-    "supportedLinkUrls": 31,
-    "unsupportedLinks": 42
+    "supportedLinkUrls": 32,
+    "unsupportedLinks": 39
   },
   "whitepaper-bitcoin.pdf": {
     "wordRecall": 0.9973,

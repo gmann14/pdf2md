@@ -61,6 +61,13 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   characters), and Kangxi radical code points are written as ordinary
   characters. Spaces between Chinese characters are not yet closed (TX-10
   step 2 waits for TX-6).
+- **Output change:** Running text set in columns is no longer written as a
+  table, and alphabetical word lists set in columns are not either. Each
+  column is read down as its own paragraph, one after the other, so two-column
+  papers no longer have their lines interleaved. A table with a column of
+  numbers stays a table even when a label is hyphenated at the line end, and
+  so does a table whose columns are each in alphabetical order but do not run
+  on from one to the next (abbreviations beside their words).
 - `--help` prints to stdout.
 - **Output change:** Line-end hyphens are kept in suspended and compound words
   (`low- and middle-income`, `state-of-the-art`). Hyphens inside link text and
