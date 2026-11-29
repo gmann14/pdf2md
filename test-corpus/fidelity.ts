@@ -34,6 +34,7 @@ import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
 import { buildHyphenVocabulary, lineEndHyphen, type HyphenVocabulary } from "../packages/core/src/detection";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
+import { meanPageNid } from "../eval/metrics/text";
 import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
 
@@ -104,6 +105,12 @@ export interface FidelityMetrics {
   extraWords: number;
   /** Unpaired output tokens of one or two characters, per 10,000 output tokens (split-word debris). */
   fragmentRatePer10k: number;
+  /**
+   * Mean word-level NID between each text-layer page and the Markdown of the same page (EV-11).
+   * Only set when the per-page Markdown is given. The text layer is PDF.js order, not true reading
+   * order, so this is a ratchet ("the order did not change"), not a quality score.
+   */
+  pageOrderNid?: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -530,7 +537,10 @@ function validityExcusingLostGlyphs(markdown: string, lostGlyphs: number): Parti
   return counts;
 }
 
-export function computeFidelity(layer: TextLayer, markdown: string): FidelityMetrics {
+/**
+ * @param pages Markdown of each page, in page order, one per text-layer page. Adds `pageOrderNid`.
+ */
+export function computeFidelity(layer: TextLayer, markdown: string, pages?: readonly string[]): FidelityMetrics {
   const sourceText = layer.pages.map((p) => p.text).join("\n");
   const bodyText = stripMarkdown(markdown);
 
@@ -602,6 +612,14 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
     wordPrecision,
     extraWords: extra.length,
     fragmentRatePer10k,
+    ...(pages === undefined
+      ? {}
+      : {
+          pageOrderNid: meanPageNid(
+            layer.pages.map((p) => wordTokens(p.text)),
+            pages.map((p) => wordTokens(stripMarkdown(p))),
+          ).mean,
+        }),
   };
 }
 
@@ -751,15 +769,24 @@ export interface FidelityRow extends FidelityMetrics {
 export async function fidelityForFile(
   path: string,
   convertOptions: Parameters<typeof convert>[1] = { includeMetadata: true, yamlFrontMatter: true },
-): Promise<{ row: FidelityRow; markdown: string; layer: TextLayer }> {
+): Promise<{ row: FidelityRow; markdown: string; layer: TextLayer; pages?: string[] }> {
   const bytes = new Uint8Array(await readFile(path));
   const layer = await extractTextLayer(bytes);
   const copy = bytes.slice();
-  const result = await convert(copy.buffer, convertOptions);
+  const result = await convert(copy.buffer, { ...convertOptions, perPage: true });
+  // One conversion serves both scores. Page order metrics need Markdown for every text-layer page.
+  const byNumber = new Map((result.pages ?? []).map((p) => [p.pageNumber, p.markdown]));
+  const pages = layer.pages.map((_, i) => byNumber.get(i + 1));
+  const allPages = pages.every((p): p is string => p !== undefined);
   return {
-    row: { file: basename(path), status: result.status, ...computeFidelity(layer, result.markdown) },
+    row: {
+      file: basename(path),
+      status: result.status,
+      ...computeFidelity(layer, result.markdown, allPages ? (pages as string[]) : undefined),
+    },
     markdown: result.markdown,
     layer,
+    ...(allPages ? { pages: pages as string[] } : {}),
   };
 }
 
@@ -851,7 +878,7 @@ export function formatTotals(label: string, t: FidelityTotals): string {
 export type FidelityBaseline = Record<
   string,
   Pick<FidelityMetrics, "wordRecall" | "numericRecall" | "spaceBeforePunctPer10k"> &
-    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "supportedLinkUrls" | "linkRecall" | "linkTargetAccuracy" | "validity">>
+    Partial<Pick<FidelityMetrics, "wordPrecision" | "fragmentRatePer10k" | "linkPrecision" | "unsupportedLinks" | "supportedLinkUrls" | "linkRecall" | "linkTargetAccuracy" | "validity" | "pageOrderNid">>
 >;
 
 export const BASELINE_PATH = resolve(fileURLToPath(new URL(".", import.meta.url)), "fidelity-baseline.json");
@@ -876,6 +903,7 @@ export function toBaseline(rows: FidelityRow[]): FidelityBaseline {
     if (r.linkPrecision !== undefined) baseline[r.file].linkPrecision = round4(r.linkPrecision);
     if (r.linkRecall !== undefined) baseline[r.file].linkRecall = round4(r.linkRecall);
     if (r.linkTargetAccuracy !== undefined) baseline[r.file].linkTargetAccuracy = round4(r.linkTargetAccuracy);
+    if (r.pageOrderNid !== undefined) baseline[r.file].pageOrderNid = round4(r.pageOrderNid);
   }
   return baseline;
 }
@@ -888,6 +916,7 @@ export const RATCHET_TOLERANCE = {
   linkTargetAccuracy: 0.0005,
   spaceBeforePunctPer10k: 0.5,
   fragmentRatePer10k: 0.5,
+  pageOrderNid: 0.01,
 } as const;
 
 /** Words a PDF may lose against its baseline before the gate fails: max(3, 0.05% of the words). */
@@ -928,7 +957,7 @@ export function floorFailures(row: FidelityRow, waivers: readonly FloorWaiver[])
   return failures;
 }
 
-const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision", "supportedLinkUrls"] as const;
+const HIGHER_IS_BETTER = ["wordRecall", "numericRecall", "linkPrecision", "linkRecall", "linkTargetAccuracy", "wordPrecision", "supportedLinkUrls", "pageOrderNid"] as const;
 const LOWER_IS_BETTER = ["spaceBeforePunctPer10k", "fragmentRatePer10k", "unsupportedLinks"] as const;
 const LINK_METRICS = ["linkPrecision", "linkRecall", "linkTargetAccuracy"] as const;
 const REQUIRED_IN_BASELINE = ["wordRecall", "numericRecall", "spaceBeforePunctPer10k"] as const;
@@ -1072,6 +1101,14 @@ export function ratchetFailures(row: FidelityRow, base: FidelityBaseline[string]
   if (base.unsupportedLinks !== undefined && row.unsupportedLinks > base.unsupportedLinks) {
     failures.push(`unsupported links ${row.unsupportedLinks} > baseline ${base.unsupportedLinks}`);
   }
+  if (base.pageOrderNid !== undefined) {
+    // A run with no Markdown per page has no score. That is a failure, like a link metric with no links.
+    if (row.pageOrderNid === undefined) {
+      failures.push(`page order NID: baseline ${base.pageOrderNid.toFixed(4)}, now not measured (no Markdown for every page)`);
+    } else if (row.pageOrderNid < base.pageOrderNid - RATCHET_TOLERANCE.pageOrderNid) {
+      failures.push(`page order NID ${row.pageOrderNid.toFixed(4)} < baseline ${base.pageOrderNid.toFixed(4)}`);
+    }
+  }
   if (base.validity) {
     const rules = new Set([...Object.keys(base.validity), ...Object.keys(row.validity)]) as Set<ValidityRule>;
     for (const rule of rules) {
@@ -1103,7 +1140,7 @@ export async function ratchetShard(
   const files = (await listPdfs(corpusDir)).filter((_, i) => i % shardCount === shard);
   const problems: string[] = [];
   for (const file of files) {
-    const { row, markdown, layer } = await fidelityForFile(file);
+    const { row, markdown, layer, pages } = await fidelityForFile(file);
     const base = baseline[row.file];
     if (row.status === "failed") {
       // Scanned PDFs have no text layer; a baseline entry would mean conversion regressed.
@@ -1114,7 +1151,7 @@ export async function ratchetShard(
       problems.push(`${row.file}: missing from fidelity-baseline.json`);
       continue;
     }
-    for (const problem of textProblems({ file: row.file, layer, markdown, baseline: base })) problems.push(`${row.file}: ${problem}`);
+    for (const problem of textProblems({ file: row.file, layer, markdown, pages, baseline: base })) problems.push(`${row.file}: ${problem}`);
     for (const failure of floorFailures(row, waivers)) problems.push(`${row.file}: ${failure}`);
   }
   return { checked: files.length, problems };
