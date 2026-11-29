@@ -28,14 +28,14 @@
   "code-book-think-python.pdf": {
     "wordRecall": 0.9968,
     "numericRecall": 0.963,
-    "spaceBeforePunctPer10k": 0.9,
+    "spaceBeforePunctPer10k": 0.8,
     "wordPrecision": 0.999,
     "fragmentRatePer10k": 6.8,
     "linkPrecision": 0.9915,
     "linkRecall": 0.9915,
     "linkTargetAccuracy": 0.9231,
     "validity": {
-      "unpaired-asterisk": 25
+      "unpaired-asterisk": 16
     },
     "supportedLinkUrls": 97,
     "unsupportedLinks": 1
@@ -56,15 +56,15 @@
   "code-haskell-report.pdf": {
     "wordRecall": 0.9965,
     "numericRecall": 0.9562,
-    "spaceBeforePunctPer10k": 76.7,
+    "spaceBeforePunctPer10k": 49.7,
     "wordPrecision": 0.9993,
     "fragmentRatePer10k": 4.9,
     "linkPrecision": 1,
     "linkRecall": 1,
     "linkTargetAccuracy": 1,
     "validity": {
-      "stray-pipe-line": 9,
-      "unpaired-asterisk": 21
+      "stray-pipe-line": 8,
+      "unpaired-asterisk": 11
     },
     "supportedLinkUrls": 3,
     "unsupportedLinks": 0
@@ -100,7 +100,7 @@
     "unsupportedLinks": 0
   },
   "government-irs-w9.pdf": {
-    "wordRecall": 0.9934,
+    "wordRecall": 0.9937,
     "numericRecall": 0.9526,
     "spaceBeforePunctPer10k": 4.8,
     "wordPrecision": 0.9997,
@@ -282,8 +282,8 @@
     "wordRecall": 0.9814,
     "numericRecall": 0.9989,
     "spaceBeforePunctPer10k": 0,
-    "wordPrecision": 0.9948,
-    "fragmentRatePer10k": 41.8,
+    "wordPrecision": 0.9947,
+    "fragmentRatePer10k": 42.4,
     "validity": {},
     "supportedLinkUrls": 0,
     "unsupportedLinks": 0

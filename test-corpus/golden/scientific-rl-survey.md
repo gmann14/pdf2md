@@ -20,7 +20,7 @@ Before examining the contributions of deep neural networks to RL, we will introd
 
 Fig. 2. The perception-action-learning loop. At time t, the agent receives state st from the environment. The agent uses its policy to choose an action at. Once the action is executed, the environment transitions a step, providing the next state st+1 as well as feedback in the form of a reward rt+1. The agent uses knowledge of state transitions, of the form (st, at, st+1, rt+1), in order to learn and improve its policy.
 
-- *Markov Decision Processes* observation ot ∈ Ω, where the distribution of the observation Formally, RL can be described as a Markov decision process p(ot+1|st+1, at) is dependent on the current state and the (MDP), which consists of: previous action [56]. In a control and signal processing con-
+A. *Markov Decision Processes* observation ot ∈ Ω, where the distribution of the observation Formally, RL can be described as a Markov decision process p(ot+1|st+1, at) is dependent on the current state and the (MDP), which consists of: previous action [56]. In a control and signal processing con-
 
 - A set of states S, plus a distribution of starting states text, the observation would be described by a measurement/ p(s0). observation mapping in a state-space-model that depends on
 
@@ -425,7 +425,7 @@ In the same way that deep learning relies on hierarchies of features, HRL relies
 
 Usually, RL considers a single learning agent in a stationary environment. In contrast, multi-agent RL (MARL) considers multiple agents learning through RL, and often the non-stationarity introduced by other agents changing their behaviours as they learn [18]. In DRL, the focus has been on enabling (differentiable) communication between agents, which allows them to co-operate. Several approaches have been proposed for this purpose, including passing messages to agents sequentially [33], using a bidirectional channel (providing ordering with less signal loss) [102], and an all-to-all channel [134]. The addition of communication channels is a natural strategy to apply to MARL in complex scenarios and does not preclude the usual practice of modelling cooperative or competing agents as applied elsewhere in the MARL literature [18]. Other DRL works of note in MARL investigate the effects of learning and sequential decision
 
-- *Imitation Learning and Inverse RL* making in game theory [48, 71].
+D. *Imitation Learning and Inverse RL* making in game theory [48, 71].
 
 One may ask why, if given a sequence of “optimal” actions from expert demonstrations, it is not possible to use supervised learning in a straightforward manner—a case of “learning from demonstration”. This is indeed possible, and is known as *behavioural cloning* in traditional RL literature. Taking advantage of the stronger signals available in supervised learning problems, behavioural cloning enjoyed success in earlier neural network research, with the most notable success being ALVINN, one of the earliest autonomous cars [104]. However, behavioural cloning cannot adapt to new situations, and small deviations from the demonstration during the execution of the learned policy can compound and lead to scenarios where the policy is unable to recover. A more generalisable solution is to use provided trajectories to guide the learning of suitable state-action pairs, but fine-tune the agent using RL [49]. Alternatively, if the expert is still available to query during training, the agent can use active learning to gather extra data
 

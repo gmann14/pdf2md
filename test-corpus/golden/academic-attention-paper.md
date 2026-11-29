@@ -486,10 +486,9 @@ be be be be
 
 14 just just just just
 
-- \- - -
-
-| this    | this    | this    | this    |
+| -       | -       | -       | -       |
 | ------- | ------- | ------- | ------- |
+| this    | this    | this    | this    |
 | is      | is      | is      | is      |
 | what    | what    | what    | what    |
 | we      | we      | we      | we      |

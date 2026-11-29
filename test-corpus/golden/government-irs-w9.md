@@ -199,13 +199,13 @@ To establish to the withholding agent that you are a U.S. person, or resident al
 
 (Uniform Gift to Minors Act)
 
-5. The usual revocable savings trust The grantor-trustee1
+5. a. The usual revocable savings trust The grantor-trustee1
 
 (grantor is also trustee)
 
 1
 
-- So-called trust account that is not The actual owner a legal or valid trust under state law
+- b. So-called trust account that is not The actual owner a legal or valid trust under state law
 
 ## 6. Sole proprietorship or disregarded The owner3
 

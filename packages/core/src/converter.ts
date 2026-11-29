@@ -100,6 +100,8 @@ interface Block {
    */
   headingSource?: "number" | "size" | "style";
   listMarker?: string;
+  /** What the marker of a list item was: a glyph, a number, or a label kept as text. */
+  listKind?: "bullet" | "number" | "label";
   tableRows?: string[][];
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
@@ -397,7 +399,7 @@ async function resolveFonts(
   doc: PDFDocumentProxy,
   items: ExtractedItem[],
   signal?: AbortSignal,
-): Promise<{ styles: Map<string, ResolvedFont>; errors: string[] }> {
+): Promise<{ styles: Map<string, ResolvedFont>; errors: string[]; bodyMonospace?: boolean }> {
   const styles = new Map<string, ResolvedFont>();
   const candidates = items.filter(hasLetter);
   const chars = new Map<string, number>();
@@ -405,8 +407,10 @@ async function resolveFonts(
     chars.set(item.fontName, (chars.get(item.fontName) ?? 0) + item.str.length);
   }
   const bodyFont = [...chars].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const needed = new Set([...chars.keys()].filter((id) => id !== bodyFont));
-  if (needed.size === 0) return { styles, errors: [] };
+  // The body font is resolved too, for one fact: whether it is monospace.
+  // It is then dropped from `styles`, so it is still taken as regular.
+  const needed = new Set(chars.keys());
+  if (needed.size <= 1) return { styles, errors: [] };
 
   const fontsByPage = new Map<number, Set<string>>();
   for (const item of items) {
@@ -450,11 +454,13 @@ async function resolveFonts(
     for (const id of fonts) needed.delete(id);
   }
 
+  const bodyMonospace = bodyFont !== undefined ? styles.get(bodyFont)?.monospace : undefined;
+  if (bodyFont !== undefined) styles.delete(bodyFont);
   for (const item of items) {
     const style = styles.get(item.fontName);
     if (style) item.monospace = style.monospace;
   }
-  return { styles, errors };
+  return { styles, errors, bodyMonospace };
 }
 
 /**
@@ -923,11 +929,12 @@ function blocksFromStructNode(
     if (items.length === 0) return [];
 
     const text = items.map((item) => item.str).join(" ").trimStart();
-    const numberedMatch = text.match(NUMBERED_PATTERN);
+    const marker = matchListMarker(text);
     return [{
       items,
       type: "list-item",
-      listMarker: numberedMatch ? `${numberedMatch[1]}.` : "-",
+      ...(marker ? { listKind: marker.kind } : {}),
+      listMarker: marker?.kind === "number" ? marker.marker : "-",
     }];
   }
 
@@ -997,10 +1004,51 @@ function buildTaggedBlocks(
 // Block classification
 // ---------------------------------------------------------------------------
 
-const BULLET_PATTERN = /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1\u2013\u2014\u2010•·–—►▸▶◆◇■□-]\s*/;
-const NUMBERED_PATTERN = /^(\d{1,3})[.)]\s+/;
-const LETTER_LIST_PATTERN = /^[a-zA-Z][.)]\s+/;
+/** Glyphs that are only ever bullets. A space after them is optional. */
+const TRUE_BULLET_PATTERN =
+  /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1·►▸▶◆◇■□]\s*/;
+/** Characters that are bullets only when white space follows: hyphen, U+2010, en dash, star. */
+// The lookahead rejects "- - comment" and "* * *". A star followed by a non-space is
+// kept: the rendered text of a bullet can open with emphasis ("- *Term* text").
+// The lookahead also rejects white space, so \s+ cannot give back a space and
+// let the check pass: that backtracking was quadratic on a long run of spaces.
+const DASH_BULLET_PATTERN = /^[-\u2010\u2013*]\s+(?![\s\-\u2010\u2013]|\*(?:\s|$))/;
 const BRACKET_NUM_PATTERN = /^\[(\d{1,3})\]\s+/;
+/** A dash or star on its own: a bullet drawn as a separate item. */
+const DASH_GLYPH_ONLY = /^[-\u2010\u2013*]$/;
+/** A line that starts with a dash, minus sign or star. */
+const DASH_START = /^[-\u2010-\u2015\u2212*]/;
+/** A negative figure on a line of its own: "- 3", "-3.5%", "\u2013 12". */
+const NEGATIVE_NUMBER_ONLY = /^[-\u2010\u2013\u2212]\s?[\d.,]+\s?%?$/;
+
+export interface ListMarker {
+  /** "bullet": a glyph, replaced by "-". "number": kept as the Markdown marker. "label": kept as text after "- ". */
+  kind: "bullet" | "number" | "label";
+  /** The marker as printed, without the space after it: "\u2022", "12)", "a)", "[3]". */
+  marker: string;
+  /** Number of characters to remove from the start of the text, including the spaces after the marker. */
+  length: number;
+}
+
+/**
+ * Reads the list marker at the start of a text. The classifier and the
+ * renderer both call this, so they cannot disagree about what a marker is.
+ */
+export function matchListMarker(text: string): ListMarker | null {
+  const bullet = text.match(TRUE_BULLET_PATTERN) ?? text.match(DASH_BULLET_PATTERN);
+  if (bullet && !/^[,;.:)]/.test(text.slice(bullet[0].length))) {
+    return { kind: "bullet", marker: bullet[0].trim(), length: bullet[0].length };
+  }
+  const number = text.match(/^(\d{1,3}[.)])\s+/);
+  if (number) return { kind: "number", marker: number[1] as string, length: number[0].length };
+  // A lower-case letter with "." or ")", or an upper-case letter with ")".
+  // An upper-case letter with a full stop is an initial far more often than a list letter.
+  const letter = text.match(/^([a-z][.)]|[A-Z]\))\s+/);
+  if (letter) return { kind: "label", marker: letter[1] as string, length: 0 };
+  const bracketed = text.match(BRACKET_NUM_PATTERN);
+  if (bracketed) return { kind: "label", marker: `[${bracketed[1]}]`, length: 0 };
+  return null;
+}
 
 /**
  * The font size of most of a block's characters (the first item's on a tie),
@@ -1110,7 +1158,17 @@ function classifyBlock(
   // Check 3: Bold text on a short standalone line → heading
   const allBold = items.every((i) => isBold(i.fontName));
   const text = firstItem.str.trimStart();
-  const looksLikeListItem = BULLET_PATTERN.test(text) || NUMBERED_PATTERN.test(text);
+  let firstMarker = matchListMarker(text);
+  // A dash or star drawn as an item of its own, with the text in the next item.
+  // Only when a gap follows it: a minus sign that touches the next item ("-e") is text.
+  if (!firstMarker && items.length > 1 && DASH_GLYPH_ONLY.test(text) && separatorBetween(items[0], items[1]) === " ") {
+    firstMarker = matchListMarker(allText);
+  }
+  // A dash or star with nothing after it is not a list item.
+  if (firstMarker?.kind === "bullet" && DASH_GLYPH_ONLY.test(text.trim()) && items.length === 1) firstMarker = null;
+  // A line that opens with a dash or star is not a heading, whether or not it is a list item.
+  const looksLikeListItem =
+    (firstMarker !== null && firstMarker.kind !== "label") || DASH_START.test(text);
 
   if (
     allBold && isShortLine && hasNoTrailingPunctuation &&
@@ -1160,29 +1218,20 @@ function classifyBlock(
     return { items, type: "heading", headingLevel: 2, headingSource: "style" };
   }
 
-  // Check for list item
-  const bulletMatch = text.match(BULLET_PATTERN);
-  if (bulletMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-  const numberedMatch = text.match(NUMBERED_PATTERN);
-  if (numberedMatch) {
+  // A negative figure on a line of its own is a number, not a list item.
+  if (NEGATIVE_NUMBER_ONLY.test(allText)) return { items, type: "paragraph" };
+
+  // Check for list item. A bracketed number may be an item of its own, so it
+  // is also looked for in the text of the whole block.
+  const marker =
+    firstMarker ?? (BRACKET_NUM_PATTERN.test(allText) ? matchListMarker(allText) : null);
+  if (marker) {
     return {
       items,
       type: "list-item",
-      listMarker: `${numberedMatch[1]}.`,
+      listKind: marker.kind,
+      listMarker: marker.kind === "number" ? marker.marker : "-",
     };
-  }
-  const letterMatch = text.match(LETTER_LIST_PATTERN);
-  if (letterMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-
-  // Bracketed-number reference: "[1] Author..." — common in bibliographies
-  // Check both first item text and full block text (bracket may be separate item)
-  const bracketNumMatch = text.match(BRACKET_NUM_PATTERN) ?? allText.match(BRACKET_NUM_PATTERN);
-  if (bracketNumMatch) {
-    return { items, type: "list-item", listMarker: `-` };
   }
 
   return { items, type: "paragraph" };
@@ -2241,14 +2290,18 @@ function lineCellCount(block: Block): number {
  * block when its items form a table that keeps every row. Lines with a link
  * stay apart: table cells are plain text and would drop it.
  */
-export function joinTableRowBlocks(blocks: Block[], linkMap: ReadonlyMap<ExtractedItem, string> = new Map()): Block[] {
+export function joinTableRowBlocks(
+  blocks: Block[],
+  linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  isCode: (block: Block) => boolean = () => false,
+): Block[] {
   const out: Block[] = [];
   let i = 0;
   while (i < blocks.length) {
     const start = blocks[i] as Block;
     let end = i + 1;
     const rowLine = (block: Block): boolean =>
-      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item));
+      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item)) && !isCode(block);
     if (rowLine(start)) {
       while (end < blocks.length) {
         const prev = blocks[end - 1]?.items[0];
@@ -2298,11 +2351,34 @@ function detectTablesAndCode(
   blocks: Block[],
   codeFonts: Set<string>,
   linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  bodyMonospace?: boolean,
 ): Block[] {
-  const detected = joinTableRowBlocks(blocks, linkMap).flatMap((block): Block[] => {
+  /** A block in a resolved monospace font (body font not monospace) that passes the code test. */
+  const monoCode = (block: Block): boolean => {
+    if (bodyMonospace === true) return false;
+    let mono = 0;
+    let total = 0;
+    for (const item of block.items) {
+      total += item.str.length;
+      if (item.monospace === true) mono += item.str.length;
+    }
+    return total > 0 && mono / total >= 0.8 && isCodeBlock(block.items, codeFonts, { bodyMonospace });
+  };
+  const detected = joinTableRowBlocks(blocks, linkMap, monoCode).flatMap((block): Block[] => {
+    // A dash or star "list item" in a monospace font is a line of code (YAML, a diff, a comment).
+    // A real bullet glyph or a number keeps it a list item, whatever the font.
+    if (
+      block.type === "list-item" && block.listKind === "bullet" &&
+      !TRUE_BULLET_PATTERN.test(block.items[0]?.str.trimStart() ?? "") && monoCode(block)
+    ) {
+      return [{ items: block.items, type: "code-block" as const }];
+    }
     if (block.type !== "paragraph") return [block];
 
-    // Check for table first (tables take priority over code blocks). Two
+    // Code first for blocks in a real monospace font: aligned code is not a table.
+    if (monoCode(block)) return [{ ...block, type: "code-block" as const }];
+
+    // Tables take priority over code blocks, except for blocks in a real monospace font. Two
     // lines of a formula can line up by chance, so a formula needs three rows.
     const layout = detectTableLayout(block.items);
     if (layout && "rows" in layout && (!block.math || layout.rows.length >= 3)) {
@@ -2312,7 +2388,7 @@ function detectTablesAndCode(
     if (layout && "columns" in layout && !block.math) return layout.columns.map((items) => ({ ...block, items }));
 
     // Check for code block
-    if (isCodeBlock(block.items, codeFonts)) {
+    if (isCodeBlock(block.items, codeFonts, { bodyMonospace })) {
       return [{ ...block, type: "code-block" as const }];
     }
 
@@ -2773,35 +2849,85 @@ function assembleBlockText(
   return out.trim();
 }
 
+/** Lines of a code block, each sorted left to right. Same line rule as before, plus a page change. */
+function codeLines(items: ExtractedItem[]): ExtractedItem[][] {
+  const lines: ExtractedItem[][] = [];
+  let prev: ExtractedItem | null = null;
+  for (const item of items) {
+    // The end-of-line flag follows the order the PDF draws in. A table drawn
+    // column by column has it after every cell, so an item further right on
+    // the same baseline is still on the same line.
+    const sameRow =
+      prev !== null && Math.abs(item.y - prev.y) <= Math.max(prev.height, 1) * 0.1 && item.x >= prev.x + prev.width;
+    const newLine =
+      !prev ||
+      item.page !== prev.page ||
+      Math.abs(item.y - prev.y) > prev.height * 0.5 ||
+      (prev.hasEOL && !sameRow);
+    if (newLine) lines.push([item]);
+    else lines[lines.length - 1]?.push(item);
+    prev = item;
+  }
+  return lines.map((line) => [...line].sort((a, b) => a.x - b.x));
+}
+
+/** Width of one character column in points. */
+function codeCharWidth(items: ExtractedItem[]): number {
+  const sizes = items.map((i) => i.fontSize).sort((a, b) => a - b);
+  const size = sizes[Math.floor(sizes.length / 2)] ?? 10;
+  const widths = items
+    .filter((i) => i.str.length >= 2 && i.width > 0)
+    .map((i) => i.width / i.str.length)
+    .sort((a, b) => a - b);
+  const measured = widths[Math.floor(widths.length / 2)];
+  // 0.6 em is the Courier width. Fall back to it when nothing can be measured or the
+  // measurement is not believable for a text font.
+  if (measured === undefined || measured < size * 0.3 || measured > size * 0.9) return size * 0.6;
+  return measured;
+}
+
+/** True when at least 80% of the characters are in a monospace font. */
+function mostlyMonospace(items: ExtractedItem[]): boolean {
+  let mono = 0;
+  let total = 0;
+  for (const item of items) {
+    total += item.str.length;
+    if (item.monospace ?? isMonospace(item.fontName)) mono += item.str.length;
+  }
+  return total > 0 && mono / total >= 0.8;
+}
+
 function codeBlockToMarkdown(
   block: Block,
   ctx: RenderContext,
 ): string {
-  // Assemble raw text preserving line breaks, without inline formatting
-  const lines: string[] = [];
-  let currentLine = "";
-  let prevItem: ExtractedItem | null = null;
+  // Assemble raw text preserving line breaks, without inline formatting.
+  // Indentation and spacing are rebuilt from the x position of each item.
+  const lines = codeLines(block.items);
+  const charWidth = codeCharWidth(block.items);
+  let minX = Infinity; // a loop, not Math.min(...items): spreading a huge array overflows the stack
+  for (const item of block.items) if (item.x < minX) minX = item.x;
+  const grid = mostlyMonospace(block.items);
+  const column = (item: ExtractedItem): number =>
+    Math.max(0, Math.min(200, Math.round((item.x - minX) / charWidth)));
 
-  for (const item of block.items) {
-    if (prevItem) {
-      const yGap = Math.abs(item.y - prevItem.y);
-      const isNewLine = yGap > prevItem.height * 0.5 || prevItem.hasEOL;
-      if (isNewLine) {
-        lines.push(currentLine);
-        currentLine = item.str;
-      } else {
-        currentLine += separatorBetween(prevItem, item) + item.str;
+  const text = lines.map((line) => {
+    let out = "";
+    let prev: ExtractedItem | null = null;
+    for (const item of line) {
+      const col = column(item);
+      if (!prev) out = " ".repeat(col) + item.str;
+      else {
+        const sep = separatorBetween(prev, item);
+        // Items that touch stay joined: a rounded column must not split a token.
+        if (grid && sep !== "" && col > out.length) out = out.padEnd(col) + item.str;
+        else out += sep + item.str;
       }
-    } else {
-      currentLine = item.str;
+      prev = item;
     }
-    prevItem = item;
-  }
-  if (prevItem) {
-    lines.push(currentLine);
-  }
-
-  return "```\n" + lines.join("\n") + "\n```";
+    return out.trimEnd();
+  });
+  return "```\n" + text.join("\n") + "\n```";
 }
 
 function blocksToMarkdown(
@@ -2916,14 +3042,16 @@ function blockToMarkdown(
 /** A list item's Markdown; a TOC block becomes one item per entry. */
 function listItemToMarkdown(block: Block, text: string): string {
   if (block.toc) return tocToMarkdown(text);
-  // A bracketed label ("[12] Author…") stays in the text: in-text citations
-  // point at it, and a Markdown list cannot carry it as a marker.
-  const cleaned = collapseLeaders(text)
-    .replace(BULLET_PATTERN, "")
-    .replace(NUMBERED_PATTERN, "")
-    .replace(LETTER_LIST_PATTERN, "")
-    .trim();
-  return `${block.listMarker} ${escapeLineStart(cleaned)}`;
+  // At most one marker is removed. A label ("a)", "[12]") stays in the text:
+  // in-text references point at it, and a Markdown list cannot carry it as a marker.
+  // The text is already escaped, so a star bullet arrives as "\* item": read it as the marker it is.
+  const collapsed = collapseLeaders(text).replace(/^\\\*(?=\s)/, "*");
+  const marker = matchListMarker(collapsed);
+  let rest = marker ? collapsed.slice(marker.length).trim() : collapsed.trim();
+  // After a removed bullet the text may itself start like an ordered-list marker ("1. First").
+  // "- 1. First" is a list inside a list in CommonMark, so escape the delimiter.
+  if (marker?.kind === "bullet") rest = rest.replace(/^(\d{1,9})([.)])(?=\s)/, "$1\\$2");
+  return `${block.listMarker} ${escapeLineStart(rest)}`;
 }
 
 function pageRangeForBlocks(blocks: Block[]): { pageStart: number; pageEnd: number } {
@@ -3815,7 +3943,7 @@ async function convertDocument(
   const ctx: RenderContext = { linkMap, hyphenVocab: buildHyphenVocabulary(reordered) };
 
   // Post-process: detect tables and code blocks
-  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);
+  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap, fonts.bodyMonospace);
 
   options?.onProgress?.({
     stage: "assembling",

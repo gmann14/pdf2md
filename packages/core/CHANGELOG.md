@@ -53,6 +53,22 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   hyphen are joined back together.
 - **Code blocks come from real monospace fonts.** URLs, date-format labels and
   captions or formulas in ordinary fonts are no longer fenced.
+- **Output change:** code blocks keep indentation and column spacing. Each line
+  is indented by its x position relative to the block's left edge, and wide
+  gaps inside a line of monospace text are kept (ASCII boxes, trailing comments).
+- **Output change:** list labels such as `a)` and `[3]` are kept; `12)` keeps
+  its bracket; initials (`J. K. Rowling`) and text after a bullet (`A. Smith`,
+  `1. First`) are no longer removed as a second marker.
+- **Output change:** a leading minus sign or dash without a space after it
+  (`-5.2%`, `--` comments) is no longer a bullet, and `* item` is a bullet.
+  An em dash never starts a list item.
+- **Output change:** blocks of two or more lines in a monospace font are fenced
+  as code unless they read as sentences, in a document whose body font is not
+  monospace. A single line is fenced when it starts with a shell prompt.
+- **Output change:** aligned code in a monospace font is fenced, not turned into
+  a table, and a dash-marked line of monospace code is not a list item. A
+  table typed in a monospace font inside a proportional document is now fenced
+  with its columns aligned.
 - **Table cells.** A lone `$ € £ ¥` joins the number after it and a lone `%`
   the number before it. Rows with fewer cells are kept, tables split by a gap
   are joined, empty columns are dropped, and `|` inside a cell is escaped.
@@ -116,6 +132,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   item. It was read as a formula: the bullet was printed as text and numbered
   items ran together in one paragraph. A line that opens with a hyphen or a
   middle dot can still be a formula.
+- A line that starts with a dash and a very long run of spaces no longer takes
+  quadratic time to classify (the bullet pattern backtracked in its lookahead).
+- A monospace table that the PDF draws column by column keeps each row on one
+  line of its code block. Every cell used to land on a line of its own.
+- A block with a web address and one very long token no longer takes quadratic
+  time in the code check.
 - **Body-size bold headings.** A line set in a real bold font at about the body
   size (read from the PDF's font names) is a heading, split from the paragraph
   under it, as in CDC and government reports. Bold table rows, small bold
