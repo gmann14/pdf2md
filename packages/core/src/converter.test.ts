@@ -85,6 +85,15 @@ describe("isMonospace", () => {
 // cleanText
 // ---------------------------------------------------------------------------
 describe("cleanText", () => {
+  it("writes Kangxi radicals as ordinary Han characters and maps U+2ED4 (TX-10)", () => {
+    expect(cleanText("\u2F0A")).toBe("\u5165"); // Kangxi "enter" -> 入
+    expect(cleanText("\u2F64")).toBe("\u7528"); // Kangxi 用
+    expect(cleanText("\u2ED4")).toBe("\u95E8"); // simplified gate radical -> 门
+    expect(cleanText("\u2F00\u2FD5")).toBe("\u4E00\u9FA0"); // first and last Kangxi radicals
+    expect(cleanText("\u3220")).toBe("\u3220"); // a circled ideograph stays as the PDF has it
+    expect(cleanText("\uFF21\u2460")).toBe("\uFF21\u2460"); // fullwidth letters and circled numbers stay
+  });
+
   it("replaces common ligatures", () => {
     expect(cleanText("ﬁnd the ﬂow of ﬀects")).toBe("find the flow of ffects");
     expect(cleanText("oﬃce and aﬄuent")).toBe("office and affluent");

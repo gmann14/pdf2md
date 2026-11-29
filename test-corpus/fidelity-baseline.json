@@ -219,7 +219,7 @@
     "unsupportedLinks": 0
   },
   "multilingual-udhr-chinese.pdf": {
-    "wordRecall": 0.9948,
+    "wordRecall": 1,
     "numericRecall": 1,
     "spaceBeforePunctPer10k": 0,
     "wordPrecision": 1,
