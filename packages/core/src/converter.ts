@@ -7,6 +7,8 @@ import type {
 } from "pdfjs-dist/types/src/display/api";
 import { isNode } from "./env.js";
 import { escapeLineStart, escapeMarkdownText, type EscapeContext } from "./escape.js";
+import { remapGlyphs } from "./glyph-maps.js";
+import { drawnGlyphs, placeHiddenGlyphs, type DrawnGlyph, type HiddenPatch } from "./hidden-glyphs.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { initPdfWorker } from "./pdf-worker.js";
 import type {
@@ -29,8 +31,17 @@ import {
   segmentsFromOperatorList,
   type Grid,
   type GridText,
+  type OperatorList,
   type Segment,
 } from "./rulings.js";
+import {
+  classifyPage,
+  countCharacters,
+  describePages,
+  garbledPagesMessage,
+  type PageFacts,
+  type PageStatus,
+} from "./page-status.js";
 import {
   cleanText,
   detectTable,
@@ -52,10 +63,22 @@ import {
   collapseLeaders,
   BROKEN_WORD_END,
   isTextColumn,
+  markUnmappedGlyphs,
+  markPrivateUse,
+  NEEDS_FONT_LOOKUP,
+  replaceByGlyphNames,
 } from "./detection.js";
 import { isMathLine, orderMathItems } from "./maths.js";
 
 import { FORM_FONT, FORM_MARK_FONT, isFormFont, readWidgets, widgetItems, type FormWidget } from "./form-fields.js";
+
+/**
+ * MathTime fonts (MT2MIT, MT2MIS, MT2SYT). One textbook's PDF has a wrong
+ * character map for them: "=" reads as "D", "+" as "C", "(" as "." and ")" as "/".
+ */
+const WRONG_MAP_MATH_FONT = /^MT2(?:MI|SY)/;
+/** A maths font needs this many characters on a page before its lack of = + ( ) means anything. */
+const WRONG_MAP_MIN_CHARS = 10;
 
 // ---------------------------------------------------------------------------
 // Internal types
@@ -99,6 +122,8 @@ export interface FontStyle {
 /** Style of a resolved PDF font, monospace included. */
 interface ResolvedFont extends FontStyle {
   monospace: boolean;
+  /** Real font name without the subset prefix; empty when the font has none. */
+  name: string;
 }
 
 interface AnnotationLink {
@@ -143,6 +168,16 @@ interface ExtractedPage {
   rulings: Segment[];
   /** The page had too many drawn paths to look for ruled tables. */
   rulingsSkipped: boolean;
+  /** Non-white-space characters in the text layer, before headers and footers are stripped. */
+  charCount: number;
+  /** Of those, the unreadable ones (U+FFFD, private use, control codes). */
+  badCharCount: number;
+  /** Glyphs with no Unicode mapping, shown as U+FFFD. */
+  lostGlyphs: number;
+  /** Where they were lost, by real font name (only fonts whose name could be read). */
+  lostByFont: Map<string, number>;
+  /** Glyphs the text layer does not hold at all (see `HiddenGlyphs`). */
+  hidden: HiddenGlyphs;
 }
 
 // ---------------------------------------------------------------------------
@@ -263,6 +298,15 @@ export function fontStyleFromName(name: string): FontStyle {
   return { bold: BOLD_FONT_NAME.test(base), italic: ITALIC_FONT_NAME.test(base) };
 }
 
+/** The real name of a PDF.js font, without the subset prefix, once the page's operator list is built. */
+function fontRealName(page: PDFPageProxy, fontId: string): string | undefined {
+  if (!page.commonObjs.has(fontId)) return undefined;
+  const font: unknown = page.commonObjs.get(fontId);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name } = font as { name?: unknown };
+  return typeof name === "string" && name !== "" ? name.replace(/^[A-Z]{6}\+/, "") : undefined;
+}
+
 /**
  * Resolve a PDF.js font id (e.g. "g_d0_f3") to its style. The font object is
  * only on `commonObjs` once the page's operator list has been built.
@@ -283,6 +327,7 @@ function resolveFontStyle(page: PDFPageProxy, fontId: string): ResolvedFont | un
     bold: fromName.bold || bold === true,
     italic: fromName.italic || italic === true,
     monospace: (realName !== "" && isMonospace(realName)) || fixedPitch === true,
+    name: realName,
   };
 }
 
@@ -357,6 +402,93 @@ function readingFrame(turn: 0 | 1 | 2 | 3, width: number, height: number): (x: n
   }
 }
 
+/** A font as far as glyph recovery needs it: its real name and its code-to-glyph-name list. */
+interface PageFont {
+  name: string;
+  differences: readonly unknown[];
+}
+
+/**
+ * Glyphs a page draws at a code that PDF.js reads as white space (tab, line
+ * feed, vertical tab, form feed, carriage return), where the font's glyph name
+ * says it is printable ("three.tab" at code 13). PDF.js turns each into a space
+ * or drops it, so the text layer never holds it and it cannot be marked there.
+ */
+interface HiddenGlyphs {
+  count: number;
+  /** By real font name (only fonts whose name could be read). */
+  byFont: Map<string, number>;
+  /** What the glyphs are: "3", "9". */
+  texts: Set<string>;
+}
+
+const noHiddenGlyphs = (): HiddenGlyphs => ({ count: 0, byFont: new Map(), texts: new Set() });
+
+/** The font fields glyph recovery reads, from a PDF.js font object. */
+function pageFontOf(page: PDFPageProxy, id: string): PageFont | undefined {
+  if (!page.commonObjs.has(id)) return undefined;
+  const font: unknown = page.commonObjs.get(id);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name, differences } = font as { name?: unknown; differences?: unknown };
+  return {
+    name: typeof name === "string" ? name.replace(/^[A-Z]{6}\+/, "") : "",
+    differences: Array.isArray(differences) ? differences : [],
+  };
+}
+
+/** Sum up the hidden glyphs that could not be put back into the text. */
+function summariseHidden(glyphs: readonly DrawnGlyph[], placed: ReadonlySet<DrawnGlyph>): HiddenGlyphs {
+  const hidden = noHiddenGlyphs();
+  for (const glyph of glyphs) {
+    if (glyph.hidden === undefined || placed.has(glyph)) continue;
+    hidden.count++;
+    hidden.texts.add(glyph.hidden);
+    if (glyph.fontName) hidden.byFont.set(glyph.fontName, (hidden.byFont.get(glyph.fontName) ?? 0) + 1);
+  }
+  return hidden;
+}
+
+/**
+ * Read the real names and glyph-name lists of the given fonts of a page, and
+ * put back the glyphs the text layer does not hold (see `hidden-glyphs.ts`);
+ * `hidden` counts the ones that could not be placed. The font objects are only
+ * on `commonObjs` once the page's operator list is built, so the caller passes
+ * that list (`readOperatorList`). Callers ask only for pages that have suspect
+ * characters. Returns nothing when there is nothing to ask or the operator
+ * list failed (the characters are then reported without names).
+ */
+async function readPageFonts(
+  page: PDFPageProxy,
+  ops: OperatorList | null,
+  fontIds: ReadonlySet<string>,
+  textItems: readonly TextItem[],
+): Promise<{ fonts: Map<string, PageFont>; hidden: HiddenGlyphs; patches: Map<TextItem, HiddenPatch> }> {
+  const fonts = new Map<string, PageFont>();
+  let hidden = noHiddenGlyphs();
+  let patches = new Map<TextItem, HiddenPatch>();
+  if (fontIds.size === 0 || ops === null) return { fonts, hidden, patches };
+  try {
+    const { OPS } = await getPdfjs();
+    const glyphs = drawnGlyphs(
+      ops,
+      { setFont: OPS.setFont, showText: OPS.showText, beginAnnotation: OPS.beginAnnotation, endAnnotation: OPS.endAnnotation },
+      (id) => pageFontOf(page, id),
+    );
+    if (glyphs.some((glyph) => glyph.hidden !== undefined)) {
+      const result = placeHiddenGlyphs(textItems, glyphs);
+      if (result) patches = result.patches;
+      hidden = summariseHidden(glyphs, result?.placed ?? new Set());
+    }
+  } catch {
+    return { fonts, hidden: noHiddenGlyphs(), patches: new Map() };
+  }
+  for (const id of fontIds) {
+    const font = pageFontOf(page, id);
+    if (font) fonts.set(id, font);
+  }
+  return { fonts, hidden, patches };
+}
+
 async function extractPageItems(
   page: PDFPageProxy,
   pageNum: number,
@@ -372,8 +504,28 @@ async function extractPageItems(
   const turn = pageTextTurn(textContent.items.filter(isTextItem));
   const frame = readingFrame(turn, viewport.width, viewport.height);
 
+  // Fonts are looked up only on pages with control characters (unmapped glyphs).
+  const suspectFonts = new Set<string>();
+  for (const item of textContent.items) {
+    if (isTextItem(item) && NEEDS_FONT_LOOKUP.test(item.str)) suspectFonts.add(item.fontName);
+  }
+  // One operator list for the page: glyph recovery reads it here, ruled tables at the end.
+  const ops = await readOperatorList(page);
+  const { fonts: pageFonts, hidden, patches } = await readPageFonts(
+    page,
+    ops,
+    suspectFonts,
+    textContent.items.filter(isTextItem),
+  );
+
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
+  let charCount = 0;
+  let badCharCount = 0;
+  let lostGlyphs = 0;
+  const lostByFont = new Map<string, number>();
+  // An item whose patch says the next item follows it with nothing between.
+  let touching: ExtractedItem | null = null;
   for (const item of textContent.items) {
     if (!isTextItem(item)) {
       if (item.type === "beginMarkedContentProps" && item.id) {
@@ -386,10 +538,30 @@ async function extractPageItems(
       continue;
     }
 
-    if (item.str.trim() === "") {
+    // Read glyph names first, then show what is still unmapped as U+FFFD.
+    // Glyphs the text layer does not hold come back first.
+    const patch = patches.get(item);
+    const raw = patch?.str ?? item.str;
+    const font = pageFonts.get(item.fontName);
+    let named = font ? replaceByGlyphNames(raw, font.differences) : raw;
+    if (font?.name && NEEDS_FONT_LOOKUP.test(named)) named = remapGlyphs(font.name, named);
+    const unmapped = markUnmappedGlyphs(named);
+    // cleanText maps the known Symbol bullets and drops bracket pieces; private-use characters left are lost.
+    const privateUse = markPrivateUse(cleanText(unmapped.text));
+    const text = privateUse.text;
+    const lost = unmapped.lost + privateUse.lost;
+    if (lost > 0) {
+      lostGlyphs += lost;
+      if (font?.name) lostByFont.set(font.name, (lostByFont.get(font.name) ?? 0) + lost);
+    }
+    const counts = countCharacters(text);
+    charCount += counts.charCount;
+    badCharCount += counts.badCharCount;
+
+    if (raw.trim() === "") {
       // Whitespace-only runs are dropped, but they mark a word break.
       const prev = items[items.length - 1];
-      if (prev && item.str.length > 0) prev.spaceAfter = true;
+      if (prev && raw.length > 0) prev.spaceAfter = true;
       continue;
     }
 
@@ -400,16 +572,25 @@ async function extractPageItems(
       turn === 0 ? Math.abs(item.transform[3]) : Math.hypot(item.transform[2], item.transform[3]);
     // PDF coordinates are bottom-up; invert to top-down, then into the
     // page's reading frame.
-    const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
+    // A glyph that was put back widens the item by about one character (and moves its start on an upright page).
+    const charWidth = patch ? item.width / Math.max(1, Array.from(item.str).length) : 0;
+    const lead = patch && turn === 0 ? patch.lead * charWidth : 0;
+    const [x, y] = frame(item.transform[4] - lead, viewport.height - item.transform[5]);
     // Text turned against the page: keep where its middle really is, so a
     // ruled table puts it in the cell it is drawn in.
     const middle = itemTextTurn(item.transform) !== turn ? itemCentre(item) : null;
 
+    // The item before ran straight into this one (a glyph was put back at its end): close the gap.
+    if (touching && turn === 0 && x > touching.x && Math.abs(y - touching.y) < Math.max(touching.height, 1) * 0.5) {
+      touching.width = x - touching.x;
+    }
+    touching = null;
+
     items.push({
-      str: cleanText(item.str),
+      str: text,
       x,
       y,
-      width: item.width,
+      width: patch ? item.width + lead + patch.trail * charWidth : item.width,
       height: turn === 0 ? item.height || fontSize : fontSize,
       fontSize,
       fontName: item.fontName,
@@ -418,6 +599,7 @@ async function extractPageItems(
       structIds: markedContentStack.filter(Boolean),
       ...(middle ? { centre: frame(middle[0], viewport.height - middle[1]) } : {}),
     });
+    if (patch?.touchesNext) touching = items[items.length - 1];
   }
 
   const links: AnnotationLink[] = [];
@@ -436,8 +618,33 @@ async function extractPageItems(
   }
 
   const fields = formFields ? readWidgets(annotations, frame, viewport.height, pageNum) : [];
-  const { segments, skipped } = await readRulings(page, frame, viewport.height);
-  return { items, links, fields, structTree, rulings: segments, rulingsSkipped: skipped };
+  const { segments, skipped } = await readRulings(ops, frame, viewport.height);
+  return {
+    items,
+    links,
+    fields,
+    structTree,
+    rulings: segments,
+    rulingsSkipped: skipped,
+    charCount,
+    badCharCount,
+    lostGlyphs,
+    lostByFont,
+    hidden,
+  };
+}
+
+/**
+ * The page's operator list (its drawing operations), or null when it cannot be
+ * built. Built once per page: ruled tables and glyph recovery both read it, and
+ * building it is also what puts the page's font objects on `commonObjs`.
+ */
+async function readOperatorList(page: PDFPageProxy): Promise<OperatorList | null> {
+  try {
+    return await page.getOperatorList();
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -446,12 +653,13 @@ async function extractPageItems(
  * the page's drawing gives no lines: a table lost is better than a page lost.
  */
 async function readRulings(
-  page: PDFPageProxy,
+  list: OperatorList | null,
   frame: (x: number, y: number) => [number, number],
   pageHeight: number,
 ): Promise<{ segments: Segment[]; skipped: boolean }> {
+  if (list === null) return { segments: [], skipped: false };
   try {
-    const [pdfjs, list] = await Promise.all([getPdfjs(), page.getOperatorList()]);
+    const pdfjs = await getPdfjs();
     const { segments, skipped } = segmentsFromOperatorList(list, pdfjs.OPS);
     const moved = segments.map((s): Segment => {
       const [ax, ay] = frame(s.x1, pageHeight - s.y1);
@@ -480,8 +688,15 @@ async function resolveFonts(
   doc: PDFDocumentProxy,
   items: ExtractedItem[],
   signal?: AbortSignal,
-): Promise<{ styles: Map<string, ResolvedFont>; errors: string[]; bodyMonospace?: boolean }> {
+): Promise<{
+  styles: Map<string, ResolvedFont>;
+  names: Map<string, string>;
+  errors: string[];
+  bodyMonospace?: boolean;
+}> {
   const styles = new Map<string, ResolvedFont>();
+  // Real names of every font seen on a page that was read, the body font included.
+  const names = new Map<string, string>();
   const candidates = items.filter(hasLetter);
   const chars = new Map<string, number>();
   for (const item of candidates) {
@@ -491,7 +706,8 @@ async function resolveFonts(
   // The body font is resolved too, for one fact: whether it is monospace.
   // It is then dropped from `styles`, so it is still taken as regular.
   const needed = new Set(chars.keys());
-  if (needed.size <= 1) return { styles, errors: [] };
+  // A single font has no style to tell apart. Its name is still read below.
+  if (needed.size <= 1) needed.clear();
 
   const fontsByPage = new Map<number, Set<string>>();
   for (const item of items) {
@@ -525,6 +741,12 @@ async function resolveFonts(
       for (const id of fonts) {
         const style = resolveFontStyle(page, id);
         if (style) styles.set(id, style);
+        if (style?.name) names.set(id, style.name);
+      }
+      // The body font's name is free when this page uses it.
+      if (bodyFont !== undefined && !names.has(bodyFont)) {
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
       }
     } catch (err) {
       throwIfCancelled(signal);
@@ -537,11 +759,30 @@ async function resolveFonts(
 
   const bodyMonospace = bodyFont !== undefined ? styles.get(bodyFont)?.monospace : undefined;
   if (bodyFont !== undefined) styles.delete(bodyFont);
+
+  // A font that is the only one (or on no read page) still needs its name, for
+  // the maths-font check. One operator list at most.
+  if (bodyFont !== undefined && !names.has(bodyFont)) {
+    const first = candidates.find((item) => item.fontName === bodyFont);
+    if (first) {
+      throwIfCancelled(signal);
+      try {
+        const page = await abortable(doc.getPage(first.page), signal);
+        await abortable(page.getOperatorList(), signal);
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
+      } catch {
+        // No name: the check that needs it is skipped for this font.
+        throwIfCancelled(signal);
+      }
+    }
+  }
+
   for (const item of items) {
     const style = styles.get(item.fontName);
     if (style) item.monospace = style.monospace;
   }
-  return { styles, errors, bodyMonospace };
+  return { styles, names, errors, bodyMonospace };
 }
 
 /**
@@ -4024,6 +4265,14 @@ async function convertDocument(
   // Ruled tables: their text is kept out of allItems (see findLatticeTables).
   const latticeItems: ExtractedItem[] = [];
   const latticeTables: LatticeTable[] = [];
+  // Facts for the page status of each selected page that was read.
+  const pageFacts = new Map<number, PageFacts>();
+  // Glyphs with no Unicode mapping, per selected page that lost any.
+  const lostOnPage = new Map<number, number>();
+  const lostByFont = new Map<string, number>();
+  // Glyphs at white-space codes, which the text layer does not hold, per selected page.
+  const hiddenOnPage = new Map<number, number>();
+  const hiddenTotals = noHiddenGlyphs();
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -4037,7 +4286,7 @@ async function convertDocument(
     try {
       const page = await abortable(doc.getPage(i), signal);
       const extracted = await abortable(extractPageItems(page, i, formFields), signal);
-      const { links, fields, structTree } = extracted;
+      const { links, fields, structTree, charCount, badCharCount, lostGlyphs, lostByFont: pageLost, hidden } = extracted;
       if (extracted.rulingsSkipped && selectedSet.has(i)) {
         messages.push({
           code: "table_fallback",
@@ -4057,6 +4306,16 @@ async function convertDocument(
         allLinks.push(...links);
         for (const field of fields) allFields.push(field);
         structTrees.push(structTree);
+        pageFacts.set(i, { charCount, badShare: charCount > 0 ? badCharCount / charCount : 0 });
+        if (lostGlyphs > 0) {
+          lostOnPage.set(i, lostGlyphs);
+          for (const [name, n] of pageLost) lostByFont.set(name, (lostByFont.get(name) ?? 0) + n);
+        }
+        if (hidden.count > 0) {
+          hiddenOnPage.set(i, hidden.count);
+          for (const [name, n] of hidden.byFont) hiddenTotals.byFont.set(name, (hiddenTotals.byFont.get(name) ?? 0) + n);
+          for (const text of hidden.texts) hiddenTotals.texts.add(text);
+        }
       }
     } catch (err) {
       // A page that failed because of a cancel is not a parse warning.
@@ -4091,6 +4350,54 @@ async function convertDocument(
         processingMs: performance.now() - startTime,
       },
     };
+  }
+
+  // Page status (AP-13). Context pages are not selected, and a page that
+  // failed to parse has its own warning, so neither gets an entry.
+  const pageStatus: PageStatus[] = [];
+  for (const pageNumber of selected) {
+    const facts = pageFacts.get(pageNumber);
+    if (!facts) continue;
+    pageStatus.push({ pageNumber, status: classifyPage(facts), charCount: facts.charCount });
+  }
+  const garbledPages = pageStatus.filter((p) => p.status === "garbled").map((p) => p.pageNumber);
+  if (garbledPages.length > 0) {
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: garbledPagesMessage(garbledPages),
+    });
+  }
+
+
+  // Glyphs with no Unicode mapping (TX-2). A page already called garbled has
+  // its own message.
+  const garbledSet = new Set(garbledPages);
+  const lostPages = [...lostOnPage.keys()].filter((p) => !garbledSet.has(p));
+  if (lostPages.length > 0) {
+    const n = lostPages.reduce((sum, p) => sum + (lostOnPage.get(p) ?? 0), 0);
+    const fonts = [...lostByFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} on ${describePages(lostPages)} ${n === 1 ? "has" : "have"} no Unicode mapping in the PDF's font${fontNote} and ${n === 1 ? "is" : "are"} shown as U+FFFD (\uFFFD). The PDF does not say what they are; only OCR (reading the page as an image) can recover them.`,
+    });
+  }
+
+  // Glyphs at codes PDF.js reads as white space (TX-2): they are not in the
+  // text at all, so say how many and where.
+  if (hiddenOnPage.size > 0) {
+    const pages = [...hiddenOnPage.keys()];
+    const n = [...hiddenOnPage.values()].reduce((sum, count) => sum + count, 0);
+    const fonts = [...hiddenTotals.byFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    const texts = [...hiddenTotals.texts].sort().slice(0, 12).join(" ");
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} (${texts}) on ${describePages(pages)} ${n === 1 ? "is" : "are"} missing from the output. The PDF's font${fontNote} keeps ${n === 1 ? "it" : "them"} at a code that is read as white space, so ${n === 1 ? "it" : "each"} came out as a space or as nothing. Check the numbers on ${pages.length === 1 ? "this page" : "these pages"} against the PDF.`,
+    });
   }
 
   options?.onProgress?.({
@@ -4129,6 +4436,36 @@ async function convertDocument(
   for (const message of fonts.errors) {
     messages.push({ code: "parse_failed", severity: "warning", message });
   }
+
+  // Maths fonts whose character map is known to be wrong in some files (TX-3).
+  const mathPages = new Map<string, Set<number>>();
+  const mathText = new Map<string, string[]>();
+  for (const item of reordered) {
+    const name = fonts.names.get(item.fontName);
+    if (!name || !WRONG_MAP_MATH_FONT.test(name)) continue;
+    const key = `${name}\u0000${item.page}`;
+    const parts = mathText.get(key) ?? [];
+    parts.push(item.str);
+    mathText.set(key, parts);
+  }
+  for (const [key, parts] of mathText) {
+    const text = parts.join("");
+    if (text.length < WRONG_MAP_MIN_CHARS || /[=+()]/.test(text)) continue;
+    const [name, page] = key.split("\u0000");
+    const set = mathPages.get(name) ?? new Set<number>();
+    set.add(Number(page));
+    mathPages.set(name, set);
+  }
+  if (mathPages.size > 0) {
+    const names = [...mathPages.keys()];
+    const pages = [...new Set([...mathPages.values()].flatMap((set) => [...set]))];
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `The maths font${names.length === 1 ? "" : "s"} ${names.join(", ")} ${names.length === 1 ? "is" : "are"} used on ${describePages(pages)} and no = + ( ) appears in ${names.length === 1 ? "it" : "them"}. In some files with ${names.length === 1 ? "this font" : "these fonts"} these signs come out as D, C, . and /, so the formulas on ${pages.length === 1 ? "this page" : "these pages"} may have wrong letters. Check them against the page.`,
+    });
+  }
+
   const boldFonts = new Set([...fonts.styles].filter(([, style]) => style.bold).map(([id]) => id));
 
   // Form field values join the items here, after fonts are resolved: their
@@ -4136,8 +4473,8 @@ async function convertDocument(
   // `boldFonts` is built, so a lone bold value is not read as a heading.
   const formItems = widgetItems(allFields, reordered, profile.bodySize);
   if (formItems.length > 0) {
-    fonts.styles.set(FORM_FONT, { bold: true, italic: false, monospace: false });
-    fonts.styles.set(FORM_MARK_FONT, { bold: false, italic: false, monospace: false });
+    fonts.styles.set(FORM_FONT, { bold: true, italic: false, monospace: false, name: "" });
+    fonts.styles.set(FORM_MARK_FONT, { bold: false, italic: false, monospace: false, name: "" });
   }
   const withFields = formItems.length > 0 ? [...reordered, ...formItems] : reordered;
 
@@ -4246,5 +4583,7 @@ async function convertDocument(
     structured,
     chunks,
     pages: options?.perPage ? pages : undefined,
+    // Only when some page is not plain text, so ordinary results do not grow.
+    pageStatus: pageStatus.some((p) => p.status !== "text") ? pageStatus : undefined,
   };
 }

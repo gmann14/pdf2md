@@ -2,7 +2,8 @@
 /**
  * Text-fidelity checks (no ground truth needed).
  *
- * Compares pdf2md's Markdown with the raw PDF.js text layer of the same PDF:
+ * Compares pdf2md's Markdown with the raw PDF.js text layer of the same PDF
+ * (glyphs PDF.js cannot read are read from the font's glyph names, see glyph-text.ts):
  *
  * - word recall: multiset overlap of word tokens (letters/digits, NFKC, lowercased);
  *   words hyphenated across a line break in the text layer count as one word
@@ -37,6 +38,7 @@ import { getPdfjs } from "../packages/core/src/pdf-compat";
 import { meanPageNid } from "../eval/metrics/text";
 import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
+import { CONTROL_CODE, readGlyphText, type FontFacts, type LayerItem } from "./glyph-text";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -459,9 +461,10 @@ export function countSpaceBeforePunct(markdown: string): number {
 
 /**
  * Characters PDF.js could not turn into text: control codes and U+FFFD
- * (`unreadable`) and private-use characters (`privateUse`). The converter reads
- * some of them from the font (digits, letters, symbols), so the output may hold
- * text for them that the text layer does not (see `unreadableGlyphCost`).
+ * (`unreadable`) and private-use characters (`privateUse`). `extractTextLayer`
+ * has already read the control codes the font names, so what is counted here
+ * is what nothing in the PDF names. The converter may still hold text for some
+ * of them from its own tables (private-use symbols); that text counts as extra.
  */
 const UNREADABLE_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFFFD]/g;
 const PRIVATE_USE_GLYPH = /[\uE000-\uF8FF]/g;
@@ -661,10 +664,28 @@ export function joinRawItems(items: RawItem[]): string {
   return out;
 }
 
+/** What the oracle reads of a font PDF.js has loaded. The fonts of a page are there once its operator list is built. */
+function fontFacts(objs: { has(id: string): boolean; get(id: string): unknown }, id: string): FontFacts | undefined {
+  if (!objs.has(id)) return undefined;
+  const font: unknown = objs.get(id);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { differences, fontMatrix } = font as { differences?: unknown; fontMatrix?: unknown };
+  const unit: unknown = Array.isArray(fontMatrix) ? fontMatrix[0] : undefined;
+  return { names: Array.isArray(differences) ? differences : [], unit: typeof unit === "number" && unit > 0 ? unit : 0.001 };
+}
+
+/**
+ * The text layer the output is checked against. It is the raw PDF.js text
+ * layer, except that glyphs PDF.js could not read are read from the PDF where
+ * the PDF says what they are (see `glyph-text.ts`). Text the converter recovers
+ * the same way is then source text: dropping it costs recall, and inventing it
+ * costs precision.
+ */
 export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
-  const { getDocument } = await getPdfjs();
+  const { getDocument, OPS } = await getPdfjs();
   // Always hand PDF.js its own copy: it may detach the buffer it is given.
-  const doc = await getDocument({ data: new Uint8Array(data), useSystemFonts: true }).promise;
+  // `fontExtraProperties` makes PDF.js keep each font's code-to-glyph-name list.
+  const doc = await getDocument({ data: new Uint8Array(data), useSystemFonts: true, fontExtraProperties: true }).promise;
   const pages: TextLayerPage[] = [];
   try {
     for (let i = 1; i <= doc.numPages; i++) {
@@ -677,8 +698,25 @@ export async function extractTextLayer(data: Uint8Array): Promise<TextLayer> {
       const items: RawItem[] = [];
       // Centre of each item in PDF user space, the space annotation rectangles are in.
       const centres: Array<[number, number]> = [];
+      let textItems: LayerItem[] = [];
       for (const raw of content.items) {
-        if (!("str" in raw)) continue;
+        if ("str" in raw) textItems.push({ str: raw.str, fontName: raw.fontName, transform: raw.transform as number[], width: raw.width, height: raw.height, hasEOL: raw.hasEOL });
+      }
+      // Only a page with unread glyphs pays for an operator list.
+      if (textItems.some((item) => CONTROL_CODE.test(item.str))) {
+        try {
+          const ops = await page.getOperatorList();
+          textItems = readGlyphText(
+            textItems,
+            ops,
+            { setFont: OPS.setFont, showText: OPS.showText, beginAnnotation: OPS.beginAnnotation, endAnnotation: OPS.endAnnotation },
+            (id) => fontFacts(page.commonObjs, id),
+          );
+        } catch {
+          // No operator list, no glyph names: the page keeps its control codes, which count as lost glyphs.
+        }
+      }
+      for (const raw of textItems) {
         if (raw.str.length === 0 && !raw.hasEOL) continue;
         const [a = 1, b = 0, c = 0, d = 1, e = 0, f = 0] = raw.transform as number[];
         const along = Math.hypot(a, b) || 1;

@@ -1,31 +1,31 @@
 {
   "academic-attention-paper.pdf": {
-    "markdown": "74c5d0ed308d1ed1b447314e118730c65fb57c0239d2b0abc96c5af7ce29ce48",
-    "structured": "4d80c9e0d1859b43a7f08e29c2f425b86cd589ccc60c70b308d11e2df2876ec7"
+    "markdown": "7607fff24e3f7b2240a040312e4b734b2ad5dbe41e7dc4200c2b73746b6242fb",
+    "structured": "1aebac45a40b2626407b58b5dc7e805d77dcf111359053bdf2b248464508e07b"
   },
   "academic-footnotes-philosophy.pdf": {
     "markdown": "cef053e9d378f3a539bd2447b04f8d22902ab3ff7775d254f5eca5ac38e7bc8d",
     "structured": "3792cc8f41411b1281737cf9c795afa444cb444dfd74bd132d6c67cc65c4ae7d"
   },
   "code-book-think-python.pdf": {
-    "markdown": "ee0f7c3c570322716598ef4bed9dbfe8bbfb8011518a1451ab13bfbbebe9a9a5",
-    "structured": "319df33c20bded12e5c2ae11066e35af0662c105460703129e7704d73b043f26"
+    "markdown": "87003328f8a35be322f88622964f32cd116f2ab39f50058caa8118fe3656dc85",
+    "structured": "b15db256ac83f26c55553f5ae16d0ea9d6b58bdc7e2dfa4690f4bcf398210d2c"
   },
   "code-git-cheatsheet.pdf": {
     "markdown": "8dd5ed82cbd448055644bbe7c4f580d41ef96f91432ed9ee8080f9d1f251ef6f",
     "structured": "255d2b8dac536e4e9fdc1490c536af596ce397e5f6a27a789a8ee1f9cc9a6eb0"
   },
   "code-haskell-report.pdf": {
-    "markdown": "9a391719ae4adec27c08a2ff13331667f60047bee95a78cc5b0550144c0f08d8",
-    "structured": "256b23002f6aec0c143b91d6c38ff91175e114309da88ae2afea091f39228768"
+    "markdown": "ffc958f3551ccd5f1210d3bec69d2d38341f9a7702ebd489b2c4a760b5c17748",
+    "structured": "de0de9281a5cb44224a509b3b29b1b8865df18c55052db9b07bcc9929cbf5768"
   },
   "financial-berkshire-letter.pdf": {
     "markdown": "17f06644edf0d8466573a7c5dd0dc488a3594ea4206de88554669c2386a15b61",
     "structured": "8116fe3784c9a30f5925b05f9cfb3bb27eb25e8be57bef7b9ee39157bfa0368d"
   },
   "form-filled-1040.pdf": {
-    "markdown": "1e5c57601982897b87b1499c41ce5418fea35d0dbb6c80afa31ff892f3265fb4",
-    "structured": "9d4bf9996d67577eb6a3e9e60cb73a09c995a0a63edabf4b3402439959823e16"
+    "markdown": "c098f3964ba3597b3c589042203e1aee3b0a8f19b2ec6feec600acd88d28eb29",
+    "structured": "0235f3eabd14fbcd54b0b0402014ca724f14e07cb3eaf624cc94b7712c783664"
   },
   "government-irs-w4.pdf": {
     "markdown": "a06bf69203bdd670326efb17039df820bd3f25d7de80f7f962f5697a668362ab",
@@ -64,8 +64,8 @@
     "structured": "b592c6c1b658c2efbd3fcf27ab63b220bafa31caa23b777499beab286f3b086f"
   },
   "multicolumn-ieee-paper.pdf": {
-    "markdown": "ebd73946dfa381f392127a5edfa36b85d10458e5179708d8d73408160d3ad0e5",
-    "structured": "185facdcff383b2cffaf2b60d1377bcfa2534e40fa5489889f7c3e6f474690d6"
+    "markdown": "8efc44594a04675adbbb604fb65d002ba409501561fadda61dba7a72087ac524",
+    "structured": "651120e342d303366804c9745a586f9faea6bb19f3988b87a2b218b4f5c2c7c3"
   },
   "multilingual-udhr-chinese.pdf": {
     "markdown": "b2a168b043b5f35590401cbdcba98ca3541f34ecfcab38db8a324b031d6bdb15",
@@ -88,27 +88,27 @@
     "structured": "3971b71fe28d59004dc58ec60680dc0ba3511d581c85fe1e36cc21721b2e2ef3"
   },
   "scientific-resnet.pdf": {
-    "markdown": "b9f9209f6166d91d148362a22f3f29b1594635cab4517ce17f4065c50204ee0c",
-    "structured": "6a1ed0c69a3ac3dd1ba21070154925bcc6c844d831f3cb6cdeab958c3a451771"
+    "markdown": "8e50b7083342b0cbc3b400df54438118bfdd1031d62f3f1c9f76668425c61665",
+    "structured": "430f5e0b13817bdf34636cde9cda8398db68301024338d09378539149b19cf0e"
   },
   "scientific-rl-survey.pdf": {
-    "markdown": "8796d851d9f0c5bb48b14dfb77070e5c09e42adb3188ff7acd63e38afb5ad938",
-    "structured": "1ad7d3089feb6590fb5cc24e771ddfe33ec042070d6629d4fe7827a1a17cea93"
+    "markdown": "37b5de4704fb1455324311fa320c415b9920f57050c225fdebdb82df9c944ae7",
+    "structured": "9e8f2d09717791498a3b2e662a4fa1eeee3583668b639c4f5a2e677105021446"
   },
   "slides-stanford-ml.pdf": {
-    "markdown": "190335e15d2bf429e4f8c456cd7967af711c98d35c86ff12e28769764087e386",
-    "structured": "9d9074b1a336d0f7e6fecb3f6459b873169c6cd4bd3576b08de3895dd8156c49"
+    "markdown": "6ef1ae7b6c30a704a9a40697fe79534038e788d952b5f46b991aa9e323449626",
+    "structured": "e7437837e5090a2054c42d9152b2366bae546644b92d898076e3f591ad3fa2d1"
   },
   "tables-cdc-report.pdf": {
     "markdown": "43fa532560e42b180839a91c5d42d0cce25f2c7749ae4f90c3b65af0f873f2a8",
     "structured": "f55d45f02bfb940e3dbf004e56d8e2c4deef3a4a51f58547d8d4dcfa76a52631"
   },
   "tables-census-poverty.pdf": {
-    "markdown": "6f3878327f293de1b83b0b60fab5ada434853b3c5bb5b86daee19f6f9be97d98",
-    "structured": "77f56152cffc89b44e977f5a6593455e6a31207c10bf0cad5b6c98c49190d822"
+    "markdown": "b909bde0ebc624f39cb1ae78f147b2b9cd36d4dfc1d6b0d02abab38a4a211496",
+    "structured": "d6fc86ce1f685b5e875f5fcd14f163262ffab8826a9010f251fc0521aeeb3f7d"
   },
   "whitepaper-bitcoin.pdf": {
-    "markdown": "bc1de80ee68c0c75222f4aaf2e0ca2c5480b52b7f8b2c7aabd56d469b57f23a9",
-    "structured": "46128a3eccf2a894e0cc72c0f08a9a7b940e7b1d494a4a2b3248aca5105c1b8c"
+    "markdown": "1233ded2bc3bd6283ea2a4a655d3d2c5101d39d844657c323274c1fcdb68a04a",
+    "structured": "c5bfc1cfa2df1e3698b72d970d09bf8cd1b6a21d66bd7196ab35ecd49f9a6621"
   }
 }

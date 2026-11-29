@@ -1,3 +1,5 @@
+import type { PageStatus } from "./page-status.js";
+
 export type ConversionStatus = "success" | "partial" | "failed";
 
 export type ConversionCode =
@@ -8,6 +10,7 @@ export type ConversionCode =
   | "worker_failed"
   | "unsupported_layout"
   | "table_fallback"
+  | "garbled_text"
   | "timeout"
   | "cancelled";
 
@@ -74,6 +77,12 @@ export interface ConversionResult {
    * (without YAML front matter or page markers).
    */
   pages?: PageMarkdown[];
+  /**
+   * One entry per selected page, in page order. Filled only when at least one
+   * page is not plain `text` (so far: pages whose font has no usable
+   * character map, status `garbled`), so ordinary results do not grow.
+   */
+  pageStatus?: PageStatus[];
 }
 
 export type ConversionStage =

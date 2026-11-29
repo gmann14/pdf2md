@@ -248,7 +248,7 @@ We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base model
 
 −9
 
-We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and  = 10 . We varied the learning rate over the course of training, according to the formula:
+We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ε = 10 . We varied the learning rate over the course of training, according to the formula:
 
 −0.5 −0.5 −1.5
 
@@ -304,7 +304,7 @@ Transformer (base model) 27.3 38.1 3.3 · 10
 
 Transformer (big) 28.4 41.8 2.3 · 10
 
-**Label Smoothing** During training, we employed label smoothing of value ls = 0.1 [36]. This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.
+**Label Smoothing** During training, we employed label smoothing of value εls = 0.1 [36]. This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.
 
 ## 6 Results
 
@@ -332,7 +332,7 @@ In Table 3 rows (A), we vary the number of attention heads and the attention key
 
 Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.
 
-train PPL BLEU params N dmodel dff h dk dv Pdrop ls 6
+train PPL BLEU params N dmodel dff h dk dv Pdrop εls 6
 
 steps (dev) (dev) ×10 base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65 1 512 512 5.29 24.9 4 128 128 5.00 25.5 (A) 16 32 32 4.91 25.8 32 16 16 5.01 25.4 16 5.16 25.1 58 (B) 32 5.01 25.4 60 2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80 (C) 256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168 1024 5.12 25.4 53 4096 4.75 26.2 90 0.0 5.77 24.6 0.2 4.95 25.5 (D) 0.0 4.67 25.3 0.2 5.47 25.7 (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213
 

@@ -1130,12 +1130,92 @@ function looksLikeNonCode(items: DetectionItem[], lines: string[]): boolean {
 // Text cleaning (ligatures, control chars, encoding artifacts)
 // ---------------------------------------------------------------------------
 
+/** The characters `cleanText` deletes: unmapped glyphs that PDF.js returned as control codes. */
+const UNMAPPED_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\x80-\x84\x86-\x90\x95\x98-\x9F]/g;
+
+/** Replace each unmapped glyph with U+FFFD and say how many there were. Run it before `cleanText`. */
+export function markUnmappedGlyphs(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(UNMAPPED_GLYPH, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/** Names of the glyphs in the Adobe Glyph List that are plain printable text. */
+const GLYPH_NAME_TEXT: Record<string, string> = {
+  space: " ", exclam: "!", quotedbl: '"', numbersign: "#", dollar: "$", percent: "%", ampersand: "&",
+  quotesingle: "'", parenleft: "(", parenright: ")", asterisk: "*", plus: "+", comma: ",", hyphen: "-",
+  period: ".", slash: "/", zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6",
+  seven: "7", eight: "8", nine: "9", colon: ":", semicolon: ";", less: "<", equal: "=", greater: ">",
+  question: "?", at: "@", bracketleft: "[", backslash: "\\", bracketright: "]", asciicircum: "^",
+  underscore: "_", grave: "`", braceleft: "{", bar: "|", braceright: "}", asciitilde: "~",
+  bullet: "\u2022", endash: "\u2013", emdash: "\u2014", quoteleft: "\u2018", quoteright: "\u2019",
+  quotedblleft: "\u201C", quotedblright: "\u201D", minus: "\u2212", multiply: "\u00D7", degree: "\u00B0",
+};
+
+/** The text for a glyph name, or undefined. Ignores everything after the first dot ("one.tab" is "one"). */
+export function glyphNameToText(name: string): string | undefined {
+  const base = name.split(".")[0];
+  if (/^[A-Za-z]$/.test(base)) return base;
+  const uni = /^uni([0-9A-F]{4})$/.exec(base);
+  // A surrogate code point alone is not a character.
+  if (uni) return /^D[89A-F]/.test(uni[1]) ? undefined : String.fromCodePoint(parseInt(uni[1], 16));
+  return Object.prototype.hasOwnProperty.call(GLYPH_NAME_TEXT, base) ? GLYPH_NAME_TEXT[base] : undefined;
+}
+
+/** Control characters that may be unmapped glyphs (as in `UNMAPPED_GLYPH`, plus the C1 range `cleanText` maps). */
+export const NEEDS_GLYPH_NAMES = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/;
+
+/**
+ * Characters that make a page worth a font lookup (one operator list): control
+ * codes, private-use characters, and the backtick (CMMI12 draws a script l there).
+ */
+export const NEEDS_FONT_LOOKUP = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uE000-\uF8FF`]/;
+
+/**
+ * Replace each private-use character (U+E000 to U+F8FF) with U+FFFD and say how
+ * many there were. Run it after `cleanText` and after the font tables.
+ */
+export function markPrivateUse(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(/[\uE000-\uF8FF]/g, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/**
+ * Read control characters as the glyph names a font's `differences` list gives
+ * their codes ("one.tab" is "1"). Characters whose code has no readable name
+ * are left alone.
+ */
+export function replaceByGlyphNames(s: string, differences: readonly unknown[]): string {
+  return s.replace(new RegExp(NEEDS_GLYPH_NAMES.source, "g"), (c) => {
+    const name = differences[c.charCodeAt(0)];
+    return (typeof name === "string" && glyphNameToText(name)) || c;
+  });
+}
+
+
+/** Mathematical alphanumerics (italic, bold, script ... letters and digits) fold to plain letters. */
+export function foldMathAlphanumerics(s: string): string {
+  return s
+    .replace(/[\u{1D400}-\u{1D7FF}]/gu, (c) => c.normalize("NFKC"))
+    // Variation selectors some maths fonts add after brackets and operators.
+    .replace(/(?<=[()[\]{}|\u2200-\u22FF\u2A00-\u2AFF\u27E6-\u27EF\u2308-\u230B])[\uFE00-\uFE0F]/gu, "")
+    // A combining slash next to "=" is "not equal to" (the font draws the slash first).
+    .replace(/\u0338 ?=|=\u0338/g, "\u2260");
+}
+
 /**
  * Clean PDF-extracted text: replace ligatures, strip control characters,
- * normalize special spaces, and collapse whitespace.
+ * normalize special spaces, collapse whitespace, and fold maths letters.
  */
 export function cleanText(s: string): string {
-  return s
+  return foldMathAlphanumerics(s
     // Replace common ligatures
     .replace(/\uFB00/g, "ff")
     .replace(/\uFB01/g, "fi")
@@ -1155,6 +1235,8 @@ export function cleanText(s: string): string {
     // private-use area; map them so list detection sees a bullet.
     .replace(/\uf0b7/g, "\u2022") // Symbol bullet
     .replace(/\uf0a7/g, "\u25aa") // Wingdings small square
+    // The pieces that build a tall bracket, brace or radical (CMEX10): no text.
+    .replace(/[\uF8E6-\uF8FE]/g, "")
     // Strip remaining C0 control chars (except tab, newline, carriage return)
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     // Strip remaining C1 control chars (U+0080-U+009F) that weren't mapped above
@@ -1170,7 +1252,7 @@ export function cleanText(s: string): string {
     // CJK Radicals Supplement has no NFKC mapping for these; add an entry only when a tracked file shows one.
     .replace(/\u2ED4/g, "\u95E8") // simplified gate radical -> the character for "gate"
     // Collapse multiple spaces
-    .replace(/ {2,}/g, " ");
+    .replace(/ {2,}/g, " "));
 }
 
 // ---------------------------------------------------------------------------
