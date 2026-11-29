@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import type { ConversionResult } from "@pdf2md/core/types";
+import { renderMarkdown } from "@/lib/markdown";
 import { trackOutputAction } from "@/lib/telemetry";
 import { markdownFileNameFromPdf } from "@/lib/zip";
 import { PdfPreview } from "./PdfPreview";
@@ -195,7 +196,7 @@ export function OutputPane({ result, fileName, file, onReset }: OutputPaneProps)
             <div
               className="prose prose-sm max-w-none p-6 dark:prose-invert"
               dangerouslySetInnerHTML={{
-                __html: markdownToHtml(result.markdown),
+                __html: renderMarkdown(result.markdown),
               }}
             />
           ) : (
@@ -207,63 +208,4 @@ export function OutputPane({ result, fileName, file, onReset }: OutputPaneProps)
       </div>
     </div>
   );
-}
-
-/**
- * Minimal markdown→HTML for preview. No external dependency needed for MVP.
- * Handles: headings, bold, italic, links, lists, paragraphs.
- */
-function markdownToHtml(md: string): string {
-  return md
-    .split("\n\n")
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return "";
-
-      // Headings
-      const headingMatch = trimmed.match(/^(#{1,6})\s+(.+)$/m);
-      if (headingMatch) {
-        const level = headingMatch[1].length;
-        return `<h${level}>${inlineToHtml(headingMatch[2])}</h${level}>`;
-      }
-
-      // List items (consecutive lines starting with - or N.)
-      const lines = trimmed.split("\n");
-      if (lines.every((l) => /^[-*]\s/.test(l.trim()) || l.trim() === "")) {
-        const items = lines
-          .filter((l) => l.trim())
-          .map((l) => `<li>${inlineToHtml(l.replace(/^[-*]\s+/, ""))}</li>`)
-          .join("");
-        return `<ul>${items}</ul>`;
-      }
-      if (
-        lines.every((l) => /^\d+[.)]\s/.test(l.trim()) || l.trim() === "")
-      ) {
-        const items = lines
-          .filter((l) => l.trim())
-          .map((l) =>
-            `<li>${inlineToHtml(l.replace(/^\d+[.)]\s+/, ""))}</li>`,
-          )
-          .join("");
-        return `<ol>${items}</ol>`;
-      }
-
-      return `<p>${inlineToHtml(trimmed)}</p>`;
-    })
-    .filter(Boolean)
-    .join("\n");
-}
-
-function inlineToHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
-    .replace(
-      /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
-    );
 }
