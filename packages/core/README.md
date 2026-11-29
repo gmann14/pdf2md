@@ -42,7 +42,8 @@ const result = await convert(buffer, {
   outputFormat: "json",   // Include structured sections
   chunkBy: "heading",     // Optional: "page", "heading", or "token"
   maxTokensPerChunk: 800, // Used with chunkBy: "token"
-  emphasis: false,        // Skip inline **bold**/*italic* (on by default)
+  emphasis: false,        // Skip inline **bold**/*italic* (on by default; off is faster)
+  formFields: false,      // Leave out fill-in form values ([x]/[ ] checkboxes, typed text in bold; on by default)
   maxFileSizeBytes: 15 * 1024 * 1024, // Reject bigger files ("oversized"); no limit in Node by default
   timeoutMs: 30_000,      // Give up after 30 s ("timeout")
   signal: controller.signal, // AbortSignal for cancellation
