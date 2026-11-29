@@ -35,7 +35,7 @@ iii
 
 ## Acknowledgements
 
-This publication is the result of an ongoing collaborative effort involving industry, academia, and government. The National Institute of Standards and Technology (NIST) launched the project by convening privateand public-sector organizations and individuals in 2013. Published in 2014 and revised during 2017 and 2018, this *Framework for Improving Critical Infrastructure Cybersecurity* has relied upon eight public workshops, multiple Requests for Comment or Information, and thousands of direct interactions with stakeholders from across all sectors of the United States along with many sectors from around the world.
+This publication is the result of an ongoing collaborative effort involving industry, academia, and government. The National Institute of Standards and Technology (NIST) launched the project by convening private- and public-sector organizations and individuals in 2013. Published in 2014 and revised during 2017 and 2018, this *Framework for Improving Critical Infrastructure Cybersecurity* has relied upon eight public workshops, multiple Requests for Comment or Information, and thousands of direct interactions with stakeholders from across all sectors of the United States along with many sectors from around the world.
 
 The impetus to change Version 1.0 and the changes that appear in this Version 1.1 were based on:
 
@@ -53,7 +53,7 @@ The United States depends on the reliable functioning of critical infrastructure
 
 1
 
-To better address these risks, the Cybersecurity Enhancement Act of 2014 (CEA) updated the role of the National Institute of Standards and Technology (NIST) to include identifying and developing cybersecurity risk frameworks for voluntary use by critical infrastructure owners and operators. Through CEA, NIST must identify “a prioritized, flexible, repeatable, performancebased, and cost-effective approach, including information security measures and controls that may be voluntarily adopted by owners and operators of critical infrastructure to help them identify, assess, and manage cyber risks.” This formalized NIST’s previous work developing Framework Version 1.0 under Executive Order (EO) 13636, “Improving Critical Infrastructure Cybersecurity” (February 2013), and provided guidance for future Framework evolution. The Framework that was developed under EO 13636, and continues to evolve according to CEA, uses a common language to address and manage cybersecurity risk in a cost-effective way based on business and organizational needs without placing additional regulatory requirements on businesses.
+To better address these risks, the Cybersecurity Enhancement Act of 2014 (CEA) updated the role of the National Institute of Standards and Technology (NIST) to include identifying and developing cybersecurity risk frameworks for voluntary use by critical infrastructure owners and operators. Through CEA, NIST must identify “a prioritized, flexible, repeatable, performance-based, and cost-effective approach, including information security measures and controls that may be voluntarily adopted by owners and operators of critical infrastructure to help them identify, assess, and manage cyber risks.” This formalized NIST’s previous work developing Framework Version 1.0 under Executive Order (EO) 13636, “Improving Critical Infrastructure Cybersecurity” (February 2013), and provided guidance for future Framework evolution. The Framework that was developed under EO 13636, and continues to evolve according to CEA, uses a common language to address and manage cybersecurity risk in a cost-effective way based on business and organizational needs without placing additional regulatory requirements on businesses.
 
 The Framework focuses on using business drivers to guide cybersecurity activities and considering cybersecurity risks as part of the organization’s risk management processes. The Framework consists of three parts: the Framework Core, the Implementation Tiers, and the Framework Profiles. The Framework Core is a set of cybersecurity activities, outcomes, and informative references that are common across sectors and critical infrastructure. Elements of the Core provide detailed guidance for developing individual organizational Profiles. Through use of Profiles, the Framework will help an organization to align and prioritize its cybersecurity activities with its business/mission requirements, risk tolerances, and resources. The Tiers provide a mechanism for organizations to view and understand the characteristics of their approach to managing cybersecurity risk, which will help in prioritizing and achieving cybersecurity objectives.
 
@@ -61,7 +61,7 @@ While this document was developed to improve cybersecurity risk management in cr
 
 The Framework provides a common organizing structure for multiple approaches to cybersecurity by assembling standards, guidelines, and practices that are working effectively today. Moreover, because it references globally recognized standards for cybersecurity, the
 
-1 *See* 15 U.S.C. § 272(e)(1)(A)(i). The Cybersecurity Enhancement Act of 2014 (S.1353) became public law 113- 274 on December 18, 2014 and may be found at: [https://www.congress.gov/bill/113th-congress/senatebill/1353/text](https://www.congress.gov/bill/113th-congress/senate-bill/1353/text).
+1 *See* 15 U.S.C. § 272(e)(1)(A)(i). The Cybersecurity Enhancement Act of 2014 (S.1353) became public law 113- 274 on December 18, 2014 and may be found at: [https://www.congress.gov/bill/113th-congress/senate- bill/1353/text](https://www.congress.gov/bill/113th-congress/senate-bill/1353/text).
 
 v
 
@@ -139,7 +139,7 @@ Critical infrastructure is defined in the U.S. Patriot Act of 2001 as “systems
 
 The critical infrastructure community includes public and private owners and operators, and other entities with a role in securing the Nation’s infrastructure. Members of each critical infrastructure sector perform functions that are supported by the broad category of technology, including information technology (IT), industrial control systems (ICS), cyber-physical systems (CPS), and connected devices more generally, including the Internet of Things (IoT). This reliance on technology, communication, and interconnectivity has changed and expanded the potential vulnerabilities and increased potential risk to operations. For example, as technology and the data it produces and processes are increasingly used to deliver critical services and support business/mission decisions, the potential impacts of a cybersecurity incident on an
 
-2 *See* 15 U.S.C. § 272(e)(1)(A)(i). The Cybersecurity Enhancement Act of 2014 (S.1353) became public law 113- 274 on December 18, 2014 and may be found at: [https://www.congress.gov/bill/113th-congress/senatebill/1353/text](https://www.congress.gov/bill/113th-congress/senate-bill/1353/text).
+2 *See* 15 U.S.C. § 272(e)(1)(A)(i). The Cybersecurity Enhancement Act of 2014 (S.1353) became public law 113- 274 on December 18, 2014 and may be found at: [https://www.congress.gov/bill/113th-congress/senate- bill/1353/text](https://www.congress.gov/bill/113th-congress/senate-bill/1353/text).
 
 3 Executive Order no. 13636, *Improving Critical Infrastructure Cybersecurity*, DCPD-201300091, February 12, 2013. [https://www.gpo.gov/fdsys/pkg/CFR-2014-title3-vol1/pdf/CFR-2014-title3-vol1-eo13636.pdf](https://www.gpo.gov/fdsys/pkg/CFR-2014-title3-vol1/pdf/CFR-2014-title3-vol1-eo13636.pdf)
 
@@ -428,7 +428,7 @@ Figure 3: Cyber Supply Chain Relationships
 
 The parties described in Figure 3 comprise an organization’s cybersecurity ecosystem. These relationships highlight the crucial role of cyber SCRM in addressing cybersecurity risk in critical infrastructure and the broader digital economy. These relationships, the products and services they provide, and the risks they present should be identified and factored into the protective and detective capabilities of organizations, as well as their response and recovery protocols.
 
-In the figure above, “Buyer” refers to the downstream people or organizations that consume a given product or service from an organization, including both for-profit and not-for-profit organizations. “Supplier” encompasses upstream product and service providers that are used for an organization’s internal purposes (e.g., IT infrastructure) or integrated into the products or services provided to the Buyer. These terms are applicable for both technology-based and nontechnology-based products and services.
+In the figure above, “Buyer” refers to the downstream people or organizations that consume a given product or service from an organization, including both for-profit and not-for-profit organizations. “Supplier” encompasses upstream product and service providers that are used for an organization’s internal purposes (e.g., IT infrastructure) or integrated into the products or services provided to the Buyer. These terms are applicable for both technology-based and non-technology-based products and services.
 
 Whether considering individual Subcategories of the Core or the comprehensive considerations of a Profile, the Framework offers organizations and their partners a method to help ensure the new product or service meets critical security outcomes. By first selecting outcomes that are relevant to the context (e.g., transmission of Personally Identifiable Information (PII), mission critical service delivery, data verification services, product or service integrity) the organization then can evaluate partners against those criteria. For example, if a system is being purchased that will monitor Operational Technology (OT) for anomalous network communication, availability may be a particularly important cybersecurity objective to achieve and should drive a Technology Supplier evaluation against applicable Subcategories (e.g., ID.BE-4, ID.SC-3, ID.SC-4, ID.SC-5, PR.DS-4, PR.DS-6, PR.DS-7, PR.DS-8, PR.IP-1, DE.AE-5).
 
@@ -560,7 +560,7 @@ Function Category Subcategory Informative References
 
 **ID.BE-4**: Dependencies and critical **COBIT 5** APO10.01, BAI04.02, BAI09.02 functions for delivery of critical services **ISO/IEC 27001:2013** A.11.2.2, A.11.2.3, A.12.1.3 are established **NIST SP 800-53 Rev. 4** CP-8, PE-9, PE-11, PM-8, SA-14
 
-**ID.BE-5**: Resilience requirements to **COBIT 5** BAI03.02, DSS04.02 support delivery of critical services are **ISO/IEC 27001:2013** A.11.1.4, A.17.1.1, established for all operating states (e.g. A.17.1.2, A.17.2.1 under duress/attack, during recovery, **NIST SP 800-53 Rev. 4** CP-2, CP-11, SA-13, SA- normal operations) 14
+**ID.BE-5**: Resilience requirements to **COBIT 5** BAI03.02, DSS04.02 support delivery of critical services are **ISO/IEC 27001:2013** A.11.1.4, A.17.1.1, established for all operating states (e.g. A.17.1.2, A.17.2.1 under duress/attack, during recovery, **NIST SP 800-53 Rev. 4** CP-2, CP-11, SA-13, SA-normal operations) 14
 
 **Governance (ID.GV**): The **ID.GV-1**: Organizational cybersecurity **CIS CSC** 19 policies, procedures, and policy is established and communicated **COBIT 5** APO01.03, APO13.01, EDM01.01, processes to manage and monitor EDM01.02 the organization’s regulatory, **ISA 62443-2-1:2009** 4.3.2.6 legal, risk, environmental, and **ISO/IEC 27001:2013** A.5.1.1 operational requirements are understood and inform the **NIST SP 800-53 Rev. 4** -1 controls from all security control families
 
@@ -570,17 +570,17 @@ management of cybersecurity **ID.GV-2**: Cybersecurity roles and **CIS CSC** 19 
 
 **ID.GV-3**: Legal and regulatory **CIS CSC** 19 requirements regarding cybersecurity, **COBIT 5** BAI02.01, MEA03.01, MEA03.04 including privacy and civil liberties **ISA 62443-2-1:2009** 4.4.3.7 obligations, are understood and managed **ISO/IEC 27001:2013** A.18.1.1, A.18.1.2, A.18.1.3, A.18.1.4, A.18.1.5 **NIST SP 800-53 Rev. 4** -1 controls from all security control families
 
-**ID.GV-4**: Governance and risk **COBIT 5** EDM03.02, APO12.02, APO12.05, management processes address DSS04.02 cybersecurity risks **ISA 62443-2-1:2009** 4.2.3.1, 4.2.3.3, 4.2.3.8, 4.2.3.9, 4.2.3.11, 4.3.2.4.3, 4.3.2.6.3 **ISO/IEC 27001:2013** Clause 6 **NIST SP 800-53 Rev. 4** SA-2, PM-3, PM-7, PM- 9, PM-10, PM-11
+**ID.GV-4**: Governance and risk **COBIT 5** EDM03.02, APO12.02, APO12.05, management processes address DSS04.02 cybersecurity risks **ISA 62443-2-1:2009** 4.2.3.1, 4.2.3.3, 4.2.3.8, 4.2.3.9, 4.2.3.11, 4.3.2.4.3, 4.3.2.6.3 **ISO/IEC 27001:2013** Clause 6 **NIST SP 800-53 Rev. 4** SA-2, PM-3, PM-7, PM-9, PM-10, PM-11
 
-**Risk Assessment (ID.RA**): The **ID.RA-1**: Asset vulnerabilities are **CIS CSC** 4 organization understands the identified and documented **COBIT 5** APO12.01, APO12.02, APO12.03, cybersecurity risk to APO12.04, DSS05.01, DSS05.02 organizational operations **ISA 62443-2-1:2009** 4.2.3, 4.2.3.7, 4.2.3.9, (including mission, functions, 4.2.3.12 image, or reputation), **ISO/IEC 27001:2013** A.12.6.1, A.18.2.3 organizational assets, and individuals. **NIST SP 800-53 Rev. 4** CA-2, CA-7, CA-8, RA- 3, RA-5, SA-5, SA-11, SI-2, SI-4, SI-5
+**Risk Assessment (ID.RA**): The **ID.RA-1**: Asset vulnerabilities are **CIS CSC** 4 organization understands the identified and documented **COBIT 5** APO12.01, APO12.02, APO12.03, cybersecurity risk to APO12.04, DSS05.01, DSS05.02 organizational operations **ISA 62443-2-1:2009** 4.2.3, 4.2.3.7, 4.2.3.9, (including mission, functions, 4.2.3.12 image, or reputation), **ISO/IEC 27001:2013** A.12.6.1, A.18.2.3 organizational assets, and individuals. **NIST SP 800-53 Rev. 4** CA-2, CA-7, CA-8, RA-3, RA-5, SA-5, SA-11, SI-2, SI-4, SI-5
 
 **ID.RA-2**: Cyber threat intelligence is **CIS CSC** 4 received from information sharing forums **COBIT 5** BAI08.01 and sources **ISA 62443-2-1:2009** 4.2.3, 4.2.3.9, 4.2.3.12 **ISO/IEC 27001:2013** A.6.1.4 **NIST SP 800-53 Rev. 4** SI-5, PM-15, PM-16
 
 Function Category Subcategory Informative References
 
-**ID.RA-3**: Threats, both internal and **CIS CSC** 4 external, are identified and documented **COBIT 5** APO12.01, APO12.02, APO12.03, APO12.04 **ISA 62443-2-1:2009** 4.2.3, 4.2.3.9, 4.2.3.12 **ISO/IEC 27001:2013** Clause 6.1.2 **NIST SP 800-53 Rev. 4** RA-3, SI-5, PM-12, PM- 16
+**ID.RA-3**: Threats, both internal and **CIS CSC** 4 external, are identified and documented **COBIT 5** APO12.01, APO12.02, APO12.03, APO12.04 **ISA 62443-2-1:2009** 4.2.3, 4.2.3.9, 4.2.3.12 **ISO/IEC 27001:2013** Clause 6.1.2 **NIST SP 800-53 Rev. 4** RA-3, SI-5, PM-12, PM-16
 
-**ID.RA-4**: Potential business impacts and **CIS CSC** 4 likelihoods are identified **COBIT 5** DSS04.02 **ISA 62443-2-1:2009** 4.2.3, 4.2.3.9, 4.2.3.12 **ISO/IEC 27001:2013** A.16.1.6, Clause 6.1.2 **NIST SP 800-53 Rev. 4** RA-2, RA-3, SA-14, PM- 9, PM-11
+**ID.RA-4**: Potential business impacts and **CIS CSC** 4 likelihoods are identified **COBIT 5** DSS04.02 **ISA 62443-2-1:2009** 4.2.3, 4.2.3.9, 4.2.3.12 **ISO/IEC 27001:2013** A.16.1.6, Clause 6.1.2 **NIST SP 800-53 Rev. 4** RA-2, RA-3, SA-14, PM-9, PM-11
 
 **ID.RA-5**: Threats, vulnerabilities, **CIS CSC** 4 likelihoods, and impacts are used to **COBIT 5** APO12.02 determine risk **ISO/IEC 27001:2013** A.12.6.1 **NIST SP 800-53 Rev. 4** RA-2, RA-3, PM-16
 
@@ -592,17 +592,17 @@ Function Category Subcategory Informative References
 
 Function Category Subcategory Informative References
 
-**ID.RM-3**: The organization’s **COBIT 5** APO12.02 determination of risk tolerance is informed **ISO/IEC 27001:2013** Clause 6.1.3, Clause 8.3 by its role in critical infrastructure and **NIST SP 800-53 Rev. 4** SA-14, PM-8, PM-9, PM- sector specific risk analysis 11
+**ID.RM-3**: The organization’s **COBIT 5** APO12.02 determination of risk tolerance is informed **ISO/IEC 27001:2013** Clause 6.1.3, Clause 8.3 by its role in critical infrastructure and **NIST SP 800-53 Rev. 4** SA-14, PM-8, PM-9, PM-sector specific risk analysis 11
 
-**Supply Chain Risk ID.SC-1**: Cyber supply chain risk **CIS CSC** 4 **Management (ID.SC**): management processes are identified, **COBIT 5** APO10.01, APO10.04, APO12.04, The organization’s priorities, established, assessed, managed, and agreed APO12.05, APO13.02, BAI01.03, BAI02.03, constraints, risk tolerances, and to by organizational stakeholders BAI04.02 assumptions are established and **ISA 62443-2-1:2009** 4.3.4.2 used to support risk decisions **ISO/IEC 27001:2013** A.15.1.1, A.15.1.2, associated with managing supply A.15.1.3, A.15.2.1, A.15.2.2 chain risk. The organization has **NIST SP 800-53 Rev. 4** SA-9, SA-12, PM-9 established and implemented the processes to identify, assess and **ID.SC-2**: Suppliers and third party partners **COBIT 5** APO10.01, APO10.02, APO10.04, manage supply chain risks. of information systems, components, and APO10.05, APO12.01, APO12.02, APO12.03, services are identified, prioritized, and APO12.04, APO12.05, APO12.06, APO13.02, assessed using a cyber supply chain risk BAI02.03 assessment process **ISA 62443-2-1:2009** 4.2.3.1, 4.2.3.2, 4.2.3.3, 4.2.3.4, 4.2.3.6, 4.2.3.8, 4.2.3.9, 4.2.3.10, 4.2.3.12, 4.2.3.13, 4.2.3.14 **ISO/IEC 27001:2013** A.15.2.1, A.15.2.2 **NIST SP 800-53 Rev. 4** RA-2, RA-3, SA-12, SA- 14, SA-15, PM-9
+**Supply Chain Risk ID.SC-1**: Cyber supply chain risk **CIS CSC** 4 **Management (ID.SC**): management processes are identified, **COBIT 5** APO10.01, APO10.04, APO12.04, The organization’s priorities, established, assessed, managed, and agreed APO12.05, APO13.02, BAI01.03, BAI02.03, constraints, risk tolerances, and to by organizational stakeholders BAI04.02 assumptions are established and **ISA 62443-2-1:2009** 4.3.4.2 used to support risk decisions **ISO/IEC 27001:2013** A.15.1.1, A.15.1.2, associated with managing supply A.15.1.3, A.15.2.1, A.15.2.2 chain risk. The organization has **NIST SP 800-53 Rev. 4** SA-9, SA-12, PM-9 established and implemented the processes to identify, assess and **ID.SC-2**: Suppliers and third party partners **COBIT 5** APO10.01, APO10.02, APO10.04, manage supply chain risks. of information systems, components, and APO10.05, APO12.01, APO12.02, APO12.03, services are identified, prioritized, and APO12.04, APO12.05, APO12.06, APO13.02, assessed using a cyber supply chain risk BAI02.03 assessment process **ISA 62443-2-1:2009** 4.2.3.1, 4.2.3.2, 4.2.3.3, 4.2.3.4, 4.2.3.6, 4.2.3.8, 4.2.3.9, 4.2.3.10, 4.2.3.12, 4.2.3.13, 4.2.3.14 **ISO/IEC 27001:2013** A.15.2.1, A.15.2.2 **NIST SP 800-53 Rev. 4** RA-2, RA-3, SA-12, SA-14, SA-15, PM-9
 
-**ID.SC-3**: Contracts with suppliers and **COBIT 5** APO10.01, APO10.02, APO10.03, third-party partners are used to implement APO10.04, APO10.05 appropriate measures designed to meet the **ISA 62443-2-1:2009** 4.3.2.6.4, 4.3.2.6.7 objectives of an organization’s **ISO/IEC 27001:2013** A.15.1.1, A.15.1.2, A.15.1.3 cybersecurity program and Cyber Supply **NIST SP 800-53 Rev. 4** SA-9, SA-11, SA-12, PM- Chain Risk Management Plan. 9
+**ID.SC-3**: Contracts with suppliers and **COBIT 5** APO10.01, APO10.02, APO10.03, third-party partners are used to implement APO10.04, APO10.05 appropriate measures designed to meet the **ISA 62443-2-1:2009** 4.3.2.6.4, 4.3.2.6.7 objectives of an organization’s **ISO/IEC 27001:2013** A.15.1.1, A.15.1.2, A.15.1.3 cybersecurity program and Cyber Supply **NIST SP 800-53 Rev. 4** SA-9, SA-11, SA-12, PM-Chain Risk Management Plan. 9
 
 **ID.SC-4**: Suppliers and third-party partners **COBIT 5** APO10.01, APO10.03, APO10.04, are routinely assessed using audits, test APO10.05, MEA01.01, MEA01.02, MEA01.03, results, or other forms of evaluations to MEA01.04, MEA01.05 confirm they are meeting their contractual **ISA 62443-2-1:2009** 4.3.2.6.7 obligations. **ISA 62443-3-3:2013** SR 6.1 **ISO/IEC 27001:2013** A.15.2.1, A.15.2.2
 
 Function Category Subcategory Informative References
 
-**NIST SP 800-53 Rev. 4** AU-2, AU-6, AU-12, AU- 16, PS-7, SA-9, SA-12
+**NIST SP 800-53 Rev. 4** AU-2, AU-6, AU-12, AU-16, PS-7, SA-9, SA-12
 
 **ID.SC-5**: Response and recovery planning **CIS CSC** 19, 20 and testing are conducted with suppliers **COBIT 5** DSS04.04 and third-party providers **ISA 62443-2-1:2009** 4.3.2.5.7, 4.3.4.5.11 **ISA 62443-3-3:2013** SR 2.8, SR 3.3, SR.6.1, SR 7.3, SR 7.4 **ISO/IEC 27001:2013** A.17.1.3 **NIST SP 800-53 Rev. 4** CP-2, CP-4, IR-3, IR-4, IR-6, IR-8, IR-9
 
@@ -623,17 +623,17 @@ Function Category Subcategory Informative References
 
 **NIST SP 800-53 Rev. 4** AC-1, AC-17, AC-19, AC-20, SC-15
 
-**PR.AC-4**: Access permissions and **CIS CSC** 3, 5, 12, 14, 15, 16, 18 authorizations are managed, incorporating **COBIT 5** DSS05.04 the principles of least privilege and **ISA 62443-2-1:2009** 4.3.3.7.3 separation of duties **ISA 62443-3-3:2013** SR 2.1 **ISO/IEC 27001:2013** A.6.1.2, A.9.1.2, A.9.2.3, A.9.4.1, A.9.4.4, A.9.4.5 **NIST SP 800-53 Rev. 4** AC-1, AC-2, AC-3, AC- 5, AC-6, AC-14, AC-16, AC-24
+**PR.AC-4**: Access permissions and **CIS CSC** 3, 5, 12, 14, 15, 16, 18 authorizations are managed, incorporating **COBIT 5** DSS05.04 the principles of least privilege and **ISA 62443-2-1:2009** 4.3.3.7.3 separation of duties **ISA 62443-3-3:2013** SR 2.1 **ISO/IEC 27001:2013** A.6.1.2, A.9.1.2, A.9.2.3, A.9.4.1, A.9.4.4, A.9.4.5 **NIST SP 800-53 Rev. 4** AC-1, AC-2, AC-3, AC-5, AC-6, AC-14, AC-16, AC-24
 
 **PR.AC-5**: Network integrity is protected **CIS CSC** 9, 14, 15, 18 (e.g., network segregation, network **COBIT 5** DSS01.05, DSS05.02 segmentation) **ISA 62443-2-1:2009** 4.3.3.4 **ISA 62443-3-3:2013** SR 3.1, SR 3.8 **ISO/IEC 27001:2013** A.13.1.1, A.13.1.3, A.13.2.1, A.14.1.2, A.14.1.3 **NIST SP 800-53 Rev. 4** AC-4, AC-10, SC-7
 
-**PR.AC-6**: Identities are proofed and bound **CIS CSC**, 16 to credentials and asserted in interactions **COBIT 5** DSS05.04, DSS05.05, DSS05.07, DSS06.03 **ISA 62443-2-1:2009** 4.3.3.2.2, 4.3.3.5.2, 4.3.3.7.2, 4.3.3.7.4 **ISA 62443-3-3:2013** SR 1.1, SR 1.2, SR 1.4, SR 1.5, SR 1.9, SR 2.1 **ISO/IEC 27001:2013**, A.7.1.1, A.9.2.1 **NIST SP 800-53 Rev. 4** AC-1, AC-2, AC-3, AC- 16, AC-19, AC-24, IA-1, IA-2, IA-4, IA-5, IA-8, PE-2, PS-3
+**PR.AC-6**: Identities are proofed and bound **CIS CSC**, 16 to credentials and asserted in interactions **COBIT 5** DSS05.04, DSS05.05, DSS05.07, DSS06.03 **ISA 62443-2-1:2009** 4.3.3.2.2, 4.3.3.5.2, 4.3.3.7.2, 4.3.3.7.4 **ISA 62443-3-3:2013** SR 1.1, SR 1.2, SR 1.4, SR 1.5, SR 1.9, SR 2.1 **ISO/IEC 27001:2013**, A.7.1.1, A.9.2.1 **NIST SP 800-53 Rev. 4** AC-1, AC-2, AC-3, AC-16, AC-19, AC-24, IA-1, IA-2, IA-4, IA-5, IA-8, PE-2, PS-3
 
 **PR.AC-7**: Users, devices, and other assets **CIS CSC** 1, 12, 15, 16 are authenticated (e.g., single-factor, multi- **COBIT 5** DSS05.04, DSS05.10, DSS06.10 factor) commensurate with the risk of the **ISA 62443-2-1:2009** 4.3.3.6.1, 4.3.3.6.2, 4.3.3.6.3, transaction (e.g., individuals’ security and 4.3.3.6.4, 4.3.3.6.5, 4.3.3.6.6, 4.3.3.6.7, 4.3.3.6.8, privacy risks and other organizational 4.3.3.6.9 risks)
 
 Function Category Subcategory Informative References
 
-**ISA 62443-3-3:2013** SR 1.1, SR 1.2, SR 1.5, SR 1.7, SR 1.8, SR 1.9, SR 1.10 **ISO/IEC 27001:2013** A.9.2.1, A.9.2.4, A.9.3.1, A.9.4.2, A.9.4.3, A.18.1.4 **NIST SP 800-53 Rev. 4** AC-7, AC-8, AC-9, AC- 11, AC-12, AC-14, IA-1, IA-2, IA-3, IA-4, IA-5, IA-8, IA-9, IA-10, IA-11
+**ISA 62443-3-3:2013** SR 1.1, SR 1.2, SR 1.5, SR 1.7, SR 1.8, SR 1.9, SR 1.10 **ISO/IEC 27001:2013** A.9.2.1, A.9.2.4, A.9.3.1, A.9.4.2, A.9.4.3, A.18.1.4 **NIST SP 800-53 Rev. 4** AC-7, AC-8, AC-9, AC-11, AC-12, AC-14, IA-1, IA-2, IA-3, IA-4, IA-5, IA-8, IA-9, IA-10, IA-11
 
 **Awareness and Training PR.AT-1**: All users are informed and **CIS CSC** 17, 18 (**PR.AT**): The organization’s trained **COBIT 5** APO07.03, BAI05.07 personnel and partners are **ISA 62443-2-1:2009** 4.3.2.4.2 provided cybersecurity awareness **ISO/IEC 27001:2013** A.7.2.2, A.12.2.1 education and are trained to perform their cybersecurity- **NIST SP 800-53 Rev. 4** AT-2, PM-13
 
@@ -661,7 +661,7 @@ Function Category Subcategory Informative References
 
 Function Category Subcategory Informative References
 
-A.11.1.5, A.11.2.1, A.13.1.1, A.13.1.3, A.13.2.1, A.13.2.3, A.13.2.4, A.14.1.2, A.14.1.3 **NIST SP 800-53 Rev. 4** AC-4, AC-5, AC-6, PE- 19, PS-3, PS-6, SC-7, SC-8, SC-13, SC-31, SI-4
+A.11.1.5, A.11.2.1, A.13.1.1, A.13.1.3, A.13.2.1, A.13.2.3, A.13.2.4, A.14.1.2, A.14.1.3 **NIST SP 800-53 Rev. 4** AC-4, AC-5, AC-6, PE-19, PS-3, PS-6, SC-7, SC-8, SC-13, SC-31, SI-4
 
 **PR.DS-6**: Integrity checking mechanisms **CIS CSC** 2, 3 are used to verify software, firmware, and **COBIT 5** APO01.06, BAI06.01, DSS06.02 information integrity **ISA 62443-3-3:2013** SR 3.1, SR 3.3, SR 3.4, SR 3.8 **ISO/IEC 27001:2013** A.12.2.1, A.12.5.1, A.14.1.2, A.14.1.3, A.14.2.4 **NIST SP 800-53 Rev. 4** SC-16, SI-7
 
@@ -673,17 +673,17 @@ A.11.1.5, A.11.2.1, A.13.1.1, A.13.1.3, A.13.2.1, A.13.2.3, A.13.2.4, A.14.1.2, 
 
 processes, and procedures are A.12.6.2, A.14.2.2, A.14.2.3, A.14.2.4
 
-maintained and used to manage **NIST SP 800-53 Rev. 4** CM-2, CM-3, CM-4, CM- protection of information systems 5, CM-6, CM-7, CM-9, SA-10 and assets. **PR.IP-2**: A System Development Life **CIS CSC** 18 Cycle to manage systems is implemented **COBIT 5** APO13.01, BAI03.01, BAI03.02, BAI03.03 **ISA 62443-2-1:2009** 4.3.4.3.3
+maintained and used to manage **NIST SP 800-53 Rev. 4** CM-2, CM-3, CM-4, CM-protection of information systems 5, CM-6, CM-7, CM-9, SA-10 and assets. **PR.IP-2**: A System Development Life **CIS CSC** 18 Cycle to manage systems is implemented **COBIT 5** APO13.01, BAI03.01, BAI03.02, BAI03.03 **ISA 62443-2-1:2009** 4.3.4.3.3
 
 Function Category Subcategory Informative References
 
-**ISO/IEC 27001:2013** A.6.1.5, A.14.1.1, A.14.2.1, A.14.2.5 **NIST SP 800-53 Rev. 4** PL-8, SA-3, SA-4, SA-8, SA-10, SA-11, SA-12, SA-15, SA-17, SI-12, SI- 13, SI-14, SI-16, SI-17
+**ISO/IEC 27001:2013** A.6.1.5, A.14.1.1, A.14.2.1, A.14.2.5 **NIST SP 800-53 Rev. 4** PL-8, SA-3, SA-4, SA-8, SA-10, SA-11, SA-12, SA-15, SA-17, SI-12, SI-13, SI-14, SI-16, SI-17
 
 **PR.IP-3**: Configuration change control **CIS CSC** 3, 11 processes are in place **COBIT 5** BAI01.06, BAI06.01 **ISA 62443-2-1:2009** 4.3.4.3.2, 4.3.4.3.3 **ISA 62443-3-3:2013** SR 7.6 **ISO/IEC 27001:2013** A.12.1.2, A.12.5.1, A.12.6.2, A.14.2.2, A.14.2.3, A.14.2.4 **NIST SP 800-53 Rev. 4** CM-3, CM-4, SA-10
 
 **PR.IP-4**: Backups of information are **CIS CSC** 10 conducted, maintained, and tested **COBIT 5** APO13.01, DSS01.01, DSS04.07 **ISA 62443-2-1:2009** 4.3.4.3.9 **ISA 62443-3-3:2013** SR 7.3, SR 7.4 **ISO/IEC 27001:2013** A.12.3.1, A.17.1.2, A.17.1.3, A.18.1.3 **NIST SP 800-53 Rev. 4** CP-4, CP-6, CP-9
 
-**PR.IP-5**: Policy and regulations regarding **COBIT 5** DSS01.04, DSS05.05 the physical operating environment for **ISA 62443-2-1:2009** 4.3.3.3.1 4.3.3.3.2, 4.3.3.3.3, organizational assets are met 4.3.3.3.5, 4.3.3.3.6 **ISO/IEC 27001:2013** A.11.1.4, A.11.2.1, A.11.2.2, A.11.2.3 **NIST SP 800-53 Rev. 4** PE-10, PE-12, PE-13, PE- 14, PE-15, PE-18
+**PR.IP-5**: Policy and regulations regarding **COBIT 5** DSS01.04, DSS05.05 the physical operating environment for **ISA 62443-2-1:2009** 4.3.3.3.1 4.3.3.3.2, 4.3.3.3.3, organizational assets are met 4.3.3.3.5, 4.3.3.3.6 **ISO/IEC 27001:2013** A.11.1.4, A.11.2.1, A.11.2.2, A.11.2.3 **NIST SP 800-53 Rev. 4** PE-10, PE-12, PE-13, PE-14, PE-15, PE-18
 
 **PR.IP-6**: Data is destroyed according to **COBIT 5** BAI09.03, DSS05.06 policy **ISA 62443-2-1:2009** 4.3.4.4.4 **ISA 62443-3-3:2013** SR 4.2 **ISO/IEC 27001:2013** A.8.2.3, A.8.3.1, A.8.3.2, A.11.2.7 **NIST SP 800-53 Rev. 4** MP-6
 
@@ -693,7 +693,7 @@ Function Category Subcategory Informative References
 
 **PR.IP-8**: Effectiveness of protection **COBIT 5** BAI08.04, DSS03.04 technologies is shared **ISO/IEC 27001:2013** A.16.1.6 **NIST SP 800-53 Rev. 4** AC-21, CA-7, SI-4
 
-**PR.IP-9**: Response plans (Incident **CIS CSC** 19 Response and Business Continuity) and **COBIT 5** APO12.06, DSS04.03 recovery plans (Incident Recovery and **ISA 62443-2-1:2009** 4.3.2.5.3, 4.3.4.5.1 Disaster Recovery) are in place and **ISO/IEC 27001:2013** A.16.1.1, A.17.1.1, managed A.17.1.2, A.17.1.3 **NIST SP 800-53 Rev. 4** CP-2, CP-7, CP-12, CP- 13, IR-7, IR-8, IR-9, PE-17
+**PR.IP-9**: Response plans (Incident **CIS CSC** 19 Response and Business Continuity) and **COBIT 5** APO12.06, DSS04.03 recovery plans (Incident Recovery and **ISA 62443-2-1:2009** 4.3.2.5.3, 4.3.4.5.1 Disaster Recovery) are in place and **ISO/IEC 27001:2013** A.16.1.1, A.17.1.1, managed A.17.1.2, A.17.1.3 **NIST SP 800-53 Rev. 4** CP-2, CP-7, CP-12, CP-13, IR-7, IR-8, IR-9, PE-17
 
 **PR.IP-10**: Response and recovery plans **CIS CSC** 19, 20 are tested **COBIT 5** DSS04.04 **ISA 62443-2-1:2009** 4.3.2.5.7, 4.3.4.5.11 **ISA 62443-3-3:2013** SR 3.3 **ISO/IEC 27001:2013** A.17.1.3 **NIST SP 800-53 Rev. 4** CP-4, IR-3, PM-14
 
@@ -713,13 +713,13 @@ Function Category Subcategory Informative References
 
 Function Category Subcategory Informative References
 
-**NIST SP 800-53 Rev. 4** MP-2, MP-3, MP-4, MP- 5, MP-7, MP-8
+**NIST SP 800-53 Rev. 4** MP-2, MP-3, MP-4, MP-5, MP-7, MP-8
 
 **PR.PT-3**: The principle of least **CIS CSC** 3, 11, 14 functionality is incorporated by configuring **COBIT 5** DSS05.02, DSS05.05, DSS06.06 systems to provide only essential **ISA 62443-2-1:2009** 4.3.3.5.1, 4.3.3.5.2, 4.3.3.5.3, capabilities 4.3.3.5.4, 4.3.3.5.5, 4.3.3.5.6, 4.3.3.5.7, 4.3.3.5.8, 4.3.3.6.1, 4.3.3.6.2, 4.3.3.6.3, 4.3.3.6.4, 4.3.3.6.5, 4.3.3.6.6, 4.3.3.6.7, 4.3.3.6.8, 4.3.3.6.9, 4.3.3.7.1, 4.3.3.7.2, 4.3.3.7.3, 4.3.3.7.4 **ISA 62443-3-3:2013** SR 1.1, SR 1.2, SR 1.3, SR 1.4, SR 1.5, SR 1.6, SR 1.7, SR 1.8, SR 1.9, SR 1.10, SR 1.11, SR 1.12, SR 1.13, SR 2.1, SR 2.2, SR 2.3, SR 2.4, SR 2.5, SR 2.6, SR 2.7 **ISO/IEC 27001:2013** A.9.1.2 **NIST SP 800-53 Rev. 4** AC-3, CM-7
 
-**PR.PT-4**: Communications and control **CIS CSC** 8, 12, 15 networks are protected **COBIT 5** DSS05.02, APO13.01 **ISA 62443-3-3:2013** SR 3.1, SR 3.5, SR 3.8, SR 4.1, SR 4.3, SR 5.1, SR 5.2, SR 5.3, SR 7.1, SR 7.6 **ISO/IEC 27001:2013** A.13.1.1, A.13.2.1, A.14.1.3 **NIST SP 800-53 Rev. 4** AC-4, AC-17, AC-18, CP-8, SC-7, SC-19, SC-20, SC-21, SC-22, SC-23, SC-24, SC-25, SC-29, SC-32, SC-36, SC-37, SC- 38, SC-39, SC-40, SC-41, SC-43
+**PR.PT-4**: Communications and control **CIS CSC** 8, 12, 15 networks are protected **COBIT 5** DSS05.02, APO13.01 **ISA 62443-3-3:2013** SR 3.1, SR 3.5, SR 3.8, SR 4.1, SR 4.3, SR 5.1, SR 5.2, SR 5.3, SR 7.1, SR 7.6 **ISO/IEC 27001:2013** A.13.1.1, A.13.2.1, A.14.1.3 **NIST SP 800-53 Rev. 4** AC-4, AC-17, AC-18, CP-8, SC-7, SC-19, SC-20, SC-21, SC-22, SC-23, SC-24, SC-25, SC-29, SC-32, SC-36, SC-37, SC-38, SC-39, SC-40, SC-41, SC-43
 
-**PR.PT-5**: Mechanisms (e.g., failsafe, load **COBIT 5** BAI04.01, BAI04.02, BAI04.03, balancing, hot swap) are implemented to BAI04.04, BAI04.05, DSS01.05 achieve resilience requirements in normal **ISA 62443-2-1:2009** 4.3.2.5.2 and adverse situations **ISA 62443-3-3:2013** SR 7.1, SR 7.2 **ISO/IEC 27001:2013** A.17.1.2, A.17.2.1 **NIST SP 800-53 Rev. 4** CP-7, CP-8, CP-11, CP- 13, PL-8, SA-14, SC-6
+**PR.PT-5**: Mechanisms (e.g., failsafe, load **COBIT 5** BAI04.01, BAI04.02, BAI04.03, balancing, hot swap) are implemented to BAI04.04, BAI04.05, DSS01.05 achieve resilience requirements in normal **ISA 62443-2-1:2009** 4.3.2.5.2 and adverse situations **ISA 62443-3-3:2013** SR 7.1, SR 7.2 **ISO/IEC 27001:2013** A.17.1.2, A.17.2.1 **NIST SP 800-53 Rev. 4** CP-7, CP-8, CP-11, CP-13, PL-8, SA-14, SC-6
 
 **DETECT (DE) Anomalies and Events (DE.AE): DE.AE-1**: A baseline of network **CIS CSC** 1, 4, 6, 12, 13, 15, 16 Anomalous activity is detected operations and expected data flows for **COBIT 5** DSS03.01 **ISA 62443-2-1:2009** 4.4.3.3
 
@@ -735,7 +735,7 @@ and the potential impact of events users and systems is established and **ISO/IE
 
 **DE.AE-5**: Incident alert thresholds are **CIS CSC** 6, 19 established **COBIT 5** APO12.06, DSS03.01 **ISA 62443-2-1:2009** 4.2.3.10 **ISO/IEC 27001:2013** A.16.1.4 **NIST SP 800-53 Rev. 4** IR-4, IR-5, IR-8
 
-**Security Continuous DE.CM-1**: The network is monitored to **CIS CSC** 1, 7, 8, 12, 13, 15, 16 **Monitoring (DE.CM**): The detect potential cybersecurity events **COBIT 5** DSS01.03, DSS03.05, DSS05.07 information system and assets are **ISA 62443-3-3:2013** SR 6.2 monitored to identify **NIST SP 800-53 Rev. 4** AC-2, AU-12, CA-7, CM- cybersecurity events and verify 3, SC-5, SC-7, SI-4
+**Security Continuous DE.CM-1**: The network is monitored to **CIS CSC** 1, 7, 8, 12, 13, 15, 16 **Monitoring (DE.CM**): The detect potential cybersecurity events **COBIT 5** DSS01.03, DSS03.05, DSS05.07 information system and assets are **ISA 62443-3-3:2013** SR 6.2 monitored to identify **NIST SP 800-53 Rev. 4** AC-2, AU-12, CA-7, CM-cybersecurity events and verify 3, SC-5, SC-7, SI-4
 
 Function Category Subcategory Informative References
 
@@ -759,13 +759,13 @@ Function Category Subcategory Informative References
 
 **Detection Processes (DE.DP): DE.DP-1**: Roles and responsibilities for **CIS CSC** 19 Detection processes and detection are well defined to ensure **COBIT 5** APO01.02, DSS05.01, DSS06.03 procedures are maintained and accountability **ISA 62443-2-1:2009** 4.4.3.1 tested to ensure awareness of **ISO/IEC 27001:2013** A.6.1.1, A.7.2.2 anomalous events. **NIST SP 800-53 Rev. 4** CA-2, CA-7, PM-14
 
-**DE.DP-2**: Detection activities comply with **COBIT 5** DSS06.01, MEA03.03, MEA03.04 all applicable requirements **ISA 62443-2-1:2009** 4.4.3.2 **ISO/IEC 27001:2013** A.18.1.4, A.18.2.2, A.18.2.3 **NIST SP 800-53 Rev. 4** AC-25, CA-2, CA-7, SA- 18, SI-4, PM-14
+**DE.DP-2**: Detection activities comply with **COBIT 5** DSS06.01, MEA03.03, MEA03.04 all applicable requirements **ISA 62443-2-1:2009** 4.4.3.2 **ISO/IEC 27001:2013** A.18.1.4, A.18.2.2, A.18.2.3 **NIST SP 800-53 Rev. 4** AC-25, CA-2, CA-7, SA-18, SI-4, PM-14
 
 **DE.DP-3**: Detection processes are tested **COBIT 5** APO13.02, DSS05.02 **ISA 62443-2-1:2009** 4.4.3.2 **ISA 62443-3-3:2013** SR 3.3 **ISO/IEC 27001:2013** A.14.2.8 **NIST SP 800-53 Rev. 4** CA-2, CA-7, PE-3, SI-3, SI-4, PM-14
 
-**DE.DP-4**: Event detection information is **CIS CSC** 19 communicated **COBIT 5** APO08.04, APO12.06, DSS02.05 **ISA 62443-2-1:2009** 4.3.4.5.9 **ISA 62443-3-3:2013** SR 6.1 **ISO/IEC 27001:2013** A.16.1.2, A.16.1.3 **NIST SP 800-53 Rev. 4** AU-6, CA-2, CA-7, RA- 5, SI-4
+**DE.DP-4**: Event detection information is **CIS CSC** 19 communicated **COBIT 5** APO08.04, APO12.06, DSS02.05 **ISA 62443-2-1:2009** 4.3.4.5.9 **ISA 62443-3-3:2013** SR 6.1 **ISO/IEC 27001:2013** A.16.1.2, A.16.1.3 **NIST SP 800-53 Rev. 4** AU-6, CA-2, CA-7, RA-5, SI-4
 
-**DE.DP-5**: Detection processes are **COBIT 5** APO11.06, APO12.06, DSS04.05 continuously improved **ISA 62443-2-1:2009** 4.4.3.4 **ISO/IEC 27001:2013** A.16.1.6 **NIST SP 800-53 Rev. 4**, CA-2, CA-7, PL-2, RA- 5, SI-4, PM-14
+**DE.DP-5**: Detection processes are **COBIT 5** APO11.06, APO12.06, DSS04.05 continuously improved **ISA 62443-2-1:2009** 4.4.3.4 **ISO/IEC 27001:2013** A.16.1.6 **NIST SP 800-53 Rev. 4**, CA-2, CA-7, PL-2, RA-5, SI-4, PM-14
 
 Function Category Subcategory Informative References
 

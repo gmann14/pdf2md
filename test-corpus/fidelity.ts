@@ -32,6 +32,7 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { convert } from "../packages/core/src/converter";
+import { buildHyphenVocabulary, lineEndHyphen, type HyphenVocabulary } from "../packages/core/src/detection";
 import { getPdfjs } from "../packages/core/src/pdf-compat";
 import { validityCounts, type ValidityRule } from "../eval/metrics/validity";
 import { textProblems } from "../eval/gate";
@@ -469,13 +470,50 @@ export function countLostGlyphs(text: string): number {
 // Metrics
 // ---------------------------------------------------------------------------
 
+/** A word split across a line break: the text before the hyphen, and the start of the next line. */
+const LINE_END_HYPHEN = /(\S{0,64}\p{L})-[ \t]*\n\s*(\p{Ll}\S*)/gu;
+
 /**
  * Join words the PDF hyphenated across a line break ("con-\ngress" → "congress"),
- * as the converter's own hyphen repair does, so a correctly rejoined word in the
- * output is not counted as two missing fragments.
+ * as the converter's own hyphen repair does (`lineEndHyphen`), so a correctly rejoined
+ * word in the output is not counted as two missing fragments, and a hyphen the
+ * converter rightly keeps ("state-of-the-\nart", "low-\nand middle-income") is not
+ * counted as extra words.
+ *
+ * With `outputTokens`, a word is joined only if the output holds the joined word
+ * (one use per occurrence) or has neither half. Otherwise the halves stay apart,
+ * as in the text layer: on a two-column page the converter may not be able to bring them
+ * together, and that is a reading-order fault, not a spelling fault.
  */
-export function dehyphenateLineBreaks(text: string): string {
-  return text.replace(/(\p{Ll})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2");
+export function dehyphenateLineBreaks(
+  text: string,
+  vocab?: HyphenVocabulary,
+  outputTokens?: Map<string, number>,
+): string {
+  if (outputTokens) {
+    // Words the source holds outside any line-end hyphen use the output's tokens first.
+    for (const token of wordTokens(text.replace(LINE_END_HYPHEN, " "))) {
+      const left = outputTokens.get(token) ?? 0;
+      if (left > 0) outputTokens.set(token, left - 1);
+    }
+  }
+  return text.replace(LINE_END_HYPHEN, (whole, stem: string, after: string) => {
+    const joined = lineEndHyphen(`${stem}-`, after, vocab);
+    if (!joined) return whole;
+    const result = `${stem}${joined.hyphen ? "-" : ""}${joined.space ? " " : ""}${after}`;
+    if (outputTokens && !joined.hyphen && !joined.space) {
+      const word = wordTokens(result).join("");
+      const left = outputTokens.get(word) ?? 0;
+      if (left > 0) outputTokens.set(word, left - 1);
+      else {
+        // Not joined in the output. Keep the halves only if the output has both; if it has neither, the word is lost whole.
+        const first = wordTokens(stem).pop();
+        const second = wordTokens(after)[0];
+        if (first && second && (outputTokens.get(first) ?? 0) > 0 && (outputTokens.get(second) ?? 0) > 0) return whole;
+      }
+    }
+    return result;
+  });
 }
 
 /** Validity counts, except that U+FFFD is not a problem when it stands for glyphs the text layer lost. */
@@ -491,8 +529,10 @@ export function computeFidelity(layer: TextLayer, markdown: string): FidelityMet
   const sourceText = layer.pages.map((p) => p.text).join("\n");
   const bodyText = stripMarkdown(markdown);
 
-  const sourceWordTokens = wordTokens(dehyphenateLineBreaks(sourceText));
   const outputWordTokens = wordTokens(bodyText);
+  const sourceWordTokens = wordTokens(
+    dehyphenateLineBreaks(sourceText, buildHyphenVocabulary([{ str: sourceText.replace(/\s+/g, " ") }]), counts(outputWordTokens)),
+  );
 
   // Numbers: remove one occurrence per page-band number (page numbers, running dates).
   const bandCounts = counts(layer.pages.flatMap((p) => p.bandNumbers));

@@ -1667,61 +1667,91 @@ export function tableToMarkdown(rows: string[][]): string {
   return [header, separator, ...dataRows].join("\n");
 }
 
-/**
- * Rejoin words that were hyphenated across line/column breaks by PDF text extraction.
- * Handles two patterns:
- * 1. Line-end: "repre-\nsentation" → "representation"
- * 2. Mid-line (column merge): "repre- sentation" → "representation"
- * Preserves intentional hyphens (e.g., "well-known") which have no space after hyphen.
- */
-export function rejoinHyphenatedWords(markdown: string): string {
-  const lines = markdown.split("\n");
-  const result: string[] = [];
-  let inCodeBlock = false;
+/** Longest stretch of a word the hyphen rules read: a bound that keeps them linear. */
+const MAX_HYPHEN_PIECE = 64;
 
-  for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
+/** Words that follow a suspended hyphen: "low- and middle-income", "short- to long-term". */
+const SUSPENDED_HYPHEN_NEXT = new Set(["and", "or", "to", "und", "oder", "et", "ou", "y", "o", "e"]);
 
-    // Track code block boundaries
-    if (line.trimStart().startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
-      result.push(line);
-      continue;
-    }
+/** Short words between the parts of a compound: "state-of-the-art", "English-to-German", "greater-than-expected". */
+const COMPOUND_LINK_WORDS = new Set([
+  "of", "the", "to", "in", "on", "at", "by", "for", "and", "or", "a", "an", "than", "as", "up", "out",
+  "off", "per", "from", "with", "over", "de", "la", "le", "en", "du", "des", "der", "die", "das", "und", "y", "et",
+]);
 
-    // Don't modify lines inside code blocks
-    if (inCodeBlock) {
-      result.push(line);
-      continue;
-    }
+/** The document's own spelling of words, used to settle a hyphen at a line end. */
+export interface HyphenVocabulary {
+  /** Lower-case hyphenated words seen whole in the text: "well-known". */
+  compounds: ReadonlySet<string>;
+  /** Lower-case plain words seen in the text. */
+  words: ReadonlySet<string>;
+}
 
-    // Mid-line: "word- continuation" → "wordcontinuation"
-    // The space after hyphen is the key signal that this is a PDF line-break artifact
-    line = line.replace(/([a-z])- ([a-z])/g, "$1$2");
-
-    // Line-end: "word-" + next line starts lowercase → rejoin
-    const nextLine = i + 1 < lines.length ? lines[i + 1] : null;
-    if (
-      nextLine !== null &&
-      /[a-z]-$/.test(line) &&
-      /^[a-z]/.test(nextLine) &&
-      !nextLine.trimStart().startsWith("```")
-    ) {
-      const dehyphenated = line.slice(0, -1);
-      const match = nextLine.match(/^([a-z]+)(.*)/);
-      if (match) {
-        result.push(dehyphenated + match[1]);
-        lines[i + 1] = match[2].trimStart();
-        if (lines[i + 1].length === 0 && match[2].trim().length === 0) {
-          i++;
-        }
-      } else {
-        result.push(line);
-      }
-    } else {
-      result.push(line);
+/** Collect the hyphenated and plain words of a document from its text items. */
+export function buildHyphenVocabulary(items: ReadonlyArray<{ str: string }>): HyphenVocabulary {
+  const compounds = new Set<string>();
+  const words = new Set<string>();
+  for (const item of items) {
+    for (const raw of item.str.split(" ")) {
+      if (raw.endsWith("-") || raw.length > MAX_HYPHEN_PIECE) continue; // a line-end hyphen, or no real word
+      const token = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+      if (/^\p{L}+(?:-\p{L}+)+$/u.test(token)) compounds.add(token);
+      else if (/^\p{L}+$/u.test(token)) words.add(token);
     }
   }
+  return { compounds, words };
+}
 
-  return result.join("\n");
+export interface LineEndHyphen {
+  /** Keep the hyphen character. */
+  hyphen: boolean;
+  /** Put a space between the two words. */
+  space: boolean;
+}
+
+/**
+ * What a hyphen at the end of a visual line means. `before` is the text up to and including the
+ * hyphen; `after` is the text that starts the next line. Null: leave the text alone.
+ */
+export function lineEndHyphen(before: string, after: string, vocab?: HyphenVocabulary): LineEndHyphen | null {
+  // Every pattern below sees only a bounded tail or head, so a long run of text cannot make this slow.
+  if (!/[\p{L}\p{N}]-$/u.test(before.slice(-4))) return null;
+  let start = before.length;
+  while (start > 0 && !/\s/.test(before[start - 1])) start--;
+  const token = before.slice(start); // the last word, with no regex scan of the whole string
+  if (token.includes("://") || token.slice(0, 4).toLowerCase() === "www.") return null; // a web address: do not guess
+  const piece = token.slice(-MAX_HYPHEN_PIECE);
+  after = after.slice(0, MAX_HYPHEN_PIECE);
+  const stem = piece.slice(0, -1);
+  // The last run of letters and digits before the hyphen: "GPU" in "non-GPU-", "p" in "(p-".
+  const tail = stem.match(/[\p{L}\p{N}]+$/u)?.[0] ?? "";
+  // A number range broken after its hyphen ("pages 10-" then "12"): leave it alone.
+  if (/\p{N}$/u.test(tail) && /^\p{N}/u.test(after)) return null;
+  // A capital or a digit after the hyphen: a real hyphen ("Anglo-Saxon", "pre-2020").
+  if (/^[\p{Lu}\p{N}]/u.test(after)) return { hyphen: true, space: false };
+  if (!/^\p{Ll}/u.test(after)) return null;
+  const nextWord = (after.match(/^\p{L}+/u)?.[0] ?? "").toLowerCase();
+  // "to-German" after "English-" is a compound that broke early, not a suspended hyphen.
+  const nextIsHyphenated = /^\p{L}+-\p{L}/u.test(after);
+  const lastWord = stem.match(/[\p{L}-]+$/u)?.[0].toLowerCase() ?? "";
+  // A link word with a hyphen of its own ("of-work", "by-four"): the break fell inside a compound.
+  // Not so when the document spells the two halves as one word ("pa-" then "per-based" is "paper-based").
+  if (nextIsHyphenated && COMPOUND_LINK_WORDS.has(nextWord) && !vocab?.words.has(`${lastWord}${nextWord}`)) {
+    return { hyphen: true, space: false };
+  }
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord) && !nextIsHyphenated) return { hyphen: true, space: true };
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord)) return { hyphen: true, space: false };
+  if (stem.includes("/")) return { hyphen: true, space: false }; // "low/mid/high-level"
+  // No typesetter breaks a word after one letter ("p-value") or after a digit ("10-year", "A3C-based").
+  if (Array.from(tail).length === 1 || /\p{N}/u.test(tail)) return { hyphen: true, space: false };
+  // All capitals before the hyphen: a label or a name part ("PM-", "R-CNN", "COVID-related"), not half a word.
+  // A longer one is joined only when the document spells the joined word (a first line set in capitals).
+  if (/^\p{Lu}+$/u.test(tail) && (Array.from(tail).length <= 3 || !vocab?.words.has(`${tail.toLowerCase()}${nextWord}`))) {
+    return { hyphen: true, space: false };
+  }
+  const lastPart = stem.split("-").pop()?.toLowerCase() ?? "";
+  if (stem.includes("-") && COMPOUND_LINK_WORDS.has(lastPart)) return { hyphen: true, space: false };
+  // The document spells this compound with a hyphen elsewhere: keep it.
+  if (vocab?.compounds.has(`${lastWord}-${nextWord}`)) return { hyphen: true, space: false };
+  return { hyphen: false, space: false }; // a hyphen the typesetter added: drop it, join the halves
 }

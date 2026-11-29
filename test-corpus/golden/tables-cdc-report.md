@@ -10,7 +10,7 @@ Kaitlin Benedict, MPH1
 
 ## Abstract
 
-Incorrect use of topical antifungals and antifungal-corticosteroid combinations is likely contributing to the global emergence and spread of severe antimicrobial-resistant superficial fungal infections, which have recently been detected in the United States. Understanding prescribing patterns is an initial step in establishing and promoting recommended use of these medications. Using 2021 Medicare Part D data, CDC examined prescription volumes, rates, and costs for topical antifungals (including topical combination antifungalcorticosteroid medications). Total prescription volumes were compared between higher-volume prescribers (top 10% of topical antifungal prescribers by volume) and lower-volume prescribers. During 2021, approximately 6.5 million topical antifungal prescriptions were filled (134 prescriptions per 1,000 beneficiaries), at a total cost of $231 million. Among 1,017,417 unique prescribers, 130,637 (12.8%) prescribed topical antifungals. Primary care physicians wrote the highest percentage of prescriptions (40.0%), followed by nurse practitioners or physician assistants (21.4%), dermatologists (17.6%), and podiatrists (14.1%). Higher-volume prescribers wrote 44.2% (2.9 million) of all prescriptions. This study found that enough topical antifungal prescriptions were written for approximately one of every eight Medicare Part D beneficiaries in 2021, and 10% of antifungal prescribers prescribed nearly one half of these medications. In the setting of emerging antimicrobial resistance, these findings highlight the importance of expanding efforts to understand current prescribing practices while encouraging judicious prescribing by clinicians and providing patient education about proper use.
+Incorrect use of topical antifungals and antifungal-corticosteroid combinations is likely contributing to the global emergence and spread of severe antimicrobial-resistant superficial fungal infections, which have recently been detected in the United States. Understanding prescribing patterns is an initial step in establishing and promoting recommended use of these medications. Using 2021 Medicare Part D data, CDC examined prescription volumes, rates, and costs for topical antifungals (including topical combination antifungal-corticosteroid medications). Total prescription volumes were compared between higher-volume prescribers (top 10% of topical antifungal prescribers by volume) and lower-volume prescribers. During 2021, approximately 6.5 million topical antifungal prescriptions were filled (134 prescriptions per 1,000 beneficiaries), at a total cost of $231 million. Among 1,017,417 unique prescribers, 130,637 (12.8%) prescribed topical antifungals. Primary care physicians wrote the highest percentage of prescriptions (40.0%), followed by nurse practitioners or physician assistants (21.4%), dermatologists (17.6%), and podiatrists (14.1%). Higher-volume prescribers wrote 44.2% (2.9 million) of all prescriptions. This study found that enough topical antifungal prescriptions were written for approximately one of every eight Medicare Part D beneficiaries in 2021, and 10% of antifungal prescribers prescribed nearly one half of these medications. In the setting of emerging antimicrobial resistance, these findings highlight the importance of expanding efforts to understand current prescribing practices while encouraging judicious prescribing by clinicians and providing patient education about proper use.
 
 ## Introduction
 
@@ -66,11 +66,11 @@ were assessed. Prescription rates per 1,000 beneficiaries were calculated by dru
 
 †
 
-[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicareand-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment)
+[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare- and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/cms-program-statistics-medicare-part-d-enrollment)
 
 §
 
-[https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-dprescribers/medicare-part-d-prescribers-by-provider-and-drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug)
+[https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d- prescribers/medicare-part-d-prescribers-by-provider-and-drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug)
 
 ¶
 
@@ -78,7 +78,7 @@ Cost includes the ingredient cost, dispensing fee, and sales tax and is based on
 
 ††
 
-[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicareand-medicaid-reports/medicare-monthly-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment)
+[https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare- and-medicaid-reports/medicare-monthly-enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment)
 
 §§
 
@@ -168,7 +168,7 @@ No. of prescriptions Prescriptions per 1,000 Aggregate cost, all Avg. cost per C
 
 †
 
-It was not possible to distinguish oral from topical ketoconazole, but ketoconazole was included in the analysis because oral ketoconazole use is discouraged because of safety concerns. [https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazoleoral-tablets-unapproved](https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole-oral-tablets-unapproved)
+It was not possible to distinguish oral from topical ketoconazole, but ketoconazole was included in the analysis because oral ketoconazole use is discouraged because of safety concerns. [https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole- oral-tablets-unapproved](https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole-oral-tablets-unapproved)
 
 §
 
@@ -214,7 +214,7 @@ Column percentage.
 
 Row percentage.
 
-one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobialresistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing*** whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and overthe-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
+one prescription to more than one eighth of all beneficiaries) were written for Medicare Part D beneficiaries in 2021, at a cost of $231 million. The actual volume of topical antifungal use among the study population is likely considerably higher than that identified in this study because most topical antifungals can be purchased over the counter without a prescription; such topical antifungal use is not recorded in CMS data and is an important consideration for potential antifungal stewardship efforts. The large volume of topical antifungals used in the United States warrants increased attention given the infrequent use of confirmatory testing, inaccuracy of diagnosis made by physical examination alone, and the recent emergence of severe and antimicrobial-resistant superficial skin infections (1,5,6). To help control the emergence and spread of antimicrobial-resistant superficial fungal infections and help promote the appropriateness of topical antifungal prescribing, health care providers could use diagnostic testing*** whenever possible to confirm suspected superficial fungal infections. Further, health care providers can educate patients about prognosis, benefits, and harms of topical antifungal and combination antifungal-corticosteroid treatment (both prescription and over- the-counter), and the importance of using these medications as prescribed or according to manufacturer instructions.
 
 ### Variation in Prescribing by Prescriber Type and Region
 
@@ -258,7 +258,7 @@ The findings in this report are subject to at least four limitations. First, the
 
 ### Implications for Public Health Practice
 
-The substantial volume of topical antifungal and antifungalcorticosteroid prescriptions among Medicare Part D beneficiaries in the setting of emerging resistant infections underscores
+The substantial volume of topical antifungal and antifungal-corticosteroid prescriptions among Medicare Part D beneficiaries in the setting of emerging resistant infections underscores
 
 §§§
 
