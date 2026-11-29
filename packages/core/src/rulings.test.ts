@@ -2,7 +2,16 @@
 import { describe, expect, it } from "vitest";
 import { getPdfjs } from "./pdf-compat.js";
 import { bestRatio, scalingRatio } from "./testing/scaling.js";
-import { buildGrids, fillGrid, gridRows, itemsInGrid, segmentsFromOperatorList, type GridText, type Segment } from "./rulings.js";
+import {
+  buildGrids,
+  fillGrid,
+  gridRows,
+  itemsInGrid,
+  segmentsFromOperatorList,
+  squaresFromOperatorList,
+  type GridText,
+  type Segment,
+} from "./rulings.js";
 
 const path = (...nums: number[]) => [new Float32Array(nums)];
 const line = (x1: number, y1: number, x2: number, y2: number) => path(0, x1, y1, 1, x2, y2);
@@ -88,6 +97,76 @@ describe("segmentsFromOperatorList (TB-8)", () => {
     expect(segmentsFromOperatorList(list(many), OPS, { maxPathOps: 10 }))
       .toMatchObject({ skipped: true, segments: [], pathOps: 11 });
     expect(segmentsFromOperatorList(list(many), OPS).skipped).toBe(false);
+  });
+});
+
+describe("squaresFromOperatorList (TB-24)", () => {
+  it("reads one stroked 8 pt square", async () => {
+    const { OPS } = await getPdfjs();
+    const { squares } = squaresFromOperatorList(
+      list([[OPS.constructPath, [OPS.stroke, rect(80, 636, 8, 8), null]]]), OPS);
+    expect(squares).toEqual([{ x1: 80, y1: 636, x2: 88, y2: 644 }]);
+  });
+
+  it("reads a square painted with fill and stroke, and one closed by the paint operator", async () => {
+    const { OPS } = await getPdfjs();
+    const open = path(0, 10, 10, 1, 20, 10, 1, 20, 20, 1, 10, 20);
+    const { squares } = squaresFromOperatorList(list([
+      [OPS.constructPath, [OPS.fillStroke, rect(80, 636, 8, 8), null]],
+      [OPS.constructPath, [OPS.closeStroke, open, null]],
+      [OPS.constructPath, [OPS.stroke, open, null]],
+    ]), OPS);
+    expect(squares).toEqual([{ x1: 80, y1: 636, x2: 88, y2: 644 }, { x1: 10, y1: 10, x2: 20, y2: 20 }]);
+  });
+
+  it("ignores a big square, a filled-only square, a 6 x 12 box, a curved path and a slanted box", async () => {
+    const { OPS } = await getPdfjs();
+    const curved = path(0, 0, 0, 2, 2, 0, 8, 0, 8, 0, 1, 8, 8, 1, 0, 8, 4);
+    const slanted = path(0, 0, 0, 1, 8, 2, 1, 8, 10, 1, 0, 8, 4);
+    const { squares } = squaresFromOperatorList(list([
+      [OPS.constructPath, [OPS.stroke, rect(72, 600, 40, 40), null]],
+      [OPS.constructPath, [OPS.fill, rect(80, 636, 8, 8), null]],
+      [OPS.constructPath, [OPS.stroke, rect(80, 600, 6, 12), null]],
+      [OPS.constructPath, [OPS.stroke, rect(80, 560, 4, 4), null]],
+      [OPS.constructPath, [OPS.stroke, curved, null]],
+      [OPS.constructPath, [OPS.stroke, slanted, null]],
+      [OPS.constructPath, [OPS.stroke, line(0, 0, 8, 0), null]],
+    ]), OPS);
+    expect(squares).toEqual([]);
+  });
+
+  it("maps a square inside save, transform and restore", async () => {
+    const { OPS } = await getPdfjs();
+    const { squares } = squaresFromOperatorList(list([
+      [OPS.save, null],
+      [OPS.transform, [1, 0, 0, 1, 100, 50]],
+      [OPS.constructPath, [OPS.stroke, rect(0, 0, 8, 8), null]],
+      [OPS.restore, null],
+      [OPS.constructPath, [OPS.stroke, rect(0, 0, 8, 8), null]],
+    ]), OPS);
+    expect(squares).toEqual([{ x1: 100, y1: 50, x2: 108, y2: 58 }, { x1: 0, y1: 0, x2: 8, y2: 8 }]);
+  });
+
+  it("maps a scaled square, so a 4 pt box scaled by 2 is a checkbox", async () => {
+    const { OPS } = await getPdfjs();
+    const { squares } = squaresFromOperatorList(list([
+      [OPS.transform, [2, 0, 0, 2, 0, 0]],
+      [OPS.constructPath, [OPS.stroke, rect(10, 10, 4, 4), null]],
+    ]), OPS);
+    expect(squares).toEqual([{ x1: 20, y1: 20, x2: 28, y2: 28 }]);
+  });
+
+  it("gives nothing and no error for a page with too many paths", async () => {
+    const { OPS } = await getPdfjs();
+    const many = Array.from({ length: 6000 }, (_, i): Op =>
+      [OPS.constructPath, [OPS.stroke, rect(10 + (i % 50) * 10, 10 + Math.floor(i / 50) * 10, 8, 8), null]]);
+    expect(squaresFromOperatorList(list(many), OPS)).toMatchObject({ squares: [], skipped: true, pathOps: 6000 });
+  });
+
+  it("still reads ruling lines the same way after the walk was shared", async () => {
+    const { OPS } = await getPdfjs();
+    const ops = list([[OPS.constructPath, [OPS.stroke, rect(80, 636, 8, 8), null]]]);
+    expect(segmentsFromOperatorList(ops, OPS).segments).toHaveLength(4);
   });
 });
 

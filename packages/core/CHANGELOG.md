@@ -172,6 +172,13 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   as `[x]` and `[ ]`); turn off with `formFields: false`. The text typed into a
   fill-in field and the state of a checkbox are read from the form, not the page
   text. Radio buttons are written only when the file states the button's value.
+- **Output change:** Drawn forms: caption and answer in one box are written as
+  "Caption: answer"; drawn checkboxes are written as `- [ ]` / `- [x]`. A box
+  with a small caption over a larger answer becomes one line, a caption over an
+  empty box stays a line of its own, and a small stroked square with a label to
+  its right becomes a list item (a tick drawn as a letter inside it makes it
+  `[x]`). Ticks drawn as lines, boxes filled with a colour, fields drawn as an
+  underline and radio buttons drawn as circles are not read.
 
 ### Fixed
 

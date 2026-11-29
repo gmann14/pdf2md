@@ -192,36 +192,37 @@ function thinRectangle(points: Point[]): [Point, Point] | null {
   return null;
 }
 
+/** The paint operators grouped by what they do to a path. */
+function paintOps(ops: RulingOps) {
+  return {
+    stroke: new Set([ops.stroke, ops.closeStroke, ops.fillStroke, ops.eoFillStroke, ops.closeFillStroke, ops.closeEOFillStroke]),
+    close: new Set([ops.closeStroke, ops.closeFillStroke, ops.closeEOFillStroke]),
+    fill: new Set([ops.fill, ops.eoFill]),
+  };
+}
+
 /**
- * Reads ruling lines from an operator list. Stroked paths give their straight
- * edges; thin filled rectangles give one line along their centre. Curves,
- * slanted lines, unpainted paths and tiny marks are ignored.
+ * Walks the painted paths of an operator list (the matrix, the save/restore
+ * stack and form XObjects are followed) and calls `visit` with each painting
+ * operator and its subpaths, already mapped through the current matrix.
+ * Shared by the ruling-line and the square readers.
  *
- * A page with more than `maxPathOps` paths is a drawing, not a table: the
- * result is then empty with `skipped: true`.
+ * A page with more than `maxPathOps` paths is a drawing: nothing is visited
+ * and `skipped` is true.
  */
-export function segmentsFromOperatorList(
+function walkPaths(
   list: OperatorList,
   ops: RulingOps,
-  options: { maxPathOps?: number } = {},
-): { segments: Segment[]; pathOps: number; skipped: boolean } {
-  const maxPathOps = options.maxPathOps ?? MAX_PATH_OPS;
+  maxPathOps: number,
+  visit: (paintOp: number, subpaths: Subpath[]) => void,
+): { pathOps: number; skipped: boolean } {
   const count = list.fnArray.length;
-
   let pathOps = 0;
   for (let i = 0; i < count; i++) if (list.fnArray[i] === ops.constructPath) pathOps++;
-  if (pathOps > maxPathOps) return { segments: [], pathOps, skipped: true };
+  if (pathOps > maxPathOps) return { pathOps, skipped: true };
 
-  const strokeOps = new Set([
-    ops.stroke, ops.closeStroke, ops.fillStroke, ops.eoFillStroke, ops.closeFillStroke, ops.closeEOFillStroke,
-  ]);
-  const closeOps = new Set([ops.closeStroke, ops.closeFillStroke, ops.closeEOFillStroke]);
-  const fillOps = new Set([ops.fill, ops.eoFill]);
-
-  const segments: Segment[] = [];
   let ctm: Matrix = IDENTITY;
   const stack: Matrix[] = [];
-
   for (let i = 0; i < count; i++) {
     const fn = list.fnArray[i];
     const args = list.argsArray[i];
@@ -255,31 +256,122 @@ export function segmentsFromOperatorList(
       const paintOp: unknown = args[0];
       const pathArgs: unknown = args[1];
       if (typeof paintOp !== "number") continue;
-      const stroked = strokeOps.has(paintOp);
-      const filled = fillOps.has(paintOp);
-      if (!stroked && !filled) continue;
       const data = asPathData(Array.isArray(pathArgs) ? pathArgs[0] : undefined);
       if (!data) continue;
-
-      for (const sp of splitSubpaths(data, ctm)) {
-        if (sp.curved) continue;
-        const candidates: [Point, Point][] = [];
-        if (stroked) {
-          const pts = sp.points;
-          for (let k = 0; k + 1 < pts.length; k++) candidates.push([pts[k], pts[k + 1]]);
-          if ((sp.closed || closeOps.has(paintOp)) && pts.length > 2) candidates.push([pts[pts.length - 1], pts[0]]);
-        } else {
-          const thin = thinRectangle(sp.points);
-          if (thin) candidates.push(thin);
-        }
-        for (const [a, b] of candidates) {
-          const rule = toRule(a, b);
-          if (rule) segments.push(rule);
-        }
-      }
+      visit(paintOp, splitSubpaths(data, ctm));
     }
   }
-  return { segments, pathOps, skipped: false };
+  return { pathOps, skipped: false };
+}
+
+/**
+ * Reads ruling lines from an operator list. Stroked paths give their straight
+ * edges; thin filled rectangles give one line along their centre. Curves,
+ * slanted lines, unpainted paths and tiny marks are ignored.
+ *
+ * A page with more than `maxPathOps` paths is a drawing, not a table: the
+ * result is then empty with `skipped: true`.
+ */
+export function segmentsFromOperatorList(
+  list: OperatorList,
+  ops: RulingOps,
+  options: { maxPathOps?: number } = {},
+): { segments: Segment[]; pathOps: number; skipped: boolean } {
+  const paint = paintOps(ops);
+  const segments: Segment[] = [];
+  const { pathOps, skipped } = walkPaths(list, ops, options.maxPathOps ?? MAX_PATH_OPS, (paintOp, subpaths) => {
+    const stroked = paint.stroke.has(paintOp);
+    if (!stroked && !paint.fill.has(paintOp)) return;
+    for (const sp of subpaths) {
+      if (sp.curved) continue;
+      const candidates: [Point, Point][] = [];
+      if (stroked) {
+        const pts = sp.points;
+        for (let k = 0; k + 1 < pts.length; k++) candidates.push([pts[k], pts[k + 1]]);
+        if ((sp.closed || paint.close.has(paintOp)) && pts.length > 2) candidates.push([pts[pts.length - 1], pts[0]]);
+      } else {
+        const thin = thinRectangle(sp.points);
+        if (thin) candidates.push(thin);
+      }
+      for (const [a, b] of candidates) {
+        const rule = toRule(a, b);
+        if (rule) segments.push(rule);
+      }
+    }
+  });
+  return { segments: skipped ? [] : segments, pathOps, skipped };
+}
+
+// ---------------------------------------------------------------------------
+// Squares (TB-24): small stroked boxes, the checkboxes of a drawn form.
+// ---------------------------------------------------------------------------
+
+/** A box: `x1 <= x2`, `y1 <= y2`. */
+export interface Box {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/** pt; the smallest and the largest side of a checkbox. */
+export const MIN_BOX = 5;
+export const MAX_BOX = 12;
+/** pt; how far a corner may be from the corner of the box around it. */
+const SQUARE_SLACK = 0.5;
+
+/** The box a subpath draws when it is a closed, axis-aligned square of checkbox size. */
+function squareOf(sp: Subpath, closedByPaint: boolean): Box | null {
+  if (sp.curved) return null;
+  let pts = sp.points;
+  // A fifth point on the first one closes the path by itself.
+  const returns = pts.length === 5 && pts[4][0] === pts[0][0] && pts[4][1] === pts[0][1];
+  if (returns) pts = pts.slice(0, 4);
+  if (pts.length !== 4 || !(sp.closed || closedByPaint || returns)) return null;
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const x1 = Math.min(...xs);
+  const x2 = Math.max(...xs);
+  const y1 = Math.min(...ys);
+  const y2 = Math.max(...ys);
+  const w = x2 - x1;
+  const h = y2 - y1;
+  if (![w, h].every(Number.isFinite)) return null;
+  if (w < MIN_BOX || w > MAX_BOX || h < MIN_BOX || h > MAX_BOX) return null;
+  if (Math.abs(w - h) > Math.max(1.5, 0.2 * Math.max(w, h))) return null;
+  // Each point sits on one of the four corners, and all four corners are used.
+  const corners = new Set<string>();
+  for (const [x, y] of pts) {
+    const cx = Math.abs(x - x1) <= SQUARE_SLACK ? 0 : Math.abs(x - x2) <= SQUARE_SLACK ? 1 : -1;
+    const cy = Math.abs(y - y1) <= SQUARE_SLACK ? 0 : Math.abs(y - y2) <= SQUARE_SLACK ? 1 : -1;
+    if (cx < 0 || cy < 0) return null;
+    corners.add(`${cx}${cy}`);
+  }
+  return corners.size === 4 ? { x1, y1, x2, y2 } : null;
+}
+
+/**
+ * Reads the small squares a page strokes: the boxes of a drawn form. A square
+ * is a closed path of four axis-aligned corners with both sides between
+ * `MIN_BOX` and `MAX_BOX` points and nearly equal. Only stroked paints count;
+ * a square that is only filled is a bullet or a decoration. Coordinates stay
+ * in PDF user space. Same `maxPathOps` stop as `segmentsFromOperatorList`.
+ */
+export function squaresFromOperatorList(
+  list: OperatorList,
+  ops: RulingOps,
+  options: { maxPathOps?: number } = {},
+): { squares: Box[]; pathOps: number; skipped: boolean } {
+  const paint = paintOps(ops);
+  const squares: Box[] = [];
+  const { pathOps, skipped } = walkPaths(list, ops, options.maxPathOps ?? MAX_PATH_OPS, (paintOp, subpaths) => {
+    if (!paint.stroke.has(paintOp)) return;
+    for (const sp of subpaths) {
+      const box = squareOf(sp, paint.close.has(paintOp));
+      if (box) squares.push(box);
+    }
+  });
+  return { squares: skipped ? [] : squares, pathOps, skipped };
 }
 
 // ---------------------------------------------------------------------------
