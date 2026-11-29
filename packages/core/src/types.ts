@@ -113,7 +113,8 @@ export interface ConvertOptions {
   yamlFrontMatter?: boolean;
   /**
    * Emit inline **bold** and *italic* from the PDF's font names. Defaults to
-   * true. Turning it off skips reading each page's operator list, which is faster.
+   * true. Turning it off skips resolving fonts. Each page's drawing is still
+   * read, to find the rules of ruled tables.
    */
   emphasis?: boolean;
   /**

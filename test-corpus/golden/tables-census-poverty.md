@@ -232,24 +232,6 @@ universe (5.2 percent) than when using the SPM (4.4 percent) (Figure 9 and Table
 
 The Census Bureau has produced poverty estimates since the 1960s. Following the Office of Management and Budget’s (OMB) Statistical Policy Directive 14, the official poverty measure classifies families and individuals as in poverty if their pretax money income falls below a threshold adjusted by family composition. Poverty thresholds are adjusted annually for inflation using the Consumer Price Index for All Urban Consumers (CPI-U). The official
 
-Official Poverty Measure
-
-Measurement units Families (individuals related by birth, marriage, or adoption) or unrelated individuals.
-
-Poverty threshold Three times the cost of a minimum food diet in 1963.
-
-| Threshold   | Vary by family size, composition, and |
-| ----------- | ------------------------------------- |
-| adjustments | age of householder.                   |
-
-Updating thresholds Consumer Price Index for All Urban Consumers: all items.
-
-Resource measure Gross pretax cash income.
-
-Universe Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined.
-
-Time series 1959–present.
-
 poverty measure can be used to evaluate economic well-being back to 1959. Appendix A provides more information on the official poverty measure. The SPM was developed after years of research and analysis. It is based on the recommendations of the Interagency Technical Working Group (ITWG) on Developing a Supplemental Poverty Measure and the 1995 report of the National Academy of Sciences Panel on Poverty and Family Assistance. The SPM complements the official poverty measure by expanding the definition of resources to include noncash benefits while deducting key expenses. The SPM also uses poverty thresholds that account for a wider set of needs and geographic variation than the official poverty thresholds.
 
 Additionally, it accounts for housing tenure by using different thresholds for renters, owners with a mortgage, and those who have substantially lower housing costs, either because they do not pay rent or are owners without a mortgage. In addition to the differences in resources and thresholds, the official poverty measure and the SPM use different measurement units and universes. The official poverty measure assumes that only individuals related by birth, marriage, and adoption (i.e., census-defined families) share resources. This resource-sharing unit is used to sum resources and determine the appropriate poverty threshold. In comparison, the SPM expands the resource-sharing unit to also
@@ -258,23 +240,16 @@ Additionally, it accounts for housing tenure by using different thresholds for r
 
 include family members, unmarried
 
-#### DIFFERENCES IN POVERTY MEASURES
-
-Supplemental Poverty Measure
-
-Resource units (official family definition plus any coresident unrelated children, foster children, and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition).
-
-Based on recent expenditures for food, clothing, shelter, utilities, telephone, and internet (FCSUti).
-
-Vary by family size, composition, and housing tenure with geographic adjustments for differences in housing costs.
-
-Most recent 5-year moving average of expenditures on FCSUti, lagged 1 year.
-
-Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.
-
-Official poverty measure universe, plus unrelated individuals under the age of 15.
-
-2009–present.
+| DIFFERENCES IN POVERTY MEASURES |                                                                                                                                             |                                                                                                                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                                 | Official Poverty Measure                                                                                                                    | Supplemental Poverty Measure                                                                                                                                                                                                        |
+| Measurement units               | Families (individuals related by birth, marriage, or adoption) or unrelated individuals.                                                    | Resource units (official family definition plus any coresident unrelated children, foster children, and unmarried partners and their relatives) or unrelated individuals (who are not otherwise included in the family definition). |
+| Poverty threshold               | Three times the cost of a minimum food diet in 1963.                                                                                        | Based on recent expenditures for food, clothing, shelter, utilities, telephone, and internet (FCSUti).                                                                                                                              |
+| Threshold adjustments           | Vary by family size, composition, and age of householder.                                                                                   | Vary by family size, composition, and housing tenure with geographic adjustments for differences in housing costs.                                                                                                                  |
+| Updating thresholds             | Consumer Price Index for All Urban Consumers: all items.                                                                                    | Most recent 5-year moving average of expenditures on FCSUti, lagged 1 year.                                                                                                                                                         |
+| Resource measure                | Gross pretax cash income.                                                                                                                   | Cash income, plus noncash benefits that resource units can use to meet their FCSUti needs, minus taxes (or plus tax credits), work expenses, medical expenses, and child support paid to another household.                         |
+| Universe                        | Civilian noninstitutionalized population, excluding unrelated individuals under the age of 15 for whom poverty status cannot be determined. | Official poverty measure universe, plus unrelated individuals under the age of 15.                                                                                                                                                  |
+| Time series                     | 1959–present.                                                                                                                               | 2009–present.                                                                                                                                                                                                                       |
 
 partners and their relatives, coresi- under the age of 15 to the official changes, as well as data dent unrelated children under poverty universe. These individuals processing and methodological
 
@@ -459,7 +434,7 @@ Asian
 
 | American Indian and Alaska Native | –   |
 | --------------------------------- | --- |
-| Two or More Races                 | *   |
+| Two or More Races                 | \*  |
 | Hispanic (any race)               | –   |
 
 #### Educational Attainment
@@ -467,15 +442,15 @@ Asian
 | No high school diploma      | –   |
 | --------------------------- | --- |
 | High school no college      | -   |
-| Some college                | *–  |
+| Some college                | \*– |
 | Bachelor‘s degree or higher | –   |
 
 #### Work Experience
 
-| All workers                    | *-  |
+| All workers                    | \*- |
 | ------------------------------ | --- |
 | Worked full-time year-round    | –   |
-| Less than full-time year-round | *–  |
+| Less than full-time year-round | \*– |
 | Did not work                   | –   |
 
 #### Percent
@@ -583,7 +558,7 @@ Female   \*
 
 #### Age
 
-| Under years     | *   |
+| Under years     | \*  |
 | --------------- | --- |
 | to years        | 0.4 |
 | years and older | Z   |
@@ -1333,49 +1308,49 @@ Margin of Margin of Margin of Percent error¹ (±) Total Number error¹ (±) Per
 
 Total … 330,100 37,920 1,000 11.5 0.3 331,800 36,790 897 11.1 0.3 –1,132 \*–0.4
 
-| Race² and Hispanic Origin         |         |        |     |      |     |         |        |     |      |     |         |       |
-| --------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------- | ----- |
-| White                             | 248,800 | 26,050 | 788 | 10.5 | 0.3 | 249,500 | 24,290 | 709 | 9.7  | 0.3 | *–1,755 | *–0.7 |
-| White, not Hispanic               | 193,200 | 16,690 | 612 | 8.6  | 0.3 | 192,600 | 14,890 | 519 | 7.7  | 0.3 | *–1,799 | *–0.9 |
-| Black                             | 44,520  | 7,626  | 392 | 17.1 | 0.9 | 44,870  | 8,020  | 425 | 17.9 | 0.9 | 394     | 0.7   |
-| Asian                             | 21,590  | 1,866  | 211 | 8.6  | 1.0 | 21,820  | 1,975  | 202 | 9.1  | 0.9 | 109     | 0.4   |
-| American Indian and Alaska Native | 3,983   | 995    | 181 | 25.0 | 3.5 | 4,021   | 851    | 166 | 21.2 | 3.3 | –144    | –3.8  |
-| Two or More Races                 | 9,674   | 1,180  | 144 | 12.2 | 1.4 | 10,250  | 1,478  | 167 | 14.4 | 1.5 | *298    | *2.2  |
-| Hispanic (any race)               | 63,790  | 10,780 | 491 | 16.9 | 0.8 | 65,400  | 10,890 | 475 | 16.6 | 0.7 | 111     | –0.2  |
+| Race² and Hispanic Origin         |         |        |     |      |     |         |        |     |      |     |          |        |
+| --------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
+| White                             | 248,800 | 26,050 | 788 | 10.5 | 0.3 | 249,500 | 24,290 | 709 | 9.7  | 0.3 | \*–1,755 | \*–0.7 |
+| White, not Hispanic               | 193,200 | 16,690 | 612 | 8.6  | 0.3 | 192,600 | 14,890 | 519 | 7.7  | 0.3 | \*–1,799 | \*–0.9 |
+| Black                             | 44,520  | 7,626  | 392 | 17.1 | 0.9 | 44,870  | 8,020  | 425 | 17.9 | 0.9 | 394      | 0.7    |
+| Asian                             | 21,590  | 1,866  | 211 | 8.6  | 1.0 | 21,820  | 1,975  | 202 | 9.1  | 0.9 | 109      | 0.4    |
+| American Indian and Alaska Native | 3,983   | 995    | 181 | 25.0 | 3.5 | 4,021   | 851    | 166 | 21.2 | 3.3 | –144     | –3.8   |
+| Two or More Races                 | 9,674   | 1,180  | 144 | 12.2 | 1.4 | 10,250  | 1,478  | 167 | 14.4 | 1.5 | \*298    | \*2.2  |
+| Hispanic (any race)               | 63,790  | 10,780 | 491 | 16.9 | 0.8 | 65,400  | 10,890 | 475 | 16.6 | 0.7 | 111      | –0.2   |
 
 #### Sex
 
-| Male   | 163,100 | 17,100 | 513 | 10.5 | 0.3 | 163,600 | 16,720 | 493 | 10.2 | 0.3 | –387 | –0.3  |
-| ------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ---- | ----- |
-| Female | 167,000 | 20,820 | 589 | 12.5 | 0.4 | 168,200 | 20,070 | 548 | 11.9 | 0.3 | –745 | *–0.5 |
+| Male   | 163,100 | 17,100 | 513 | 10.5 | 0.3 | 163,600 | 16,720 | 493 | 10.2 | 0.3 | –387 | –0.3   |
+| ------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ---- | ------ |
+| Female | 167,000 | 20,820 | 589 | 12.5 | 0.4 | 168,200 | 20,070 | 548 | 11.9 | 0.3 | –745 | \*–0.5 |
 
 #### Age
 
-| Under 18 years     | 71,950  | 10,780 | 433 | 15.0 | 0.6 | 72,220  | 11,020 | 449 | 15.3 | 0.6 | 234     | 0.3   |
-| ------------------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------- | ----- |
-| 18 to 64 years     | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | *–1,238 | *–0.6 |
-| 65 years and older | 57,880  | 5,897  | 258 | 10.2 | 0.4 | 59,240  | 5,768  | 243 | 9.7  | 0.4 | –129    | –0.5  |
+| Under 18 years     | 71,950  | 10,780 | 433 | 15.0 | 0.6 | 72,220  | 11,020 | 449 | 15.3 | 0.6 | 234      | 0.3    |
+| ------------------ | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
+| 18 to 64 years     | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | \*–1,238 | \*–0.6 |
+| 65 years and older | 57,880  | 5,897  | 258 | 10.2 | 0.4 | 59,240  | 5,768  | 243 | 9.7  | 0.4 | –129     | –0.5   |
 
 Nativity
 
-| Native-born         | 281,300 | 31,000 | 868 | 11.0 | 0.3 | 280,600 | 29,530 | 798 | 10.5 | 0.3 | *–1,462 | *–0.5 |
-| ------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------- | ----- |
-| Foreign-born        | 48,740  | 6,928  | 371 | 14.2 | 0.7 | 51,210  | 7,257  | 373 | 14.2 | 0.7 | 329     | Z     |
-| Naturalized citizen | 23,920  | 2,257  | 162 | 9.4  | 0.7 | 24,860  | 2,297  | 197 | 9.2  | 0.7 | 40      | –0.2  |
-| Not a citizen       | 24,810  | 4,671  | 314 | 18.8 | 1.1 | 26,350  | 4,960  | 295 | 18.8 | 1.0 | 289     | Z     |
+| Native-born         | 281,300 | 31,000 | 868 | 11.0 | 0.3 | 280,600 | 29,530 | 798 | 10.5 | 0.3 | \*–1,462 | \*–0.5 |
+| ------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
+| Foreign-born        | 48,740  | 6,928  | 371 | 14.2 | 0.7 | 51,210  | 7,257  | 373 | 14.2 | 0.7 | 329      | Z      |
+| Naturalized citizen | 23,920  | 2,257  | 162 | 9.4  | 0.7 | 24,860  | 2,297  | 197 | 9.2  | 0.7 | 40       | –0.2   |
+| Not a citizen       | 24,810  | 4,671  | 314 | 18.8 | 1.1 | 26,350  | 4,960  | 295 | 18.8 | 1.0 | 289      | Z      |
 
 #### Region
 
-| Northeast                              | 56,310  | 6,083  | 410 | 10.8 | 0.7 | 56,110  | 5,507  | 350 | 9.8  | 0.6 | *–575 | *–1.0 |
-| -------------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ----- | ----- |
-| Midwest                                | 67,830  | 6,648  | 372 | 9.8  | 0.5 | 68,190  | 6,654  | 390 | 9.8  | 0.6 | 6     | Z     |
-| South                                  | 128,000 | 16,830 | 644 | 13.2 | 0.5 | 129,300 | 16,040 | 646 | 12.4 | 0.5 | –787  | *–0.7 |
-| West                                   | 77,970  | 8,364  | 422 | 10.7 | 0.5 | 78,260  | 8,587  | 416 | 11.0 | 0.5 | 224   | 0.2   |
-| Residence³                             |         |        |     |      |     |         |        |     |      |     |       |       |
-| Inside metropolitan statistical areas  | 286,700 | 31,410 | 951 | 11.0 | 0.3 | 288,900 | 30,980 | 844 | 10.7 | 0.3 | –424  | –0.2  |
-| Inside principal cities                | 103,900 | 14,620 | 653 | 14.1 | 0.6 | 105,100 | 14,480 | 609 | 13.8 | 0.5 | –133  | –0.3  |
-| Outside principal cities               | 182,800 | 16,790 | 708 | 9.2  | 0.4 | 183,900 | 16,500 | 619 | 9.0  | 0.3 | –291  | –0.2  |
-| Outside metropolitan statistical areas | 43,340  | 6,516  | 601 | 15.0 | 0.9 | 42,890  | 5,807  | 556 | 13.5 | 0.8 | *–709 | *–1.5 |
+| Northeast                              | 56,310  | 6,083  | 410 | 10.8 | 0.7 | 56,110  | 5,507  | 350 | 9.8  | 0.6 | \*–575 | \*–1.0 |
+| -------------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------ | ------ |
+| Midwest                                | 67,830  | 6,648  | 372 | 9.8  | 0.5 | 68,190  | 6,654  | 390 | 9.8  | 0.6 | 6      | Z      |
+| South                                  | 128,000 | 16,830 | 644 | 13.2 | 0.5 | 129,300 | 16,040 | 646 | 12.4 | 0.5 | –787   | \*–0.7 |
+| West                                   | 77,970  | 8,364  | 422 | 10.7 | 0.5 | 78,260  | 8,587  | 416 | 11.0 | 0.5 | 224    | 0.2    |
+| Residence³                             |         |        |     |      |     |         |        |     |      |     |        |        |
+| Inside metropolitan statistical areas  | 286,700 | 31,410 | 951 | 11.0 | 0.3 | 288,900 | 30,980 | 844 | 10.7 | 0.3 | –424   | –0.2   |
+| Inside principal cities                | 103,900 | 14,620 | 653 | 14.1 | 0.6 | 105,100 | 14,480 | 609 | 13.8 | 0.5 | –133   | –0.3   |
+| Outside principal cities               | 182,800 | 16,790 | 708 | 9.2  | 0.4 | 183,900 | 16,500 | 619 | 9.0  | 0.3 | –291   | –0.2   |
+| Outside metropolitan statistical areas | 43,340  | 6,516  | 601 | 15.0 | 0.9 | 42,890  | 5,807  | 556 | 13.5 | 0.8 | \*–709 | \*–1.5 |
 
 Footnotes available at end of table.
 
@@ -1389,25 +1364,25 @@ Table A-1. **People in Poverty by Selected Characteristics: 2022 and 2023**—Co
 
 #### Work Experience
 
-| Total, 18 to 64 years old       | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | *–1,238 | *–0.6 |
-| ------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------- | ----- |
-| All workers                     | 155,100 | 7,401  | 307 | 4.8  | 0.2 | 156,800 | 7,054  | 315 | 4.5  | 0.2 | –347    | *–0.3 |
-| Worked full-time, year-round    | 114,500 | 2,192  | 144 | 1.9  | 0.1 | 114,400 | 2,077  | 156 | 1.8  | 0.1 | –116    | –0.1  |
-| Less than full-time, year-round | 40,560  | 5,209  | 241 | 12.8 | 0.5 | 42,360  | 4,978  | 271 | 11.7 | 0.6 | –231    | *–1.1 |
-| Did not work                    | 45,150  | 13,840 | 472 | 30.7 | 0.9 | 43,560  | 12,950 | 400 | 29.7 | 0.7 | *–891   | –0.9  |
-| Disability Status⁴              |         |        |     |      |     |         |        |     |      |     |         |       |
-| Total, 18 to 64 years old       | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | *–1,238 | *–0.6 |
-| With a disability               | 15,860  | 3,801  | 205 | 24.0 | 1.1 | 16,540  | 3,681  | 190 | 22.3 | 1.0 | –120    | *–1.7 |
-| With no disability              | 183,500 | 17,370 | 543 | 9.5  | 0.3 | 182,900 | 16,270 | 472 | 8.9  | 0.3 | *–1,101 | *–0.6 |
+| Total, 18 to 64 years old       | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | \*–1,238 | \*–0.6 |
+| ------------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | -------- | ------ |
+| All workers                     | 155,100 | 7,401  | 307 | 4.8  | 0.2 | 156,800 | 7,054  | 315 | 4.5  | 0.2 | –347     | \*–0.3 |
+| Worked full-time, year-round    | 114,500 | 2,192  | 144 | 1.9  | 0.1 | 114,400 | 2,077  | 156 | 1.8  | 0.1 | –116     | –0.1   |
+| Less than full-time, year-round | 40,560  | 5,209  | 241 | 12.8 | 0.5 | 42,360  | 4,978  | 271 | 11.7 | 0.6 | –231     | \*–1.1 |
+| Did not work                    | 45,150  | 13,840 | 472 | 30.7 | 0.9 | 43,560  | 12,950 | 400 | 29.7 | 0.7 | \*–891   | –0.9   |
+| Disability Status⁴              |         |        |     |      |     |         |        |     |      |     |          |        |
+| Total, 18 to 64 years old       | 200,200 | 21,240 | 624 | 10.6 | 0.3 | 200,400 | 20,000 | 544 | 10.0 | 0.3 | \*–1,238 | \*–0.6 |
+| With a disability               | 15,860  | 3,801  | 205 | 24.0 | 1.1 | 16,540  | 3,681  | 190 | 22.3 | 1.0 | –120     | \*–1.7 |
+| With no disability              | 183,500 | 17,370 | 543 | 9.5  | 0.3 | 182,900 | 16,270 | 472 | 8.9  | 0.3 | \*–1,101 | \*–0.6 |
 
 #### Educational Attainment
 
-| Total, 25 years old and older | 227,700 | 22,480 | 615 | 9.9  | 0.3 | 229,800 | 21,750 | 519 | 9.5  | 0.2 | *–724 | *–0.4 |
-| ----------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ----- | ----- |
-| No high school diploma        | 19,530  | 4,929  | 258 | 25.2 | 1.1 | 19,650  | 4,934  | 238 | 25.1 | 0.9 | 5     | –0.1  |
-| High school, no college       | 64,110  | 8,519  | 359 | 13.3 | 0.5 | 64,010  | 8,374  | 275 | 13.1 | 0.4 | –145  | –0.2  |
-| Some college                  | 56,730  | 5,286  | 256 | 9.3  | 0.4 | 57,230  | 4,846  | 217 | 8.5  | 0.4 | *–440 | *–0.9 |
-| Bachelor’s degree or higher   | 87,310  | 3,742  | 186 | 4.3  | 0.2 | 88,890  | 3,598  | 197 | 4.0  | 0.2 | –144  | –0.2  |
+| Total, 25 years old and older | 227,700 | 22,480 | 615 | 9.9  | 0.3 | 229,800 | 21,750 | 519 | 9.5  | 0.2 | \*–724 | \*–0.4 |
+| ----------------------------- | ------- | ------ | --- | ---- | --- | ------- | ------ | --- | ---- | --- | ------ | ------ |
+| No high school diploma        | 19,530  | 4,929  | 258 | 25.2 | 1.1 | 19,650  | 4,934  | 238 | 25.1 | 0.9 | 5      | –0.1   |
+| High school, no college       | 64,110  | 8,519  | 359 | 13.3 | 0.5 | 64,010  | 8,374  | 275 | 13.1 | 0.4 | –145   | –0.2   |
+| Some college                  | 56,730  | 5,286  | 256 | 9.3  | 0.4 | 57,230  | 4,846  | 217 | 8.5  | 0.4 | \*–440 | \*–0.9 |
+| Bachelor’s degree or higher   | 87,310  | 3,742  | 186 | 4.3  | 0.2 | 88,890  | 3,598  | 197 | 4.0  | 0.2 | –144   | –0.2   |
 
 - An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. Z Rounds to zero. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown
 
@@ -2727,26 +2702,17 @@ Table A-3. **Poverty Status of People by Age, Race, and Hispanic Origin: 1959 to
 
 (Populations in thousands. Population as of March of the following year. Information on confidentiality protection, sampling error, nonsampling error, and definitions is available at <[https://www2.census.gov/programs-surveys/cps/techdocs/ cpsmar24.pdf](https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar24.pdf)>)
 
-All people Under 18 years 18 to 64 years 65 years and over Race, Hispanic
-
-1
-
-Below poverty Below poverty Below poverty Below poverty origin, and year Total Number Percent Total Number Percent Total Number Percent Total Number Percent
-
-19
-
-| 1979 | 13,370 | 2,921 | 21.8 | 5,483 | 1,535 | 28.0 | 7,314 | 1,232 | 16.8 | 574 | 154 | 26.8 |
-| ---- | ------ | ----- | ---- | ----- | ----- | ---- | ----- | ----- | ---- | --- | --- | ---- |
-| 1978 | 12,080 | 2,607 | 21.6 | 5,012 | 1,384 | 27.6 | 6,527 | 1,098 | 16.8 | 539 | 125 | 23.2 |
-| 1977 | 12,050 | 2,700 | 22.4 | 5,028 | 1,422 | 28.3 | 6,500 | 1,164 | 17.9 | 518 | 113 | 21.9 |
-| 1976 | 11,270 | 2,783 | 24.7 | 4,771 | 1,443 | 30.2 | 6,034 | 1,212 | 20.1 | 464 | 128 | 27.7 |
-| 1975 | 11,120 | 2,991 | 26.9 | N     | N     | N    | N     | N     | N    | N   | 137 | 32.6 |
-
-20
-
-| 1974 | 11,200 | 2,575 | 23.0 | N   | N   | N   | N   | N   | N   | N   | 117 | 28.9 |
-| ---- | ------ | ----- | ---- | --- | --- | --- | --- | --- | --- | --- | --- | ---- |
-| 1973 | 10,800 | 2,366 | 21.9 | N   | N   | N   | N   | N   | N   | N   | 95  | 24.9 |
+| Race, Hispanic origin, and year1 | All people |               |         | Under 18 years |               |         | 18 to 64 years |               |         | 65 years and over |               |         |
+| -------------------------------- | ---------- | ------------- | ------- | -------------- | ------------- | ------- | -------------- | ------------- | ------- | ----------------- | ------------- | ------- |
+|                                  | Total      | Below poverty |         | Total          | Below poverty |         | Total          | Below poverty |         | Total             | Below poverty |         |
+|                                  |            | Number        | Percent |                | Number        | Percent |                | Number        | Percent |                   | Number        | Percent |
+| 197919 . . . . . . . . . . . .   | 13,370     | 2,921         | 21.8    | 5,483          | 1,535         | 28.0    | 7,314          | 1,232         | 16.8    | 574               | 154           | 26.8    |
+| 1978 . . . . . . . . . . . . .   | 12,080     | 2,607         | 21.6    | 5,012          | 1,384         | 27.6    | 6,527          | 1,098         | 16.8    | 539               | 125           | 23.2    |
+| 1977 . . . . . . . . . . . . .   | 12,050     | 2,700         | 22.4    | 5,028          | 1,422         | 28.3    | 6,500          | 1,164         | 17.9    | 518               | 113           | 21.9    |
+| 1976 . . . . . . . . . . . . .   | 11,270     | 2,783         | 24.7    | 4,771          | 1,443         | 30.2    | 6,034          | 1,212         | 20.1    | 464               | 128           | 27.7    |
+| 1975 . . . . . . . . . . . . .   | 11,120     | 2,991         | 26.9    | N              | N             | N       | N              | N             | N       | N                 | 137           | 32.6    |
+| 197420 . . . . . . . . . . . .   | 11,200     | 2,575         | 23.0    | N              | N             | N       | N              | N             | N       | N                 | 117           | 28.9    |
+| 1973 . . . . . . . . . . . . .   | 10,800     | 2,366         | 21.9    | N              | N             | N       | N              | N             | N       | N                 | 95            | 24.9    |
 
 N Not available. ¹ Since 2003, federal surveys have allowed respondents to report more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows data using both approaches. Since Hispanic individuals may be any race, data for the Hispanic population overlap with data for race groups. Of those who reported only one race in the 2024 CPS ASEC, Hispanic origin was reported by 17.1 percent of White householders, 5.8 percent of Black householders, 2.4 percent of Asian householders, and 32.3 percent of American Indian and Alaska Native householders. Data users should exercise caution when interpreting aggregate results for the Hispanic population or for race groups because these populations consist of many distinct groups that differ in socioeconomic characteristics, culture, and nativity. Data on Hispanic origin was first collected in 1972. Data on Asian and Pacific Islander origin and American Indian and Alaska Native origin was first collected in 1987. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ² Implementation of 2020 Census-based population controls. ³ Estimates reflect the implementation of an updated processing system and should be used to make comparisons to 2018 and subsequent years. ⁴ The 2014 CPS ASEC included redesigned questions for income and health insurance coverage. All of the approximately 98,000 addresses were eligible to receive the redesigned set of health insurance coverage questions. The redesigned income questions were implemented to a subsample of these 98,000 addresses using a probability split panel design. Approximately 68,000 addresses were eligible to receive a set of income questions similar to those used in the 2013 CPS ASEC and the remaining 30,000 addresses were eligible to receive the redesigned income questions. The source of these 2013 estimates is the portion of the CPS ASEC sample that received the redesigned income questions, approximately 30,000 addresses. ⁵ The source of these 2013 estimates is the portion of the CPS ASEC sample that received the income questions consistent with the 2013 CPS ASEC, approximately 68,000 addresses. ⁶ Implementation of 2010 Census-based population controls. ⁷ Data have been revised to reflect a correction to the weights in the 2005 CPS ASEC. ⁸ Implementation of a 28,000-household sample expansion. ⁹ Implementation of 2000 Census-based population controls.
 
@@ -3718,47 +3684,47 @@ Margin Margin Margin Margin of error¹ of error¹ of error¹ (±) Percent (±) N
 
 927 12.4 0.3 42,840 1,003 12.9 0.3 \*1,936 \*0.5
 
-| 502 | 11.9 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | *882   | *0.5 |
-| --- | ---- | --- | ------ | --- | ---- | --- | ------ | ---- |
-| 538 | 12.8 | 0.3 | 22,500 | 601 | 13.4 | 0.4 | *1,055 | *0.5 |
-| 371 | 12.4 | 0.5 | 9,962  | 407 | 13.7 | 0.6 | *979   | *1.3 |
-| 648 | 11.9 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | 761    | 0.4  |
-| 288 | 14.1 | 0.5 | 8,384  | 305 | 14.2 | 0.5 | 197    | Z    |
-| 605 | 7.6  | 0.3 | 15,710 | 664 | 8.0  | 0.3 | 808    | 0.4  |
-| 359 | 12.3 | 1.2 | 3,913  | 354 | 13.2 | 1.1 | 433    | 0.9  |
-| 530 | 22.6 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | 521    | 1.2  |
-| 221 | 14.7 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | 9      | 0.2  |
-| 401 | 22.4 | 0.7 | 10,860 | 352 | 22.6 | 0.6 | 165    | 0.2  |
-| 777 | 11.4 | 0.3 | 29,170 | 791 | 11.7 | 0.3 | 643    | 0.2  |
-| 587 | 9.1  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | –647   | –0.3 |
-| 417 | 17.2 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | *641   | 1.3  |
-| 237 | 11.6 | 1.1 | 2,979  | 273 | 13.6 | 1.2 | *477   | *2.1 |
-| 194 | 23.2 | 4.0 | 768    | 155 | 19.0 | 3.2 | –162   | –4.3 |
-| 139 | 11.4 | 1.4 | 1,375  | 149 | 13.4 | 1.4 | *269   | *2.0 |
-| 485 | 19.3 | 0.8 | 13,710 | 531 | 20.9 | 0.8 | *1,351 | *1.6 |
-| 811 | 11.2 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | 316    | 0.1  |
-| 426 | 19.0 | 0.8 | 10,910 | 443 | 21.3 | 0.8 | *1,620 | *2.2 |
-| 197 | 13.5 | 0.8 | 3,813  | 252 | 15.3 | 0.9 | *577   | *1.8 |
-| 358 | 24.4 | 1.2 | 7,096  | 367 | 26.9 | 1.2 | *1,044 | *2.5 |
-| 608 | 11.7 | 0.3 | 27,740 | 654 | 12.1 | 0.3 | *1,213 | *0.4 |
-| 264 | 27.9 | 1.2 | 6,070  | 285 | 30.9 | 1.1 | *624   | *3.0 |
-| 375 | 15.6 | 0.5 | 10,310 | 336 | 16.1 | 0.5 | 304    | 0.5  |
-| 274 | 10.7 | 0.4 | 6,140  | 295 | 10.7 | 0.5 | 87     | 0.1  |
-| 220 | 5.8  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | 198    | 0.1  |
-| 428 | 5.6  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | 201    | 0.2  |
-| 490 | 12.0 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | –359   | –0.5 |
-| 746 | 22.2 | 0.6 | 24,300 | 825 | 23.9 | 0.7 | *2,094 | *1.7 |
-| 941 | 12.4 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | *2,119 | *0.6 |
-| 644 | 15.2 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | *1,339 | *1.1 |
-| 714 | 10.8 | 0.3 | 20,580 | 764 | 11.2 | 0.4 | 780    | 0.4  |
-| 484 | 12.2 | 0.7 | 5,116  | 512 | 11.9 | 0.7 | –182   | –0.3 |
-| 408 | 11.9 | 0.7 | 6,699  | 407 | 11.9 | 0.7 | –38    | Z    |
-| 367 | 9.1  | 0.5 | 6,698  | 453 | 9.8  | 0.7 | 509    | 0.7  |
-| 604 | 13.7 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | 110    | –0.1 |
-| 421 | 13.4 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | *1,355 | *1.7 |
-| 471 | 5.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | 283    | 0.1  |
-| 655 | 24.1 | 0.6 | 22,740 | 723 | 25.7 | 0.7 | *1,610 | *1.6 |
-| 377 | 26.3 | 1.2 | 7,048  | 394 | 26.0 | 1.2 | 44     | –0.4 |
+| 502 | 11.9 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | \*882   | \*0.5 |
+| --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| 538 | 12.8 | 0.3 | 22,500 | 601 | 13.4 | 0.4 | \*1,055 | \*0.5 |
+| 371 | 12.4 | 0.5 | 9,962  | 407 | 13.7 | 0.6 | \*979   | \*1.3 |
+| 648 | 11.9 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | 761     | 0.4   |
+| 288 | 14.1 | 0.5 | 8,384  | 305 | 14.2 | 0.5 | 197     | Z     |
+| 605 | 7.6  | 0.3 | 15,710 | 664 | 8.0  | 0.3 | 808     | 0.4   |
+| 359 | 12.3 | 1.2 | 3,913  | 354 | 13.2 | 1.1 | 433     | 0.9   |
+| 530 | 22.6 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | 521     | 1.2   |
+| 221 | 14.7 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | 9       | 0.2   |
+| 401 | 22.4 | 0.7 | 10,860 | 352 | 22.6 | 0.6 | 165     | 0.2   |
+| 777 | 11.4 | 0.3 | 29,170 | 791 | 11.7 | 0.3 | 643     | 0.2   |
+| 587 | 9.1  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | –647    | –0.3  |
+| 417 | 17.2 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | \*641   | 1.3   |
+| 237 | 11.6 | 1.1 | 2,979  | 273 | 13.6 | 1.2 | \*477   | \*2.1 |
+| 194 | 23.2 | 4.0 | 768    | 155 | 19.0 | 3.2 | –162    | –4.3  |
+| 139 | 11.4 | 1.4 | 1,375  | 149 | 13.4 | 1.4 | \*269   | \*2.0 |
+| 485 | 19.3 | 0.8 | 13,710 | 531 | 20.9 | 0.8 | \*1,351 | \*1.6 |
+| 811 | 11.2 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | 316     | 0.1   |
+| 426 | 19.0 | 0.8 | 10,910 | 443 | 21.3 | 0.8 | \*1,620 | \*2.2 |
+| 197 | 13.5 | 0.8 | 3,813  | 252 | 15.3 | 0.9 | \*577   | \*1.8 |
+| 358 | 24.4 | 1.2 | 7,096  | 367 | 26.9 | 1.2 | \*1,044 | \*2.5 |
+| 608 | 11.7 | 0.3 | 27,740 | 654 | 12.1 | 0.3 | \*1,213 | \*0.4 |
+| 264 | 27.9 | 1.2 | 6,070  | 285 | 30.9 | 1.1 | \*624   | \*3.0 |
+| 375 | 15.6 | 0.5 | 10,310 | 336 | 16.1 | 0.5 | 304     | 0.5   |
+| 274 | 10.7 | 0.4 | 6,140  | 295 | 10.7 | 0.5 | 87      | 0.1   |
+| 220 | 5.8  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | 198     | 0.1   |
+| 428 | 5.6  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | 201     | 0.2   |
+| 490 | 12.0 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | –359    | –0.5  |
+| 746 | 22.2 | 0.6 | 24,300 | 825 | 23.9 | 0.7 | \*2,094 | \*1.7 |
+| 941 | 12.4 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*2,119 | \*0.6 |
+| 644 | 15.2 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | \*1,339 | \*1.1 |
+| 714 | 10.8 | 0.3 | 20,580 | 764 | 11.2 | 0.4 | 780     | 0.4   |
+| 484 | 12.2 | 0.7 | 5,116  | 512 | 11.9 | 0.7 | –182    | –0.3  |
+| 408 | 11.9 | 0.7 | 6,699  | 407 | 11.9 | 0.7 | –38     | Z     |
+| 367 | 9.1  | 0.5 | 6,698  | 453 | 9.8  | 0.7 | 509     | 0.7   |
+| 604 | 13.7 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | 110     | –0.1  |
+| 421 | 13.4 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | \*1,355 | \*1.7 |
+| 471 | 5.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | 283     | 0.1   |
+| 655 | 24.1 | 0.6 | 22,740 | 723 | 25.7 | 0.7 | \*1,610 | \*1.6 |
+| 377 | 26.3 | 1.2 | 7,048  | 394 | 26.0 | 1.2 | 44      | –0.4  |
 
 Table B-3. **Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2022 and 2023**—Con.
 
@@ -3766,13 +3732,13 @@ Table B-3. **Number and Percentage of People in Poverty Using the Supplemental P
 
 Difference SPM 2022 SPM 2023 (2023 less 2022) Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Number (±) Percent (±) Number (±) Percent (±) Number Percent
 
-| Work Experience                 |        |     |      |     |        |     |      |     |      |      |
-| ------------------------------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ---- | ---- |
-| Total, 18 to 64 years old       | 23,730 | 648 | 11.9 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | 761  | 0.4  |
-| All workers                     | 10,230 | 389 | 6.6  | 0.3 | 10,940 | 397 | 7.0  | 0.3 | *706 | *0.4 |
-| Worked full-time, year-round    | 4,113  | 213 | 3.6  | 0.2 | 4,725  | 229 | 4.1  | 0.2 | *612 | *0.5 |
-| Less than full-time, year-round | 6,121  | 291 | 15.1 | 0.6 | 6,216  | 295 | 14.7 | 0.7 | 94   | –0.4 |
-| Did not work                    | 13,500 | 462 | 29.9 | 0.8 | 13,550 | 437 | 31.1 | 0.8 | 54   | *1.2 |
+| Work Experience                 |        |     |      |     |        |     |      |     |       |       |
+| ------------------------------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ----- | ----- |
+| Total, 18 to 64 years old       | 23,730 | 648 | 11.9 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | 761   | 0.4   |
+| All workers                     | 10,230 | 389 | 6.6  | 0.3 | 10,940 | 397 | 7.0  | 0.3 | \*706 | \*0.4 |
+| Worked full-time, year-round    | 4,113  | 213 | 3.6  | 0.2 | 4,725  | 229 | 4.1  | 0.2 | \*612 | \*0.5 |
+| Less than full-time, year-round | 6,121  | 291 | 15.1 | 0.6 | 6,216  | 295 | 14.7 | 0.7 | 94    | –0.4  |
+| Did not work                    | 13,500 | 462 | 29.9 | 0.8 | 13,550 | 437 | 31.1 | 0.8 | 54    | \*1.2 |
 
 5
 
@@ -3802,20 +3768,20 @@ Difference SPM (SPM – Official
 
 All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 
-| Sex                     |         |        |     |      |     |        |     |      |     |         |       |
-| ----------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
-| Male                    | 163,900 | 16,740 | 495 | 10.2 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | *3,592  | *2.2  |
-| Female                  | 168,400 | 20,100 | 549 | 11.9 | 0.3 | 22,500 | 601 | 13.4 | 0.4 | *2,407  | *1.4  |
-| Age                     |         |        |     |      |     |        |     |      |     |         |       |
-| Under 18 years          | 72,770  | 11,070 | 451 | 15.2 | 0.6 | 9,962  | 407 | 13.7 | 0.6 | *–1,108 | *–1.5 |
-| 18 to 64 years          | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | *4,491  | *2.2  |
-| 65 years and older      | 59,240  | 5,768  | 243 | 9.7  | 0.4 | 8,384  | 305 | 14.2 | 0.5 | *2,615  | *4.4  |
-| Type of Unit            |         |        |     |      |     |        |     |      |     |         |       |
-| Married couple          | 196,900 | 10,220 | 569 | 5.2  | 0.3 | 15,710 | 664 | 8.0  | 0.3 | *5,491  | *2.8  |
-| Cohabiting partners     | 29,570  | 6,538  | 407 | 22.1 | 1.1 | 3,913  | 354 | 13.2 | 1.1 | *–2,624 | *–8.9 |
-| Female reference person | 41,670  | 9,190  | 503 | 22.1 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | *750    | *1.8  |
-| Male reference person   | 16,230  | 1,642  | 223 | 10.1 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | *772    | *4.8  |
-| Unrelated individuals   |         |        |     |      |     |        |     |      |     |         |       |
+| Sex                     |         |        |     |      |     |        |     |      |     |          |        |
+| ----------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | -------- | ------ |
+| Male                    | 163,900 | 16,740 | 495 | 10.2 | 0.3 | 20,340 | 526 | 12.4 | 0.3 | \*3,592  | \*2.2  |
+| Female                  | 168,400 | 20,100 | 549 | 11.9 | 0.3 | 22,500 | 601 | 13.4 | 0.4 | \*2,407  | \*1.4  |
+| Age                     |         |        |     |      |     |        |     |      |     |          |        |
+| Under 18 years          | 72,770  | 11,070 | 451 | 15.2 | 0.6 | 9,962  | 407 | 13.7 | 0.6 | \*–1,108 | \*–1.5 |
+| 18 to 64 years          | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | \*4,491  | \*2.2  |
+| 65 years and older      | 59,240  | 5,768  | 243 | 9.7  | 0.4 | 8,384  | 305 | 14.2 | 0.5 | \*2,615  | \*4.4  |
+| Type of Unit            |         |        |     |      |     |        |     |      |     |          |        |
+| Married couple          | 196,900 | 10,220 | 569 | 5.2  | 0.3 | 15,710 | 664 | 8.0  | 0.3 | \*5,491  | \*2.8  |
+| Cohabiting partners     | 29,570  | 6,538  | 407 | 22.1 | 1.1 | 3,913  | 354 | 13.2 | 1.1 | \*–2,624 | \*–8.9 |
+| Female reference person | 41,670  | 9,190  | 503 | 22.1 | 1.1 | 9,940  | 501 | 23.9 | 1.1 | \*750    | \*1.8  |
+| Male reference person   | 16,230  | 1,642  | 223 | 10.1 | 1.2 | 2,414  | 264 | 14.9 | 1.4 | \*772    | \*4.8  |
+| Unrelated individuals   |         |        |     |      |     |        |     |      |     |          |        |
 
 2
 
@@ -3825,44 +3791,44 @@ All people 332,400 36,840 900 11.1 0.3 42,840 1,003 12.9 0.3 \*5,998 \*1.8
 
 3
 
-| and Hispanic Origin               |         |        |     |      |     |        |     |      |     |        |      |
-| --------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------ | ---- |
-| White                             | 249,900 | 24,330 | 709 | 9.7  | 0.3 | 29,170 | 791 | 11.7 | 0.3 | *4,841 | *1.9 |
-| White, not Hispanic               | 192,900 | 14,900 | 518 | 7.7  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | *2,135 | *1.1 |
-| Black                             | 44,970  | 8,027  | 426 | 17.8 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | 285    | 0.6  |
-| Asian                             | 21,830  | 1,975  | 202 | 9.0  | 0.9 | 2,979  | 273 | 13.6 | 1.2 | *1,004 | *4.6 |
-| American Indian and Alaska Native | 4,052   | 856    | 168 | 21.1 | 3.4 | 768    | 155 | 19.0 | 3.2 | –88    | –2.2 |
-| Two or More Races                 | 10,290  | 1,483  | 167 | 14.4 | 1.5 | 1,375  | 149 | 13.4 | 1.4 | –108   | –1.0 |
-| Hispanic (any race)               | 65,550  | 10,920 | 475 | 16.7 | 0.7 | 13,710 | 531 | 20.9 | 0.8 | *2,785 | *4.2 |
-| Nativity                          |         |        |     |      |     |        |     |      |     |        |      |
-| Native-born                       | 281,100 | 29,570 | 800 | 10.5 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | *2,362 | *0.8 |
-| Foreign-born                      | 51,280  | 7,273  | 374 | 14.2 | 0.7 | 10,910 | 443 | 21.3 | 0.8 | *3,636 | *7.1 |
-| Naturalized citizen               | 24,860  | 2,297  | 197 | 9.2  | 0.7 | 3,813  | 252 | 15.3 | 0.9 | *1,517 | *6.1 |
-| Not a citizen                     | 26,410  | 4,977  | 295 | 18.8 | 1.0 | 7,096  | 367 | 26.9 | 1.2 | *2,119 | *8.0 |
-| Educational Attainment            |         |        |     |      |     |        |     |      |     |        |      |
-| Total, 25 years old and older     | 229,800 | 21,750 | 519 | 9.5  | 0.2 | 27,740 | 654 | 12.1 | 0.3 | *5,989 | *2.6 |
-| No high school diploma            | 19,650  | 4,934  | 238 | 25.1 | 0.9 | 6,070  | 285 | 30.9 | 1.1 | *1,136 | *5.8 |
-| High school, no college           | 64,010  | 8,374  | 275 | 13.1 | 0.4 | 10,310 | 336 | 16.1 | 0.5 | *1,934 | *3.0 |
-| Some college                      | 57,230  | 4,846  | 217 | 8.5  | 0.4 | 6,140  | 295 | 10.7 | 0.5 | *1,294 | *2.3 |
-| Bachelor’s degree or higher       | 88,890  | 3,598  | 197 | 4.0  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | *1,625 | *1.8 |
-| Tenure                            |         |        |     |      |     |        |     |      |     |        |      |
-| Owner/mortgage                    | 138,300 | 5,352  | 376 | 3.9  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | *2,575 | *1.9 |
-| Owner/no mortgage/rent-free       | 92,470  | 9,483  | 477 | 10.3 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | *1,127 | *1.2 |
-| Renter                            | 101,600 | 22,010 | 771 | 21.7 | 0.7 | 24,300 | 825 | 23.9 | 0.7 | *2,296 | *2.3 |
-| Residence                         |         |        |     |      |     |        |     |      |     |        |      |
+| and Hispanic Origin               |         |        |     |      |     |        |     |      |     |         |       |
+| --------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| White                             | 249,900 | 24,330 | 709 | 9.7  | 0.3 | 29,170 | 791 | 11.7 | 0.3 | \*4,841 | \*1.9 |
+| White, not Hispanic               | 192,900 | 14,900 | 518 | 7.7  | 0.3 | 17,030 | 626 | 8.8  | 0.3 | \*2,135 | \*1.1 |
+| Black                             | 44,970  | 8,027  | 426 | 17.8 | 0.9 | 8,312  | 436 | 18.5 | 1.0 | 285     | 0.6   |
+| Asian                             | 21,830  | 1,975  | 202 | 9.0  | 0.9 | 2,979  | 273 | 13.6 | 1.2 | \*1,004 | \*4.6 |
+| American Indian and Alaska Native | 4,052   | 856    | 168 | 21.1 | 3.4 | 768    | 155 | 19.0 | 3.2 | –88     | –2.2  |
+| Two or More Races                 | 10,290  | 1,483  | 167 | 14.4 | 1.5 | 1,375  | 149 | 13.4 | 1.4 | –108    | –1.0  |
+| Hispanic (any race)               | 65,550  | 10,920 | 475 | 16.7 | 0.7 | 13,710 | 531 | 20.9 | 0.8 | \*2,785 | \*4.2 |
+| Nativity                          |         |        |     |      |     |        |     |      |     |         |       |
+| Native-born                       | 281,100 | 29,570 | 800 | 10.5 | 0.3 | 31,930 | 841 | 11.4 | 0.3 | \*2,362 | \*0.8 |
+| Foreign-born                      | 51,280  | 7,273  | 374 | 14.2 | 0.7 | 10,910 | 443 | 21.3 | 0.8 | \*3,636 | \*7.1 |
+| Naturalized citizen               | 24,860  | 2,297  | 197 | 9.2  | 0.7 | 3,813  | 252 | 15.3 | 0.9 | \*1,517 | \*6.1 |
+| Not a citizen                     | 26,410  | 4,977  | 295 | 18.8 | 1.0 | 7,096  | 367 | 26.9 | 1.2 | \*2,119 | \*8.0 |
+| Educational Attainment            |         |        |     |      |     |        |     |      |     |         |       |
+| Total, 25 years old and older     | 229,800 | 21,750 | 519 | 9.5  | 0.2 | 27,740 | 654 | 12.1 | 0.3 | \*5,989 | \*2.6 |
+| No high school diploma            | 19,650  | 4,934  | 238 | 25.1 | 0.9 | 6,070  | 285 | 30.9 | 1.1 | \*1,136 | \*5.8 |
+| High school, no college           | 64,010  | 8,374  | 275 | 13.1 | 0.4 | 10,310 | 336 | 16.1 | 0.5 | \*1,934 | \*3.0 |
+| Some college                      | 57,230  | 4,846  | 217 | 8.5  | 0.4 | 6,140  | 295 | 10.7 | 0.5 | \*1,294 | \*2.3 |
+| Bachelor’s degree or higher       | 88,890  | 3,598  | 197 | 4.0  | 0.2 | 5,223  | 243 | 5.9  | 0.3 | \*1,625 | \*1.8 |
+| Tenure                            |         |        |     |      |     |        |     |      |     |         |       |
+| Owner/mortgage                    | 138,300 | 5,352  | 376 | 3.9  | 0.3 | 7,927  | 408 | 5.7  | 0.3 | \*2,575 | \*1.9 |
+| Owner/no mortgage/rent-free       | 92,470  | 9,483  | 477 | 10.3 | 0.5 | 10,610 | 509 | 11.5 | 0.5 | \*1,127 | \*1.2 |
+| Renter                            | 101,600 | 22,010 | 771 | 21.7 | 0.7 | 24,300 | 825 | 23.9 | 0.7 | \*2,296 | \*2.3 |
+| Residence                         |         |        |     |      |     |        |     |      |     |         |       |
 
 4
 
-| Inside metropolitan statistical areas  | 289,400 | 31,030 | 849 | 10.7 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | *6,693 | *2.3  |
-| -------------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------ | ----- |
-| Inside principal cities                | 105,300 | 14,510 | 609 | 13.8 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | *2,640 | *2.5  |
-| Outside principal cities               | 184,100 | 16,520 | 621 | 9.0  | 0.3 | 20,580 | 764 | 11.2 | 0.4 | *4,053 | *2.2  |
-| Outside metropolitan statistical areas | 42,980  | 5,811  | 556 | 13.5 | 0.8 | 5,116  | 512 | 11.9 | 0.7 | *–695  | *–1.6 |
-| Region                                 |         |        |     |      |     |        |     |      |     |        |       |
-| Northeast                              | 56,180  | 5,517  | 352 | 9.8  | 0.6 | 6,699  | 407 | 11.9 | 0.7 | *1,182 | *2.1  |
-| Midwest                                | 68,300  | 6,660  | 390 | 9.8  | 0.6 | 6,698  | 453 | 9.8  | 0.7 | 38     | 0.1   |
-| South                                  | 129,500 | 16,060 | 648 | 12.4 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | *1,585 | *1.2  |
-| West                                   | 78,400  | 8,602  | 416 | 11.0 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | *3,194 | *4.1  |
+| Inside metropolitan statistical areas  | 289,400 | 31,030 | 849 | 10.7 | 0.3 | 37,720 | 958 | 13.0 | 0.3 | \*6,693 | \*2.3  |
+| -------------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ------ |
+| Inside principal cities                | 105,300 | 14,510 | 609 | 13.8 | 0.5 | 17,150 | 671 | 16.3 | 0.5 | \*2,640 | \*2.5  |
+| Outside principal cities               | 184,100 | 16,520 | 621 | 9.0  | 0.3 | 20,580 | 764 | 11.2 | 0.4 | \*4,053 | \*2.2  |
+| Outside metropolitan statistical areas | 42,980  | 5,811  | 556 | 13.5 | 0.8 | 5,116  | 512 | 11.9 | 0.7 | \*–695  | \*–1.6 |
+| Region                                 |         |        |     |      |     |        |     |      |     |         |        |
+| Northeast                              | 56,180  | 5,517  | 352 | 9.8  | 0.6 | 6,699  | 407 | 11.9 | 0.7 | \*1,182 | \*2.1  |
+| Midwest                                | 68,300  | 6,660  | 390 | 9.8  | 0.6 | 6,698  | 453 | 9.8  | 0.7 | 38      | 0.1    |
+| South                                  | 129,500 | 16,060 | 648 | 12.4 | 0.5 | 17,650 | 673 | 13.6 | 0.5 | \*1,585 | \*1.2  |
+| West                                   | 78,400  | 8,602  | 416 | 11.0 | 0.5 | 11,800 | 529 | 15.0 | 0.7 | \*3,194 | \*4.1  |
 
 Footnotes available at end of table.
 
@@ -3878,25 +3844,25 @@ Difference Official SPM +
 
 Characteristic Margin Margin Margin Margin of error¹ of error¹ of error¹ of error¹ Total Number (±) Percent (±) Number (±) Percent (±) Number Percent
 
-| Health Insurance Coverage         |         |        |     |      |     |        |     |      |     |        |      |
-| --------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------ | ---- |
-| With private insurance            | 216,800 | 8,392  | 401 | 3.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | *4,663 | *2.2 |
-| With public, no private insurance | 88,440  | 22,390 | 682 | 25.3 | 0.7 | 22,740 | 723 | 25.7 | 0.7 | 347    | 0.4  |
-| Not insured                       | 27,150  | 6,059  | 350 | 22.3 | 1.1 | 7,048  | 394 | 26.0 | 1.2 | *989   | *3.6 |
-| Work Experience                   |         |        |     |      |     |        |     |      |     |        |      |
-| Total, 18 to 64 years old         | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | *4,491 | *2.2 |
-| All workers                       | 156,800 | 7,054  | 315 | 4.5  | 0.2 | 10,940 | 397 | 7.0  | 0.3 | *3,886 | *2.5 |
-| Worked full-time, year-round      | 114,400 | 2,077  | 156 | 1.8  | 0.1 | 4,725  | 229 | 4.1  | 0.2 | *2,648 | *2.3 |
-| Less than full-time, year-round   | 42,360  | 4,978  | 271 | 11.7 | 0.6 | 6,216  | 295 | 14.7 | 0.7 | *1,238 | *2.9 |
-| Did not work                      | 43,560  | 12,950 | 400 | 29.7 | 0.7 | 13,550 | 437 | 31.1 | 0.8 | *605   | *1.4 |
+| Health Insurance Coverage         |         |        |     |      |     |        |     |      |     |         |       |
+| --------------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| With private insurance            | 216,800 | 8,392  | 401 | 3.9  | 0.2 | 13,050 | 473 | 6.0  | 0.2 | \*4,663 | \*2.2 |
+| With public, no private insurance | 88,440  | 22,390 | 682 | 25.3 | 0.7 | 22,740 | 723 | 25.7 | 0.7 | 347     | 0.4   |
+| Not insured                       | 27,150  | 6,059  | 350 | 22.3 | 1.1 | 7,048  | 394 | 26.0 | 1.2 | \*989   | \*3.6 |
+| Work Experience                   |         |        |     |      |     |        |     |      |     |         |       |
+| Total, 18 to 64 years old         | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | \*4,491 | \*2.2 |
+| All workers                       | 156,800 | 7,054  | 315 | 4.5  | 0.2 | 10,940 | 397 | 7.0  | 0.3 | \*3,886 | \*2.5 |
+| Worked full-time, year-round      | 114,400 | 2,077  | 156 | 1.8  | 0.1 | 4,725  | 229 | 4.1  | 0.2 | \*2,648 | \*2.3 |
+| Less than full-time, year-round   | 42,360  | 4,978  | 271 | 11.7 | 0.6 | 6,216  | 295 | 14.7 | 0.7 | \*1,238 | \*2.9 |
+| Did not work                      | 43,560  | 12,950 | 400 | 29.7 | 0.7 | 13,550 | 437 | 31.1 | 0.8 | \*605   | \*1.4 |
 
 5
 
-| Disability Status         |         |        |     |      |     |        |     |      |     |        |      |
-| ------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------ | ---- |
-| Total, 18 to 64 years old | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | *4,491 | *2.2 |
-| With a disability         | 16,540  | 3,681  | 190 | 22.3 | 1.0 | 3,763  | 206 | 22.8 | 1.1 | 82     | 0.5  |
-| With no disability        | 182,900 | 16,270 | 472 | 8.9  | 0.3 | 20,660 | 582 | 11.3 | 0.3 | *4,393 | *2.4 |
+| Disability Status         |         |        |     |      |     |        |     |      |     |         |       |
+| ------------------------- | ------- | ------ | --- | ---- | --- | ------ | --- | ---- | --- | ------- | ----- |
+| Total, 18 to 64 years old | 200,400 | 20,000 | 544 | 10.0 | 0.3 | 24,500 | 657 | 12.2 | 0.3 | \*4,491 | \*2.2 |
+| With a disability         | 16,540  | 3,681  | 190 | 22.3 | 1.0 | 3,763  | 206 | 22.8 | 1.1 | 82      | 0.5   |
+| With no disability        | 182,900 | 16,270 | 472 | 8.9  | 0.3 | 20,660 | 582 | 11.3 | 0.3 | \*4,393 | \*2.4 |
 
 - An asterisk preceding an estimate indicates change is statistically different from zero at the 90 percent confidence level. ¹ A margin of error (MOE) is a measure of an estimate’s variability. The larger the MOE in relation to the size of the estimate, the less reliable the estimate. This number, when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs shown in this table are based on standard errors calculated using replicate weights. ² Unrelated individuals are people of any age who are not living with any other family members. ³ Federal surveys give respondents the option of reporting more than one race. Therefore, two basic ways of defining a race group are possible. A group, such as Asian, may be defined as those who reported Asian and no other race (the race-alone or single-race concept) or as those who reported Asian regardless of whether they also reported another race (the race-alone-or-in-combination concept). This table shows estimates for the race-alone population and the Two or More Races population. The primary use of the single-race population does not imply that it is the preferred method of presenting or analyzing data. The Census Bureau presents data on race in a variety of ways. Estimates for Native Hawaiians and Other Pacific Islanders are not shown separately due to sample size. ⁴ Information on metropolitan statistical areas and principal cities is available at <[www.census.gov/programs-surveys/metro-micro/about/ glossary.html](http://www.census.gov/programs-surveys/metro-micro/about/glossary.html)>.
 

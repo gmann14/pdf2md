@@ -44,6 +44,22 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   count is not a share of the pages, so the footer of a few landscape pages in a long report still goes.
   On the tracked corpus this restores the
   title-page text of two PDFs and a Chinese text that a one-character running head had been deleting.
+- **Output change:** Tables with drawn borders are read from their borders. The
+  converter reads the lines each page draws, builds a grid of cells from them,
+  and puts the page's text in the cells, so wrapped cells, empty columns and
+  merged cells keep their place (the Arduino pin tables, the NIST framework
+  tables and the W-4 withholding tables are tables now, not plain text). Grids
+  that look like forms, diagrams, boxed titles or half-ruled tables are left to
+  the text detector. In a cell, a raised footnote mark or a subscript stays with
+  its word ("Sales1", not "1 Sales", and no extra row), a heading that reads up
+  the page goes in the column it is drawn in, and rules drawn by an annotation
+  are read where the annotation sits. A ruled column with more than 1,000 wide
+  gaps in its text is left to the text detector without a slow pairwise check.
+  A page with more than 5,000 drawn paths is not searched and
+  gets a `table_fallback` warning, so such a file's status is now `partial`.
+  Each page's drawing is now read on every conversion, which costs time: the 28
+  tracked PDFs took about 13 s before and about 21 s after (best of five runs on
+  a busy machine; `emphasis: false` no longer skips the read).
 - **No file-size limit in Node.** It was 15 MB everywhere. Browsers still
   default to 15 MB, and the web app passes it explicitly.
 - **`convert()` no longer rejects** on errors after the PDF is loaded; it
@@ -91,6 +107,10 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
   `<EOS>`, `__init__` or `> 50%` now renders as typed, and `<script>` in a PDF no
   longer reaches the output as live HTML. Ordinary prose, `my_var`, `2 * 3`
   and `AT&T` stay as they are.
+- **Output change:** the same escaping now applies inside table cells, for
+  tables found from their columns and tables read from drawn rules. A footnote
+  star in a cell (`*882`) or a tag (`<draft>`) is written so that it renders as
+  typed, and a `|` in a cell is escaped once.
 - **Output change:** formula lines are no longer turned into list items,
   headings or emphasis, and a display equation is kept in one paragraph. A line
   that holds an operator (`=`, `+`, `∑`, `→` and similar) and at most one word
@@ -206,6 +226,12 @@ Pin `0.3.x` if you diff or snapshot pdf2md output.
 
 ### Development
 
+- **Ruling lines (internal).** `rulings.ts` reads the horizontal and vertical lines a page
+  draws (stroked lines, rectangle edges and thin filled rectangles) from the PDF.js
+  operator list. First step of ruled tables; the Markdown output does not change yet.
+- **Table grids (internal).** `buildGrids` turns ruling lines into grids of cells: it snaps and
+  joins lines, adds missing outer sides, merges cells where a line is missing, and rejects
+  boxes and underlines. No Markdown output change yet.
 - **Text-fidelity eval.** `pnpm test:fidelity` compares the output with the
   PDF.js text layer of each corpus PDF (word and number recall, link precision,
   spacing before punctuation, malformed or unrendered emphasis) and fails if

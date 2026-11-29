@@ -64,7 +64,7 @@
     "linkTargetAccuracy": 1,
     "validity": {
       "stray-pipe-line": 8,
-      "unpaired-asterisk": 11
+      "unpaired-asterisk": 6
     },
     "supportedLinkUrls": 3,
     "unsupportedLinks": 0
@@ -317,16 +317,16 @@
     "unsupportedLinks": 0
   },
   "tables-census-poverty.pdf": {
-    "wordRecall": 0.9831,
-    "numericRecall": 0.9847,
+    "wordRecall": 0.9832,
+    "numericRecall": 0.9848,
     "spaceBeforePunctPer10k": 2.6,
-    "wordPrecision": 0.9908,
-    "fragmentRatePer10k": 32.9,
+    "wordPrecision": 0.9909,
+    "fragmentRatePer10k": 32.3,
     "linkPrecision": 0.7068,
     "linkRecall": 0.9342,
     "linkTargetAccuracy": 0.9718,
     "validity": {
-      "unpaired-asterisk": 158
+      "unpaired-asterisk": 3
     },
     "supportedLinkUrls": 32,
     "unsupportedLinks": 39

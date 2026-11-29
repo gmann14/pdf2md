@@ -384,21 +384,35 @@ free (the same as Table 2 and Fig. 4 right); (B) projec-
 
 4Deeper *non*-bottleneck ResNets (*e.g*., Fig. 5 left) also gain accuracy from increased depth (as shown on CIFAR-10), but are not as economical as the bottleneck ResNets. So the usage of bottleneck designs is mainly due to practical considerations. We further note that the degradation problem of plain nets is also witnessed for the bottleneck designs.
 
-34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1). We use option B for increasing dimensions. This model has 3.8 billion FLOPs. **101-layer and 152-layer ResNets**: We construct 101-layer and 152-layer ResNets by using more 3-layer blocks (Table 1). Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has *lower complexity* than VGG-16/19 nets (15.3/19.6 billion FLOPs). The 50/101/152-layer ResNets are more accurate than the 34-layer ones by considerable margins (Table 3 and 4). We do not observe the degradation problem and thus enjoy significant accuracy gains from considerably increased depth. The benefits of depth are witnessed for all evaluation metrics (Table 3 and 4).
+| method           |          |          | error (%)        |
+| ---------------- | -------- | -------- | ---------------- |
+| Maxout [10]      |          |          | 9.38             |
+| NIN [25]         |          |          | 8.81             |
+| DSN [24]         |          |          | 8.22             |
+|                  | # layers | # params |                  |
+| FitNet [35]      | 19       | 2.5M     | 8.39             |
+| Highway [42, 43] | 19       | 2.3M     | 7.54 (7.72±0.16) |
+| Highway [42, 43] | 32       | 1.25M    | 8.80             |
+| ResNet           | 20       | 0.27M    | 8.75             |
+| ResNet           | 32       | 0.46M    | 7.51             |
+| ResNet           | 44       | 0.66M    | 7.17             |
+| ResNet           | 56       | 0.85M    | 6.97             |
+| ResNet           | 110      | 1.7M     | 6.43 (6.61±0.16) |
+| ResNet           | 1202     | 19.4M    | 7.93             |
 
-**Comparisons with State-of-the-art Methods**. In Table 4 we compare with the previous best single-model results. Our baseline 34-layer ResNets have achieved very competitive accuracy. Our 152-layer ResNet has a single-model top-5 validation error of 4.49%. This single-model result outperforms all previous ensemble results (Table 5). We combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting). This leads to 3.57% top-5 error on the test set (Table 5). *This entry won the 1st place in ILSVRC 2015*.
+34-layer net with this 3-layer bottleneck block, resulting in a 50-layer ResNet (Table 1). We use option B for increasing dimensions. This model has 3.8 billion FLOPs. **101-layer and 152-layer ResNets**: We construct 101-layer and 152-layer ResNets by using more 3-layer blocks (Table 1). Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has *lower complexity* than VGG-16/19 nets (15.3/19.6 billion FLOPs). The 50/101/152-layer ResNets are more accurate than the 34-layer ones by considerable margins (Table 3 and 4). We do not observe the degradation problem and thus enjoy significant accuracy gains from considerably increased depth. The benefits of depth are witnessed for all evaluation metrics (Table 3 and 4). Table 6. Classification error on the **CIFAR-10** test set. All meth-**Comparisons with State-of-the-art Methods**. In Table 4 we compare with the previous best single-model results. Our baseline 34-layer ResNets have achieved very competitive accuracy. Our 152-layer ResNet has a single-model top-5 validation error of 4.49%. This single-model result outperforms all previous ensemble results (Table 5). We combine six models of different depth to form an ensemble (only with two 152-layer ones at the time of submitting). This leads to 3.57% top-5 error on the test set (Table 5). *This entry won the 1st place in ILSVRC 2015*.
 
 ### 4.2. CIFAR-10 and Analysis
 
 We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes. We present experiments trained on the training set and evaluated on the test set. Our focus is on the behaviors of extremely deep networks, but not on pushing the state-of-the-art results, so we intentionally use simple architectures as follows. The plain/residual architectures follow the form in Fig. 3 (middle/right). The network inputs are 32×32 images, with the per-pixel mean subtracted. The first layer is 3×3 convolutions. Then we use a stack of 6n layers with 3×3 convolutions on the feature maps of sizes {32, 16, 8} respectively, with 2n layers for each feature map size. The numbers of filters are {16, 32, 64} respectively. The subsampling is performed by convolutions with a stride of 2. The network ends with a global average pooling, a 10-way fully-connected layer, and softmax. There are totally 6n+2 stacked weighted layers. The following table summarizes the architecture:
 
-output map size 32×32 16×16 8×8 # layers 1+2n 2n 2n # filters 16 32 64
+| output map size    | 32×32   | 16×16 | 8×8   |
+| ------------------ | ------- | ----- | ----- |
+| # layers # filters | 1+2n 16 | 2n 32 | 2n 64 |
 
 When shortcut connections are used, they are connected to the pairs of 3×3 layers (totally 3n shortcuts). On this dataset we use identity shortcuts in all cases (*i.e*., option A),
 
-method error (%) Maxout [10] 9.38 NIN [25] 8.81 DSN [24] 8.22 # layers # params FitNet [35] 19 2.5M 8.39 Highway [42, 43] 19 2.3M 7.54 (7.72±0.16) Highway [42, 43] 32 1.25M 8.80 ResNet 20 0.27M 8.75 ResNet 32 0.46M 7.51 ResNet 44 0.66M 7.17 ResNet 56 0.85M 6.97 ResNet 110 1.7M 6.43 (6.61±0.16) ResNet 1202 19.4M 7.93
-
-Table 6. Classification error on the **CIFAR-10** test set. All methods are with data augmentation. For ResNet-110, we run it 5 times and show “best (mean±std)” as in [43].
+ods are with data augmentation. For ResNet-110, we run it 5 times and show “best (mean±std)” as in [43].
 
 so our residual models have exactly the same depth, width, and number of parameters as the plain counterparts. We use a weight decay of 0.0001 and momentum of 0.9, and adopt the weight initialization in [13] and BN [16] but with no dropout. These models are trained with a mini-batch size of 128 on two GPUs. We start with a learning rate of 0.1, divide it by 10 at 32k and 48k iterations, and terminate training at 64k iterations, which is determined on a 45k/5k train/val split. We follow the simple data augmentation in [24] for training: 4 pixels are padded on each side, and a 32×32 crop is randomly sampled from the padded image or its horizontal flip. For testing, we only evaluate the single view of the original 32×32 image. We compare n = {3, 5, 7, 9}, leading to 20, 32, 44, and 56-layer networks. Fig. 6 (left) shows the behaviors of the plain nets. The deep plain nets suffer from increased depth, and exhibit higher training error when going deeper. This phenomenon is similar to that on ImageNet (Fig. 4, left) and on MNIST (see [42]), suggesting that such an optimization difficulty is a fundamental problem. Fig. 6 (middle) shows the behaviors of ResNets. Also similar to the ImageNet cases (Fig. 4, right), our ResNets manage to overcome the optimization difficulty and demonstrate accuracy gains when the depth increases. We further explore n = 18 that leads to a 110-layer ResNet. In this case, we find that the initial learning rate of 0.1 is slightly too large to start converging
 
@@ -420,27 +434,15 @@ plain-32 plain-44 plain-56 1 0 0 1 2 3 4 5 6 0 0 1 2 3 4 5 6 0 4 5 6
 
 iter. (1e4) iter. (1e4) iter. (1e4)
 
-Figure 6. Training on **CIFAR-10**. Dashed lines denote training error, and bold lines denote testing error. **Left**: plain networks. The error of plain-110 is higher than 60% and not displayed. **Middle**: ResNets. **Right**: ResNets with 110 and 1202 layers.
+Figure 6. Training on **CIFAR-10**. Dashed lines denote training error, and bold lines denote testing error. **Left**: plain networks. The error of plain-110 is higher than 60% and not displayed. **Middle**: ResNets.
 
-3 plain-20
-
-training data 07+12 07++12
-
-plain-56 ResNet-20
-
-test data VOC 07 test VOC 12 test
-
-## 2 ResNet-56
+3 plain-20 plain-56 ResNet-20
 
 std
 
-ResNet-110
-
-### VGG-16 73.2 70.4
+## 2 ResNet-56 ResNet-110
 
 1
-
-ResNet-101 76.4 73.8
 
 0 20 40 60 80 100
 
@@ -469,6 +471,14 @@ networks such as FitNet [35] and Highway [42] (Table 6), yet is among the state-
 3
 
 -layer network is able to achieve *training error* <0.1% (Fig. 6, right). Its test error is still fairly good (7.93%, Table 6). But there are still open problems on such aggressively deep models. The testing result of this 1202-layer network is worse than that of our 110-layer network, although both
+
+**Right**: ResNets with 110 and 1202 layers.
+
+| training data | 07+12       | 07++12      |
+| ------------- | ----------- | ----------- |
+| test data     | VOC 07 test | VOC 12 test |
+| VGG-16        | 73.2        | 70.4        |
+| ResNet-101    | 76.4        | 73.8        |
 
 Table 7. Object detection mAP (%) on the PASCAL VOC 2007/2012 test sets using **baseline** Faster R-CNN. See also Table 10 and 11 for better results.
 
@@ -515,43 +525,32 @@ For completeness, we report the improvements made for the competitions. These im
 
 *Multi-scale testing*. In the above, all results are obtained by single-scale training/testing as in [32], where the image’s shorter side is s = 600 pixels. Multi-scale training/testing has been developed in [12, 7] by selecting a scale from a feature pyramid, and in [33] by using maxout layers. In our current implementation, we have performed multi-scale *testing* following [33]; we have not performed multi-scale training because of limited time. In addition, we have performed multi-scale testing only for the Fast R-CNN step (but not yet for the RPN step). With a trained model, we compute conv feature maps on an image pyramid, where the image’s shorter sides are s ∈ {200, 400, 600, 800, 1000}.
 
-| training data                      |      |
-| ---------------------------------- | ---- |
-| test data                          |      |
-| mAP                                | @.5  |
-| baseline Faster R-CNN (VGG-16)     | 41.5 |
-| baseline Faster R-CNN (ResNet-101) | 48.4 |
-| +box refinement                    | 49.9 |
-| +context                           | 51.1 |
-| +multi-scale testing               | 53.8 |
-| ensemble                           |      |
-
-COCO train COCO trainval COCO val COCO test-dev @[.5, .95] @.5 @[.5, .95] 21.2 27.2 29.9 30.0 53.3 32.2 32.5 55.7 34.9 59.0 37.4
+| training data                      | COCO train |            | COCO trainval |            |
+| ---------------------------------- | ---------- | ---------- | ------------- | ---------- |
+| test data                          | COCO val   |            | COCO test-dev |            |
+| mAP                                | @.5        | @[.5, .95] | @.5           | @[.5, .95] |
+| baseline Faster R-CNN (VGG-16)     | 41.5       | 21.2       |               |            |
+| baseline Faster R-CNN (ResNet-101) | 48.4       | 27.2       |               |            |
+| +box refinement                    | 49.9       | 29.9       |               |            |
+| +context                           | 51.1       | 30.0       | 53.3          | 32.2       |
+| +multi-scale testing               | 53.8       | 32.5       | 55.7          | 34.9       |
+| ensemble                           |            |            | 59.0          | 37.4       |
 
 Table 9. Object detection improvements on MS COCO using Faster R-CNN and ResNet-101.
 
-system net data mAP areo bike bird boat bottle bus
-
-| baseline               | VGG-16     | 07+12      | 73.2 | 76.5 | 79.0 | 70.9 | 65.5 | 52.1 | 83.1 |
-| ---------------------- | ---------- | ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| baseline               | ResNet-101 | 07+12      | 76.4 | 79.8 | 80.7 | 76.2 | 68.3 | 55.9 | 85.1 |
-| baseline+++ ResNet-101 |            | COCO+07+12 | 85.6 | 90.0 | 89.6 | 87.8 | 80.8 | 76.1 | 89.9 |
-
-car cat chair cow table dog horse mbike person plant sheep sofa train tv
-
-| 84.7 | 86.4 | 52.0 | 81.9 | 65.7 | 84.8 | 84.6 | 77.5 | 76.7 | 38.8 | 73.6 | 73.9 | 83.0 72.6 |
-| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | --------- |
-| 85.3 | 89.8 | 56.7 | 87.8 | 69.4 | 88.3 | 88.9 | 80.9 | 78.4 | 41.7 | 78.6 | 79.8 | 85.3 72.0 |
-| 89.9 | 89.6 | 75.5 | 90.0 | 80.7 | 89.6 | 90.3 | 89.1 | 88.7 | 65.4 | 88.1 | 85.6 | 89.0 86.8 |
+| system                 | net        | data       | mAP  | areo bike bird boat bottle bus car cat chair cow table dog horse mbike person plant sheep sofa train tv |
+| ---------------------- | ---------- | ---------- | ---- | ------------------------------------------------------------------------------------------------------- |
+| baseline               | VGG-16     | 07+12      | 73.2 | 76.5 79.0 70.9 65.5 52.1 83.1 84.7 86.4 52.0 81.9 65.7 84.8 84.6 77.5 76.7 38.8 73.6 73.9 83.0 72.6     |
+| baseline               | ResNet-101 | 07+12      | 76.4 | 79.8 80.7 76.2 68.3 55.9 85.1 85.3 89.8 56.7 87.8 69.4 88.3 88.9 80.9 78.4 41.7 78.6 79.8 85.3 72.0     |
+| baseline+++ ResNet-101 |            | COCO+07+12 | 85.6 | 90.0 89.6 87.8 80.8 76.1 89.9 89.9 89.6 75.5 90.0 80.7 89.6 90.3 89.1 88.7 65.4 88.1 85.6 89.0 86.8     |
 
 Table 10. Detection results on the PASCAL VOC 2007 test set. The baseline is the Faster R-CNN system. The system “baseline+++” include box refinement, context, and multi-scale testing in Table 9.
 
-system net data mAP areo bike bird boat bottle bus
-
-| baseline               | VGG-16     | 07++12      | 70.4 | 84.9 | 79.8 | 74.3 | 53.9 | 49.8 | 77.5 |
-| ---------------------- | ---------- | ----------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| baseline               | ResNet-101 | 07++12      | 73.8 | 86.5 | 81.6 | 77.2 | 58.0 | 51.0 | 78.6 |
-| baseline+++ ResNet-101 |            | COCO+07++12 | 83.8 | 92.1 | 88.4 | 84.8 | 75.9 | 71.4 | 86.3 |
+| system                 | net        | data        | mAP  | areo bike bird boat bottle bus car cat chair cow table dog horse mbike person plant sheep sofa train tv |
+| ---------------------- | ---------- | ----------- | ---- | ------------------------------------------------------------------------------------------------------- |
+| baseline               | VGG-16     | 07++12      | 70.4 | 84.9 79.8 74.3 53.9 49.8 77.5 75.9 88.5 45.6 77.1 55.3 86.9 81.7 80.9 79.6 40.1 72.6 60.9 81.2 61.5     |
+| baseline               | ResNet-101 | 07++12      | 73.8 | 86.5 81.6 77.2 58.0 51.0 78.6 76.6 93.2 48.6 80.4 59.0 92.1 85.3 84.8 80.7 48.1 77.3 66.5 84.7 65.6     |
+| baseline+++ ResNet-101 |            | COCO+07++12 | 83.8 | 92.1 88.4 84.8 75.9 71.4 86.3 87.8 94.2 66.8 89.4 69.2 93.9 91.9 90.9 89.6 67.9 88.2 76.8 90.3 80.0     |
 
 Table 11. Detection results on the PASCAL VOC 2012 test set ( [displaylb.php?challengeid=11&compid=4](http://host.robots.ox.ac.uk:8080/leaderboard/displaylb.php?challengeid=11&compid=4)). The baseline is the Faster R-CNN system. The system “baseline+++” include box refinement, context, and multi-scale testing in Table 9.
 
@@ -565,21 +564,12 @@ We select two adjacent scales from the pyramid following [33]. RoI pooling and s
 
 We revisit the PASCAL VOC dataset based on the above model. With the single model on the COCO dataset (55.7% mAP@.5 in Table 9), we fine-tune this model on the PAS-CAL VOC sets. The improvements of box refinement, context, and multi-scale testing are also adopted. By doing so
 
-car cat chair cow table dog horse mbike person plant sheep sofa train tv
-
-| 75.9 | 88.5 | 45.6 | 77.1 | 55.3 | 86.9 | 81.7 | 80.9 | 79.6 | 40.1      | 72.6 | 60.9 | 81.2 61.5 |
-| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | --------- | ---- | ---- | --------- |
-| 76.6 | 93.2 | 48.6 | 80.4 | 59.0 | 92.1 | 85.3 | 84.8 | 80.7 | 48.1      | 77.3 | 66.5 | 84.7 65.6 |
-| 87.8 | 94.2 | 66.8 | 89.4 | 69.2 | 93.9 | 91.9 | 90.9 |      | 89.6 67.9 | 88.2 | 76.8 | 90.3 80.0 |
-
 [http://host.robots.ox.ac.uk:8080/leaderboard/](http://host.robots.ox.ac.uk:8080/leaderboard/displaylb.php?challengeid=11&compid=4)
 
-val2 test
-
-GoogLeNet [44] (ILSVRC’14) - 43.9
-
-| our single model (ILSVRC’15) | 60.5 | 58.8 |
+|                              | val2 | test |
 | ---------------------------- | ---- | ---- |
+| GoogLeNet [44] (ILSVRC’14)   | -    | 43.9 |
+| our single model (ILSVRC’15) | 60.5 | 58.8 |
 | our ensemble (ILSVRC’15)     | 63.6 | 62.1 |
 
 Table 12. Our results (mAP, %) on the ImageNet detection dataset. Our detection system is Faster R-CNN [32] with the improvements in Table 9, using ResNet-101.
@@ -596,19 +586,20 @@ The ImageNet Detection (DET) task involves 200 object categories. The accuracy i
 
 6[http://host.robots.ox.ac.uk:8080/anonymous/3OJ4OJ.html](http://host.robots.ox.ac.uk:8080/anonymous/3OJ4OJ.html), submitted on 2015-11-26.
 
-LOC LOC LOC error classification top-5 LOC error testing method network on GT CLS network on predicted CLS VGG’s [41] VGG-16 1-crop 33.1 [41]
+| method                     | top-5 localization err |      |
+| -------------------------- | ---------------------- | ---- |
+|                            | val                    | test |
+| OverFeat [40] (ILSVRC’13)  | 30.0                   | 29.9 |
+| GoogLeNet [44] (ILSVRC’14) | -                      | 26.7 |
+| VGG [41] (ILSVRC’14)       | 26.9                   | 25.3 |
+| ours (ILSVRC’15)           | 8.9                    | 9.0  |
 
-top-5 localization err method val test OverFeat [40] (ILSVRC’13) 30.0 29.9
-
-RPN ResNet-101 1-crop 13.3 RPN ResNet-101 dense 11.7 GoogLeNet [44] (ILSVRC’14) - 26.7
-
-RPN ResNet-101 dense ResNet-101 14.4 VGG [41] (ILSVRC’14) 26.9 25.3
-
-RPN+RCNN ResNet-101 dense ResNet-101 10.6
-
-ours (ILSVRC’15) 8.9 9.0
-
-RPN+RCNN ensemble dense ensemble 8.9
+| LOC method          | LOC network                         | testing      | LOC error on GT CLS | classification network | top-5 LOC error on predicted CLS |
+| ------------------- | ----------------------------------- | ------------ | ------------------- | ---------------------- | -------------------------------- |
+| VGG’s [41] RPN RPN  | VGG-16 ResNet-101 1-crop ResNet-101 | 1-crop dense | 33.1 [41] 13.3 11.7 |                        |                                  |
+| RPN                 | ResNet-101                          | dense        |                     | ResNet-101             | 14.4                             |
+| RPN+RCNN ResNet-101 |                                     | dense        |                     | ResNet-101             | 10.6                             |
+| RPN+RCNN            | ensemble                            | dense        |                     | ensemble               | 8.9                              |
 
 Table 13. Localization error (%) on the ImageNet validation. In the column of “LOC error on GT class” ([41]), the ground truth class is used. In the “testing” column, “1-crop” denotes testing on a center crop of 224×224 pixels, “dense” denotes dense (fully convolutional) and multi-scale testing.
 

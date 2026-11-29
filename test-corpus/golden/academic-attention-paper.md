@@ -336,7 +336,22 @@ train PPL BLEU params N dmodel dff h dk dv Pdrop ls 6
 
 steps (dev) (dev) ×10 base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65 1 512 512 5.29 24.9 4 128 128 5.00 25.5 (A) 16 32 32 4.91 25.8 32 16 16 5.01 25.4 16 5.16 25.1 58 (B) 32 5.01 25.4 60 2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80 (C) 256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168 1024 5.12 25.4 53 4096 4.75 26.2 90 0.0 5.77 24.6 0.2 4.95 25.5 (D) 0.0 4.67 25.3 0.2 5.47 25.7 (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213
 
-Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ) **Parser Training WSJ 23 F1** Vinyals & Kaiser el al. (2014) [37] WSJ only, discriminative 88.3 Petrov et al. (2006) [29] WSJ only, discriminative 90.4 Zhu et al. (2013) [40] WSJ only, discriminative 90.4 Dyer et al. (2016) [8] WSJ only, discriminative 91.7 Transformer (4 layers) WSJ only, discriminative 91.3 Zhu et al. (2013) [40] semi-supervised 91.3 Huang & Harper (2009) [14] semi-supervised 91.3 McClosky et al. (2006) [26] semi-supervised 92.1 Vinyals & Kaiser el al. (2014) [37] semi-supervised 92.1 Transformer (4 layers) semi-supervised 92.7 Luong et al. (2015) [23] multi-task 93.0 Dyer et al. (2016) [8] generative 93.3
+Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)
+
+| Parser                              | Training                 | WSJ 23 F1 |
+| ----------------------------------- | ------------------------ | --------- |
+| Vinyals & Kaiser el al. (2014) [37] | WSJ only, discriminative | 88.3      |
+| Petrov et al. (2006) [29]           | WSJ only, discriminative | 90.4      |
+| Zhu et al. (2013) [40]              | WSJ only, discriminative | 90.4      |
+| Dyer et al. (2016) [8]              | WSJ only, discriminative | 91.7      |
+| Transformer (4 layers)              | WSJ only, discriminative | 91.3      |
+| Zhu et al. (2013) [40]              | semi-supervised          | 91.3      |
+| Huang & Harper (2009) [14]          | semi-supervised          | 91.3      |
+| McClosky et al. (2006) [26]         | semi-supervised          | 92.1      |
+| Vinyals & Kaiser el al. (2014) [37] | semi-supervised          | 92.1      |
+| Transformer (4 layers)              | semi-supervised          | 92.7      |
+| Luong et al. (2015) [23]            | multi-task               | 93.0      |
+| Dyer et al. (2016) [8]              | generative               | 93.3      |
 
 In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticated compatibility function than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected, bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our sinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical results to the base model.
 

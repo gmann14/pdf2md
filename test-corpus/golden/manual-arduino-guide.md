@@ -226,9 +226,9 @@ Tinkerkit Braccio Robot
 
 ## 2.1 Recommended Operating Conditions
 
-Symbol Description Min Max
-
-Conservative thermal limits for the whole board: -40 °C (-40 °F) 85 °C ( 185 °F)
+| Symbol | Description                                      | Min             | Max             |
+| ------ | ------------------------------------------------ | --------------- | --------------- |
+|        | Conservative thermal limits for the whole board: | -40 °C (-40 °F) | 85 °C ( 185 °F) |
 
 **NOTE**: In extreme temperatures, EEPROM, voltage regulator, and the crystal oscillator, might not
 
@@ -312,75 +312,45 @@ more.
 
 ## 5.1 JANALOG
 
-Pin Function Type Description
-
-## 1 NC NC Not connected
-
-2 IOREF IOREF Reference for digital logic V - connected to 5V
-
-## 3 Reset Reset Reset
-
-4 +3V3 Power +3V3 Power Rail
-
-5 +5V Power +5V Power Rail
-
-## 6 GND Power Ground
-
-## 7 GND Power Ground
-
-## 8 VIN Power Voltage Input
-
-## 9 A0 Analog/GPIO Analog input 0 /GPIO
-
-## 10 A1 Analog/GPIO Analog input 1 /GPIO
-
-## 11 A2 Analog/GPIO Analog input 2 /GPIO
-
-## 12 A3 Analog/GPIO Analog input 3 /GPIO
-
-## 13 A4/SDA Analog input/I2C Analog input 4/I2C Data line
-
-## 14 A5/SCL Analog input/I2C Analog input 5/I2C Clock line
+| Pin | Function | Type             | Description                                     |
+| --- | -------- | ---------------- | ----------------------------------------------- |
+| 1   | NC       | NC               | Not connected                                   |
+| 2   | IOREF    | IOREF            | Reference for digital logic V - connected to 5V |
+| 3   | Reset    | Reset            | Reset                                           |
+| 4   | +3V3     | Power            | +3V3 Power Rail                                 |
+| 5   | +5V      | Power            | +5V Power Rail                                  |
+| 6   | GND      | Power            | Ground                                          |
+| 7   | GND      | Power            | Ground                                          |
+| 8   | VIN      | Power            | Voltage Input                                   |
+| 9   | A0       | Analog/GPIO      | Analog input 0 /GPIO                            |
+| 10  | A1       | Analog/GPIO      | Analog input 1 /GPIO                            |
+| 11  | A2       | Analog/GPIO      | Analog input 2 /GPIO                            |
+| 12  | A3       | Analog/GPIO      | Analog input 3 /GPIO                            |
+| 13  | A4/SDA   | Analog input/I2C | Analog input 4/I2C Data line                    |
+| 14  | A5/SCL   | Analog input/I2C | Analog input 5/I2C Clock line                   |
 
 ## 5.2 JDIGITAL
 
-Pin Function Type Description
-
-## 1 D0 Digital/GPIO Digital pin 0/GPIO
-
-## 2 D1 Digital/GPIO Digital pin 1/GPIO
-
-## 3 D2 Digital/GPIO Digital pin 2/GPIO
-
-## 4 D3 Digital/GPIO Digital pin 3/GPIO
-
-## 5 D4 Digital/GPIO Digital pin 4/GPIO
-
-## 6 D5 Digital/GPIO Digital pin 5/GPIO
-
-## 7 D6 Digital/GPIO Digital pin 6/GPIO
-
-## 8 D7 Digital/GPIO Digital pin 7/GPIO
-
-## 9 D8 Digital/GPIO Digital pin 8/GPIO
-
-## 10 D9 Digital/GPIO Digital pin 9/GPIO
-
-## 11 SS Digital SPI Chip Select
-
-## 12 MOSI Digital SPI1 Main Out Secondary In
-
-## 13 MISO Digital SPI Main In Secondary Out
-
-## 14 SCK Digital SPI serial clock output
-
-## 15 GND Power Ground
-
-## 16 AREF Digital Analog reference voltage
-
-## 17 A4/SD4 Digital Analog input 4/I2C Data line (duplicated)
-
-18 A5/SD5 Digital Analog input 5/I2C Clock line (duplicated)
+| Pin | Function | Type         | Description                                |
+| --- | -------- | ------------ | ------------------------------------------ |
+| 1   | D0       | Digital/GPIO | Digital pin 0/GPIO                         |
+| 2   | D1       | Digital/GPIO | Digital pin 1/GPIO                         |
+| 3   | D2       | Digital/GPIO | Digital pin 2/GPIO                         |
+| 4   | D3       | Digital/GPIO | Digital pin 3/GPIO                         |
+| 5   | D4       | Digital/GPIO | Digital pin 4/GPIO                         |
+| 6   | D5       | Digital/GPIO | Digital pin 5/GPIO                         |
+| 7   | D6       | Digital/GPIO | Digital pin 6/GPIO                         |
+| 8   | D7       | Digital/GPIO | Digital pin 7/GPIO                         |
+| 9   | D8       | Digital/GPIO | Digital pin 8/GPIO                         |
+| 10  | D9       | Digital/GPIO | Digital pin 9/GPIO                         |
+| 11  | SS       | Digital      | SPI Chip Select                            |
+| 12  | MOSI     | Digital      | SPI1 Main Out Secondary In                 |
+| 13  | MISO     | Digital      | SPI Main In Secondary Out                  |
+| 14  | SCK      | Digital      | SPI serial clock output                    |
+| 15  | GND      | Power        | Ground                                     |
+| 16  | AREF     | Digital      | Analog reference voltage                   |
+| 17  | A4/SD4   | Digital      | Analog input 4/I2C Data line (duplicated)  |
+| 18  | A5/SD5   | Digital      | Analog input 5/I2C Clock line (duplicated) |
 
 ## 5.3 Mechanical Information
 
@@ -398,17 +368,13 @@ of the following EU Directives and therefore qualify for free movement within ma
 
 Union (EU) and European Economic Area (EEA).
 
-### ROHS 2 Directive 2011/65/EU
-
-Conforms to: EN50581:2012
-
-### Directive 2014/35/EU. (LVD)
-
-Conforms to: EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011
-
-### Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF
-
-Conforms to: EN 62311:2008
+| ROHS 2 Directive 2011/65/EU                         |                                                   |
+| --------------------------------------------------- | ------------------------------------------------- |
+| Conforms to:                                        | EN50581:2012                                      |
+| Directive 2014/35/EU. (LVD)                         |                                                   |
+| Conforms to:                                        | EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011 |
+| Directive 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF |                                                   |
+| Conforms to:                                        | EN 62311:2008                                     |
 
 ## 6.2 Declaration of Conformity to EU RoHS & REACH 211 01/19/2021
 
@@ -533,21 +499,15 @@ Company Address Via Andrea Appiani 25 20900 MONZA Italy
 
 ## 9 Reference Documentation
 
-Reference Link
-
-Arduino IDE (Desktop) [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)
-
-Arduino Cloud Editor [https://create.arduino.cc/editor](https://create.arduino.cc/editor)
-
-Arduino Cloud Editor - Getting [https://docs.arduino.cc/arduino-cloud/guides/editor/](https://docs.arduino.cc/arduino-cloud/guides/editor/) Started
-
-Arduino Website [https://www.arduino.cc/](https://www.arduino.cc/)
-
-[https://create.arduino.cc/projecthub?](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending) Arduino Project Hub [by=part&part_id=11332&sort=trending](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending)
-
-Library Reference [https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)
-
-Arduino Store [https://store.arduino.cc/](https://store.arduino.cc/)
+| Reference                              | Link                                                                                                                                                                                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arduino IDE (Desktop)                  | [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)                                                                                                                                                |
+| Arduino Cloud Editor                   | [https://create.arduino.cc/editor](https://create.arduino.cc/editor)                                                                                                                                                              |
+| Arduino Cloud Editor - Getting Started | [https://docs.arduino.cc/arduino-cloud/guides/editor/](https://docs.arduino.cc/arduino-cloud/guides/editor/)                                                                                                                      |
+| Arduino Website                        | [https://www.arduino.cc/](https://www.arduino.cc/)                                                                                                                                                                                |
+| Arduino Project Hub                    | [https://create.arduino.cc/projecthub?](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending) [by=part&part_id=11332&sort=trending](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending) |
+| Library Reference                      | [https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)                                                                                                                                                      |
+| Arduino Store                          | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                                                                            |
 
 ## 10 Revision History
 
@@ -659,21 +619,19 @@ Tinkerkit Braccio Robot
 
 #### 12.1 建议运行条件
 
-符号 描述 最小值 最大值
-
-整个电路板的保守温度极限值： -40 °C (-40°F) 85 °C ( 185°F)
+| 符号  | 描述             | 最小值            | 最大值            |
+| --- | -------------- | -------------- | -------------- |
+|     | 整个电路板的保守温度极限值： | -40 °C (-40°F) | 85 °C ( 185°F) |
 
 注意： 在极端温度下，EEPROM、电压调节器和晶体振荡器可能无法正常工作。
 
 #### 12.2 功耗
 
-符号 描述 最小值 典型值 最大值 单位
-
-VINMax 来自 VIN 焊盘的最大输入电压 6 - 20 V
-
-VUSBMax 来自 USB 连接器的最大输入电压 - 5.5 V
-
-PMax 最大功耗 - - xx mA
+| 符号      | 描述                | 最小值 | 典型值 | 最大值 | 单位  |
+| ------- | ----------------- | --- | --- | --- | --- |
+| VINMax  | 来自 VIN 焊盘的最大输入电压  | 6   | -   | 20  | V   |
+| VUSBMax | 来自 USB 连接器的最大输入电压 |     | -   | 5.5 | V   |
+| PMax    | 最大功耗              | -   | -   | xx  | mA  |
 
 ## 13 功能概述
 
@@ -683,23 +641,18 @@ PMax 最大功耗 - - xx mA
 
 电路板拓扑结构
 
-编号 描述 编号 描述
+| 编号  | 描述              | 编号  | 描述                |
+| --- | --------------- | --- | ----------------- |
+| X1  | 电源插孔 2.1x5.5 毫米 | U1  | SPX1117M3-L-5 调节器 |
 
-X1 电源插孔 2.1x5.5 毫米 U1 SPX1117M3-L-5 调节器
-
-编号 描述 编号 描述
-
-X2 USB B 连接器 U3 ATMEGA16U2 模块
-
-##### PC1 EEE-1EA470WP 25V SMD 电容器 U5 LMV358LIST-A.9 IC
-
-PC2 EEE-1EA470WP 25V SMD 电容器 F1 片式电容器，高密度
-
-D1 CGRA4007-G 整流器 ICSP 引脚接头连接器（通过 6 号孔）
-
-J-ZU4 ATMEGA328P 模块 ICSP1 引脚接头连接器（通过 6 号孔）
-
-##### Y1 ECS-160-20-4X-DU 振荡器
+| 编号    | 描述                       | 编号    | 描述                |
+| ----- | ------------------------ | ----- | ----------------- |
+| X2    | USB B 连接器                | U3    | ATMEGA16U2 模块     |
+| PC1   | EEE-1EA470WP 25V SMD 电容器 | U5    | LMV358LIST-A.9 IC |
+| PC2   | EEE-1EA470WP 25V SMD 电容器 | F1    | 片式电容器，高密度         |
+| D1    | CGRA4007-G 整流器           | ICSP  | 引脚接头连接器（通过 6 号孔）  |
+| J-ZU4 | ATMEGA328P 模块            | ICSP1 | 引脚接头连接器（通过 6 号孔）  |
+| Y1    | ECS-160-20-4X-DU 振荡器     |       |                   |
 
 #### 13.2 处理器
 
@@ -747,75 +700,45 @@ Arduino UNO R3 的示例程序可以在 Arduino IDE 的“示例”菜单或 [Ar
 
 ## 15.1 JANALOG
 
-引脚 功能 类型 描述
-
-## 1 NC NC 未连接
-
-## 2 IOREF IOREF 数字逻辑参考电压 V - 连接至 5V
-
-3 复位 复位 复位
-
-### 4 +3V3 电源 +3V3 电源轨
-
-### 5 +5V 电源 +5V 电源轨
-
-## 6 GND 电源 接地
-
-## 7 GND 电源 接地
-
-## 8 VIN 电源 电压输入
-
-## 9 A0 模拟/GPIO 模拟输入0 / GPIO
-
-## 10 A1 模拟/GPIO 模拟输入1 / GPIO
-
-## 11 A2 模拟/GPIO 模拟输入2 / GPIO
-
-## 12 A3 模拟/GPIO 模拟输入3 / GPIO
-
-## 13 A4/SDA 模拟输入/I2C 模拟输入 4/I2C 数据线
-
-## 14 A5/SCL 模拟输入/I2C 模拟输入 5/I2C 时钟线
+| 引脚  | 功能     | 类型       | 描述                  |
+| --- | ------ | -------- | ------------------- |
+| 1   | NC     | NC       | 未连接                 |
+| 2   | IOREF  | IOREF    | 数字逻辑参考电压 V - 连接至 5V |
+| 3   | 复位     | 复位       | 复位                  |
+| 4   | +3V3   | 电源       | +3V3 电源轨            |
+| 5   | +5V    | 电源       | +5V 电源轨             |
+| 6   | GND    | 电源       | 接地                  |
+| 7   | GND    | 电源       | 接地                  |
+| 8   | VIN    | 电源       | 电压输入                |
+| 9   | A0     | 模拟/GPIO  | 模拟输入0 / GPIO        |
+| 10  | A1     | 模拟/GPIO  | 模拟输入1 / GPIO        |
+| 11  | A2     | 模拟/GPIO  | 模拟输入2 / GPIO        |
+| 12  | A3     | 模拟/GPIO  | 模拟输入3 / GPIO        |
+| 13  | A4/SDA | 模拟输入/I2C | 模拟输入 4/I2C 数据线      |
+| 14  | A5/SCL | 模拟输入/I2C | 模拟输入 5/I2C 时钟线      |
 
 ## 15.2 JDIGITAL
 
-引脚 功能 类型 描述
-
-## 1 D0 数字引脚/GPIO 数字引脚 0/GPIO
-
-## 2 D1 数字引脚/GPIO 数字引脚 1/GPIO
-
-## 3 D2 数字引脚/GPIO 数字引脚 2/GPIO
-
-## 4 D3 数字引脚/GPIO 数字引脚 3/GPIO
-
-## 5 D4 数字引脚/GPIO 数字引脚 4/GPIO
-
-## 6 D5 数字引脚/GPIO 数字引脚 5/GPIO
-
-## 7 D6 数字引脚/GPIO 数字引脚 6/GPIO
-
-## 8 D7 数字引脚/GPIO 数字引脚 7/GPIO
-
-## 9 D8 数字引脚/GPIO 数字引脚 8/GPIO
-
-## 10 D9 数字引脚/GPIO 数字引脚 9/GPIO
-
-## 11 SS 数字 SPI 芯片选择
-
-## 12 MOSI 数字 SPI1 主输出副输入
-
-## 13 MISO 数字 SPI 主输入副输出
-
-## 14 SCK 数字 SPI 串行时钟输出
-
-## 15 GND 电源 接地
-
-## 16 AREF 数字 模拟参考电压
-
-## 17 A4/SD4 数字 模拟输入 4/I2C 数据线（重复）
-
-## 18 A5/SD5 数字 模拟输入 5/I2C 时钟线（重复）
+| 引脚  | 功能     | 类型        | 描述                 |
+| --- | ------ | --------- | ------------------ |
+| 1   | D0     | 数字引脚/GPIO | 数字引脚 0/GPIO        |
+| 2   | D1     | 数字引脚/GPIO | 数字引脚 1/GPIO        |
+| 3   | D2     | 数字引脚/GPIO | 数字引脚 2/GPIO        |
+| 4   | D3     | 数字引脚/GPIO | 数字引脚 3/GPIO        |
+| 5   | D4     | 数字引脚/GPIO | 数字引脚 4/GPIO        |
+| 6   | D5     | 数字引脚/GPIO | 数字引脚 5/GPIO        |
+| 7   | D6     | 数字引脚/GPIO | 数字引脚 6/GPIO        |
+| 8   | D7     | 数字引脚/GPIO | 数字引脚 7/GPIO        |
+| 9   | D8     | 数字引脚/GPIO | 数字引脚 8/GPIO        |
+| 10  | D9     | 数字引脚/GPIO | 数字引脚 9/GPIO        |
+| 11  | SS     | 数字        | SPI 芯片选择           |
+| 12  | MOSI   | 数字        | SPI1 主输出副输入        |
+| 13  | MISO   | 数字        | SPI 主输入副输出         |
+| 14  | SCK    | 数字        | SPI 串行时钟输出         |
+| 15  | GND    | 电源        | 接地                 |
+| 16  | AREF   | 数字        | 模拟参考电压             |
+| 17  | A4/SD4 | 数字        | 模拟输入 4/I2C 数据线（重复） |
+| 18  | A5/SD5 | 数字        | 模拟输入 5/I2C 时钟线（重复） |
 
 #### 15.3 机械层信息
 
@@ -831,17 +754,13 @@ Arduino UNO R3 的示例程序可以在 Arduino IDE 的“示例”菜单或 [Ar
 
 ##### 市场内自由流通。
 
-**RoHS 2** 指令 **2011/65/EU**
-
-##### 符合： EN50581:2012
-
-##### 指令 2014/35/EU。 (LVD)
-
-##### 符合： EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011
-
-##### 指令 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF
-
-##### 符合： EN 62311:2008
+| RoHS 2 指令 2011/65/EU                         |                                                   |
+| -------------------------------------------- | ------------------------------------------------- |
+| 符合：                                          | EN50581:2012                                      |
+| 指令 2014/35/EU。 (LVD)                         |                                                   |
+| 符合：                                          | EN 60950-1:2006/A11:2009/A1:2010/A12:2011/AC:2011 |
+| 指令 2004/40/EC & 2008/46/EC & 2013/35/EU, EMF |                                                   |
+| 符合：                                          | EN 62311:2008                                     |
 
 #### 16.2 声明符合欧盟 RoHS 和 REACH 211 01/19/2021
 
@@ -849,27 +768,18 @@ Arduino 电路板符合欧洲议会关于限制在电子电气设备中使用某
 
 2015 年 6 月 4 日颁布的关于限制在电子电气设备中使用某些有害物质的 RoHS 3 指令 2015/863/EU。
 
-物质 最大限值 (**ppm**)
-
-铅 (Pb) 1000
-
-镉 (Cd) 100
-
-汞 (Hg) 1000
-
-六价铬（Cr6+） 1000
-
-##### 多溴联苯（PBB） 1000
-
-多溴联苯醚（PBDE） 1000
-
-邻苯二甲酸二(2-乙基己)酯 (DEHP) 1000
-
-邻苯二甲酸丁苄酯 (BBP) 1000
-
-邻苯二甲酸二丁酯（DBP） 1000
-
-邻苯二甲酸二异丁酯（DIBP） 1000
+| 物质                    | 最大限值 (ppm) |
+| --------------------- | ---------- |
+| 铅 (Pb)                | 1000       |
+| 镉 (Cd)                | 100        |
+| 汞 (Hg)                | 1000       |
+| 六价铬（Cr6+）             | 1000       |
+| 多溴联苯（PBB）             | 1000       |
+| 多溴联苯醚（PBDE）           | 1000       |
+| 邻苯二甲酸二(2-乙基己)酯 (DEHP) | 1000       |
+| 邻苯二甲酸丁苄酯 (BBP)        | 1000       |
+| 邻苯二甲酸二丁酯（DBP）         | 1000       |
+| 邻苯二甲酸二异丁酯（DIBP）       | 1000       |
 
 豁免：未申请任何豁免。
 
@@ -957,26 +867,19 @@ Arduino S.r.l. 特此声明，本产品符合 2014/53/EU 指令的基本要求�
 
 ## 19 参考资料
 
-参考资料 链接
-
-Arduino IDE [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software) (Desktop)
-
-Arduino IDE [https://create.arduino.cc/editor](https://create.arduino.cc/editor) (Cloud)
-
-Cloud IDE 入门指 [https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-](https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-editor-4b3e4a) 南 [editor-4b3e4a](https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-editor-4b3e4a)
-
-Arduino 网站 [https://www.arduino.cc/](https://www.arduino.cc/)
-
-Arduino Project [https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending) Hub
-
-库参考 [https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)
-
-在线商店 [https://store.arduino.cc/](https://store.arduino.cc/)
+| 参考资料                  | 链接                                                                                                                                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Arduino IDE (Desktop) | [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)                                                                                                                                                                                                                                 |
+| Arduino IDE (Cloud)   | [https://create.arduino.cc/editor](https://create.arduino.cc/editor)                                                                                                                                                                                                                                               |
+| Cloud IDE 入门指 南       | [https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-](https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-editor-4b3e4a) [editor-4b3e4a](https://create.arduino.cc/projecthub/Arduino_Genuino/getting-started-with-arduino-web-editor-4b3e4a) |
+| Arduino 网站            | [https://www.arduino.cc/](https://www.arduino.cc/)                                                                                                                                                                                                                                                                 |
+| Arduino Project Hub   | [https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending](https://create.arduino.cc/projecthub?by=part&part_id=11332&sort=trending)                                                                                                                                                               |
+| 库参考                   | [https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)                                                                                                                                                                                                                                       |
+| 在线商店                  | [https://store.arduino.cc/](https://store.arduino.cc/)                                                                                                                                                                                                                                                             |
 
 ## 20 修订记录
 
-日期 版次 变更
-
-2023/07/26 2 一般更新
-
-2021/06 1 数据表发布
+| 日期         | 版次  | 变更    |
+| ---------- | --- | ----- |
+| 2023/07/26 | 2   | 一般更新  |
+| 2021/06    | 1   | 数据表发布 |

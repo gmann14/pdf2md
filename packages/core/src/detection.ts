@@ -1862,8 +1862,9 @@ export function reorderColumnarItems<T extends DetectionItem>(
 export function tableToMarkdown(rows: string[][]): string {
   if (rows.length === 0) return "";
 
-  // A `|` inside a cell would end the cell: escape it (GFM).
-  rows = rows.map((row) => row.map((cell) => cell.replace(/\|/g, "\\|")));
+  // A `|` inside a cell would end the cell: escape it (GFM). One that is
+  // already escaped (an odd number of backslashes before it) is left alone.
+  rows = rows.map((row) => row.map((cell) => cell.replace(/(?<!\\)((?:\\\\)*)\|/g, "$1\\|")));
   const colCount = rows[0].length;
   const colWidths = new Array(colCount).fill(3);
   for (const row of rows) {
