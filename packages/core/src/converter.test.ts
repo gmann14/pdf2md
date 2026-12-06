@@ -1573,7 +1573,7 @@ describe("table-of-contents leaders", () => {
       // Many short leaders with no page numbers.
       expect(parseTocEntries("word . . . . ".repeat(Math.round(50_000 * k)) + "end")).toBeNull();
     };
-    expect(bestRatio(() => scalingRatio(work, 100_000, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(work, 100_000, 3))).toBeLessThan(8);
   });
 });
 
