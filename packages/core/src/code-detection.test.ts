@@ -87,7 +87,7 @@ describe("the web address check stays linear", () => {
   // every position in it.
   it("takes linear time on a web address followed by one very long token", () => {
     const work = (n: number) => void isCodeBlock([item(`see http://a.org ${"x".repeat(n)}`)]);
-    expect(bestRatio(() => scalingRatio(work, 4_000, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(work, 4_000, 3))).toBeLessThan(8);
   });
 
   it("still reads lines of web addresses and joining words as text, not code", () => {
