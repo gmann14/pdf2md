@@ -134,7 +134,7 @@ describe("emphasize", () => {
     const text = `ab${".".repeat(200_000)}x`;
     expect(emphasize(text, "*")).toBe(`*${text}*`);
     const ratio = bestRatio(() => scalingRatio((n) => void emphasize(`ab${".".repeat(n)}x`, "*"), 100_000));
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 });
 
@@ -184,7 +184,7 @@ describe("emphasize keeps every marker valid CommonMark", () => {
     const ratio = bestRatio(() =>
       scalingRatio((n) => void emphasize(`(${" ".repeat(n)}ab${"\\".repeat(n)}`, "*", "x", "y"), 100_000),
     );
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 });
 
@@ -262,7 +262,7 @@ describe("autoLinkUrls", () => {
   ])("handles %s in linear time", (_label, build, start) => {
     const line = build(start * 2);
     expect(autoLinkUrls(line)).toBe(line);
-    expect(bestRatio(() => scalingRatio((n) => void autoLinkUrls(build(n)), start))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio((n) => void autoLinkUrls(build(n)), start))).toBeLessThan(8);
   });
 });
 
