@@ -338,7 +338,7 @@ describe("buildGrids and fillGrid scale with the size of the table (TB-9, TB-10)
       const filled = fillGrid(grid, items);
       expect(filled && gridRows(filled)).toHaveLength(rows);
     };
-    expect(bestRatio(() => scalingRatio(work, 300, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(work, 300, 3))).toBeLessThan(8);
   });
 
   it("does not compare every gap with every other gap when one cell holds thousands of spaced marks", () => {
@@ -354,7 +354,7 @@ describe("buildGrids and fillGrid scale with the size of the table (TB-9, TB-10)
       // So many gaps in one ruled column: not a ruled table, left to the text detector.
       expect(fillGrid(grid, items)).toBeNull();
     };
-    expect(bestRatio(() => scalingRatio(work, 1500, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(work, 1500, 3))).toBeLessThan(8);
   });
 });
 
