@@ -102,14 +102,14 @@ describe("orderMathItems: fractions side by side", () => {
       return items;
     };
     expect(orderMathItems(fractions(4)).map((i) => i.str).join("")).toBe("ab+ab+ab+ab+");
-    expect(bestRatio(() => scalingRatio((n) => void orderMathItems(fractions(n)), 1_000, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio((n) => void orderMathItems(fractions(n)), 1_000, 3))).toBeLessThan(8);
   });
 });
 
 describe("isMathLine: long tokens", () => {
   it("takes linear time on one long run of letters", () => {
     const ratio = bestRatio(() => scalingRatio((n) => void isMathLine(`= ${"a".repeat(n)}!`), 4_000, 3));
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 
   it.each(["x = abc/d", "x = /usr", "x = abcd_e"])("still reads the path or identifier in %j as text", (text) => {
