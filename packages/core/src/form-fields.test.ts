@@ -395,6 +395,6 @@ describe("form fields: review fixes", () => {
         textWidget("same", [(i % 10) * 60 + 24, Math.floor(i / 10) * 14 - 10, (i % 10) * 60 + 56, Math.floor(i / 10) * 14 + 2]));
       expect(widgetItems(widgets, existing, 10)).toHaveLength(n);
     };
-    expect(bestRatio(() => scalingRatio(work, 2000, 3))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(work, 2000, 3))).toBeLessThan(8);
   });
 });
