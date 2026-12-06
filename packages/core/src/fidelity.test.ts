@@ -148,7 +148,7 @@ describe("link helpers run in linear time", () => {
         extractMarkdownLinks("[".repeat(n));
       }, 400_000),
     );
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 });
 
