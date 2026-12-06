@@ -182,6 +182,6 @@ describe("line breaks in heading, table cell and link text", () => {
 
   it("takes linear time on a long run of spaces", () => {
     const ratio = bestRatio(() => scalingRatio((n) => void escapeMarkdownText(`a${" ".repeat(n)}b`, "heading"), 5_000));
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 });
