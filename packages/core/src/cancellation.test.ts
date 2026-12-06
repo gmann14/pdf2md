@@ -63,6 +63,10 @@ describe("cancellation settles at every stage", () => {
   // getPage/getOperatorList calls and their replies), not only before it
   // starts; that in-flight call must not keep convert() pending. The font
   // step runs during "structuring", before code detection.
+  //
+  // The abort is queued as a microtask, so it lands at the first await after
+  // "structuring" is reported, while that call is still pending. A timer
+  // could fire after a fast machine had already finished the conversion.
   it("returns the cancelled result when aborted while the font step is in flight", async () => {
     const bytes = await readFile(resolve(fixturesDir, "inline-emphasis.pdf"));
     const controller = new AbortController();
@@ -70,7 +74,7 @@ describe("cancellation settles at every stage", () => {
       convert(new Uint8Array(bytes), {
         signal: controller.signal,
         onProgress: (p) => {
-          if (p.stage === "structuring") setTimeout(() => controller.abort(), 0);
+          if (p.stage === "structuring") queueMicrotask(() => controller.abort());
         },
       }),
     );
