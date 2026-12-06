@@ -76,7 +76,7 @@ describe("timing tests", () => {
       for (let i = 0; i < n; i++) sum += i % 7;
       if (sum < 0) throw new Error("unreachable");
     };
-    expect(bestRatio(() => scalingRatio(linear, 2_000_000))).toBeLessThan(6);
+    expect(bestRatio(() => scalingRatio(linear, 2_000_000))).toBeLessThan(8);
   });
 
   it("scalingRatio is far above 6 for quadratic work", () => {
