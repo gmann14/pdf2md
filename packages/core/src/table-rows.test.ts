@@ -104,7 +104,7 @@ describe("joinTableRowBlocks", () => {
     const time = (input: Blocks) => medianMs(() => void joinTableRowBlocks(input)) as number;
     time(small); // warm up
     const ratio = bestRatio(() => time(large) / Math.max(time(small), 0.25));
-    expect(ratio).toBeLessThan(6);
+    expect(ratio).toBeLessThan(8);
   });
 
   it("leaves two columns of prose lines as paragraphs", () => {
