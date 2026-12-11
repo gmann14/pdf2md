@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
 import { buildHyphenVocabulary, lineEndHyphen } from "./detection.js";
-import { bestRatio, scalingRatio } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio } from "./testing/scaling.js";
 import { makePdf } from "./testing/make-pdf.js";
 
 /** One page, one PDF line per string, 14pt apart. Returns the Markdown. */
@@ -185,36 +185,33 @@ describe("a line-end hyphen inside a link follows the link target", () => {
 
 describe("lineEndHyphen stays linear", () => {
   it("does not slow down with a long run of non-space characters before the hyphen", () => {
+    const spaced = prebuilt((n) => `${"x".repeat(n)} yy-`);
+    const run = prebuilt((n) => `${"x".repeat(n)}-`);
     const ratio = bestRatio(() =>
       scalingRatio((n) => {
-        lineEndHyphen(`${"x".repeat(n)} yy-`, "zz");
-        lineEndHyphen(`${"x".repeat(n)}-`, "zz");
-        lineEndHyphen(`${"x".repeat(n)}-`, "and");
+        lineEndHyphen(spaced(n), "zz");
+        lineEndHyphen(run(n), "zz");
+        lineEndHyphen(run(n), "and");
       }, 20_000),
     );
     expect(ratio).toBeLessThan(8);
   });
 
   it("does not slow down when the next line is long", () => {
+    const next = prebuilt((n) => "a".repeat(n));
     const ratio = bestRatio(() =>
       scalingRatio((n) => {
-        lineEndHyphen("word-", "a".repeat(n));
+        lineEndHyphen("word-", next(n));
       }, 20_000),
     );
     expect(ratio).toBeLessThan(8);
   });
 
   it("builds the vocabulary in linear time for long punctuation runs", () => {
-    // The work takes microseconds, so one busy moment on the machine swings the ratio:
-    // allow more attempts than the default. A quadratic path fails every one of them.
-    const ratio = bestRatio(
-      () =>
-        scalingRatio((n) => {
-          buildHyphenVocabulary([{ str: `${"-".repeat(n)}a ${"x".repeat(n)}` }]);
-        }, 20_000),
-      6,
-      15,
-    );
+    // The items are built once, outside the timed work. Built inside it, the two long strings were
+    // timed as well, and on the Linux CI runner that cost grew 16-fold for 4 times the length.
+    const items = prebuilt((n) => [{ str: `${"-".repeat(n)}a ${"x".repeat(n)}` }]);
+    const ratio = bestRatio(() => scalingRatio((n) => void buildHyphenVocabulary(items(n)), 20_000));
     expect(ratio).toBeLessThan(8);
   });
 });

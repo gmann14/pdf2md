@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { convert } from "./converter.js";
 import { escapeLineStart, escapeMarkdownText, findBareUrls, type EscapeContext } from "./escape.js";
 import { makePdf, type TestPdfLine } from "./testing/make-pdf.js";
-import { bestRatio, scalingRatio } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio } from "./testing/scaling.js";
 
 const R = String.raw;
 
@@ -181,7 +181,8 @@ describe("line breaks in heading, table cell and link text", () => {
   });
 
   it("takes linear time on a long run of spaces", () => {
-    const ratio = bestRatio(() => scalingRatio((n) => void escapeMarkdownText(`a${" ".repeat(n)}b`, "heading"), 5_000));
+    const spaces = prebuilt((n) => `a${" ".repeat(n)}b`);
+    const ratio = bestRatio(() => scalingRatio((n) => void escapeMarkdownText(spaces(n), "heading"), 5_000));
     expect(ratio).toBeLessThan(8);
   });
 });

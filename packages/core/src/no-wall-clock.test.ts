@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { bestRatio, scalingRatio, scalingRatioAsync } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio, scalingRatioAsync } from "./testing/scaling.js";
 
 /** The highest of a few measurements: a slow path is shown by any clear run, and one noisy run on a busy machine must not hide it. */
 function highestRatio(measure: () => number, attempts = 4): number {
@@ -128,5 +128,31 @@ describe("timing tests", () => {
       if (sum < 0) throw new Error("unreachable");
     };
     expect(bestRatio(() => scalingRatio(constant, 1_000_000), 2)).toBeLessThan(2);
+  });
+});
+
+describe("prebuilt inputs", () => {
+  it("builds the input for a size once and returns the same value after that", () => {
+    let builds = 0;
+    const input = prebuilt((n) => {
+      builds++;
+      return { text: "x".repeat(n) };
+    });
+    const first = input(1000);
+    expect(input(1000)).toBe(first);
+    expect(input(4000).text).toHaveLength(4000);
+    expect(input(4000)).toBe(input(4000));
+    expect(builds).toBe(2);
+  });
+
+  it("keeps an input that is undefined or empty without building it again", () => {
+    let builds = 0;
+    const input = prebuilt((_n) => {
+      builds++;
+      return "";
+    });
+    input(1);
+    input(1);
+    expect(builds).toBe(1);
   });
 });

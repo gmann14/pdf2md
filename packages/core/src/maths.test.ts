@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { isMathLine, orderMathItems, type MathItem } from "./maths.js";
-import { bestRatio, scalingRatio } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio } from "./testing/scaling.js";
 
 describe("isMathLine: is one visual line a formula rather than prose", () => {
   it.each([
@@ -108,7 +108,8 @@ describe("orderMathItems: fractions side by side", () => {
 
 describe("isMathLine: long tokens", () => {
   it("takes linear time on one long run of letters", () => {
-    const ratio = bestRatio(() => scalingRatio((n) => void isMathLine(`= ${"a".repeat(n)}!`), 4_000, 3));
+    const line = prebuilt((n) => `= ${"a".repeat(n)}!`);
+    const ratio = bestRatio(() => scalingRatio((n) => void isMathLine(line(n)), 4_000, 3));
     expect(ratio).toBeLessThan(8);
   });
 

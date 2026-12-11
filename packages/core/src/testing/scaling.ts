@@ -70,6 +70,20 @@ export async function scalingRatioAsync(work: (n: number) => Promise<void>, n: n
   return large / Math.max(small, 0.25);
 }
 
+/**
+ * Builds the input for each size once and hands back the same value afterwards. Use it for the
+ * large strings a timing test feeds to the code under test: a string built inside the timed work
+ * is timed too, and on some machines the cost of allocating and collecting large strings grows
+ * faster than their size, which reads as a slow path that is not there.
+ */
+export function prebuilt<T>(build: (n: number) => T): (n: number) => T {
+  const made = new Map<number, T>();
+  return (n) => {
+    if (!made.has(n)) made.set(n, build(n));
+    return made.get(n) as T;
+  };
+}
+
 /** Best of up to `attempts` measurements (it stops at the first one under `limit`), so one noisy run cannot fail a test. */
 export function bestRatio(measure: () => number, limit = 6, attempts = 5): number {
   let best = Infinity;

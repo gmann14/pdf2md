@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { matchListMarker } from "./converter.js";
-import { bestRatio, scalingRatio } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio } from "./testing/scaling.js";
 
 describe("list marker patterns stay linear (LC-3)", () => {
   // A long run of spaces after a dash made the old lookahead retry itself at
@@ -15,7 +15,8 @@ describe("list marker patterns stay linear (LC-3)", () => {
     ["a bullet glyph and spaces", (n: number) => `•${" ".repeat(n)}x`],
   ])("takes linear time on %s", (_name, make) => {
     // Linear work gives a ratio near 4 for 4x the input; quadratic work gives near 16.
-    const ratio = bestRatio(() => scalingRatio((n) => void matchListMarker(make(n)), 20_000));
+    const input = prebuilt(make);
+    const ratio = bestRatio(() => scalingRatio((n) => void matchListMarker(input(n)), 20_000));
     expect(ratio).toBeLessThan(8);
   });
 

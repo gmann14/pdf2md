@@ -22,7 +22,7 @@ import {
   type FidelityRow,
   type TextLayer,
 } from "../../../test-corpus/fidelity";
-import { bestRatio, scalingRatio } from "./testing/scaling.js";
+import { bestRatio, prebuilt, scalingRatio } from "./testing/scaling.js";
 
 function layer(pages: Array<Partial<TextLayer["pages"][number]>>): TextLayer {
   return {
@@ -142,10 +142,12 @@ describe("link helpers run in linear time", () => {
   it("handles long punctuation and bracket runs", () => {
     expect(normalizeUrl(`http://a${".".repeat(200_000)}x`)).toHaveLength(200_009);
     expect(extractMarkdownLinks("[".repeat(200_000))).toEqual([]);
+    const url = prebuilt((n) => `http://a${".".repeat(n)}x`);
+    const brackets = prebuilt((n) => "[".repeat(n));
     const ratio = bestRatio(() =>
       scalingRatio((n) => {
-        normalizeUrl(`http://a${".".repeat(n)}x`);
-        extractMarkdownLinks("[".repeat(n));
+        normalizeUrl(url(n));
+        extractMarkdownLinks(brackets(n));
       }, 400_000),
     );
     expect(ratio).toBeLessThan(8);
