@@ -4,6 +4,7 @@ export type { PdfInfo, PdfInfoOptions } from "./info.js";
 export { initPdfWorker } from "./pdf-worker.js";
 export { getPdfjs } from "./pdf-compat.js";
 export { MAX_FILE_SIZE } from "./types.js";
+export type { PageStatus, PageTextStatus } from "./page-status.js";
 export { resolvePageSelection, validatePageRange } from "./pages.js";
 export {
   isMonospace,

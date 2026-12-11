@@ -1,0 +1,157 @@
+{
+  "updated": "2026-11-13",
+  "numbers": [
+    {
+      "id": 1,
+      "name": "opendataloader-bench overall",
+      "today": null,
+      "targetA": "above 0.837, stretch 0.86",
+      "targetB": "at least 0.907",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 2,
+      "name": "opendataloader-bench reading order (NID)",
+      "today": null,
+      "targetA": "at least 0.91",
+      "targetB": "at least 0.934",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 3,
+      "name": "opendataloader-bench tables (TEDS)",
+      "today": null,
+      "targetA": "at least 0.72",
+      "targetB": "at least 0.928",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 4,
+      "name": "opendataloader-bench headings (MHS)",
+      "today": null,
+      "targetA": "at least 0.80",
+      "targetB": "at least 0.824",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 5,
+      "name": "olmOCR-bench, digital-only subsets",
+      "today": null,
+      "targetA": "at least 60, stretch 65",
+      "targetB": "83.5",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 6,
+      "name": "READoc",
+      "today": null,
+      "targetA": "GitHub at least 75, arXiv at least 55",
+      "targetB": "GitHub at least 81.02, arXiv at least 81.42",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 7,
+      "name": "Body word recall and precision (own corpus)",
+      "today": null,
+      "targetA": "recall at least 99.5% mean and 98.5% minimum; precision at least 99.7% mean and 99.0% minimum",
+      "targetB": "same",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 8,
+      "name": "Link recall and link target accuracy",
+      "today": null,
+      "targetA": "at least 98% and at least 99%",
+      "targetB": "same",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 9,
+      "name": "Hand-checked holdout tests passed",
+      "today": null,
+      "targetA": "at least 95% on a real holdout, no category below 85%",
+      "targetB": "same",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 10,
+      "name": "Markdown validity violations",
+      "today": null,
+      "targetA": "0",
+      "targetB": "0",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 11,
+      "name": "Uncaught failures, and output drift, on at least 10,000 wild PDFs",
+      "today": null,
+      "targetA": "0 failures, 100% identical on a second run",
+      "targetB": "same",
+      "status": "not-run",
+      "source": null
+    },
+    {
+      "id": 12,
+      "name": "Speed and size",
+      "today": null,
+      "targetA": "faster than every JavaScript converter measured; pipeline adds at most 25% on top of PDF.js text extraction; install no larger than today",
+      "targetB": "same",
+      "status": "not-run",
+      "source": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "pure-javascript",
+      "text": "Pure JavaScript on PDF.js, with no native binary and no model weights.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    },
+    {
+      "id": "mit-licence",
+      "text": "MIT licence, with nothing to download at run time.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    },
+    {
+      "id": "deterministic",
+      "text": "Deterministic: the same PDF gives the same Markdown, and the converter cannot invent text.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    },
+    {
+      "id": "private-by-construction",
+      "text": "Private by construction: no network request during a conversion.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    },
+    {
+      "id": "drop-in-upgrade",
+      "text": "A drop-in upgrade from @opendocsg/pdf2md.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    },
+    {
+      "id": "reproducible-benchmarks",
+      "text": "Benchmark results that anyone can reproduce, including the ones we lose.",
+      "allows": [],
+      "proven": false,
+      "evidence": null
+    }
+  ]
+}

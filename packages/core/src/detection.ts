@@ -51,6 +51,19 @@ function itemIsMonospace(item: DetectionItem): boolean {
  * Returns an array of rows (each row is an array of cell strings), or null.
  */
 export function detectTable(items: DetectionItem[], options: { joinScripts?: boolean } = {}): string[][] | null {
+  const layout = detectTableLayout(items, options);
+  return layout && "rows" in layout ? layout.rows : null;
+}
+
+/**
+ * Like `detectTable`, but says when the block is running text set in columns
+ * (or a word list) rather than a table: `columns` holds the block's own items
+ * grouped by column, each top to bottom, to be read one column after another.
+ */
+export function detectTableLayout<T extends DetectionItem>(
+  items: T[],
+  options: { joinScripts?: boolean } = {},
+): { rows: string[][] } | { columns: T[][] } | null {
   if (items.length < 4) return null; // Need at least 2x2
 
   // Sort items by Y (top-to-bottom), then X (left-to-right)
@@ -122,6 +135,18 @@ export function detectTable(items: DetectionItem[], options: { joinScripts?: boo
     if (maxX - minX > 30) return null; // 30 PDF points tolerance
   }
 
+  // Running text set in columns reads as rows across the page, but it is
+  // paragraphs read down each column.
+  const columnTexts = Array.from({ length: bestCount }, (_, col) => consistentRows.map((r) => r[col].str.trim()));
+  if (isWordList(columnTexts) && hasGutters(consistentRows)) {
+    return { columns: splitIntoColumns(items, columnAnchors(consistentRows, bestCount)) };
+  }
+  if (isProseColumns(columnTexts)) {
+    // Columns have a gutter. Without one the "columns" are the pieces of one
+    // paragraph (inline code or italics with wide spacing): leave it as text.
+    return hasGutters(consistentRows) ? { columns: splitIntoColumns(items, columnAnchors(consistentRows, bestCount)) } : null;
+  }
+
   // Guard: reject 2-column "tables" where cells are long prose text.
   // Real table cells are typically short; two-column layouts produce long cells.
   // The common rows are checked even when a wider shape won: two columns of
@@ -174,9 +199,9 @@ export function detectTable(items: DetectionItem[], options: { joinScripts?: boo
 
   // Drop columns that are empty in every row (leader-only or symbol columns).
   const keep = anchors.map((_, col) => merged.some((row) => row[col] !== ""));
-  if (keep.every(Boolean)) return merged;
+  if (keep.every(Boolean)) return { rows: merged };
   if (keep.filter(Boolean).length < 2) return null;
-  return merged.map((row) => row.filter((_, col) => keep[col]));
+  return { rows: merged.map((row) => row.filter((_, col) => keep[col])) };
 }
 
 /** Text that continues a row label from the line above: `(209,169)`, `and older`. */
@@ -210,6 +235,150 @@ function mergeWrappedRowLabels(cells: string[][]): string[][] {
     if (head) out.push(head);
   }
   return out;
+}
+
+/** A cell ending in a word broken at the line end (`secre-`): prose, not a table cell. */
+export const BROKEN_WORD_END = /\p{Ll}-$/u;
+
+/** A line of a text column is at least this share of the column's longest line. */
+const PROSE_LINE_SHARE = 0.7;
+/** Share of a text column's lines (the last aside) that run near its full width. */
+const PROSE_FULL_LINES = 0.75;
+/** Fewest characters in the longest line of a text column. */
+const PROSE_LINE_MIN = 25;
+
+/**
+ * True when a column's cells read as the lines of a text column: 3 or more
+ * lines, the longest of them long, and most lines but the last close to it
+ * in length (ragged right, so not all).
+ */
+export function isTextColumn(cells: string[]): boolean {
+  const filled = cells.filter((cell) => cell !== "");
+  if (filled.length < 3) return false;
+  const longest = Math.max(...filled.map((cell) => cell.length));
+  if (longest < PROSE_LINE_MIN) return false;
+  const lines = filled.slice(0, -1);
+  const full = lines.filter((cell) => cell.length >= longest * PROSE_LINE_SHARE).length;
+  return full >= lines.length * PROSE_FULL_LINES;
+}
+
+/** Smallest gutter between text columns, as a share of the font size. */
+const COLUMN_GUTTER = 0.6;
+
+/** How far (points) an item may start left of its column's median left edge. */
+const COLUMN_EDGE_SLACK = 3;
+
+/** True when every row leaves a gutter between each column and the next. */
+function hasGutters(rows: DetectionItem[][]): boolean {
+  return rows.every((row) =>
+    row.every((item, col) => {
+      const next = row[col + 1];
+      return !next || next.x - (item.x + item.width) >= item.fontSize * COLUMN_GUTTER;
+    }),
+  );
+}
+
+/**
+ * Group a block's items by the last column that starts at or before them. Each column
+ * keeps the block's reading order, so a line's pieces (a subscript, a word
+ * broken at the line end) stay in place. Every item lands in exactly one column.
+ */
+function splitIntoColumns<T extends DetectionItem>(items: T[], anchors: ColumnAnchor[]): T[][] {
+  const columns: T[][] = anchors.map(() => []);
+  for (const item of items) {
+    // The last column that starts at or before the item: a word set well
+    // inside a column (after the first words of a justified line) stays in it.
+    let best = 0;
+    anchors.forEach((a, col) => {
+      if (a.left <= item.x + COLUMN_EDGE_SLACK) best = col;
+    });
+    (columns[best] as T[]).push(item);
+  }
+  return columns.filter((column) => column.length > 0);
+}
+
+/** Fewest rows in a word list set in columns. */
+const WORD_LIST_MIN_ROWS = 6;
+/** Share of neighbouring words in a column that may break alphabetical order. */
+const WORD_LIST_DISORDER = 0.1;
+/** Share of a column's entries that must differ, so a repeated label column is not a list. */
+const WORD_LIST_DISTINCT = 0.8;
+
+/**
+ * True when the columns are a word list set in columns (an index or a
+ * vocabulary): at least 6 rows, no digit anywhere, every entry one or two
+ * words, and each column in alphabetical order with mostly different entries.
+ * A table sorted by one column has other columns that are not in order.
+ * The list also runs on from the foot of one column to the head of the next;
+ * a table of abbreviations beside their words ("cm centimetre", "mm
+ * millimetre") has both columns in order but does not.
+ */
+function isWordList(columns: string[][]): boolean {
+  if (columns.length < 2) return false;
+  const firstWord = (cell: string | undefined) => ((cell ?? "").trim().split(/\s+/)[0] ?? "").toLowerCase();
+  const runsOn = columns.every((column, col) => {
+    const next = columns[col + 1];
+    return !next || firstWord(column[column.length - 1]).localeCompare(firstWord(next[0])) <= 0;
+  });
+  if (!runsOn) return false;
+  return columns.every((column) => {
+    const cells = column.map((cell) => cell.trim());
+    if (cells.length < WORD_LIST_MIN_ROWS) return false;
+    if (cells.some((cell) => cell === "" || /\d/.test(cell) || cell.split(/\s+/).length > 2)) return false;
+    if (new Set(cells.map((cell) => cell.toLowerCase())).size < cells.length * WORD_LIST_DISTINCT) return false;
+    const firstWords = cells.map((cell) => (cell.split(/\s+/)[0] as string).toLowerCase());
+    let outOfOrder = 0;
+    for (let i = 1; i < firstWords.length; i++) {
+      if ((firstWords[i - 1] as string).localeCompare(firstWords[i] as string) > 0) outOfOrder++;
+    }
+    return outOfOrder <= (firstWords.length - 1) * WORD_LIST_DISORDER;
+  });
+}
+
+/** Share of a column's row boundaries that fall in the middle of a sentence for it to read as prose. */
+const PROSE_RUN_SHARE = 0.6;
+/** Fewest rows a column needs before its sentences are tested. */
+const PROSE_RUN_MIN_ROWS = 3;
+/** A cell that closes a sentence or a figure: the next cell starts afresh. */
+const SENTENCE_END = /[.:;?!\d]$/;
+
+/**
+ * True when a column's cells read as running text wrapped over several lines:
+ * most cells carry on a sentence from the cell above (it does not end in a
+ * stop or a digit, and this one starts in lower case). This holds for short
+ * lines too, which the length test of `isTextColumn` does not.
+ */
+function isSentenceColumn(cells: string[]): boolean {
+  const filled = cells.map((cell) => cell.trim()).filter((cell) => cell !== "");
+  if (filled.length < PROSE_RUN_MIN_ROWS) return false;
+  let midSentence = 0;
+  for (let i = 1; i < filled.length; i++) {
+    const above = filled[i - 1] as string;
+    const below = filled[i] as string;
+    if (above.includes(" ") && !SENTENCE_END.test(above) && /^\p{Ll}/u.test(below)) midSentence++;
+  }
+  return midSentence >= (filled.length - 1) * PROSE_RUN_SHARE;
+}
+
+/** True when over half of a column's cells start with a number. */
+function isNumberColumn(cells: string[]): boolean {
+  const filled = cells.map((cell) => cell.trim()).filter((cell) => cell !== "");
+  return filled.length > 0 && filled.filter((cell) => STARTS_NUMERIC.test(cell)).length > filled.length / 2;
+}
+
+/**
+ * True when the columns of a table are running text set side by side: every
+ * column is a text column, or at least two columns carry sentences across
+ * their rows and none is mostly numbers.
+ */
+function isProseColumns(columns: string[][]): boolean {
+  if (columns.length < 2) return false;
+  // A column of numbers is a table's, whatever its labels look like: a label
+  // hyphenated at the line end, or a rating such as "bbb-", is not running text.
+  if (columns.some(isNumberColumn)) return false;
+  if (columns.every(isTextColumn)) return true;
+  if (columns.some((column) => column.some((cell) => BROKEN_WORD_END.test(cell.trim())))) return true;
+  return columns.filter(isSentenceColumn).length >= 2;
 }
 
 /** A cell that is only a list bullet. */
@@ -702,6 +871,25 @@ export function detectCodeFont(
   return codeFonts;
 }
 
+/** Marks that sentences do not contain: brackets and operators, comment openers, a line that ends in a semicolon. */
+const CODE_PUNCTUATION = /[{}[\]=<>|\\`$#@_]|\/\/|\/\*|--|;\s*$/;
+/** A word of letters, or a number, with optional closing punctuation. */
+const PLAIN_WORD = /^(?:\p{L}[\p{L}'’-]*|\d+)[.,;:!?]?$/u;
+
+/** A line that reads as a sentence: six or more words, no code punctuation, at least 80% plain words. */
+function isSentenceLine(line: string): boolean {
+  if (CODE_PUNCTUATION.test(line)) return false;
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length < 6) return false;
+  return words.filter((word) => PLAIN_WORD.test(word)).length / words.length >= 0.8;
+}
+
+/** True when at least half of the non-empty lines read as sentences. */
+export function mostlySentences(lines: string[]): boolean {
+  const content = lines.filter((line) => line.trim().length > 0);
+  return content.length > 0 && content.filter(isSentenceLine).length / content.length >= 0.5;
+}
+
 /**
  * Check if text looks like natural prose rather than code.
  * Checks for sentence-ending punctuation and common English words.
@@ -813,7 +1001,11 @@ function looksLikeCode(items: DetectionItem[]): boolean {
  * Uses multiple signals: known monospace fonts, detected code fonts, and syntax patterns.
  * Includes a prose guard to prevent wrapping natural language text in code fences.
  */
-export function isCodeBlock(items: DetectionItem[], codeFonts?: Set<string>): boolean {
+export function isCodeBlock(
+  items: DetectionItem[],
+  codeFonts?: Set<string>,
+  options: { bodyMonospace?: boolean } = {},
+): boolean {
   if (items.length === 0) return false;
 
   let monoChars = 0;
@@ -841,6 +1033,16 @@ export function isCodeBlock(items: DetectionItem[], codeFonts?: Set<string>): bo
   const lines = textLines(items);
   const lineCount = lines.length;
   if (looksLikeNonCode(items, lines)) return false;
+
+  // Signal 0: text in a resolved monospace font, in a document whose body font is not monospace.
+  // The font is the evidence. Sentences and maths are the only things that veto it.
+  let resolvedMono = 0;
+  for (const item of items) if (item.monospace === true) resolvedMono += item.str.length;
+  if (options.bodyMonospace !== true && resolvedMono / totalChars >= 0.8) {
+    if (lineCount >= 2 && !mostlySentences(lines) && !looksLikeMath(items)) return true;
+    // One line needs more: a shell or interpreter prompt.
+    if (lineCount === 1 && /^(?:\$|>>>|\.\.\.) \S/.test(lines[0] ?? "")) return true;
+  }
 
   // Signal 1: Known monospace font names
   // Require positive evidence of code — monospace fonts are also used for
@@ -894,6 +1096,22 @@ function textLines(items: DetectionItem[]): string[] {
 const URL_LINE =
   /^(?:\d{1,3}\s+)?(?:[\p{L} ]{1,20}:\s*)?(?:https?:\/\/\S+|www\.\S+|[\w-]+(?:\.[\w-]+)+\/\S*)$/iu;
 const FOOTNOTE_NUMBER = /^\d{1,3}$/;
+const HOLDS_URL = /https?:\/\/|www\./i;
+
+/** Lines that hold URLs and nothing else but a few joining words: "1 http://a.org and http://b.org". */
+function onlyUrlsAndConnectors(lines: string[]): boolean {
+  const text = lines.join(" ");
+  if (!HOLDS_URL.test(text)) return false;
+  // Tokens that hold a web address are dropped one by one. One pattern for
+  // "a run of non-space characters with a web address in it" rescans a long
+  // token from every position in it (quadratic).
+  const rest = text
+    .split(/\s+/)
+    .filter((token) => !HOLDS_URL.test(token))
+    .join(" ")
+    .replace(/\b(?:and|or|see|at)\b/gi, " ");
+  return rest.replace(/[\s\d.,;:()]/g, "").length === 0;
+}
 const DATE_FORMAT = /\b(?:DD|MM|YY|YYYY|HH)(?:[\s/.-]+(?:DD|MM|YY|YYYY|HH|SS))+\b/;
 
 /**
@@ -904,6 +1122,7 @@ function looksLikeNonCode(items: DetectionItem[], lines: string[]): boolean {
   // A raised footnote number can sit on a line of its own above its URL.
   const content = lines.filter((line) => !FOOTNOTE_NUMBER.test(line));
   if (content.length > 0 && content.every((line) => URL_LINE.test(line))) return true;
+  if (onlyUrlsAndConnectors(content)) return true;
   return lines.length === 1 && (DATE_FORMAT.test(lines[0]) || looksLikeMath(items));
 }
 
@@ -911,12 +1130,92 @@ function looksLikeNonCode(items: DetectionItem[], lines: string[]): boolean {
 // Text cleaning (ligatures, control chars, encoding artifacts)
 // ---------------------------------------------------------------------------
 
+/** The characters `cleanText` deletes: unmapped glyphs that PDF.js returned as control codes. */
+const UNMAPPED_GLYPH = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\x80-\x84\x86-\x90\x95\x98-\x9F]/g;
+
+/** Replace each unmapped glyph with U+FFFD and say how many there were. Run it before `cleanText`. */
+export function markUnmappedGlyphs(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(UNMAPPED_GLYPH, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/** Names of the glyphs in the Adobe Glyph List that are plain printable text. */
+const GLYPH_NAME_TEXT: Record<string, string> = {
+  space: " ", exclam: "!", quotedbl: '"', numbersign: "#", dollar: "$", percent: "%", ampersand: "&",
+  quotesingle: "'", parenleft: "(", parenright: ")", asterisk: "*", plus: "+", comma: ",", hyphen: "-",
+  period: ".", slash: "/", zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6",
+  seven: "7", eight: "8", nine: "9", colon: ":", semicolon: ";", less: "<", equal: "=", greater: ">",
+  question: "?", at: "@", bracketleft: "[", backslash: "\\", bracketright: "]", asciicircum: "^",
+  underscore: "_", grave: "`", braceleft: "{", bar: "|", braceright: "}", asciitilde: "~",
+  bullet: "\u2022", endash: "\u2013", emdash: "\u2014", quoteleft: "\u2018", quoteright: "\u2019",
+  quotedblleft: "\u201C", quotedblright: "\u201D", minus: "\u2212", multiply: "\u00D7", degree: "\u00B0",
+};
+
+/** The text for a glyph name, or undefined. Ignores everything after the first dot ("one.tab" is "one"). */
+export function glyphNameToText(name: string): string | undefined {
+  const base = name.split(".")[0];
+  if (/^[A-Za-z]$/.test(base)) return base;
+  const uni = /^uni([0-9A-F]{4})$/.exec(base);
+  // A surrogate code point alone is not a character.
+  if (uni) return /^D[89A-F]/.test(uni[1]) ? undefined : String.fromCodePoint(parseInt(uni[1], 16));
+  return Object.prototype.hasOwnProperty.call(GLYPH_NAME_TEXT, base) ? GLYPH_NAME_TEXT[base] : undefined;
+}
+
+/** Control characters that may be unmapped glyphs (as in `UNMAPPED_GLYPH`, plus the C1 range `cleanText` maps). */
+export const NEEDS_GLYPH_NAMES = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/;
+
+/**
+ * Characters that make a page worth a font lookup (one operator list): control
+ * codes, private-use characters, and the backtick (CMMI12 draws a script l there).
+ */
+export const NEEDS_FONT_LOOKUP = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uE000-\uF8FF`]/;
+
+/**
+ * Replace each private-use character (U+E000 to U+F8FF) with U+FFFD and say how
+ * many there were. Run it after `cleanText` and after the font tables.
+ */
+export function markPrivateUse(s: string): { text: string; lost: number } {
+  let lost = 0;
+  const text = s.replace(/[\uE000-\uF8FF]/g, () => {
+    lost++;
+    return "\uFFFD";
+  });
+  return { text, lost };
+}
+
+/**
+ * Read control characters as the glyph names a font's `differences` list gives
+ * their codes ("one.tab" is "1"). Characters whose code has no readable name
+ * are left alone.
+ */
+export function replaceByGlyphNames(s: string, differences: readonly unknown[]): string {
+  return s.replace(new RegExp(NEEDS_GLYPH_NAMES.source, "g"), (c) => {
+    const name = differences[c.charCodeAt(0)];
+    return (typeof name === "string" && glyphNameToText(name)) || c;
+  });
+}
+
+
+/** Mathematical alphanumerics (italic, bold, script ... letters and digits) fold to plain letters. */
+export function foldMathAlphanumerics(s: string): string {
+  return s
+    .replace(/[\u{1D400}-\u{1D7FF}]/gu, (c) => c.normalize("NFKC"))
+    // Variation selectors some maths fonts add after brackets and operators.
+    .replace(/(?<=[()[\]{}|\u2200-\u22FF\u2A00-\u2AFF\u27E6-\u27EF\u2308-\u230B])[\uFE00-\uFE0F]/gu, "")
+    // A combining slash next to "=" is "not equal to" (the font draws the slash first).
+    .replace(/\u0338 ?=|=\u0338/g, "\u2260");
+}
+
 /**
  * Clean PDF-extracted text: replace ligatures, strip control characters,
- * normalize special spaces, and collapse whitespace.
+ * normalize special spaces, collapse whitespace, and fold maths letters.
  */
 export function cleanText(s: string): string {
-  return s
+  return foldMathAlphanumerics(s
     // Replace common ligatures
     .replace(/\uFB00/g, "ff")
     .replace(/\uFB01/g, "fi")
@@ -936,6 +1235,8 @@ export function cleanText(s: string): string {
     // private-use area; map them so list detection sees a bullet.
     .replace(/\uf0b7/g, "\u2022") // Symbol bullet
     .replace(/\uf0a7/g, "\u25aa") // Wingdings small square
+    // The pieces that build a tall bracket, brace or radical (CMEX10): no text.
+    .replace(/[\uF8E6-\uF8FE]/g, "")
     // Strip remaining C0 control chars (except tab, newline, carriage return)
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     // Strip remaining C1 control chars (U+0080-U+009F) that weren't mapped above
@@ -946,8 +1247,12 @@ export function cleanText(s: string): string {
     .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
     // Strip soft hyphens
     .replace(/\u00AD/g, "")
+    // Kangxi radicals: NFKC gives the ordinary Han character (all 214 assigned code points).
+    .replace(/[\u2F00-\u2FD5]/g, (c) => c.normalize("NFKC"))
+    // CJK Radicals Supplement has no NFKC mapping for these; add an entry only when a tracked file shows one.
+    .replace(/\u2ED4/g, "\u95E8") // simplified gate radical -> the character for "gate"
     // Collapse multiple spaces
-    .replace(/ {2,}/g, " ");
+    .replace(/ {2,}/g, " "));
 }
 
 // ---------------------------------------------------------------------------
@@ -1011,7 +1316,10 @@ export interface ColumnLayout {
 }
 
 const COL_BIN_WIDTH = 8; // histogram bin width in PDF points
-const COL_MIN_GAP_PTS = 20; // minimum column gap in PDF points
+/** A gutter is at least this many body font sizes wide (about two characters)... */
+const COL_MIN_GAP_EMS = 1.0;
+/** ...and never narrower than this, in points. */
+const COL_MIN_GAP_FLOOR = 6;
 
 /** Group items into text lines by vertical proximity. */
 function groupIntoLines(items: DetectionItem[]): DetectionItem[][] {
@@ -1057,7 +1365,8 @@ function mergeIntervals(
  * Algorithm (per-line gap analysis):
  * 1. Group items into text lines.
  * 2. For each line, compute merged X-coverage intervals and find any gap
- *    in the central 35–65% of the page that is ≥ 20pt wide.
+ *    in the central 35–65% of the page that is at least one body font size
+ *    wide (never under 6pt). A line counts its widest such gap.
  * 3. Collect detected gap centers across lines.
  * 4. If a consistent gap center appears in ≥ 30% of lines → two-column.
  *
@@ -1096,6 +1405,7 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
 
   const searchMin = maxRight * 0.35;
   const searchMax = maxRight * 0.65;
+  const minGap = Math.max(COL_MIN_GAP_FLOOR, bodySize * COL_MIN_GAP_EMS);
   const lines = groupIntoLines(filteredItems);
   if (lines.length < 3) return { type: "single" };
 
@@ -1108,21 +1418,27 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
       .sort((a, b) => a[0] - b[0]);
     const merged = mergeIntervals(sorted);
 
+    // Each line contributes its widest qualifying gap, so a wide word space
+    // early in a line cannot win over the real gutter.
+    let bestWidth = 0;
+    let bestCenter = 0;
     for (let i = 0; i + 1 < merged.length; i++) {
       const gS = merged[i][1]; // gap start (right edge of left interval)
       const gE = merged[i + 1][0]; // gap end (left edge of right interval)
       const gW = gE - gS;
       const gC = (gS + gE) / 2;
-
-      if (gW >= COL_MIN_GAP_PTS && gC >= searchMin && gC <= searchMax) {
-        lineCenters.push(gC);
-        break; // only count one gap per line
+      if (gW >= minGap && gC >= searchMin && gC <= searchMax && gW > bestWidth) {
+        bestWidth = gW;
+        bestCenter = gC;
       }
     }
+    if (bestWidth > 0) lineCenters.push(bestCenter);
   }
 
   // Minimum column span for validation (used in both primary and fallback paths)
   const MIN_COLUMN_SPAN = 100;
+  // Slack (pt) when testing items against the averaged gap bounds.
+  const GAP_BOUND_TOLERANCE = 0.5;
 
   // Require gap in at least 40% of lines (raised from 30% to reduce false positives)
   // Fallback: if per-line gaps are sparse but items show bimodal X-distribution
@@ -1224,10 +1540,28 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
     return { type: "single" };
   }
 
-  // Find the consensus gap center (median, then filter within ±30pt)
+  // Find the consensus gap center: the centre with the most other centres
+  // within ±30pt. (The median is thrown off on a three-column page, where
+  // each line's widest gap is one of two gutters.)
   lineCenters.sort((a, b) => a - b);
-  const medianCenter = lineCenters[Math.floor(lineCenters.length / 2)];
-  const consistent = lineCenters.filter((c) => Math.abs(c - medianCenter) < 30);
+  let consensusCenter = lineCenters[0];
+  let densest = 0;
+  // The centres are sorted, so the ones within 30pt of each centre are a
+  // window that only moves right: one pass, not a scan per centre.
+  let lo = 0;
+  let hi = 0;
+  for (let i = 0; i < lineCenters.length; i++) {
+    const center = lineCenters[i];
+    while (center - lineCenters[lo] >= 30) lo++;
+    if (hi < i) hi = i;
+    while (hi + 1 < lineCenters.length && lineCenters[hi + 1] - center < 30) hi++;
+    const near = hi - lo + 1;
+    if (near > densest) {
+      densest = near;
+      consensusCenter = center;
+    }
+  }
+  const consistent = lineCenters.filter((c) => Math.abs(c - consensusCenter) < 30);
 
   // Require consistent gap in at least 30% of lines (raised from 20%)
   if (consistent.length < lines.length * 0.3) return { type: "single" };
@@ -1269,11 +1603,13 @@ export function detectColumnLayout(items: DetectionItem[]): ColumnLayout {
   let leftMin = Infinity, leftMax = -Infinity, leftItemCount = 0;
   let rightMin = Infinity, rightMax = -Infinity, rightItemCount = 0;
   for (const item of filteredItems) {
-    if (item.x + item.width <= gapStart) {
+    // The gap bounds are averages, so items that end exactly at the gap's
+    // start (every line the same width) can miss by a rounding error.
+    if (item.x + item.width <= gapStart + GAP_BOUND_TOLERANCE) {
       leftMin = Math.min(leftMin, item.x);
       leftMax = Math.max(leftMax, item.x + item.width);
       leftItemCount++;
-    } else if (item.x >= gapEnd) {
+    } else if (item.x >= gapEnd - GAP_BOUND_TOLERANCE) {
       rightMin = Math.min(rightMin, item.x);
       rightMax = Math.max(rightMax, item.x + item.width);
       rightItemCount++;
@@ -1345,6 +1681,134 @@ function isSidebarLayout(lines: DetectionItem[][], gapCenter: number, bodySize: 
     ).length;
     return side.length >= 5 && prose >= side.length * SIDEBAR_PROSE_LINES;
   });
+}
+
+/** Share of a column's lines that must be nearly full width for the page to count as prose columns. */
+const PROSE_FILL_SHARE = 0.3;
+/** One column this full is enough when the other is a figure or table. */
+const PROSE_FILL_SHARE_ONE_SIDE = 0.55;
+/** The other column of a one-sided page needs at least this fill... */
+const PROSE_OTHER_SIDE_MIN_FILL = 0.2;
+/** ...or lines that start at a common left edge (axis labels, a table's first column). */
+const PROSE_OTHER_SIDE_MIN_ALIGNED = 0.7;
+/** A line starts at the common left edge when within this many points of the median. */
+const ALIGNED_EDGE_TOLERANCE = 3;
+/** A line is "nearly full" at this share of its column's width. */
+const FULL_LINE_SHARE = 0.85;
+/** Fewest lines in each column, and the least balance between the two line counts. */
+const PROSE_COLUMN_MIN_LINES = 12;
+const PROSE_COLUMN_BALANCE = 0.5;
+
+/** Line extents ([left, right]) of the items on one side of the gutter, one per line. */
+function columnLineExtents(items: DetectionItem[]): Array<[number, number]> {
+  // Loops, not Math.min(...spread): a crafted line can hold more items than
+  // the engine accepts as call arguments.
+  return groupIntoLines(items).map((line): [number, number] => {
+    let left = Infinity;
+    let right = -Infinity;
+    for (const it of line) {
+      left = Math.min(left, it.x);
+      right = Math.max(right, it.x + Math.max(it.width, 1));
+    }
+    return [left, right];
+  });
+}
+
+/** Share of lines at least FULL_LINE_SHARE as wide as the widest extent of the column. */
+export function columnFill(extents: Array<[number, number]>): number {
+  if (extents.length === 0) return 0;
+  let left = Infinity;
+  let right = -Infinity;
+  for (const [l, r] of extents) {
+    left = Math.min(left, l);
+    right = Math.max(right, r);
+  }
+  const width = right - left;
+  if (width <= 0) return 0;
+  const full = extents.filter(([l, r]) => r - l >= width * FULL_LINE_SHARE).length;
+  return full / extents.length;
+}
+
+/** Share of lines whose left edge is within ALIGNED_EDGE_TOLERANCE of the column's median left edge. */
+function edgeAlignment(extents: Array<[number, number]>): number {
+  if (extents.length === 0) return 0;
+  const lefts = extents.map(([l]) => l).sort((a, b) => a - b);
+  const median = lefts[Math.floor(lefts.length / 2)];
+  return extents.filter(([l]) => Math.abs(l - median) <= ALIGNED_EDGE_TOLERANCE).length / extents.length;
+}
+
+/** A piece of text that is only a number: digits with the usual signs, separators and units. */
+const NUMERIC_PIECE = /^[\s\d.,:%$€£()+\-\u2212\u2013\u2014/*]*\d[\s\d.,:%$€£()+\-\u2212\u2013\u2014/*]*$/;
+/** A column with this share of its lines made of two or more numbers and nothing else is the number columns of a table. */
+const NUMERIC_COLUMN_SHARE = 0.5;
+
+/** Share of a column's lines that are rows of numbers: two or more number-only pieces and no other text. */
+function numericRowShare(items: DetectionItem[]): number {
+  const lines = groupIntoLines(items);
+  if (lines.length === 0) return 0;
+  let rows = 0;
+  for (const line of lines) {
+    let numbers = 0;
+    let onlyNumbers = true;
+    for (const it of line) {
+      if (it.str.trim() === "") continue;
+      if (!NUMERIC_PIECE.test(it.str)) {
+        onlyNumbers = false;
+        break;
+      }
+      numbers++;
+    }
+    if (onlyNumbers && numbers >= 2) rows++;
+  }
+  return rows / lines.length;
+}
+
+/**
+ * True when both columns of a detected two-column page are mostly full
+ * lines of text, which tables, code listings and contents pages are not.
+ */
+export function isProseColumnPage(items: DetectionItem[], layout: ColumnLayout): boolean {
+  if (layout.type !== "two-column" || layout.gapCenter === undefined) return false;
+  const gap = layout.gapCenter;
+  const below = items.filter(
+    (it) => isUpright(it) && (layout.splitY === undefined || it.y >= layout.splitY - 2),
+  );
+  const rightItems = below.filter((it) => it.x >= gap);
+  const leftItems = below.filter((it) => it.x < gap);
+  // A table's rows of numbers run the full width of their side, so they pass
+  // the fill test below; but a side that is mostly rows of bare numbers is
+  // the number columns of a table (its labels are on the other side), not prose.
+  if (
+    numericRowShare(leftItems) >= NUMERIC_COLUMN_SHARE ||
+    numericRowShare(rightItems) >= NUMERIC_COLUMN_SHARE
+  ) {
+    return false;
+  }
+  const right = columnLineExtents(rightItems);
+  // A left-hand line that runs into the right column is a full-width element
+  // (a heading, a table row), not a line of the column. It would stretch the
+  // column and make every real line of it look short. The right column's
+  // usual left edge is the limit; `gap` itself can sit well inside the left column.
+  const rightEdges = right.map(([l]) => l).sort((a, b) => a - b);
+  const rightEdge = rightEdges[Math.floor(rightEdges.length / 2)] ?? gap;
+  const leftAll = columnLineExtents(leftItems);
+  const left = leftAll.filter(([, r]) => r <= rightEdge);
+  const fewer = Math.min(left.length, right.length);
+  const more = Math.max(left.length, right.length);
+  if (fewer < PROSE_COLUMN_MIN_LINES || fewer / more < PROSE_COLUMN_BALANCE) return false;
+  const leftFill = columnFill(left);
+  const rightFill = columnFill(right);
+  if (Math.min(leftFill, rightFill) >= PROSE_FILL_SHARE) return true;
+  // One column is prose and the other holds a figure or a table (a prose
+  // column beside a chart still reads down). The other column must look like
+  // a column: some full lines, or lines that start at one left edge. The cut
+  // ends of a code listing with a false gutter do neither.
+  const [strongFill, otherFill, otherExtents] =
+    leftFill >= rightFill ? [leftFill, rightFill, right] : [rightFill, leftFill, left];
+  return (
+    strongFill >= PROSE_FILL_SHARE_ONE_SIDE &&
+    (otherFill >= PROSE_OTHER_SIDE_MIN_FILL || edgeAlignment(otherExtents) >= PROSE_OTHER_SIDE_MIN_ALIGNED)
+  );
 }
 
 /**
@@ -1639,8 +2103,9 @@ export function reorderColumnarItems<T extends DetectionItem>(
 export function tableToMarkdown(rows: string[][]): string {
   if (rows.length === 0) return "";
 
-  // A `|` inside a cell would end the cell: escape it (GFM).
-  rows = rows.map((row) => row.map((cell) => cell.replace(/\|/g, "\\|")));
+  // A `|` inside a cell would end the cell: escape it (GFM). One that is
+  // already escaped (an odd number of backslashes before it) is left alone.
+  rows = rows.map((row) => row.map((cell) => cell.replace(/(?<!\\)((?:\\\\)*)\|/g, "$1\\|")));
   const colCount = rows[0].length;
   const colWidths = new Array(colCount).fill(3);
   for (const row of rows) {
@@ -1667,61 +2132,91 @@ export function tableToMarkdown(rows: string[][]): string {
   return [header, separator, ...dataRows].join("\n");
 }
 
-/**
- * Rejoin words that were hyphenated across line/column breaks by PDF text extraction.
- * Handles two patterns:
- * 1. Line-end: "repre-\nsentation" → "representation"
- * 2. Mid-line (column merge): "repre- sentation" → "representation"
- * Preserves intentional hyphens (e.g., "well-known") which have no space after hyphen.
- */
-export function rejoinHyphenatedWords(markdown: string): string {
-  const lines = markdown.split("\n");
-  const result: string[] = [];
-  let inCodeBlock = false;
+/** Longest stretch of a word the hyphen rules read: a bound that keeps them linear. */
+const MAX_HYPHEN_PIECE = 64;
 
-  for (let i = 0; i < lines.length; i++) {
-    let line = lines[i];
+/** Words that follow a suspended hyphen: "low- and middle-income", "short- to long-term". */
+const SUSPENDED_HYPHEN_NEXT = new Set(["and", "or", "to", "und", "oder", "et", "ou", "y", "o", "e"]);
 
-    // Track code block boundaries
-    if (line.trimStart().startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
-      result.push(line);
-      continue;
-    }
+/** Short words between the parts of a compound: "state-of-the-art", "English-to-German", "greater-than-expected". */
+const COMPOUND_LINK_WORDS = new Set([
+  "of", "the", "to", "in", "on", "at", "by", "for", "and", "or", "a", "an", "than", "as", "up", "out",
+  "off", "per", "from", "with", "over", "de", "la", "le", "en", "du", "des", "der", "die", "das", "und", "y", "et",
+]);
 
-    // Don't modify lines inside code blocks
-    if (inCodeBlock) {
-      result.push(line);
-      continue;
-    }
+/** The document's own spelling of words, used to settle a hyphen at a line end. */
+export interface HyphenVocabulary {
+  /** Lower-case hyphenated words seen whole in the text: "well-known". */
+  compounds: ReadonlySet<string>;
+  /** Lower-case plain words seen in the text. */
+  words: ReadonlySet<string>;
+}
 
-    // Mid-line: "word- continuation" → "wordcontinuation"
-    // The space after hyphen is the key signal that this is a PDF line-break artifact
-    line = line.replace(/([a-z])- ([a-z])/g, "$1$2");
-
-    // Line-end: "word-" + next line starts lowercase → rejoin
-    const nextLine = i + 1 < lines.length ? lines[i + 1] : null;
-    if (
-      nextLine !== null &&
-      /[a-z]-$/.test(line) &&
-      /^[a-z]/.test(nextLine) &&
-      !nextLine.trimStart().startsWith("```")
-    ) {
-      const dehyphenated = line.slice(0, -1);
-      const match = nextLine.match(/^([a-z]+)(.*)/);
-      if (match) {
-        result.push(dehyphenated + match[1]);
-        lines[i + 1] = match[2].trimStart();
-        if (lines[i + 1].length === 0 && match[2].trim().length === 0) {
-          i++;
-        }
-      } else {
-        result.push(line);
-      }
-    } else {
-      result.push(line);
+/** Collect the hyphenated and plain words of a document from its text items. */
+export function buildHyphenVocabulary(items: ReadonlyArray<{ str: string }>): HyphenVocabulary {
+  const compounds = new Set<string>();
+  const words = new Set<string>();
+  for (const item of items) {
+    for (const raw of item.str.split(" ")) {
+      if (raw.endsWith("-") || raw.length > MAX_HYPHEN_PIECE) continue; // a line-end hyphen, or no real word
+      const token = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+      if (/^\p{L}+(?:-\p{L}+)+$/u.test(token)) compounds.add(token);
+      else if (/^\p{L}+$/u.test(token)) words.add(token);
     }
   }
+  return { compounds, words };
+}
 
-  return result.join("\n");
+export interface LineEndHyphen {
+  /** Keep the hyphen character. */
+  hyphen: boolean;
+  /** Put a space between the two words. */
+  space: boolean;
+}
+
+/**
+ * What a hyphen at the end of a visual line means. `before` is the text up to and including the
+ * hyphen; `after` is the text that starts the next line. Null: leave the text alone.
+ */
+export function lineEndHyphen(before: string, after: string, vocab?: HyphenVocabulary): LineEndHyphen | null {
+  // Every pattern below sees only a bounded tail or head, so a long run of text cannot make this slow.
+  if (!/[\p{L}\p{N}]-$/u.test(before.slice(-4))) return null;
+  let start = before.length;
+  while (start > 0 && !/\s/.test(before[start - 1])) start--;
+  const token = before.slice(start); // the last word, with no regex scan of the whole string
+  if (token.includes("://") || token.slice(0, 4).toLowerCase() === "www.") return null; // a web address: do not guess
+  const piece = token.slice(-MAX_HYPHEN_PIECE);
+  after = after.slice(0, MAX_HYPHEN_PIECE);
+  const stem = piece.slice(0, -1);
+  // The last run of letters and digits before the hyphen: "GPU" in "non-GPU-", "p" in "(p-".
+  const tail = stem.match(/[\p{L}\p{N}]+$/u)?.[0] ?? "";
+  // A number range broken after its hyphen ("pages 10-" then "12"): leave it alone.
+  if (/\p{N}$/u.test(tail) && /^\p{N}/u.test(after)) return null;
+  // A capital or a digit after the hyphen: a real hyphen ("Anglo-Saxon", "pre-2020").
+  if (/^[\p{Lu}\p{N}]/u.test(after)) return { hyphen: true, space: false };
+  if (!/^\p{Ll}/u.test(after)) return null;
+  const nextWord = (after.match(/^\p{L}+/u)?.[0] ?? "").toLowerCase();
+  // "to-German" after "English-" is a compound that broke early, not a suspended hyphen.
+  const nextIsHyphenated = /^\p{L}+-\p{L}/u.test(after);
+  const lastWord = stem.match(/[\p{L}-]+$/u)?.[0].toLowerCase() ?? "";
+  // A link word with a hyphen of its own ("of-work", "by-four"): the break fell inside a compound.
+  // Not so when the document spells the two halves as one word ("pa-" then "per-based" is "paper-based").
+  if (nextIsHyphenated && COMPOUND_LINK_WORDS.has(nextWord) && !vocab?.words.has(`${lastWord}${nextWord}`)) {
+    return { hyphen: true, space: false };
+  }
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord) && !nextIsHyphenated) return { hyphen: true, space: true };
+  if (SUSPENDED_HYPHEN_NEXT.has(nextWord)) return { hyphen: true, space: false };
+  if (stem.includes("/")) return { hyphen: true, space: false }; // "low/mid/high-level"
+  // No typesetter breaks a word after one letter ("p-value") or after a digit ("10-year", "A3C-based").
+  if (Array.from(tail).length === 1 || /\p{N}/u.test(tail)) return { hyphen: true, space: false };
+  // All capitals before the hyphen: a label or a name part ("PM-", "R-CNN", "COVID-related"), not half a word.
+  // A longer one is joined only when the document spells the joined word (a first line set in capitals).
+  if (/^\p{Lu}+$/u.test(tail) && (Array.from(tail).length <= 3 || !vocab?.words.has(`${tail.toLowerCase()}${nextWord}`))) {
+    return { hyphen: true, space: false };
+  }
+  const lastPart = stem.split("-").pop()?.toLowerCase() ?? "";
+  if (stem.includes("-") && COMPOUND_LINK_WORDS.has(lastPart)) return { hyphen: true, space: false };
+  // The document spells this compound with a hyphen elsewhere: keep it.
+  if (vocab?.compounds.has(`${lastWord}-${nextWord}`)) return { hyphen: true, space: false };
+  return { hyphen: false, space: false }; // a hyphen the typesetter added: drop it, join the halves
 }

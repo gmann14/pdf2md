@@ -43,6 +43,7 @@ const result = await convert(buffer, {
   chunkBy: "heading",     // Optional: "page", "heading", or "token"
   maxTokensPerChunk: 800, // Used with chunkBy: "token"
   emphasis: false,        // Skip inline **bold**/*italic* (on by default; off is faster)
+  formFields: false,      // Leave out fill-in form values ([x]/[ ] checkboxes, typed text in bold; on by default)
   maxFileSizeBytes: 15 * 1024 * 1024, // Reject bigger files ("oversized"); no limit in Node by default
   timeoutMs: 30_000,      // Give up after 30 s ("timeout")
   signal: controller.signal, // AbortSignal for cancellation
@@ -115,6 +116,11 @@ npx @pdf2md/core --output json --chunk-by token --max-tokens 800 document.pdf > 
 | `-v, --version` | Print the version |
 
 Prints to stdout unless `--out` is given. Warnings and errors go to stderr.
+The tool refuses to overwrite an input file, including through a symlink or a
+hard link, and writes each output file through a temporary file and a rename, so
+a crash never leaves a half-written file.
+A symlink at an output path is replaced by the new file; the file it pointed at
+is not touched.
 Exit codes: `0` success, `2` partial (converted with warnings), `1` failure.
 
 ## Conversion Pipeline
@@ -143,6 +149,9 @@ Exit codes: `0` success, `2` partial (converted with warnings), `1` failure.
   `ConversionCode` (`oversized`, `timeout`, `cancelled`, `parse_failed`, …).
 - No OCR support (scanned/image-based PDFs return an error)
 - Password-protected PDFs are not supported
+- Some maths fonts have a wrong character map inside the PDF (for example `=`
+  stored as `D`). pdf2md cannot repair them; it warns (`garbled_text`) when a
+  page uses one of the known fonts (MathTime) and shows none of `= + ( )`.
 
 ## License
 

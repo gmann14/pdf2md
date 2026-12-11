@@ -8,6 +8,7 @@ import { convert } from "./converter.js";
 import { resolvePageSelection, validatePageRange, withContextPages } from "./pages.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { makePdf, reportPages } from "./testing/make-pdf.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const fixture = (name: string) => readFile(resolve(repoRoot, "test-corpus/fixtures", name));
@@ -79,7 +80,6 @@ describe("selection size is bounded", () => {
   const HUGE = 10_000_000;
 
   it("clamps huge range strings to the page count and maxPages before expanding", () => {
-    const started = performance.now();
     expect(resolvePageSelection("1-999999999", 300)).toHaveLength(300);
     expect(resolvePageSelection("1-999999999", HUGE, 5)).toEqual([1, 2, 3, 4, 5]);
     expect(resolvePageSelection("1-999999999,5-999999999", HUGE, 3)).toEqual([1, 2, 3]);
@@ -87,11 +87,15 @@ describe("selection size is bounded", () => {
     expect(resolvePageSelection({ offset: -5 }, HUGE, 2)).toEqual([HUGE - 4, HUGE - 3]);
     expect(resolvePageSelection(undefined, HUGE, 4)).toEqual([1, 2, 3, 4]);
     expect(resolvePageSelection([HUGE, 1, 2], HUGE, 2)).toEqual([1, 2]);
-    expect(performance.now() - started).toBeLessThan(500);
+    // The work must not depend on how many pages the range names: 4x the page count, about the same time.
+    const ratio = bestRatio(
+      () => scalingRatio((n) => void resolvePageSelection(`1-${n * 400}`, n * 400, 5), 2_500_000),
+      2,
+    );
+    expect(ratio).toBeLessThan(2);
   });
 
   it("expands context in time independent of the page count", () => {
-    const started = performance.now();
     expect(withContextPages([HUGE / 2], HUGE)).toHaveLength(11);
     expect(withContextPages([1], HUGE)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(withContextPages([HUGE], HUGE)).toHaveLength(11);
@@ -99,7 +103,16 @@ describe("selection size is bounded", () => {
     const spaced = Array.from({ length: 100_000 }, (_, i) => 1 + i * 50);
     const withSpaced = withContextPages(spaced, HUGE);
     expect(withSpaced).toHaveLength(spaced.length + 10);
-    expect(performance.now() - started).toBeLessThan(2000);
+    // 4x the page count, about the same time.
+    const ratio = bestRatio(
+      () =>
+        scalingRatio((n) => {
+          withContextPages([n / 2], n);
+          withContextPages(spaced, n);
+        }, 2_500_000),
+      2,
+    );
+    expect(ratio).toBeLessThan(2);
   });
 
   it("returns every page when the selection plus context covers the document", () => {

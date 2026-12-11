@@ -43,11 +43,19 @@ export interface ReferenceResult {
   conversionErrors: Record<string, string>;
 }
 
+export interface KnownFailing {
+  id: string;
+  reason: string;
+  date: string;
+}
+
 export interface ReferenceBaseline {
   converter: ConverterName;
   passed: number;
   total: number;
   passingIds: string[];
+  /** Tests allowed to fail for now. Each needs a reason and an ISO date. */
+  knownFailing?: KnownFailing[];
 }
 
 export async function loadCases(dir: string = CASES_DIR): Promise<ReferenceTest[]> {
@@ -149,16 +157,34 @@ export function formatReferenceReport(result: ReferenceResult, showFailures = fa
   return lines.join("\n");
 }
 
-export function toBaseline(result: ReferenceResult): ReferenceBaseline {
+export function toBaseline(result: ReferenceResult, previous?: ReferenceBaseline): ReferenceBaseline {
   const passing = result.outcomes.filter((o) => o.pass).map((o) => o.test.id).sort();
-  return { converter: result.converter, passed: passing.length, total: result.outcomes.length, passingIds: passing };
+  const baseline: ReferenceBaseline = { converter: result.converter, passed: passing.length, total: result.outcomes.length, passingIds: passing };
+  // Keep known-failing entries, minus any test that passes now.
+  const passingSet = new Set(passing);
+  const known = (previous?.knownFailing ?? []).filter((k) => !passingSet.has(k.id));
+  if (known.length > 0) baseline.knownFailing = known;
+  return baseline;
 }
 
-/** Ratchet: the pass count may not drop below the baseline. Returns ids that newly fail (informational). */
-export function compareToBaseline(result: ReferenceResult, baseline: ReferenceBaseline): { ok: boolean; passed: number; newlyFailing: string[] } {
+/**
+ * Ratchet by test id: every id in the baseline's `passingIds` must still pass, unless it is listed in
+ * `knownFailing`. An id that no longer exists in the cases (renamed or deleted) counts as failing.
+ * The pass count alone is not enough: breaking one test and fixing another keeps the count the same.
+ * `ok` is the whole verdict: no newly failing id, and at least `minPassed` tests pass.
+ */
+export function compareToBaseline(
+  result: ReferenceResult,
+  baseline: ReferenceBaseline,
+): { ok: boolean; passed: number; minPassed: number; newlyFailing: string[] } {
   const now = new Set(result.outcomes.filter((o) => o.pass).map((o) => o.test.id));
-  const newlyFailing = baseline.passingIds.filter((id) => !now.has(id));
-  return { ok: now.size >= baseline.passed, passed: now.size, newlyFailing };
+  const allowed = new Set((baseline.knownFailing ?? []).map((k) => k.id));
+  const newlyFailing = baseline.passingIds.filter((id) => !now.has(id) && !allowed.has(id));
+  // The count still may not drop (it catches an id taken out of `passingIds` by hand), but a
+  // known-failing test that fails is not held against it.
+  const excused = baseline.passingIds.filter((id) => !now.has(id) && allowed.has(id)).length;
+  const minPassed = baseline.passed - excused;
+  return { ok: newlyFailing.length === 0 && now.size >= minPassed, passed: now.size, minPassed, newlyFailing };
 }
 
 /** Section for `pnpm compare:opendocsg` (test-corpus/compare-converters.ts). */
@@ -198,7 +224,8 @@ async function main(): Promise<void> {
   if (jsonOut) await writeFile(jsonOut, `${JSON.stringify(result, null, 2)}\n`, "utf-8");
   if (argv.includes("--update-baseline")) {
     if (converter !== "pdf2md" || only) throw new Error("--update-baseline needs CONV=pdf2md and no --only");
-    await writeFile(BASELINE_PATH, `${JSON.stringify(toBaseline(result), null, 2)}\n`, "utf-8");
+    const previous = JSON.parse(await readFile(BASELINE_PATH, "utf-8").catch(() => "null")) as ReferenceBaseline | null;
+    await writeFile(BASELINE_PATH, `${JSON.stringify(toBaseline(result, previous ?? undefined), null, 2)}\n`, "utf-8");
     console.log(`\nBaseline written to ${BASELINE_PATH}`);
   }
 }

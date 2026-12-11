@@ -49,8 +49,8 @@ test.describe("pdf2md blog", () => {
     await page.goto("/sitemap.xml");
     const sitemap = await page.locator("body").innerText();
 
-    expect(sitemap).toContain("https://pdf2md-five.vercel.app/blog");
-    expect(sitemap).toContain("https://pdf2md-five.vercel.app/blog/introducing-the-pdf2md-blog");
-    expect(sitemap).toContain("https://pdf2md-five.vercel.app/blog/how-to-convert-pdf-to-markdown");
+    expect(sitemap).toContain("https://getpdf2md.com/blog");
+    expect(sitemap).toContain("https://getpdf2md.com/blog/introducing-the-pdf2md-blog");
+    expect(sitemap).toContain("https://getpdf2md.com/blog/how-to-convert-pdf-to-markdown");
   });
 });

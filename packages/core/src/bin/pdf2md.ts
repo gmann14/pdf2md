@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
-import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { constants, fstatSync } from "node:fs";
+import { lstat, mkdir, open, readFile, readdir, readlink, rename, rm, stat, type FileHandle } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { convert, oversizedResult } from "../converter.js";
 import { validatePageRange } from "../pages.js";
@@ -209,9 +211,147 @@ function exitCodeFor(result: ConversionResult): number {
   return result.status === "partial" ? EXIT_PARTIAL : EXIT_SUCCESS;
 }
 
-async function writeOutput(path: string, text: string): Promise<void> {
+/**
+ * True when the input and the target are the same file on disk. `stat` follows
+ * symlinks, and comparing device and inode also catches hard links. A missing
+ * file is never the same. The input "-" is stdin, which a shell redirect
+ * (`pdf2md - < in.pdf`) makes a file on disk like any other.
+ */
+async function sameFile(input: string, target: string): Promise<boolean> {
+  try {
+    // BigInt stats keep every digit of the inode. They also matter for stdin: in Node 20 to 24
+    // a plain `fstatSync(0)` on a shell pipe stops the module loader from following symlinks
+    // afterwards, and PDF.js then fails to load from a pnpm or linked install.
+    const first = input === "-" ? fstatSync(0, { bigint: true }) : await stat(input, { bigint: true });
+    if (input === "-" && !first.isFile()) return false;
+    const second = await stat(target, { bigint: true });
+    return first.dev === second.dev && first.ino === second.ino;
+  } catch {
+    return false;
+  }
+}
+
+/** The first input that `target` would overwrite, if any. Stdin is reported by the name of the target. */
+async function overwrittenInput(inputs: string[], target: string): Promise<string | undefined> {
+  for (const input of inputs) {
+    if (await sameFile(input, target)) return input === "-" ? target : input;
+  }
+  return undefined;
+}
+
+function refuseOverwrite(input: string): number {
+  console.error(`Refusing to overwrite the input file ${input}. Choose a different --out.`);
+  return EXIT_FAILURE;
+}
+
+function hasCode(err: unknown, ...codes: string[]): boolean {
+  return err instanceof Error && codes.includes((err as NodeJS.ErrnoException).code ?? "");
+}
+
+/**
+ * Standard output or standard error, when `path` is that stream under another
+ * name: /dev/stdout, /dev/stderr or /dev/fd/1 while the stream is sent to a file.
+ * The name is checked first (/dev/stdout is a link to fd/1 on macOS and to
+ * /proc/self/fd/1 on Linux), because macOS reports its own device number for
+ * files reached through /dev/fd, so comparing device and inode is not enough there.
+ */
+async function standardStream(path: string): Promise<NodeJS.WriteStream | undefined> {
+  const names = [resolve(path)];
+  try {
+    names.push(resolve(dirname(path), await readlink(path)));
+  } catch {
+    // Not a link.
+  }
+  const target = await stat(path, { bigint: true }).catch(() => undefined);
+  for (const stream of [process.stdout, process.stderr]) {
+    if (names.includes(`/dev/fd/${stream.fd}`) || names.includes(`/proc/self/fd/${stream.fd}`)) return stream;
+    try {
+      const own = fstatSync(stream.fd, { bigint: true });
+      if (target !== undefined && own.dev === target.dev && own.ino === target.ino) return stream;
+    } catch {
+      // A closed stream cannot be the target.
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Opens a path the user named and returns the handle when it is a character
+ * device such as /dev/null. The check is made on the open handle, never on the
+ * name, so the path cannot be swapped for another file between the check and the
+ * write. The open creates nothing, truncates nothing and does not wait.
+ */
+async function openCharacterDevice(path: string, isLink: boolean): Promise<FileHandle | undefined> {
+  const noFollow = isLink ? 0 : (constants.O_NOFOLLOW ?? 0);
+  let handle: FileHandle;
+  try {
+    handle = await open(path, constants.O_WRONLY | (constants.O_NONBLOCK ?? 0) | noFollow);
+  } catch {
+    return undefined;
+  }
+  if ((await handle.stat()).isCharacterDevice()) return handle;
+  await handle.close();
+  return undefined;
+}
+
+/**
+ * Writes to a new temporary file in the same folder, then renames it into place,
+ * so a crash never leaves half a file.
+ *
+ * It never writes through a symlink to another file, and never writes into an
+ * existing file in place. A link at the output path may have been planted by
+ * someone else in a shared folder, so the rename replaces the link itself and the
+ * file it points at is left alone.
+ *
+ * `named` is true when the user typed this exact path (`--out file`), false when
+ * the name was made from an input file name. Only a named path may be standard
+ * output or a character device (/dev/stdout, /dev/null), which cannot be replaced
+ * by a rename and is written to directly.
+ */
+async function writeOutput(path: string, text: string, named: boolean): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, text);
+  const existing = await lstat(path).catch(() => undefined);
+  if (named && existing !== undefined) {
+    const stream = await standardStream(path);
+    if (stream !== undefined) {
+      await new Promise<void>((done, fail) => stream.write(text, (err) => (err ? fail(err) : done())));
+      return;
+    }
+    // This look at the name only saves opening ordinary files. The check that counts is on the handle.
+    const target = existing.isSymbolicLink() ? await stat(path).catch(() => undefined) : existing;
+    const device = target?.isCharacterDevice() ? await openCharacterDevice(path, existing.isSymbolicLink()) : undefined;
+    if (device !== undefined) {
+      try {
+        await device.writeFile(text);
+      } finally {
+        await device.close();
+      }
+      return;
+    }
+  }
+  // A short name of its own: the output name plus a suffix can pass the file-name length
+  // limit. The random part means nobody can put a file or a link there first.
+  const tmp = join(dirname(path), `.pdf2md-${process.pid}-${randomBytes(8).toString("hex")}.tmp`);
+  let created = false;
+  try {
+    // "wx" fails when the name exists, so the temporary file is always a new file of ours.
+    const handle = await open(tmp, "wx");
+    created = true;
+    try {
+      await handle.writeFile(text);
+      // The new file takes the place of the old one, so it keeps the old permission bits.
+      if (existing?.isFile()) await handle.chmod(existing.mode & 0o7777);
+    } finally {
+      await handle.close();
+    }
+    await rename(tmp, path);
+  } catch (err) {
+    if (created) await rm(tmp, { force: true });
+    if (!created && hasCode(err, "EACCES", "EPERM")) {
+      throw new Error(`Cannot write ${path}: no permission to create a file in ${dirname(path)}`);
+    }
+    throw err;
+  }
 }
 
 /** One output file name per input in a directory, without collisions. */
@@ -253,6 +393,13 @@ async function run(config: CliConfig): Promise<number> {
 
   if (!batch) {
     const file = files[0];
+    let target: string | undefined;
+    if (config.out !== undefined) {
+      const intoDir = config.out.endsWith("/") || config.out.endsWith(sep) || (await isDirectory(config.out));
+      target = intoDir ? join(config.out, outputName(file === "-" ? "stdin" : file, ext, new Set())) : config.out;
+      const clash = await overwrittenInput([file], target);
+      if (clash !== undefined) return refuseOverwrite(clash);
+    }
     const converted = await convertOne(file, config);
     if ("error" in converted) {
       console.error(converted.error);
@@ -262,12 +409,11 @@ async function run(config: CliConfig): Promise<number> {
     report(result, config.quiet, "");
     if (result.status === "failed") return EXIT_FAILURE;
     const text = render(result, config.options);
-    if (config.out === undefined) {
+    if (target === undefined) {
       process.stdout.write(text);
     } else {
-      const intoDir = config.out.endsWith("/") || config.out.endsWith(sep) || (await isDirectory(config.out));
-      const target = intoDir ? join(config.out, outputName(file === "-" ? "stdin" : file, ext, new Set())) : config.out;
-      await writeOutput(target, text);
+      // A name made from the input name inside --out <dir> was not typed by the user.
+      await writeOutput(target, text, target === config.out);
     }
     return exitCodeFor(result);
   }
@@ -297,7 +443,13 @@ async function run(config: CliConfig): Promise<number> {
     else if (code === EXIT_PARTIAL && exitCode === EXIT_SUCCESS) exitCode = EXIT_PARTIAL;
     if (result.status === "failed") continue;
     const target = join(config.out, outputName(file, ext, used));
-    await writeOutput(target, render(result, config.options));
+    const clash = await overwrittenInput(files, target);
+    if (clash !== undefined) {
+      refuseOverwrite(clash);
+      exitCode = EXIT_FAILURE;
+      continue;
+    }
+    await writeOutput(target, render(result, config.options), false);
     if (!config.quiet) console.error(`${file} -> ${target}`);
   }
   return exitCode;

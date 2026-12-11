@@ -129,12 +129,13 @@ export function parseFidelitySection(content: string): Record<string, DocumentFi
   if (start === -1) return undefined;
   const section = content.slice(start);
   const rows: Record<string, DocumentFidelity> = {};
-  const rowPattern = /^\|\s*([^|\s][^|]*?\.pdf)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|[^|]*\|\s*([\d.]+)\s*\|/gm;
+  const rowPattern = /^\|\s*([^|\s][^|]*?\.pdf)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|[^|]*\|\s*([\d.]+|–)\s*\|/gm;
   for (const match of section.matchAll(rowPattern)) {
     rows[match[1].trim()] = {
       wordRecall: Number(match[2]),
       numericRecall: Number(match[3]),
-      linkPrecision: Number(match[4]),
+      // "–" means the output had no links; treated as 100 as before.
+      linkPrecision: match[4] === "–" ? 100 : Number(match[4]),
     };
   }
   return Object.keys(rows).length > 0 ? rows : undefined;

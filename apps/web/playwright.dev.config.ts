@@ -6,6 +6,9 @@ import { defineConfig, devices } from "@playwright/test";
 // dev gets its own gate. Runs on a separate port so the two gates don't collide.
 export default defineConfig({
   testDir: "./e2e",
+  // The Content-Security-Policy is written into the static export after `next build`,
+  // so `next dev` has none and the policy tests can only run against the export.
+  testIgnore: "**/security.spec.ts",
   fullyParallel: false,
   workers: 1,
   timeout: 60_000,

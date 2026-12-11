@@ -1,3 +1,5 @@
+import type { PageStatus } from "./page-status.js";
+
 export type ConversionStatus = "success" | "partial" | "failed";
 
 export type ConversionCode =
@@ -8,6 +10,7 @@ export type ConversionCode =
   | "worker_failed"
   | "unsupported_layout"
   | "table_fallback"
+  | "garbled_text"
   | "timeout"
   | "cancelled";
 
@@ -74,6 +77,12 @@ export interface ConversionResult {
    * (without YAML front matter or page markers).
    */
   pages?: PageMarkdown[];
+  /**
+   * One entry per selected page, in page order. Filled only when at least one
+   * page is not plain `text` (so far: pages whose font has no usable
+   * character map, status `garbled`), so ordinary results do not grow.
+   */
+  pageStatus?: PageStatus[];
 }
 
 export type ConversionStage =
@@ -113,9 +122,15 @@ export interface ConvertOptions {
   yamlFrontMatter?: boolean;
   /**
    * Emit inline **bold** and *italic* from the PDF's font names. Defaults to
-   * true. Turning it off skips reading each page's operator list, which is faster.
+   * true. Turning it off skips resolving fonts. Each page's drawing is still
+   * read, to find the rules of ruled tables.
    */
   emphasis?: boolean;
+  /**
+   * Write the values of fill-in form fields (default true): typed text in
+   * bold, checkboxes as `[x]` and `[ ]`. With `emphasis: false` the values are plain.
+   */
+  formFields?: boolean;
   /**
    * Reject files larger than this many bytes with the `oversized` code.
    * Defaults to no limit in Node.js and to `MAX_FILE_SIZE` (15 MB) in

@@ -6,6 +6,9 @@ import type {
   TextMarkedContent,
 } from "pdfjs-dist/types/src/display/api";
 import { isNode } from "./env.js";
+import { escapeLineStart, escapeMarkdownText, type EscapeContext } from "./escape.js";
+import { remapGlyphs } from "./glyph-maps.js";
+import { drawnGlyphs, placeHiddenGlyphs, type DrawnGlyph, type HiddenPatch } from "./hidden-glyphs.js";
 import { getPdfjs } from "./pdf-compat.js";
 import { initPdfWorker } from "./pdf-worker.js";
 import type {
@@ -20,22 +23,73 @@ import type {
 } from "./types.js";
 import { MAX_FILE_SIZE } from "./types.js";
 import { resolvePageSelection, withContextPages } from "./pages.js";
+import { checkboxMark, fillForm, findCheckboxes, type CheckboxHit } from "./form-grids.js";
+import {
+  buildGrids,
+  fillGrid,
+  gridRows,
+  itemsInGrid,
+  segmentsFromOperatorList,
+  squaresFromOperatorList,
+  type Box,
+  type Grid,
+  type GridText,
+  type OperatorList,
+  type Segment,
+} from "./rulings.js";
+import {
+  classifyPage,
+  countCharacters,
+  describePages,
+  garbledPagesMessage,
+  type PageFacts,
+  type PageStatus,
+} from "./page-status.js";
 import {
   cleanText,
   detectTable,
+  detectTableLayout,
   isCodeBlock,
   isMonospace,
   detectCodeFont,
   metadataToYaml,
   tableToMarkdown,
   detectColumnLayout,
+  isProseColumnPage,
   reorderColumnarItems,
-  rejoinHyphenatedWords,
+  buildHyphenVocabulary,
+  lineEndHyphen,
+  type HyphenVocabulary,
   parseTocEntries,
   parseTrailingPageEntry,
   tocToMarkdown,
   collapseLeaders,
+  BROKEN_WORD_END,
+  isTextColumn,
+  markUnmappedGlyphs,
+  markPrivateUse,
+  NEEDS_FONT_LOOKUP,
+  replaceByGlyphNames,
 } from "./detection.js";
+import { isMathLine, orderMathItems } from "./maths.js";
+
+import {
+  FORM_FONT,
+  FORM_MARK_FONT,
+  isFormFont,
+  readWidgetRects,
+  readWidgets,
+  widgetItems,
+  type FormWidget,
+} from "./form-fields.js";
+
+/**
+ * MathTime fonts (MT2MIT, MT2MIS, MT2SYT). One textbook's PDF has a wrong
+ * character map for them: "=" reads as "D", "+" as "C", "(" as "." and ")" as "/".
+ */
+const WRONG_MAP_MATH_FONT = /^MT2(?:MI|SY)/;
+/** A maths font needs this many characters on a page before its lack of = + ( ) means anything. */
+const WRONG_MAP_MIN_CHARS = 10;
 
 // ---------------------------------------------------------------------------
 // Internal types
@@ -57,6 +111,12 @@ interface ExtractedItem {
   structIds?: string[];
   /** The PDF drew a whitespace-only run right after this item: a word break. */
   spaceAfter?: boolean;
+  /**
+   * The middle of the text, set only when it is turned against the rest of the
+   * page (a table heading that reads up the page). `width` runs along the text,
+   * so `x + width / 2` is not the middle of such an item.
+   */
+  centre?: [number, number];
   /** Bold or italic, from the real font name. Unset when emphasis is off. */
   bold?: boolean;
   italic?: boolean;
@@ -73,6 +133,8 @@ export interface FontStyle {
 /** Style of a resolved PDF font, monospace included. */
 interface ResolvedFont extends FontStyle {
   monospace: boolean;
+  /** Real font name without the subset prefix; empty when the font has none. */
+  name: string;
 }
 
 interface AnnotationLink {
@@ -93,15 +155,46 @@ interface Block {
    */
   headingSource?: "number" | "size" | "style";
   listMarker?: string;
+  /** What the marker of a list item was: a glyph, a number, or a label kept as text. */
+  listKind?: "bullet" | "number" | "label";
   tableRows?: string[][];
+  /** Written as plain text: no bold or italic (the cells of a drawn form). */
+  plain?: boolean;
   /** A table-of-contents block: rendered as list items, leaders removed. */
   toc?: boolean;
+  /** A formula: kept whole, with no list, heading or emphasis reading (IN-11). */
+  math?: boolean;
+  /**
+   * `"lattice"`: a table read from drawn rules (TB-10). Table detection leaves
+   * such a block as it is and never merges it with a neighbour.
+   */
+  tableSource?: "lattice";
 }
 
 interface ExtractedPage {
   items: ExtractedItem[];
   links: AnnotationLink[];
+  /** Fill-in form fields (top-down rects); empty unless `formFields` was asked for. */
+  fields: FormWidget[];
+  /** The box of every form field on the page, read whether or not `formFields` was asked for. */
+  widgetRects: Box[];
+  /** Small stroked squares (drawn checkboxes) in the same space as the items. */
+  squares: Box[];
   structTree?: StructTreeNode | null;
+  /** Ruling lines in the same space as the items (y down, reading frame). */
+  rulings: Segment[];
+  /** The page had too many drawn paths to look for ruled tables. */
+  rulingsSkipped: boolean;
+  /** Non-white-space characters in the text layer, before headers and footers are stripped. */
+  charCount: number;
+  /** Of those, the unreadable ones (U+FFFD, private use, control codes). */
+  badCharCount: number;
+  /** Glyphs with no Unicode mapping, shown as U+FFFD. */
+  lostGlyphs: number;
+  /** Where they were lost, by real font name (only fonts whose name could be read). */
+  lostByFont: Map<string, number>;
+  /** Glyphs the text layer does not hold at all (see `HiddenGlyphs`). */
+  hidden: HiddenGlyphs;
 }
 
 // ---------------------------------------------------------------------------
@@ -222,6 +315,15 @@ export function fontStyleFromName(name: string): FontStyle {
   return { bold: BOLD_FONT_NAME.test(base), italic: ITALIC_FONT_NAME.test(base) };
 }
 
+/** The real name of a PDF.js font, without the subset prefix, once the page's operator list is built. */
+function fontRealName(page: PDFPageProxy, fontId: string): string | undefined {
+  if (!page.commonObjs.has(fontId)) return undefined;
+  const font: unknown = page.commonObjs.get(fontId);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name } = font as { name?: unknown };
+  return typeof name === "string" && name !== "" ? name.replace(/^[A-Z]{6}\+/, "") : undefined;
+}
+
 /**
  * Resolve a PDF.js font id (e.g. "g_d0_f3") to its style. The font object is
  * only on `commonObjs` once the page's operator list has been built.
@@ -242,6 +344,7 @@ function resolveFontStyle(page: PDFPageProxy, fontId: string): ResolvedFont | un
     bold: fromName.bold || bold === true,
     italic: fromName.italic || italic === true,
     monospace: (realName !== "" && isMonospace(realName)) || fixedPitch === true,
+    name: realName,
   };
 }
 
@@ -255,6 +358,28 @@ function resolveFontStyle(page: PDFPageProxy, fontId: string): ResolvedFont | un
 
 function isTextItem(item: TextItem | TextMarkedContent): item is TextItem {
   return "str" in item;
+}
+
+/** How far one text item is turned, in quarter turns counterclockwise (see pageTextTurn). */
+function itemTextTurn(transform: number[]): 0 | 1 | 2 | 3 {
+  const [a, b] = transform;
+  if (Math.abs(a) >= Math.abs(b)) return a >= 0 ? 0 : 2;
+  return b > 0 ? 1 : 3;
+}
+
+/**
+ * The middle of a text item in PDF space: half its width along the text from
+ * its origin, and half its height up from the baseline. Null when the item's
+ * matrix has no direction.
+ */
+function itemCentre(item: TextItem): [number, number] | null {
+  const [a, b, c, d, e, f] = item.transform as number[];
+  const along = Math.hypot(a, b);
+  const up = Math.hypot(c, d);
+  if (!(along > 0) || !(up > 0)) return null;
+  const x = e + (a / along) * (item.width / 2) + (c / up) * (item.height / 2);
+  const y = f + (b / along) * (item.width / 2) + (d / up) * (item.height / 2);
+  return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null;
 }
 
 /**
@@ -271,9 +396,7 @@ export function pageTextTurn(items: { str: string; transform: number[] }[]): 0 |
     const n = item.str.trim().length;
     if (n === 0) continue;
     total += n;
-    const [a, b] = item.transform;
-    if (Math.abs(a) >= Math.abs(b)) chars[a >= 0 ? 0 : 2] += n;
-    else chars[b > 0 ? 1 : 3] += n;
+    chars[itemTextTurn(item.transform)] += n;
   }
   for (const turn of [1, 2, 3] as const) if (chars[turn] * 2 > total) return turn;
   return 0;
@@ -296,9 +419,97 @@ function readingFrame(turn: 0 | 1 | 2 | 3, width: number, height: number): (x: n
   }
 }
 
+/** A font as far as glyph recovery needs it: its real name and its code-to-glyph-name list. */
+interface PageFont {
+  name: string;
+  differences: readonly unknown[];
+}
+
+/**
+ * Glyphs a page draws at a code that PDF.js reads as white space (tab, line
+ * feed, vertical tab, form feed, carriage return), where the font's glyph name
+ * says it is printable ("three.tab" at code 13). PDF.js turns each into a space
+ * or drops it, so the text layer never holds it and it cannot be marked there.
+ */
+interface HiddenGlyphs {
+  count: number;
+  /** By real font name (only fonts whose name could be read). */
+  byFont: Map<string, number>;
+  /** What the glyphs are: "3", "9". */
+  texts: Set<string>;
+}
+
+const noHiddenGlyphs = (): HiddenGlyphs => ({ count: 0, byFont: new Map(), texts: new Set() });
+
+/** The font fields glyph recovery reads, from a PDF.js font object. */
+function pageFontOf(page: PDFPageProxy, id: string): PageFont | undefined {
+  if (!page.commonObjs.has(id)) return undefined;
+  const font: unknown = page.commonObjs.get(id);
+  if (typeof font !== "object" || font === null) return undefined;
+  const { name, differences } = font as { name?: unknown; differences?: unknown };
+  return {
+    name: typeof name === "string" ? name.replace(/^[A-Z]{6}\+/, "") : "",
+    differences: Array.isArray(differences) ? differences : [],
+  };
+}
+
+/** Sum up the hidden glyphs that could not be put back into the text. */
+function summariseHidden(glyphs: readonly DrawnGlyph[], placed: ReadonlySet<DrawnGlyph>): HiddenGlyphs {
+  const hidden = noHiddenGlyphs();
+  for (const glyph of glyphs) {
+    if (glyph.hidden === undefined || placed.has(glyph)) continue;
+    hidden.count++;
+    hidden.texts.add(glyph.hidden);
+    if (glyph.fontName) hidden.byFont.set(glyph.fontName, (hidden.byFont.get(glyph.fontName) ?? 0) + 1);
+  }
+  return hidden;
+}
+
+/**
+ * Read the real names and glyph-name lists of the given fonts of a page, and
+ * put back the glyphs the text layer does not hold (see `hidden-glyphs.ts`);
+ * `hidden` counts the ones that could not be placed. The font objects are only
+ * on `commonObjs` once the page's operator list is built, so the caller passes
+ * that list (`readOperatorList`). Callers ask only for pages that have suspect
+ * characters. Returns nothing when there is nothing to ask or the operator
+ * list failed (the characters are then reported without names).
+ */
+async function readPageFonts(
+  page: PDFPageProxy,
+  ops: OperatorList | null,
+  fontIds: ReadonlySet<string>,
+  textItems: readonly TextItem[],
+): Promise<{ fonts: Map<string, PageFont>; hidden: HiddenGlyphs; patches: Map<TextItem, HiddenPatch> }> {
+  const fonts = new Map<string, PageFont>();
+  let hidden = noHiddenGlyphs();
+  let patches = new Map<TextItem, HiddenPatch>();
+  if (fontIds.size === 0 || ops === null) return { fonts, hidden, patches };
+  try {
+    const { OPS } = await getPdfjs();
+    const glyphs = drawnGlyphs(
+      ops,
+      { setFont: OPS.setFont, showText: OPS.showText, beginAnnotation: OPS.beginAnnotation, endAnnotation: OPS.endAnnotation },
+      (id) => pageFontOf(page, id),
+    );
+    if (glyphs.some((glyph) => glyph.hidden !== undefined)) {
+      const result = placeHiddenGlyphs(textItems, glyphs);
+      if (result) patches = result.patches;
+      hidden = summariseHidden(glyphs, result?.placed ?? new Set());
+    }
+  } catch {
+    return { fonts, hidden: noHiddenGlyphs(), patches: new Map() };
+  }
+  for (const id of fontIds) {
+    const font = pageFontOf(page, id);
+    if (font) fonts.set(id, font);
+  }
+  return { fonts, hidden, patches };
+}
+
 async function extractPageItems(
   page: PDFPageProxy,
   pageNum: number,
+  formFields = false,
 ): Promise<ExtractedPage> {
   const [textContent, annotations, structTree] = await Promise.all([
     page.getTextContent(),
@@ -310,8 +521,28 @@ async function extractPageItems(
   const turn = pageTextTurn(textContent.items.filter(isTextItem));
   const frame = readingFrame(turn, viewport.width, viewport.height);
 
+  // Fonts are looked up only on pages with control characters (unmapped glyphs).
+  const suspectFonts = new Set<string>();
+  for (const item of textContent.items) {
+    if (isTextItem(item) && NEEDS_FONT_LOOKUP.test(item.str)) suspectFonts.add(item.fontName);
+  }
+  // One operator list for the page: glyph recovery reads it here, ruled tables at the end.
+  const ops = await readOperatorList(page);
+  const { fonts: pageFonts, hidden, patches } = await readPageFonts(
+    page,
+    ops,
+    suspectFonts,
+    textContent.items.filter(isTextItem),
+  );
+
   const items: ExtractedItem[] = [];
   const markedContentStack: string[] = [];
+  let charCount = 0;
+  let badCharCount = 0;
+  let lostGlyphs = 0;
+  const lostByFont = new Map<string, number>();
+  // An item whose patch says the next item follows it with nothing between.
+  let touching: ExtractedItem | null = null;
   for (const item of textContent.items) {
     if (!isTextItem(item)) {
       if (item.type === "beginMarkedContentProps" && item.id) {
@@ -324,10 +555,30 @@ async function extractPageItems(
       continue;
     }
 
-    if (item.str.trim() === "") {
+    // Read glyph names first, then show what is still unmapped as U+FFFD.
+    // Glyphs the text layer does not hold come back first.
+    const patch = patches.get(item);
+    const raw = patch?.str ?? item.str;
+    const font = pageFonts.get(item.fontName);
+    let named = font ? replaceByGlyphNames(raw, font.differences) : raw;
+    if (font?.name && NEEDS_FONT_LOOKUP.test(named)) named = remapGlyphs(font.name, named);
+    const unmapped = markUnmappedGlyphs(named);
+    // cleanText maps the known Symbol bullets and drops bracket pieces; private-use characters left are lost.
+    const privateUse = markPrivateUse(cleanText(unmapped.text));
+    const text = privateUse.text;
+    const lost = unmapped.lost + privateUse.lost;
+    if (lost > 0) {
+      lostGlyphs += lost;
+      if (font?.name) lostByFont.set(font.name, (lostByFont.get(font.name) ?? 0) + lost);
+    }
+    const counts = countCharacters(text);
+    charCount += counts.charCount;
+    badCharCount += counts.badCharCount;
+
+    if (raw.trim() === "") {
       // Whitespace-only runs are dropped, but they mark a word break.
       const prev = items[items.length - 1];
-      if (prev && item.str.length > 0) prev.spaceAfter = true;
+      if (prev && raw.length > 0) prev.spaceAfter = true;
       continue;
     }
 
@@ -338,20 +589,34 @@ async function extractPageItems(
       turn === 0 ? Math.abs(item.transform[3]) : Math.hypot(item.transform[2], item.transform[3]);
     // PDF coordinates are bottom-up; invert to top-down, then into the
     // page's reading frame.
-    const [x, y] = frame(item.transform[4], viewport.height - item.transform[5]);
+    // A glyph that was put back widens the item by about one character (and moves its start on an upright page).
+    const charWidth = patch ? item.width / Math.max(1, Array.from(item.str).length) : 0;
+    const lead = patch && turn === 0 ? patch.lead * charWidth : 0;
+    const [x, y] = frame(item.transform[4] - lead, viewport.height - item.transform[5]);
+    // Text turned against the page: keep where its middle really is, so a
+    // ruled table puts it in the cell it is drawn in.
+    const middle = itemTextTurn(item.transform) !== turn ? itemCentre(item) : null;
+
+    // The item before ran straight into this one (a glyph was put back at its end): close the gap.
+    if (touching && turn === 0 && x > touching.x && Math.abs(y - touching.y) < Math.max(touching.height, 1) * 0.5) {
+      touching.width = x - touching.x;
+    }
+    touching = null;
 
     items.push({
-      str: cleanText(item.str),
+      str: text,
       x,
       y,
-      width: item.width,
+      width: patch ? item.width + lead + patch.trail * charWidth : item.width,
       height: turn === 0 ? item.height || fontSize : fontSize,
       fontSize,
       fontName: item.fontName,
       hasEOL: item.hasEOL,
       page: pageNum,
       structIds: markedContentStack.filter(Boolean),
+      ...(middle ? { centre: frame(middle[0], viewport.height - middle[1]) } : {}),
     });
+    if (patch?.touchesNext) touching = items[items.length - 1];
   }
 
   const links: AnnotationLink[] = [];
@@ -369,7 +634,69 @@ async function extractPageItems(
     }
   }
 
-  return { items, links, structTree };
+  const fields = formFields ? readWidgets(annotations, frame, viewport.height, pageNum) : [];
+  const widgetRects = readWidgetRects(annotations, frame, viewport.height).map(
+    ([x1, y1, x2, y2]): Box => ({ x1, y1, x2, y2 }),
+  );
+  const { squares, segments, skipped } = await readDrawing(ops, frame, viewport.height);
+  return {
+    items,
+    links,
+    fields,
+    widgetRects,
+    squares,
+    structTree,
+    rulings: segments,
+    rulingsSkipped: skipped,
+    charCount,
+    badCharCount,
+    lostGlyphs,
+    lostByFont,
+    hidden,
+  };
+}
+
+/**
+ * The page's operator list (its drawing operations), or null when it cannot be
+ * built. Built once per page: ruled tables, drawn forms and glyph recovery all
+ * read it, and building it is also what puts the page's font objects on
+ * `commonObjs`.
+ */
+async function readOperatorList(page: PDFPageProxy): Promise<OperatorList | null> {
+  try {
+    return await page.getOperatorList();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The drawing of a page: its ruling lines (TB-10) and its small stroked
+ * squares (TB-24), moved into the space the text items use: y down, then the
+ * reading frame (the same two steps as the items). A failure to read the
+ * page's drawing gives nothing: a table or a form lost is better than a page
+ * lost.
+ */
+async function readDrawing(
+  list: OperatorList | null,
+  frame: (x: number, y: number) => [number, number],
+  pageHeight: number,
+): Promise<{ segments: Segment[]; squares: Box[]; skipped: boolean }> {
+  if (list === null) return { segments: [], squares: [], skipped: false };
+  try {
+    const pdfjs = await getPdfjs();
+    const move = (b: Box): Box => {
+      const [ax, ay] = frame(b.x1, pageHeight - b.y1);
+      const [bx, by] = frame(b.x2, pageHeight - b.y2);
+      return { x1: Math.min(ax, bx), y1: Math.min(ay, by), x2: Math.max(ax, bx), y2: Math.max(ay, by) };
+    };
+    const { segments, skipped } = segmentsFromOperatorList(list, pdfjs.OPS);
+    // A page with too many paths gives no lines and no squares (same stop).
+    const squares = skipped ? [] : squaresFromOperatorList(list, pdfjs.OPS).squares;
+    return { segments: segments.map(move), squares: squares.map(move), skipped };
+  } catch {
+    return { segments: [], squares: [], skipped: false };
+  }
 }
 
 /**
@@ -388,16 +715,26 @@ async function resolveFonts(
   doc: PDFDocumentProxy,
   items: ExtractedItem[],
   signal?: AbortSignal,
-): Promise<{ styles: Map<string, ResolvedFont>; errors: string[] }> {
+): Promise<{
+  styles: Map<string, ResolvedFont>;
+  names: Map<string, string>;
+  errors: string[];
+  bodyMonospace?: boolean;
+}> {
   const styles = new Map<string, ResolvedFont>();
+  // Real names of every font seen on a page that was read, the body font included.
+  const names = new Map<string, string>();
   const candidates = items.filter(hasLetter);
   const chars = new Map<string, number>();
   for (const item of candidates) {
     chars.set(item.fontName, (chars.get(item.fontName) ?? 0) + item.str.length);
   }
   const bodyFont = [...chars].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const needed = new Set([...chars.keys()].filter((id) => id !== bodyFont));
-  if (needed.size === 0) return { styles, errors: [] };
+  // The body font is resolved too, for one fact: whether it is monospace.
+  // It is then dropped from `styles`, so it is still taken as regular.
+  const needed = new Set(chars.keys());
+  // A single font has no style to tell apart. Its name is still read below.
+  if (needed.size <= 1) needed.clear();
 
   const fontsByPage = new Map<number, Set<string>>();
   for (const item of items) {
@@ -431,6 +768,12 @@ async function resolveFonts(
       for (const id of fonts) {
         const style = resolveFontStyle(page, id);
         if (style) styles.set(id, style);
+        if (style?.name) names.set(id, style.name);
+      }
+      // The body font's name is free when this page uses it.
+      if (bodyFont !== undefined && !names.has(bodyFont)) {
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
       }
     } catch (err) {
       throwIfCancelled(signal);
@@ -441,11 +784,32 @@ async function resolveFonts(
     for (const id of fonts) needed.delete(id);
   }
 
+  const bodyMonospace = bodyFont !== undefined ? styles.get(bodyFont)?.monospace : undefined;
+  if (bodyFont !== undefined) styles.delete(bodyFont);
+
+  // A font that is the only one (or on no read page) still needs its name, for
+  // the maths-font check. One operator list at most.
+  if (bodyFont !== undefined && !names.has(bodyFont)) {
+    const first = candidates.find((item) => item.fontName === bodyFont);
+    if (first) {
+      throwIfCancelled(signal);
+      try {
+        const page = await abortable(doc.getPage(first.page), signal);
+        await abortable(page.getOperatorList(), signal);
+        const name = fontRealName(page, bodyFont);
+        if (name) names.set(bodyFont, name);
+      } catch {
+        // No name: the check that needs it is skipped for this font.
+        throwIfCancelled(signal);
+      }
+    }
+  }
+
   for (const item of items) {
     const style = styles.get(item.fontName);
     if (style) item.monospace = style.monospace;
   }
-  return { styles, errors };
+  return { styles, names, errors, bodyMonospace };
 }
 
 /**
@@ -481,6 +845,11 @@ function trustedCodeFonts(
 function applyEmphasis(blocks: Block[], styles: Map<string, ResolvedFont>): void {
   for (const block of blocks) {
     for (const item of block.items) {
+      if (block.plain) {
+        item.bold = false;
+        item.italic = false;
+        continue;
+      }
       const style = styles.get(item.fontName);
       item.bold = style?.bold ?? false;
       item.italic = style?.italic ?? false;
@@ -542,6 +911,9 @@ function getHeadingLevel(
 // Multi-column reordering
 // ---------------------------------------------------------------------------
 
+/** A document of fewer pages keeps every two-column page the detector finds. */
+const SHORT_DOCUMENT_PAGES = 5;
+
 /**
  * Detect and fix multi-column reading order per page.
  *
@@ -552,11 +924,14 @@ function getHeadingLevel(
  * This function:
  * 1. Groups items by page.
  * 2. For each page, runs detectColumnLayout() to find the column gutter.
+ * 2b. In a document of five or more pages, a two-column page whose columns
+ *    are not mostly full lines of prose (a table, a code listing) is read as
+ *    one column. Each page is judged alone, never by a vote over the document.
  * 3. If two-column, reorders items: [pre-column header] → [left col] → [right col].
  * 4. Assigns sequential `columnOrder` indices so groupIntoBlocks() preserves
  *    the corrected reading order instead of re-sorting by Y.
  */
-function applyColumnReordering(items: ExtractedItem[]): ExtractedItem[] {
+function applyColumnReordering(items: ExtractedItem[], documentPages: number): ExtractedItem[] {
   // Group items by page number (preserving insertion order is fine)
   const pageMap = new Map<number, ExtractedItem[]>();
   for (const item of items) {
@@ -571,20 +946,15 @@ function applyColumnReordering(items: ExtractedItem[]): ExtractedItem[] {
     pageLayouts.set(pageNum, detectColumnLayout(pageItems));
   }
 
-  // Phase 2: Cross-page consistency check
-  // If fewer than 30% of pages are two-column in a long document, likely false positives
-  const totalPages = pageMap.size;
-  if (totalPages >= 5) {
-    let twoColPages = 0;
-    for (const layout of pageLayouts.values()) {
-      if (layout.type === "two-column") twoColPages++;
-    }
-    if (twoColPages / totalPages < 0.3) {
-      for (const [pageNum, layout] of pageLayouts) {
-        // A sidebar page (a summary box beside the main text) is kept.
-        if (!layout.sidebar) pageLayouts.set(pageNum, { type: "single" });
-      }
-    }
+  // Phase 2: each page is judged on its own, so a page reads the same
+  // whichever pages were selected. `documentPages` is the page count of the
+  // whole PDF, never the number of pages parsed for this call.
+  for (const [pageNum, layout] of pageLayouts) {
+    if (layout.type !== "two-column" || layout.sidebar) continue;
+    if (isProseColumnPage(pageMap.get(pageNum) ?? [], layout)) continue;
+    // Weak evidence. Short documents (a two-page cheat sheet) keep the
+    // detector's answer, as they always have; long ones do not.
+    if (documentPages >= SHORT_DOCUMENT_PAGES) pageLayouts.set(pageNum, { type: "single" });
   }
 
   // Phase 3: Apply reordering using final layouts
@@ -702,6 +1072,8 @@ function groupIntoBlocks(
     return a.x - b.x;
   });
 
+  const mathZones = findMathZones(sorted);
+  const mathItems = mathZones.items;
   const blocks: Block[] = [];
   let currentItems: ExtractedItem[] = [sorted[0]];
 
@@ -718,15 +1090,33 @@ function groupIntoBlocks(
     const sizeChange =
       Math.abs(curr.fontSize - prev.fontSize) > prev.fontSize * 0.15;
     const pageDiff = curr.page !== prev.page;
+    // Two rows of one formula stay together, even across a wide gap (a
+    // continuation line under `f(x) = a + b`). A formula next to prose, on a
+    // different baseline, always starts a new block.
+    const prevMath = mathItems.has(prev);
+    const currMath = mathItems.has(curr);
+    const mathJoin = prevMath && currMath && !pageDiff && verticalGap <= prev.fontSize * 3;
+    // Only a formula that is offset from a line of prose beside it counts: a
+    // wrapped prose line that ends in a few symbols starts at the margin, and
+    // a stray index or limit (`j`) is not a line of prose.
+    const proseParts = mathZones.rowParts.get(prevMath ? curr : prev) ?? 0;
+    const mathEdge =
+      prevMath !== currMath &&
+      !pageDiff &&
+      proseParts >= 3 &&
+      verticalGap > prev.height * 0.5 &&
+      Math.abs((mathZones.rowLeft.get(curr) ?? curr.x) - (mathZones.rowLeft.get(prev) ?? prev.x)) > prev.fontSize * 1.5;
 
     if (
       (pageDiff ||
-        verticalGap > lineHeight ||
-        (sizeChange && verticalGap > prev.height * 0.3) ||
-        endsStyledLine(currentItems, curr, bodyFont)) &&
+        mathEdge ||
+        (!mathJoin &&
+          (verticalGap > lineHeight ||
+            (sizeChange && verticalGap > prev.height * 0.3) ||
+            endsStyledLine(currentItems, curr, bodyFont)))) &&
       !opensLabelledLine(currentItems, curr, sorted.slice(Math.max(0, i - 4), i - 1))
     ) {
-      blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts));
+      blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts, mathItems));
       currentItems = [curr];
     } else {
       currentItems.push(curr);
@@ -734,10 +1124,84 @@ function groupIntoBlocks(
   }
 
   if (currentItems.length > 0) {
-    blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts));
+    blocks.push(classifyBlock(currentItems, profile, emphasisFonts, boldFonts, mathItems));
   }
 
   return blocks;
+}
+
+/**
+ * A line that opens with a bullet glyph or a list number is a list item, even
+ * when the rest of it is an equation ("\u2022 n = 120", "2. x = 5"). A hyphen,
+ * a middle dot or a ring is not enough: those are maths operators too.
+ */
+const LIST_ITEM_START = /^\s*(?:[\u2022\u2023\u2043\u25AA\u25CF\u25A0\u25C6\u25B6\u25B8\u25BA]|\d{1,3}[.)]\s)/;
+
+/** Where the formulas are on the pages (IN-11). */
+interface MathZones {
+  /** Items on a visual line that is a formula. */
+  items: WeakSet<ExtractedItem>;
+  /** The left edge of the visual line each item sits on. */
+  rowLeft: WeakMap<ExtractedItem, number>;
+  /** The number of whitespace-separated parts on the visual line each item sits on. */
+  rowParts: WeakMap<ExtractedItem, number>;
+}
+
+/**
+ * Find the formula lines. Items are grouped into rows (same page, baselines
+ * within 0.3 of the font size) and each row is joined left to right. A row is
+ * a formula when its text passes `isMathLine` and it is not set in a
+ * monospace font (code is not maths). A short row of a stacked fraction (`dk`
+ * under a formula, `QK` over it) that lies within the width of a formula row
+ * next to it joins the formula.
+ */
+function findMathZones(sorted: ExtractedItem[]): MathZones {
+  const items = new WeakSet<ExtractedItem>();
+  const rowLeft = new WeakMap<ExtractedItem, number>();
+  const rowParts = new WeakMap<ExtractedItem, number>();
+  interface Row { items: ExtractedItem[]; left: number; right: number; math: boolean; text: string }
+  const rows: Row[] = [];
+  let current: ExtractedItem[] = [];
+  const flush = () => {
+    if (current.length === 0) return;
+    const byX = [...current].sort((a, b) => a.x - b.x);
+    const text = byX.map((item) => item.str).join(" ");
+    const left = byX[0].x;
+    const right = Math.max(...byX.map((item) => item.x + item.width));
+    const code = current.some((item) => item.monospace === true);
+    rows.push({ items: current, left, right, math: !code && !LIST_ITEM_START.test(text) && isMathLine(text), text });
+    const parts = text.trim().split(/\s+/).length;
+    for (const item of current) {
+      rowLeft.set(item, left);
+      rowParts.set(item, parts);
+    }
+    current = [];
+  };
+  for (const item of sorted) {
+    const anchor = current[0];
+    if (anchor && (item.page !== anchor.page || Math.abs(item.y - anchor.y) > item.fontSize * 0.3)) flush();
+    current.push(item);
+  }
+  flush();
+
+  const joins = new Set<Row>();
+  rows.forEach((row, index) => {
+    if (row.math) return;
+    const tokens = row.text.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length > 4 || tokens.some((token) => /\p{L}{3,}/u.test(token) || token.length > 6)) return;
+    if (row.items.some((item) => item.monospace === true)) return;
+    const size = row.items[0].fontSize;
+    for (const other of [rows[index - 1], rows[index + 1]]) {
+      if (!other?.math || other.items[0].page !== row.items[0].page) continue;
+      const distance = Math.abs(other.items[0].y - row.items[0].y);
+      const within = row.left >= other.left - size && row.right <= other.right + size;
+      if (distance >= 0.3 * size && distance <= 1.0 * size && within) joins.add(row);
+    }
+  });
+  for (const row of rows) {
+    if (row.math || joins.has(row)) for (const item of row.items) items.add(item);
+  }
+  return { items, rowLeft, rowParts };
 }
 
 // ---------------------------------------------------------------------------
@@ -820,11 +1284,12 @@ function blocksFromStructNode(
     if (items.length === 0) return [];
 
     const text = items.map((item) => item.str).join(" ").trimStart();
-    const numberedMatch = text.match(NUMBERED_PATTERN);
+    const marker = matchListMarker(text);
     return [{
       items,
       type: "list-item",
-      listMarker: numberedMatch ? `${numberedMatch[1]}.` : "-",
+      ...(marker ? { listKind: marker.kind } : {}),
+      listMarker: marker?.kind === "number" ? marker.marker : "-",
     }];
   }
 
@@ -894,10 +1359,51 @@ function buildTaggedBlocks(
 // Block classification
 // ---------------------------------------------------------------------------
 
-const BULLET_PATTERN = /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1\u2013\u2014\u2010•·–—►▸▶◆◇■□-]\s*/;
-const NUMBERED_PATTERN = /^(\d{1,3})[.)]\s+/;
-const LETTER_LIST_PATTERN = /^[a-zA-Z][.)]\s+/;
+/** Glyphs that are only ever bullets. A space after them is optional. */
+const TRUE_BULLET_PATTERN =
+  /^[\u2022\u2023\u25E6\u2043\u2219\u25AA\u25AB\u25CF\u25CB\u25B6\u25B8\u25BA\u25C6\u25C7\u25A0\u25A1·►▸▶◆◇■□]\s*/;
+/** Characters that are bullets only when white space follows: hyphen, U+2010, en dash, star. */
+// The lookahead rejects "- - comment" and "* * *". A star followed by a non-space is
+// kept: the rendered text of a bullet can open with emphasis ("- *Term* text").
+// The lookahead also rejects white space, so \s+ cannot give back a space and
+// let the check pass: that backtracking was quadratic on a long run of spaces.
+const DASH_BULLET_PATTERN = /^[-\u2010\u2013*]\s+(?![\s\-\u2010\u2013]|\*(?:\s|$))/;
 const BRACKET_NUM_PATTERN = /^\[(\d{1,3})\]\s+/;
+/** A dash or star on its own: a bullet drawn as a separate item. */
+const DASH_GLYPH_ONLY = /^[-\u2010\u2013*]$/;
+/** A line that starts with a dash, minus sign or star. */
+const DASH_START = /^[-\u2010-\u2015\u2212*]/;
+/** A negative figure on a line of its own: "- 3", "-3.5%", "\u2013 12". */
+const NEGATIVE_NUMBER_ONLY = /^[-\u2010\u2013\u2212]\s?[\d.,]+\s?%?$/;
+
+export interface ListMarker {
+  /** "bullet": a glyph, replaced by "-". "number": kept as the Markdown marker. "label": kept as text after "- ". */
+  kind: "bullet" | "number" | "label";
+  /** The marker as printed, without the space after it: "\u2022", "12)", "a)", "[3]". */
+  marker: string;
+  /** Number of characters to remove from the start of the text, including the spaces after the marker. */
+  length: number;
+}
+
+/**
+ * Reads the list marker at the start of a text. The classifier and the
+ * renderer both call this, so they cannot disagree about what a marker is.
+ */
+export function matchListMarker(text: string): ListMarker | null {
+  const bullet = text.match(TRUE_BULLET_PATTERN) ?? text.match(DASH_BULLET_PATTERN);
+  if (bullet && !/^[,;.:)]/.test(text.slice(bullet[0].length))) {
+    return { kind: "bullet", marker: bullet[0].trim(), length: bullet[0].length };
+  }
+  const number = text.match(/^(\d{1,3}[.)])\s+/);
+  if (number) return { kind: "number", marker: number[1] as string, length: number[0].length };
+  // A lower-case letter with "." or ")", or an upper-case letter with ")".
+  // An upper-case letter with a full stop is an initial far more often than a list letter.
+  const letter = text.match(/^([a-z][.)]|[A-Z]\))\s+/);
+  if (letter) return { kind: "label", marker: letter[1] as string, length: 0 };
+  const bracketed = text.match(BRACKET_NUM_PATTERN);
+  if (bracketed) return { kind: "label", marker: `[${bracketed[1]}]`, length: 0 };
+  return null;
+}
 
 /**
  * The font size of most of a block's characters (the first item's on a tie),
@@ -945,13 +1451,42 @@ function isBoldHeadingLine(items: ExtractedItem[], bodySize: number): boolean {
   return true;
 }
 
+/**
+ * The type of a block. Form field values and checkbox markers (TB-23) do not
+ * decide it, and a line that holds one is a row of a form, never a heading:
+ * a typed answer on a line of its own ("SMITH", "1040 Main Street") is a
+ * paragraph, and so is a label with its answer or its box ("[x] 1 Single").
+ * A list item stays one when its printed marker still opens the line.
+ */
 function classifyBlock(
   items: ExtractedItem[],
   profile: FontProfile,
   emphasisFonts?: Set<string>,
   boldFonts: Set<string> = new Set(),
+  mathItems?: WeakSet<ExtractedItem>,
+): Block {
+  const printed = items.filter((item) => !isFormFont(item.fontName));
+  if (printed.length === items.length) return classifyPrinted(items, profile, emphasisFonts, boldFonts, mathItems);
+  if (printed.length === 0) return { items, type: "paragraph" };
+  const block = classifyPrinted(printed, profile, emphasisFonts, boldFonts, mathItems);
+  if (block.type === "heading" || (block.type === "list-item" && isFormFont(items[0].fontName))) {
+    return { items, type: "paragraph" };
+  }
+  return { ...block, items };
+}
+
+function classifyPrinted(
+  items: ExtractedItem[],
+  profile: FontProfile,
+  emphasisFonts?: Set<string>,
+  boldFonts: Set<string> = new Set(),
+  mathItems?: WeakSet<ExtractedItem>,
 ): Block {
   const firstItem = items[0];
+  // A formula is a paragraph, whatever its first characters look like.
+  if (mathItems && items.every((item) => mathItems.has(item))) {
+    return { items: orderMathItems(items), type: "paragraph", math: true };
+  }
   // A footnote that opens with its raised label is body text, not a
   // numbered heading.
   if (items.length > 1 && isLineLabel(items[0], items[1])) return { items, type: "paragraph" };
@@ -970,7 +1505,9 @@ function classifyBlock(
     return { items, type: "heading", headingLevel: 2, headingSource: "number" };
   }
 
-  const sectionDotMatch = allText.match(/^(\d+\.(?:\d+\.?)*)\s+[A-Z]/);
+  // First number, a dot, then optionally up to five more dot-separated numbers and a closing
+  // dot. No repeat inside a repeat: a failed match costs a few steps, not every split of the digits.
+  const sectionDotMatch = allText.match(/^(\d{1,3}\.(?:\d{1,3}(?:\.\d{1,3}){0,4}\.?)?)\s+[A-Z]/);
   if (sectionDotMatch && isShortLine && hasNoTrailingPunctuation && !endsInConnector) {
     const dots = (sectionDotMatch[1].match(/\./g) ?? []).length;
     const level = Math.min(dots + 1, 6); // "1." → H2, "1.1" → H3, etc.
@@ -1000,7 +1537,17 @@ function classifyBlock(
   // Check 3: Bold text on a short standalone line → heading
   const allBold = items.every((i) => isBold(i.fontName));
   const text = firstItem.str.trimStart();
-  const looksLikeListItem = BULLET_PATTERN.test(text) || NUMBERED_PATTERN.test(text);
+  let firstMarker = matchListMarker(text);
+  // A dash or star drawn as an item of its own, with the text in the next item.
+  // Only when a gap follows it: a minus sign that touches the next item ("-e") is text.
+  if (!firstMarker && items.length > 1 && DASH_GLYPH_ONLY.test(text) && separatorBetween(items[0], items[1]) === " ") {
+    firstMarker = matchListMarker(allText);
+  }
+  // A dash or star with nothing after it is not a list item.
+  if (firstMarker?.kind === "bullet" && DASH_GLYPH_ONLY.test(text.trim()) && items.length === 1) firstMarker = null;
+  // A line that opens with a dash or star is not a heading, whether or not it is a list item.
+  const looksLikeListItem =
+    (firstMarker !== null && firstMarker.kind !== "label") || DASH_START.test(text);
 
   if (
     allBold && isShortLine && hasNoTrailingPunctuation &&
@@ -1050,29 +1597,20 @@ function classifyBlock(
     return { items, type: "heading", headingLevel: 2, headingSource: "style" };
   }
 
-  // Check for list item
-  const bulletMatch = text.match(BULLET_PATTERN);
-  if (bulletMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-  const numberedMatch = text.match(NUMBERED_PATTERN);
-  if (numberedMatch) {
+  // A negative figure on a line of its own is a number, not a list item.
+  if (NEGATIVE_NUMBER_ONLY.test(allText)) return { items, type: "paragraph" };
+
+  // Check for list item. A bracketed number may be an item of its own, so it
+  // is also looked for in the text of the whole block.
+  const marker =
+    firstMarker ?? (BRACKET_NUM_PATTERN.test(allText) ? matchListMarker(allText) : null);
+  if (marker) {
     return {
       items,
       type: "list-item",
-      listMarker: `${numberedMatch[1]}.`,
+      listKind: marker.kind,
+      listMarker: marker.kind === "number" ? marker.marker : "-",
     };
-  }
-  const letterMatch = text.match(LETTER_LIST_PATTERN);
-  if (letterMatch) {
-    return { items, type: "list-item", listMarker: "-" };
-  }
-
-  // Bracketed-number reference: "[1] Author..." — common in bibliographies
-  // Check both first item text and full block text (bracket may be separate item)
-  const bracketNumMatch = text.match(BRACKET_NUM_PATTERN) ?? allText.match(BRACKET_NUM_PATTERN);
-  if (bracketNumMatch) {
-    return { items, type: "list-item", listMarker: `-` };
   }
 
   return { items, type: "paragraph" };
@@ -1101,6 +1639,12 @@ interface RepeatedPlacement {
   bottomPoints: RepeatedPoint[];
   /** Pages that must share a copy's position before a letterless copy is stripped. */
   minPagesAtPosition: number;
+  /**
+   * Pages that must share a copy's position before a copy with letters is stripped: three, or two
+   * in a document of up to five pages. Not a share of the pages: the footer of a few landscape
+   * pages sits at its own place on those pages only, and is still a footer.
+   */
+  minPagesAtTextPosition: number;
 }
 
 /** Share of a page's text extent treated as its header band and its footer band. */
@@ -1112,6 +1656,8 @@ const HEADER_FOOTER_X_TOLERANCE = 36;
  * at the same height.
  */
 const HEADER_FOOTER_Y_TOLERANCE = 2;
+/** Lettered running heads may drift further from page to page than page numbers do. */
+const HEADER_FOOTER_TEXT_Y_TOLERANCE = 8;
 /**
  * A running header sits at one of a few fixed heights (odd and even pages,
  * landscape pages), each shared by several pages. A clause reference or
@@ -1177,6 +1723,17 @@ function pagesAtRecurringHeight(ys: number[], tolerance: number, minPages: numbe
   return count;
 }
 
+/**
+ * One or two characters of Han, kana or Hangul, or CJK punctuation: a piece of a
+ * line, not a running header. East Asian PDFs often draw one character per item,
+ * so the commonest characters repeat in the top band of most pages and would be
+ * deleted as a header. Not finding a header that is drawn one character per item
+ * is the cost; the lasting fix is to compare whole lines, which needs the
+ * line-building pass (TX-5).
+ */
+const CJK_FRAGMENT =
+  /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFFEF]{1,2}$/u;
+
 function normalizeRepeatedText(text: string): string {
   // Page numbers and dates vary per page, so compare with digits folded.
   return text.trim().replace(/\d+/g, "#");
@@ -1235,6 +1792,8 @@ function detectRepeatedText(
     const topOnPage = new Map<string, OnPage>();
     const bottomOnPage = new Map<string, OnPage>();
     for (const item of pageItems) {
+      // PDF.js can join two neighbouring characters into one item with a space between them.
+      if (CJK_FRAGMENT.test(item.str.replace(/\s+/g, ""))) continue;
       const normalized = normalizeRepeatedText(item.str);
       if (normalized.length === 0) continue;
       for (const [inBand, onPage] of [
@@ -1271,6 +1830,7 @@ function detectRepeatedText(
     minSameHeight,
     Math.ceil(totalPages * HEADER_FOOTER_LETTERLESS_PAGE_SHARE),
   );
+  const minPagesAtTextPosition = Math.max(2, Math.min(HEADER_FOOTER_MIN_SAME_HEIGHT, Math.floor(threshold)));
   for (const [band, seen] of [["top", topSeen], ["bottom", bottomSeen]] as const) {
     for (const [text, entry] of seen) {
       if (entry.ys.length < threshold) continue;
@@ -1282,6 +1842,7 @@ function detectRepeatedText(
         topPoints: [],
         bottomPoints: [],
         minPagesAtPosition,
+        minPagesAtTextPosition,
       };
       placement[band] = [...new Set(entry.xs.map((x) => Math.round(x)))];
       placement[band === "top" ? "topPoints" : "bottomPoints"] = entry.points;
@@ -1360,8 +1921,13 @@ function filterHeadersFooters(
   const positionIndex = new Map<RepeatedPoint[], PositionIndex>();
   const cellKey = (cx: number, cy: number) => `${cx},${cy}`;
   const cellOf = (x: number, y: number) =>
-    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_Y_TOLERANCE)] as const;
-  const pagesAtPosition = (points: RepeatedPoint[], item: ExtractedItem, minPages: number) => {
+    [Math.floor(x / HEADER_FOOTER_X_TOLERANCE), Math.floor(y / HEADER_FOOTER_TEXT_Y_TOLERANCE)] as const;
+  const pagesAtPosition = (
+    points: RepeatedPoint[],
+    item: ExtractedItem,
+    minPages: number,
+    yTolerance = HEADER_FOOTER_Y_TOLERANCE,
+  ) => {
     let index = positionIndex.get(points);
     if (!index) {
       index = { cells: new Map(), cellPages: new Map() };
@@ -1396,7 +1962,7 @@ function filterHeadersFooters(
           }
           if (
             Math.abs(p.x - item.x) <= HEADER_FOOTER_X_TOLERANCE &&
-            Math.abs(p.y - item.y) <= HEADER_FOOTER_Y_TOLERANCE
+            Math.abs(p.y - item.y) <= yTolerance
           ) {
             pages.add(p.page);
             if (pages.size >= minPages) return pages.size;
@@ -1557,7 +2123,15 @@ function filterHeadersFooters(
   const strip = (placement: RepeatedPlacement, letterless: boolean, band: "top" | "bottom", item: ExtractedItem) => {
     if (!near(placement[band], item.x)) return false;
     if (letterless && numbersOnLine(item) >= TABLE_ROW_NUMBERS) return false;
-    if (!letterless) return true;
+    if (!letterless) {
+      // A copy is a running head only where other pages have a copy at the same place. The same
+      // words elsewhere in the band (a byline under the title, a chapter title lower down) are content.
+      const copies = band === "top" ? placement.topPoints : placement.bottomPoints;
+      return (
+        pagesAtPosition(copies, item, placement.minPagesAtTextPosition, HEADER_FOOTER_TEXT_Y_TOLERANCE) >=
+        placement.minPagesAtTextPosition
+      );
+    }
     if (onOutermostLine(item, band)) {
       // A contents entry on the page's last (or first) line: text beside it
       // and page numbers right-aligned with it on the lines inside.
@@ -1937,7 +2511,8 @@ function mergeShortBlocks(blocks: Block[]): Block[] {
         for (let j = i; j < runEnd; j++) {
           mergedItems.push(...blocks[j].items);
         }
-        result.push({ items: mergedItems, type: "paragraph" });
+        const math = blocks.slice(i, runEnd).every((merged) => merged.math === true);
+        result.push(math ? { items: mergedItems, type: "paragraph", math } : { items: mergedItems, type: "paragraph" });
         i = runEnd;
         continue;
       }
@@ -2070,31 +2645,6 @@ const ROW_RUN_MIN = 3;
  */
 const ROW_RUN_MAX = 150;
 
-/** A cell ending in a word broken at the line end (`secre-`): prose, not a table cell. */
-const BROKEN_WORD_END = /\p{Ll}-$/u;
-
-/** A line of a text column is at least this share of the column's longest line. */
-const PROSE_LINE_SHARE = 0.7;
-/** Share of a text column's lines (the last aside) that run near its full width. */
-const PROSE_FULL_LINES = 0.75;
-/** Fewest characters in the longest line of a text column. */
-const PROSE_LINE_MIN = 25;
-
-/**
- * True when a column's cells read as the lines of a text column: 3 or more
- * lines, the longest of them long, and most lines but the last close to it
- * in length (ragged right, so not all).
- */
-function isTextColumn(cells: string[]): boolean {
-  const filled = cells.filter((cell) => cell !== "");
-  if (filled.length < 3) return false;
-  const longest = Math.max(...filled.map((cell) => cell.length));
-  if (longest < PROSE_LINE_MIN) return false;
-  const lines = filled.slice(0, -1);
-  const full = lines.filter((cell) => cell.length >= longest * PROSE_LINE_SHARE).length;
-  return full >= lines.length * PROSE_FULL_LINES;
-}
-
 /** The number of cells (runs set apart by a wide gap) when `block` is one line, else 0. */
 function lineCellCount(block: Block): number {
   if (block.type !== "paragraph" || block.toc) return 0;
@@ -2119,14 +2669,18 @@ function lineCellCount(block: Block): number {
  * block when its items form a table that keeps every row. Lines with a link
  * stay apart: table cells are plain text and would drop it.
  */
-export function joinTableRowBlocks(blocks: Block[], linkMap: ReadonlyMap<ExtractedItem, string> = new Map()): Block[] {
+export function joinTableRowBlocks(
+  blocks: Block[],
+  linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  isCode: (block: Block) => boolean = () => false,
+): Block[] {
   const out: Block[] = [];
   let i = 0;
   while (i < blocks.length) {
     const start = blocks[i] as Block;
     let end = i + 1;
     const rowLine = (block: Block): boolean =>
-      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item));
+      lineCellCount(block) >= 2 && !block.items.some((item) => linkMap.has(item)) && !isCode(block);
     if (rowLine(start)) {
       while (end < blocks.length) {
         const prev = blocks[end - 1]?.items[0];
@@ -2176,22 +2730,48 @@ function detectTablesAndCode(
   blocks: Block[],
   codeFonts: Set<string>,
   linkMap: ReadonlyMap<ExtractedItem, string> = new Map(),
+  bodyMonospace?: boolean,
 ): Block[] {
-  const detected = joinTableRowBlocks(blocks, linkMap).map((block) => {
-    if (block.type !== "paragraph") return block;
-
-    // Check for table first (tables take priority over code blocks)
-    const tableRows = detectTable(block.items);
-    if (tableRows) {
-      return { ...block, type: "table" as const, tableRows };
+  /** A block in a resolved monospace font (body font not monospace) that passes the code test. */
+  const monoCode = (block: Block): boolean => {
+    if (bodyMonospace === true) return false;
+    let mono = 0;
+    let total = 0;
+    for (const item of block.items) {
+      total += item.str.length;
+      if (item.monospace === true) mono += item.str.length;
     }
+    return total > 0 && mono / total >= 0.8 && isCodeBlock(block.items, codeFonts, { bodyMonospace });
+  };
+  const detected = joinTableRowBlocks(blocks, linkMap, monoCode).flatMap((block): Block[] => {
+    // A dash or star "list item" in a monospace font is a line of code (YAML, a diff, a comment).
+    // A real bullet glyph or a number keeps it a list item, whatever the font.
+    if (
+      block.type === "list-item" && block.listKind === "bullet" &&
+      !TRUE_BULLET_PATTERN.test(block.items[0]?.str.trimStart() ?? "") && monoCode(block)
+    ) {
+      return [{ items: block.items, type: "code-block" as const }];
+    }
+    if (block.type !== "paragraph") return [block];
+
+    // Code first for blocks in a real monospace font: aligned code is not a table.
+    if (monoCode(block)) return [{ ...block, type: "code-block" as const }];
+
+    // Tables take priority over code blocks, except for blocks in a real monospace font. Two
+    // lines of a formula can line up by chance, so a formula needs three rows.
+    const layout = detectTableLayout(block.items);
+    if (layout && "rows" in layout && (!block.math || layout.rows.length >= 3)) {
+      return [{ ...block, type: "table" as const, tableRows: layout.rows }];
+    }
+    // Running text set in columns: one paragraph block per column, read in turn.
+    if (layout && "columns" in layout && !block.math) return layout.columns.map((items) => ({ ...block, items }));
 
     // Check for code block
-    if (isCodeBlock(block.items, codeFonts)) {
-      return { ...block, type: "code-block" as const };
+    if (isCodeBlock(block.items, codeFonts, { bodyMonospace })) {
+      return [{ ...block, type: "code-block" as const }];
     }
 
-    return block;
+    return [block];
   });
   return joinSplitTables(detected);
 }
@@ -2210,6 +2790,8 @@ function joinSplitTables(blocks: Block[]): Block[] {
     if (
       prev?.type === "table" &&
       block.type === "table" &&
+      prev.tableSource !== "lattice" &&
+      block.tableSource !== "lattice" &&
       prevRows && rows &&
       prevRows[0]?.length === rows[0]?.length &&
       prev.items[0]?.page === block.items[0]?.page
@@ -2534,6 +3116,8 @@ const TOUCHING_OVERLAP = 0.25;
  */
 function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   if (/\s$/.test(prev.str) || /^\s/.test(next.str)) return "";
+  // A form field value or checkbox marker is a word of its own; its width is a guess.
+  if (isFormFont(prev.fontName) || isFormFont(next.fontName)) return " ";
   if (prev.hasEOL || prev.spaceAfter || prev.width <= 0) return " ";
   const sameLine = Math.abs(next.y - prev.y) < Math.max(prev.height, 1) * 0.5;
   if (!sameLine) return " ";
@@ -2542,9 +3126,40 @@ function separatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
   return gap > -size * TOUCHING_OVERLAP && gap < size * TOUCHING_GAP ? "" : " ";
 }
 
+/** True when the link target holds the last word of `text`, hyphen included ("data-nonresponse-"). */
+function linkTargetHolds(url: string, text: string): boolean {
+  if (url.length > 2048) return false; // a bound, so many items under one huge target stay cheap
+  let start = text.length;
+  while (start > 0 && text.length - start < 64 && !/\s/.test(text[start - 1])) start--;
+  const word = text.slice(start).toLowerCase();
+  return word.length > 1 && url.toLowerCase().includes(word);
+}
+
+/** What the Markdown writers need beyond the blocks themselves. */
+interface RenderContext {
+  /** Link target for each text item that sits under a link annotation. */
+  linkMap: Map<ExtractedItem, string>;
+  /** Words and compounds the document spells out whole, to settle line-end hyphens. */
+  hyphenVocab?: HyphenVocabulary;
+}
+
+/**
+ * `separatorBetween` for a formula: a closing bracket or mark that follows a
+ * letter or digit on the same row, within about an em (`(y − θ x )`), belongs
+ * to it (`:` and `.` do not: they are operators and ellipses in formulas), even where the gap is wider than in running text.
+ */
+function mathSeparatorBetween(prev: ExtractedItem, next: ExtractedItem): string {
+  const sep = separatorBetween(prev, next);
+  if (sep === "" || prev.hasEOL || prev.width <= 0) return sep;
+  if (!/^[)\],;]/.test(next.str) || !/[\p{L}\p{N}]$/u.test(prev.str)) return sep;
+  if (Math.abs(next.y - prev.y) >= Math.max(prev.height, 1) * 0.8) return sep;
+  const size = Math.max(Math.min(prev.fontSize, next.fontSize), 1);
+  return next.x - (prev.x + prev.width) < size * 1.5 ? "" : sep;
+}
+
 function assembleBlockText(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   // Items are joined with a space unless they touch on the same line.
   // Consecutive items with the same style form one emphasis run, and
@@ -2552,7 +3167,7 @@ function assembleBlockText(
   // output is `**primitive services**`, never `**primitive** **services**`.
   // Headings get no emphasis, and a block that is bold throughout (a bold
   // line that is not a heading) gets no bold.
-  const allowEmphasis = block.type !== "heading" && !block.toc;
+  const allowEmphasis = block.type !== "heading" && !block.toc && !block.math;
   const lettered = block.items.filter(hasLetter);
   const allowBold = allowEmphasis && !lettered.every((item) => item.bold === true);
 
@@ -2561,10 +3176,23 @@ function assembleBlockText(
   for (const item of block.items) {
     const bold = allowBold && item.bold === true;
     const italic = allowEmphasis && item.italic === true;
-    const url = linkMap.get(item);
-    const sep = prevItem ? separatorBetween(prevItem, item) : "";
-    prevItem = item;
+    const url = ctx.linkMap.get(item);
+    let sep = prevItem ? (block.math ? mathSeparatorBetween(prevItem, item) : separatorBetween(prevItem, item)) : "";
     const last = runs[runs.length - 1];
+    if (prevItem && last && Math.abs(item.y - prevItem.y) >= Math.max(prevItem.height, 1) * 0.5) {
+      // The previous item ended a visual line: decide what its last hyphen means.
+      let joined = lineEndHyphen(last.text, item.str, ctx.hyphenVocab);
+      // Link text that its own target spells with this hyphen (a web address on three lines) keeps it.
+      const prevUrl = ctx.linkMap.get(prevItem);
+      if (joined && !joined.hyphen && prevUrl && linkTargetHolds(prevUrl, last.text)) {
+        joined = prevUrl === url ? { hyphen: true, space: false } : null;
+      }
+      if (joined) {
+        if (!joined.hyphen) last.text = last.text.slice(0, -1);
+        sep = joined.space ? " " : "";
+      }
+    }
+    prevItem = item;
     // Punctuation and symbols join the current run rather than splitting it.
     const sameRun =
       last &&
@@ -2576,6 +3204,11 @@ function assembleBlockText(
       runs.push({ text: item.str, bold, italic, url, sep });
     }
   }
+
+  // Escape the plain text once, before `emphasize` adds the converter's own
+  // `**` and `*` markers, so those markers are never escaped.
+  const context: EscapeContext = block.type === "heading" ? "heading" : "inline";
+  for (const run of runs) run.text = escapeMarkdownText(run.text, run.url ? "link-text" : context);
 
   // Group runs by link, then render each group with nested emphasis.
   let out = "";
@@ -2599,40 +3232,90 @@ function assembleBlockText(
   return out.trim();
 }
 
+/** Lines of a code block, each sorted left to right. Same line rule as before, plus a page change. */
+function codeLines(items: ExtractedItem[]): ExtractedItem[][] {
+  const lines: ExtractedItem[][] = [];
+  let prev: ExtractedItem | null = null;
+  for (const item of items) {
+    // The end-of-line flag follows the order the PDF draws in. A table drawn
+    // column by column has it after every cell, so an item further right on
+    // the same baseline is still on the same line.
+    const sameRow =
+      prev !== null && Math.abs(item.y - prev.y) <= Math.max(prev.height, 1) * 0.1 && item.x >= prev.x + prev.width;
+    const newLine =
+      !prev ||
+      item.page !== prev.page ||
+      Math.abs(item.y - prev.y) > prev.height * 0.5 ||
+      (prev.hasEOL && !sameRow);
+    if (newLine) lines.push([item]);
+    else lines[lines.length - 1]?.push(item);
+    prev = item;
+  }
+  return lines.map((line) => [...line].sort((a, b) => a.x - b.x));
+}
+
+/** Width of one character column in points. */
+function codeCharWidth(items: ExtractedItem[]): number {
+  const sizes = items.map((i) => i.fontSize).sort((a, b) => a - b);
+  const size = sizes[Math.floor(sizes.length / 2)] ?? 10;
+  const widths = items
+    .filter((i) => i.str.length >= 2 && i.width > 0)
+    .map((i) => i.width / i.str.length)
+    .sort((a, b) => a - b);
+  const measured = widths[Math.floor(widths.length / 2)];
+  // 0.6 em is the Courier width. Fall back to it when nothing can be measured or the
+  // measurement is not believable for a text font.
+  if (measured === undefined || measured < size * 0.3 || measured > size * 0.9) return size * 0.6;
+  return measured;
+}
+
+/** True when at least 80% of the characters are in a monospace font. */
+function mostlyMonospace(items: ExtractedItem[]): boolean {
+  let mono = 0;
+  let total = 0;
+  for (const item of items) {
+    total += item.str.length;
+    if (item.monospace ?? isMonospace(item.fontName)) mono += item.str.length;
+  }
+  return total > 0 && mono / total >= 0.8;
+}
+
 function codeBlockToMarkdown(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
-  // Assemble raw text preserving line breaks, without inline formatting
-  const lines: string[] = [];
-  let currentLine = "";
-  let prevItem: ExtractedItem | null = null;
+  // Assemble raw text preserving line breaks, without inline formatting.
+  // Indentation and spacing are rebuilt from the x position of each item.
+  const lines = codeLines(block.items);
+  const charWidth = codeCharWidth(block.items);
+  let minX = Infinity; // a loop, not Math.min(...items): spreading a huge array overflows the stack
+  for (const item of block.items) if (item.x < minX) minX = item.x;
+  const grid = mostlyMonospace(block.items);
+  const column = (item: ExtractedItem): number =>
+    Math.max(0, Math.min(200, Math.round((item.x - minX) / charWidth)));
 
-  for (const item of block.items) {
-    if (prevItem) {
-      const yGap = Math.abs(item.y - prevItem.y);
-      const isNewLine = yGap > prevItem.height * 0.5 || prevItem.hasEOL;
-      if (isNewLine) {
-        lines.push(currentLine);
-        currentLine = item.str;
-      } else {
-        currentLine += separatorBetween(prevItem, item) + item.str;
+  const text = lines.map((line) => {
+    let out = "";
+    let prev: ExtractedItem | null = null;
+    for (const item of line) {
+      const col = column(item);
+      if (!prev) out = " ".repeat(col) + item.str;
+      else {
+        const sep = separatorBetween(prev, item);
+        // Items that touch stay joined: a rounded column must not split a token.
+        if (grid && sep !== "" && col > out.length) out = out.padEnd(col) + item.str;
+        else out += sep + item.str;
       }
-    } else {
-      currentLine = item.str;
+      prev = item;
     }
-    prevItem = item;
-  }
-  if (prevItem) {
-    lines.push(currentLine);
-  }
-
-  return "```\n" + lines.join("\n") + "\n```";
+    return out.trimEnd();
+  });
+  return "```\n" + text.join("\n") + "\n```";
 }
 
 function blocksToMarkdown(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   const parts: string[] = [];
 
@@ -2640,16 +3323,16 @@ function blocksToMarkdown(
     switch (block.type) {
       case "table": {
         if (block.tableRows && block.tableRows.length > 0) {
-          parts.push(tableToMarkdown(block.tableRows));
+          parts.push(tableToMarkdown(tableCellsForMarkdown(block)));
         }
         break;
       }
       case "code-block": {
-        parts.push(codeBlockToMarkdown(block, linkMap));
+        parts.push(codeBlockToMarkdown(block, ctx));
         break;
       }
       default: {
-        const text = assembleBlockText(block, linkMap);
+        const text = assembleBlockText(block, ctx);
         if (text.length === 0) continue;
 
         switch (block.type) {
@@ -2666,7 +3349,7 @@ function blocksToMarkdown(
           case "paragraph": {
             // Split paragraphs with inline bullet characters into list items
             const plain = collapseLeaders(text);
-            parts.push(splitInlineBullets(plain) ?? plain);
+            parts.push(splitInlineBullets(plain) ?? escapeLineStart(plain));
             break;
           }
         }
@@ -2682,7 +3365,7 @@ function blocksToMarkdown(
 /** Markdown for each selected page; a block belongs to the page of its first item. */
 function pagesToMarkdown(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   pageNumbers: number[],
 ): PageMarkdown[] {
   const byPage = new Map<number, Block[]>();
@@ -2695,7 +3378,7 @@ function pagesToMarkdown(
   }
   return pageNumbers.map((pageNumber) => ({
     pageNumber,
-    markdown: normalizeMarkdownFragment(blocksToMarkdown(byPage.get(pageNumber) ?? [], linkMap)),
+    markdown: normalizeMarkdownFragment(blocksToMarkdown(byPage.get(pageNumber) ?? [], ctx)),
   }));
 }
 
@@ -2709,21 +3392,32 @@ function joinPages(pages: PageMarkdown[], markers: "none" | "comment"): string {
     .join("\n\n");
 }
 
+/**
+ * The cells of a table block as Markdown text. Cells read from drawn rules are
+ * written (and escaped) where their links are known; cells found from column
+ * alignment are plain text and are escaped here.
+ */
+function tableCellsForMarkdown(block: Block): string[][] {
+  const rows = block.tableRows ?? [];
+  if (block.tableSource === "lattice") return rows;
+  return rows.map((row) => row.map((cell) => escapeMarkdownText(cell, "table-cell")));
+}
+
 function blockToMarkdown(
   block: Block,
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): string {
   if (block.type === "table") {
     return block.tableRows && block.tableRows.length > 0
-      ? normalizeMarkdownFragment(tableToMarkdown(block.tableRows))
+      ? normalizeMarkdownFragment(tableToMarkdown(tableCellsForMarkdown(block)))
       : "";
   }
 
   if (block.type === "code-block") {
-    return normalizeMarkdownFragment(codeBlockToMarkdown(block, linkMap));
+    return normalizeMarkdownFragment(codeBlockToMarkdown(block, ctx));
   }
 
-  const text = assembleBlockText(block, linkMap);
+  const text = assembleBlockText(block, ctx);
   if (text.length === 0) return "";
 
   if (block.type === "heading") {
@@ -2736,20 +3430,22 @@ function blockToMarkdown(
   }
 
   const plain = collapseLeaders(text);
-  return normalizeMarkdownFragment(splitInlineBullets(plain) ?? plain);
+  return normalizeMarkdownFragment(splitInlineBullets(plain) ?? escapeLineStart(plain));
 }
 
 /** A list item's Markdown; a TOC block becomes one item per entry. */
 function listItemToMarkdown(block: Block, text: string): string {
   if (block.toc) return tocToMarkdown(text);
-  // A bracketed label ("[12] Author…") stays in the text: in-text citations
-  // point at it, and a Markdown list cannot carry it as a marker.
-  const cleaned = collapseLeaders(text)
-    .replace(BULLET_PATTERN, "")
-    .replace(NUMBERED_PATTERN, "")
-    .replace(LETTER_LIST_PATTERN, "")
-    .trim();
-  return `${block.listMarker} ${cleaned}`;
+  // At most one marker is removed. A label ("a)", "[12]") stays in the text:
+  // in-text references point at it, and a Markdown list cannot carry it as a marker.
+  // The text is already escaped, so a star bullet arrives as "\* item": read it as the marker it is.
+  const collapsed = collapseLeaders(text).replace(/^\\\*(?=\s)/, "*");
+  const marker = matchListMarker(collapsed);
+  let rest = marker ? collapsed.slice(marker.length).trim() : collapsed.trim();
+  // After a removed bullet the text may itself start like an ordered-list marker ("1. First").
+  // "- 1. First" is a list inside a list in CommonMark, so escape the delimiter.
+  if (marker?.kind === "bullet") rest = rest.replace(/^(\d{1,9})([.)])(?=\s)/, "$1\\$2");
+  return `${block.listMarker} ${escapeLineStart(rest)}`;
 }
 
 function pageRangeForBlocks(blocks: Block[]): { pageStart: number; pageEnd: number } {
@@ -2788,7 +3484,7 @@ function createSection(
   title: string,
   level: number,
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   index: number,
 ): StructuredSection {
   const { pageStart, pageEnd } = pageRangeForBlocks(blocks);
@@ -2797,7 +3493,7 @@ function createSection(
     title,
     level,
     markdown: blocks
-      .map((block) => blockToMarkdown(block, linkMap))
+      .map((block) => blockToMarkdown(block, ctx))
       .filter(Boolean)
       .join("\n\n")
       .replace(/\n{3,}/g, "\n\n")
@@ -2810,7 +3506,7 @@ function createSection(
 
 function buildStructuredOutput(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
 ): StructuredOutput {
   const rootSections: StructuredSection[] = [];
   const stack: StructuredSection[] = [];
@@ -2823,7 +3519,7 @@ function buildStructuredOutput(
       sectionIndex === 1 ? "Document" : `Section ${sectionIndex}`,
       0,
       pendingBlocks,
-      linkMap,
+      ctx,
       sectionIndex,
     );
     rootSections.push(section);
@@ -2835,13 +3531,13 @@ function buildStructuredOutput(
     if (block.type === "heading") {
       if (stack.length === 0) flushPending();
 
-      const headingText = assembleBlockText(block, linkMap).replace(/\*\*/g, "").trim();
+      const headingText = assembleBlockText(block, ctx).replace(/\*\*/g, "").trim();
       const level = block.headingLevel ?? 1;
       const section = createSection(
         headingText || `Section ${sectionIndex}`,
         level,
         [block],
-        linkMap,
+        ctx,
         sectionIndex,
       );
       sectionIndex++;
@@ -2863,7 +3559,7 @@ function buildStructuredOutput(
     }
 
     const current = stack[stack.length - 1];
-    const blockMarkdown = blockToMarkdown(block, linkMap);
+    const blockMarkdown = blockToMarkdown(block, ctx);
     if (blockMarkdown.length === 0) continue;
     current.markdown = [current.markdown, blockMarkdown].filter(Boolean).join("\n\n");
     const { pageStart, pageEnd } = pageRangeForBlocks([block]);
@@ -2909,7 +3605,7 @@ function makeChunk(
 
 function buildChunks(
   blocks: Block[],
-  linkMap: Map<ExtractedItem, string>,
+  ctx: RenderContext,
   structured: StructuredOutput,
   options?: ConvertOptions,
 ): ConversionChunk[] | undefined {
@@ -2925,7 +3621,7 @@ function buildChunks(
     const pages = new Map<number, string[]>();
     for (const block of blocks) {
       const page = block.items[0]?.page ?? 1;
-      const markdown = blockToMarkdown(block, linkMap);
+      const markdown = blockToMarkdown(block, ctx);
       if (markdown.length === 0) continue;
       const pageBlocks = pages.get(page) ?? [];
       pageBlocks.push(markdown);
@@ -3001,11 +3697,11 @@ function splitInlineBullets(text: string): string | null {
   const firstBulletIdx = text.search(INLINE_BULLET_RE);
   const preamble = text.slice(0, firstBulletIdx).trim();
 
-  const listItems = parts.map((p) => `- ${p}`).join("\n");
+  const listItems = parts.map((p) => `- ${escapeLineStart(p)}`).join("\n");
   if (preamble.length > 0 && firstBulletIdx > 0) {
     // First segment is preamble text, rest are list items
-    const bulletParts = parts.slice(1).map((p) => `- ${p}`).join("\n");
-    return `${preamble}\n\n${bulletParts}`;
+    const bulletParts = parts.slice(1).map((p) => `- ${escapeLineStart(p)}`).join("\n");
+    return `${escapeLineStart(preamble)}\n\n${bulletParts}`;
   }
   return listItems;
 }
@@ -3039,13 +3735,16 @@ export function autoLinkUrls(markdown: string): string {
 
       // Link bare URLs only outside existing Markdown links, so a URL inside
       // link text (`[see https://x](https://x)`) is not wrapped a second time.
+      // A URL stops at a backslash: it is the escape of the character after
+      // the URL (`https://x.org/<id>` is written `https://x.org/\<id>`), and
+      // inside the link it would escape the closing `]` instead.
       return line
         .split(MARKDOWN_LINK_SPLIT)
         .map((segment, index) =>
           index % 2 === 1
             ? segment
             : segment.replace(
-                /(?<!\]\()(?<!\[)(https?:\/\/[^\s\])<>*]+)/g,
+                /(?<!\]\()(?<!\[)(https?:\/\/[^\s\])<>*\\]+)/g,
                 (match) => `[${match}](${match})`,
               ),
         )
@@ -3099,7 +3798,7 @@ function fixSplitLigatures(markdown: string): string {
 }
 
 function normalizeMarkdownFragment(markdown: string): string {
-  return rejoinHyphenatedWords(fixSplitLigatures(autoLinkUrls(markdown)));
+  return fixSplitLigatures(autoLinkUrls(markdown));
 }
 
 // ---------------------------------------------------------------------------
@@ -3461,6 +4160,242 @@ async function convertWithSignal(
 }
 
 /** The pipeline after the document has loaded; `convert` handles cleanup and cancellation. */
+// ---------------------------------------------------------------------------
+// Ruled (lattice) tables, TB-10
+// ---------------------------------------------------------------------------
+
+/** A table read from drawn rules, with the page items it took over. */
+interface LatticeTable {
+  page: number;
+  grid: Grid;
+  items: ExtractedItem[];
+}
+
+/**
+ * A page with drawn rules, kept until every page is read: the form rules
+ * (TB-24) need the body size of the document, and ruled tables (TB-10) take
+ * the grids the form rules leave.
+ */
+interface DrawnPage {
+  page: number;
+  /** The grids of the page, built once for both readers. */
+  grids: Grid[];
+  links: AnnotationLink[];
+}
+
+/** Items by page number, in their order. */
+function itemsByPage(items: ExtractedItem[]): Map<number, ExtractedItem[]> {
+  const byPage = new Map<number, ExtractedItem[]>();
+  for (const item of items) {
+    const list = byPage.get(item.page);
+    if (list) list.push(item);
+    else byPage.set(item.page, [item]);
+  }
+  return byPage;
+}
+
+/**
+ * Finds the ruled tables of one page among `grids` and takes their text out of
+ * `items` (the items of that page), so the header and footer step, the column
+ * detector and the heading rules never see it.
+ *
+ * Pages with a tagged table are not skipped: the NIST framework tables are
+ * tagged, and the tagged path writes them as plain text. Items taken here are
+ * gone from the tagged path, so it cannot write the same table twice.
+ */
+function findLatticeTables(
+  pageNum: number,
+  items: ExtractedItem[],
+  pageLinks: AnnotationLink[],
+  grids: Grid[],
+): LatticeTable[] {
+  const tables: LatticeTable[] = [];
+  if (grids.length === 0) return tables;
+  let rest = items;
+  const links = matchLinksToText(items, pageLinks);
+  const href = (item: GridText): string | undefined => links.get(item as ExtractedItem);
+  for (const grid of grids) {
+    const filled = fillGrid(grid, rest, { href });
+    if (!filled) continue;
+    const taken = new Set(itemsInGrid(filled, rest));
+    if (taken.size === 0) continue;
+    rest = rest.filter((item) => !taken.has(item));
+    tables.push({ page: pageNum, grid: filled, items: [...taken] });
+  }
+  return tables;
+}
+
+/**
+ * Puts each ruled table into the block list: after the last block on its page
+ * that starts above the table and overlaps it sideways; failing that before the
+ * first block of the page; failing that after the last block of an earlier page.
+ */
+function insertLatticeBlocks(blocks: Block[], tables: LatticeTable[]): void {
+  for (const table of tables) {
+    const block: Block = {
+      items: table.items,
+      type: "table",
+      tableRows: gridRows(table.grid),
+      tableSource: "lattice",
+    };
+    const { left, right, top } = table.grid;
+    let after = -1;
+    let firstOnPage = -1;
+    let lastEarlier = -1;
+    blocks.forEach((other, i) => {
+      const first = other.items[0];
+      if (!first) return;
+      if (first.page < table.page) lastEarlier = i;
+      if (first.page !== table.page) return;
+      if (firstOnPage < 0) firstOnPage = i;
+      const minX = Math.min(...other.items.map((item) => item.x));
+      const maxX = Math.max(...other.items.map((item) => item.x + item.width));
+      if (first.y < top && minX < right && maxX > left) after = i;
+    });
+    const at = after >= 0 ? after + 1 : firstOnPage >= 0 ? firstOnPage : lastEarlier + 1;
+    blocks.splice(at, 0, block);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Drawn checkboxes (TB-24)
+// ---------------------------------------------------------------------------
+
+/**
+ * Takes the drawn checkboxes out of one page: each square with a label becomes
+ * a list item `- [ ] Label` or `- [x] Label`. The label items and the letter
+ * ticked inside a square leave the page's items, so that headings, columns and
+ * paragraphs never see them. `widgetRects` are the boxes of the fill-in form
+ * fields (TB-23); a square on one is the field's own box and is skipped, so a
+ * real checkbox is written once, by its field. `taken` lists the items that
+ * left the page.
+ */
+function takeCheckboxes(
+  items: ExtractedItem[],
+  squares: Box[],
+  widgetRects: Box[] = [],
+): { blocks: Block[]; rest: ExtractedItem[]; taken: ExtractedItem[] } {
+  if (squares.length === 0) return { blocks: [], rest: items, taken: [] };
+  const { boxes, consumed } = findCheckboxes(squares, items, widgetRects);
+  if (boxes.length === 0) return { blocks: [], rest: items, taken: [] };
+  const taken = new Set<ExtractedItem>(consumed);
+  for (const hit of boxes) for (const item of hit.label) taken.add(item);
+  const blocks = boxes.map((hit: CheckboxHit<ExtractedItem>): Block => ({
+    items: [checkboxMark(hit), ...hit.label],
+    type: "list-item",
+    listMarker: "-",
+  }));
+  return { blocks, rest: items.filter((item) => !taken.has(item)), taken: [...taken] };
+}
+
+/**
+ * Puts a group of blocks into the block list: after the last block on `page`
+ * that starts above `y`; failing that before the first block of the page;
+ * failing that after the last block of an earlier page.
+ */
+function insertBlockGroup(blocks: Block[], group: Block[], page: number, y: number, x: number): void {
+  let after = -1;
+  let firstOnPage = -1;
+  let lastEarlier = -1;
+  // A page set in columns: its blocks are not in top to bottom order, so the
+  // group goes after the block that holds the nearest text above it in its
+  // own column (text whose width covers the group's left edge), and after
+  // the groups already put there (they are above it or level and to its left).
+  let columnAfter = -1;
+  let columnY = -Infinity;
+  blocks.forEach((other, i) => {
+    const first = other.items[0];
+    if (!first) return;
+    if (first.page < page) lastEarlier = i;
+    if (first.page !== page) return;
+    if (firstOnPage < 0) firstOnPage = i;
+    // Level with `y` counts as above: boxes on one line keep their left to right order.
+    if (first.y <= y + 0.5) after = i;
+    // Only text that went through the column ordering carries `columnOrder`.
+    if (first.columnOrder === undefined) return;
+    for (const item of other.items) {
+      if (item.page === page && item.y <= y + 0.5 && item.y >= columnY && item.x <= x + 1 && item.x + item.width >= x) {
+        columnY = item.y;
+        columnAfter = i;
+      }
+    }
+  });
+  if (columnAfter >= 0) {
+    let at = columnAfter + 1;
+    for (; at < blocks.length; at++) {
+      const first = blocks[at]?.items[0];
+      if (!first || first.page !== page || first.columnOrder !== undefined || first.y > y + 0.5) break;
+    }
+    blocks.splice(at, 0, ...group);
+    return;
+  }
+  blocks.splice(after >= 0 ? after + 1 : firstOnPage >= 0 ? firstOnPage : lastEarlier + 1, 0, ...group);
+}
+
+/** A group of blocks that belong together, and where they sit on the page. */
+interface PlacedGroup {
+  page: number;
+  y: number;
+  /** Left edge: the order of groups level with one another. */
+  x: number;
+  blocks: Block[];
+}
+
+/** Inserts the groups top to bottom, page by page, so that each lands after the earlier ones above it. */
+function insertPlacedGroups(blocks: Block[], groups: PlacedGroup[]): void {
+  for (const group of [...groups].sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x)) {
+    insertBlockGroup(blocks, group.blocks, group.page, group.y, group.x);
+  }
+}
+
+/**
+ * Reads the drawn grids that are forms (a caption and its answer in one box)
+ * and takes the text of their cells out of the page items. Each form cell
+ * becomes a plain paragraph: `Caption: answer`, a caption alone, or the
+ * cell's text. Grids that are not forms are left to the table rules; `used`
+ * names the grids read here, so that the ruled-table step skips them.
+ *
+ * The body size is taken from the items that are left, because the page
+ * statistics are not built yet when pages are read.
+ */
+function takeFormGrids(
+  items: ExtractedItem[],
+  pages: DrawnPage[],
+  selected: Set<number>,
+): { rest: ExtractedItem[]; groups: PlacedGroup[]; taken: Set<ExtractedItem>; used: Set<Grid> } {
+  const groups: PlacedGroup[] = [];
+  const taken = new Set<ExtractedItem>();
+  const used = new Set<Grid>();
+  if (pages.length === 0) return { rest: items, groups, taken, used };
+  const byPage = itemsByPage(items);
+  let bodySize: number | undefined;
+  for (const { page, grids } of pages) {
+    const pageItems = byPage.get(page);
+    if (!pageItems) continue;
+    for (const grid of grids) {
+      if (grid.cells.length < 3) continue;
+      bodySize ??= buildFontProfile(items).bodySize;
+      const cells = fillForm(grid, pageItems.filter((item) => !taken.has(item)), bodySize);
+      if (!cells) continue;
+      used.add(grid);
+      const blocks: Block[] = [];
+      for (const cell of cells) {
+        for (const item of cell.items) taken.add(item as ExtractedItem);
+        const first = cell.items[0] as ExtractedItem | undefined;
+        if (!first) continue;
+        // A pair: the caption as one item with its colon, then the answer's own items.
+        const blockItems =
+          cell.kind === "pair" && cell.caption !== undefined && cell.answer
+            ? [{ ...first, str: cell.caption, spaceAfter: true } as ExtractedItem, ...(cell.answer as ExtractedItem[])]
+            : (cell.items as ExtractedItem[]);
+        blocks.push({ items: blockItems, type: "paragraph", plain: true });
+      }
+      if (selected.has(page) && blocks.length > 0) groups.push({ page, y: grid.top, x: grid.left, blocks });
+    }
+  }
+  return { rest: taken.size > 0 ? items.filter((item) => !taken.has(item)) : items, groups, taken, used };
+}
+
 async function convertDocument(
   doc: PDFDocumentProxy,
   startTime: number,
@@ -3469,6 +4404,7 @@ async function convertDocument(
   options: ConvertOptions | undefined,
 ): Promise<ConversionResult> {
   const signal = options?.signal;
+  const formFields = options?.formFields !== false;
   const totalPages = doc.numPages;
   // Pages to output, and pages to read: a `pages` selection also reads up to
   // 10 neighbouring pages so headers/footers and the font profile come from
@@ -3518,9 +4454,27 @@ async function convertDocument(
   });
 
   // Extract text and links from all pages
-  const allItems: ExtractedItem[] = [];
+  let allItems: ExtractedItem[] = [];
   const allLinks: AnnotationLink[] = [];
+  const allFields: FormWidget[] = [];
   const structTrees: Array<StructTreeNode | null | undefined> = [];
+  // Ruled tables: their text is kept out of allItems (see findLatticeTables).
+  const latticeItems: ExtractedItem[] = [];
+  const latticeTables: LatticeTable[] = [];
+  // Facts for the page status of each selected page that was read.
+  const pageFacts = new Map<number, PageFacts>();
+  // Glyphs with no Unicode mapping, per selected page that lost any.
+  const lostOnPage = new Map<number, number>();
+  const lostByFont = new Map<string, number>();
+  // Glyphs at white-space codes, which the text layer does not hold, per selected page.
+  const hiddenOnPage = new Map<number, number>();
+  const hiddenTotals = noHiddenGlyphs();
+  // Drawn checkboxes and forms (TB-24): their text is kept out of allItems.
+  const checkboxGroups: PlacedGroup[] = [];
+  // The items they took from the selected pages: the form field step checks
+  // them too, so a value that is drawn and also held in a field is written once.
+  const drawnFormItems: ExtractedItem[] = [];
+  const drawnPages: DrawnPage[] = [];
 
   for (const [index, i] of parsePages.entries()) {
     throwIfCancelled(signal);
@@ -3533,13 +4487,44 @@ async function convertDocument(
 
     try {
       const page = await abortable(doc.getPage(i), signal);
-      const { items, links, structTree } = await abortable(extractPageItems(page, i), signal);
-      allItems.push(...items);
+      const extracted = await abortable(extractPageItems(page, i, formFields), signal);
+      const { links, fields, structTree, charCount, badCharCount, lostGlyphs, lostByFont: pageLost, hidden } = extracted;
+      if (extracted.rulingsSkipped && selectedSet.has(i)) {
+        messages.push({
+          code: "table_fallback",
+          severity: "warning",
+          message: `Page ${i}: too many drawn paths to look for ruled tables; tables on this page are found from text positions only.`,
+        });
+      }
+      // A square under a form field is that field's box: the field writes it.
+      const checkboxes = takeCheckboxes(extracted.items, extracted.squares, extracted.widgetRects);
+      if (selectedSet.has(i)) {
+        for (const block of checkboxes.blocks) {
+          checkboxGroups.push({ page: i, y: block.items[0]?.y ?? 0, x: block.items[0]?.x ?? 0, blocks: [block] });
+        }
+        for (const item of checkboxes.taken) drawnFormItems.push(item);
+      }
+      if (extracted.rulings.length > 0) {
+        const grids = buildGrids(extracted.rulings);
+        if (grids.length > 0) drawnPages.push({ page: i, grids, links });
+      }
+      allItems.push(...checkboxes.rest);
       // Context pages only feed document statistics; their links and
       // structure are never output.
       if (selectedSet.has(i)) {
         allLinks.push(...links);
+        for (const field of fields) allFields.push(field);
         structTrees.push(structTree);
+        pageFacts.set(i, { charCount, badShare: charCount > 0 ? badCharCount / charCount : 0 });
+        if (lostGlyphs > 0) {
+          lostOnPage.set(i, lostGlyphs);
+          for (const [name, n] of pageLost) lostByFont.set(name, (lostByFont.get(name) ?? 0) + n);
+        }
+        if (hidden.count > 0) {
+          hiddenOnPage.set(i, hidden.count);
+          for (const [name, n] of hidden.byFont) hiddenTotals.byFont.set(name, (hiddenTotals.byFont.get(name) ?? 0) + n);
+          for (const text of hidden.texts) hiddenTotals.texts.add(text);
+        }
       }
     } catch (err) {
       // A page that failed because of a cancel is not a parse warning.
@@ -3555,8 +4540,43 @@ async function convertDocument(
 
   throwIfCancelled(signal);
 
+  // Drawn forms: the text of their boxes leaves the page items here, before
+  // headers, columns and headings are looked at.
+  const forms = takeFormGrids(allItems, drawnPages, selectedSet);
+  allItems = forms.rest;
+  const formGroups = [...checkboxGroups, ...forms.groups];
+  for (const item of forms.taken) if (selectedSet.has(item.page)) drawnFormItems.push(item);
+
+  // Ruled tables: the grids that are not forms. Their text leaves the page
+  // items too.
+  if (drawnPages.length > 0) {
+    const byPage = itemsByPage(allItems);
+    const inTables = new Set<ExtractedItem>();
+    for (const drawn of drawnPages) {
+      const pageItems = byPage.get(drawn.page);
+      if (!pageItems) continue;
+      const grids = forms.used.size > 0 ? drawn.grids.filter((grid) => !forms.used.has(grid)) : drawn.grids;
+      // A fault while reading one page's rules must not lose the document: that
+      // page's text then stays in the page items and is read the ordinary way.
+      let tables: ReturnType<typeof findLatticeTables> = [];
+      try {
+        tables = findLatticeTables(drawn.page, pageItems, drawn.links, grids);
+      } catch {
+        tables = [];
+      }
+      for (const table of tables) {
+        for (const item of table.items) {
+          inTables.add(item);
+          latticeItems.push(item);
+        }
+        if (selectedSet.has(drawn.page)) latticeTables.push(table);
+      }
+    }
+    if (inTables.size > 0) allItems = allItems.filter((item) => !inTables.has(item));
+  }
+
   // Check if there's any extractable text on the selected pages
-  if (!allItems.some((item) => selectedSet.has(item.page))) {
+  if (!allItems.some((item) => selectedSet.has(item.page)) && latticeTables.length === 0 && formGroups.length === 0) {
     return {
       status: "failed",
       markdown: "",
@@ -3576,6 +4596,54 @@ async function convertDocument(
     };
   }
 
+  // Page status (AP-13). Context pages are not selected, and a page that
+  // failed to parse has its own warning, so neither gets an entry.
+  const pageStatus: PageStatus[] = [];
+  for (const pageNumber of selected) {
+    const facts = pageFacts.get(pageNumber);
+    if (!facts) continue;
+    pageStatus.push({ pageNumber, status: classifyPage(facts), charCount: facts.charCount });
+  }
+  const garbledPages = pageStatus.filter((p) => p.status === "garbled").map((p) => p.pageNumber);
+  if (garbledPages.length > 0) {
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: garbledPagesMessage(garbledPages),
+    });
+  }
+
+
+  // Glyphs with no Unicode mapping (TX-2). A page already called garbled has
+  // its own message.
+  const garbledSet = new Set(garbledPages);
+  const lostPages = [...lostOnPage.keys()].filter((p) => !garbledSet.has(p));
+  if (lostPages.length > 0) {
+    const n = lostPages.reduce((sum, p) => sum + (lostOnPage.get(p) ?? 0), 0);
+    const fonts = [...lostByFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} on ${describePages(lostPages)} ${n === 1 ? "has" : "have"} no Unicode mapping in the PDF's font${fontNote} and ${n === 1 ? "is" : "are"} shown as U+FFFD (\uFFFD). The PDF does not say what they are; only OCR (reading the page as an image) can recover them.`,
+    });
+  }
+
+  // Glyphs at codes PDF.js reads as white space (TX-2): they are not in the
+  // text at all, so say how many and where.
+  if (hiddenOnPage.size > 0) {
+    const pages = [...hiddenOnPage.keys()];
+    const n = [...hiddenOnPage.values()].reduce((sum, count) => sum + count, 0);
+    const fonts = [...hiddenTotals.byFont].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    const fontNote = fonts.length > 0 ? ` (font${fonts.length === 1 ? "" : "s"} ${fonts.slice(0, 3).join(", ")})` : "";
+    const texts = [...hiddenTotals.texts].sort().slice(0, 12).join(" ");
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `${n} character${n === 1 ? "" : "s"} (${texts}) on ${describePages(pages)} ${n === 1 ? "is" : "are"} missing from the output. The PDF's font${fontNote} keeps ${n === 1 ? "it" : "them"} at a code that is read as white space, so ${n === 1 ? "it" : "each"} came out as a space or as nothing. Check the numbers on ${pages.length === 1 ? "this page" : "these pages"} against the PDF.`,
+    });
+  }
+
   options?.onProgress?.({
     stage: "structuring",
     currentPage: parsePages.length,
@@ -3588,10 +4656,10 @@ async function convertDocument(
 
   // Fix multi-column reading order (academic papers, IEEE, etc.)
   // Must happen BEFORE groupIntoBlocks so items are pre-sorted in reading order.
-  const contextItems = applyColumnReordering(filtered);
+  const contextItems = applyColumnReordering(filtered, totalPages);
 
   // Build font profile for heading detection
-  const profile = buildFontProfile(contextItems);
+  const profile = buildFontProfile(latticeItems.length > 0 ? [...contextItems, ...latticeItems] : contextItems);
 
   // Detect code fonts (subset fonts used in indented blocks)
   const codeFonts = detectCodeFont(contextItems, profile.bodySize);
@@ -3612,14 +4680,59 @@ async function convertDocument(
   for (const message of fonts.errors) {
     messages.push({ code: "parse_failed", severity: "warning", message });
   }
+
+  // Maths fonts whose character map is known to be wrong in some files (TX-3).
+  const mathPages = new Map<string, Set<number>>();
+  const mathText = new Map<string, string[]>();
+  for (const item of reordered) {
+    const name = fonts.names.get(item.fontName);
+    if (!name || !WRONG_MAP_MATH_FONT.test(name)) continue;
+    const key = `${name}\u0000${item.page}`;
+    const parts = mathText.get(key) ?? [];
+    parts.push(item.str);
+    mathText.set(key, parts);
+  }
+  for (const [key, parts] of mathText) {
+    const text = parts.join("");
+    if (text.length < WRONG_MAP_MIN_CHARS || /[=+()]/.test(text)) continue;
+    const [name, page] = key.split("\u0000");
+    const set = mathPages.get(name) ?? new Set<number>();
+    set.add(Number(page));
+    mathPages.set(name, set);
+  }
+  if (mathPages.size > 0) {
+    const names = [...mathPages.keys()];
+    const pages = [...new Set([...mathPages.values()].flatMap((set) => [...set]))];
+    messages.push({
+      code: "garbled_text",
+      severity: "warning",
+      message: `The maths font${names.length === 1 ? "" : "s"} ${names.join(", ")} ${names.length === 1 ? "is" : "are"} used on ${describePages(pages)} and no = + ( ) appears in ${names.length === 1 ? "it" : "them"}. In some files with ${names.length === 1 ? "this font" : "these fonts"} these signs come out as D, C, . and /, so the formulas on ${pages.length === 1 ? "this page" : "these pages"} may have wrong letters. Check them against the page.`,
+    });
+  }
+
   const boldFonts = new Set([...fonts.styles].filter(([, style]) => style.bold).map(([id]) => id));
+
+  // Form field values join the items here, after fonts are resolved: their
+  // font names are not on any operator list. Set their styles after
+  // `boldFonts` is built, so a lone bold value is not read as a heading.
+  // The duplicate check also sees the text the drawn-form rules took (TB-24).
+  const formItems = widgetItems(
+    allFields,
+    drawnFormItems.length > 0 ? [...reordered, ...drawnFormItems] : reordered,
+    profile.bodySize,
+  );
+  if (formItems.length > 0) {
+    fonts.styles.set(FORM_FONT, { bold: true, italic: false, monospace: false, name: "" });
+    fonts.styles.set(FORM_MARK_FONT, { bold: false, italic: false, monospace: false, name: "" });
+  }
+  const withFields = formItems.length > 0 ? [...reordered, ...formItems] : reordered;
 
   // Prefer tagged PDF semantics when a usable structure tree maps to text.
   // Empty/malformed trees fall back to the established visual heuristics.
   const taggedBlocks = buildTaggedBlocks(reordered, structTrees, profile);
 
   // Group into blocks (paragraphs, headings, list items)
-  const rawBlocks = taggedBlocks ?? groupIntoBlocks(reordered, profile, emphasisFonts, boldFonts);
+  const rawBlocks = taggedBlocks ?? groupIntoBlocks(withFields, profile, emphasisFonts, boldFonts);
 
   // Merge consecutive very short blocks (diagram labels, formula fragments)
   // Join headings broken at a hyphen; table-of-contents lines become list
@@ -3631,12 +4744,21 @@ async function convertDocument(
   if (!taggedBlocks) demoteRunningHeads(blocks, profile, allItems);
   promoteFirstHeading(blocks);
   if (!taggedBlocks) rankHeadingLevels(blocks);
+  insertLatticeBlocks(blocks, latticeTables);
+  insertPlacedGroups(blocks, formGroups);
 
   // Match links to text items (before tables: rows with links stay apart)
-  const linkMap = matchLinksToText(reordered, allLinks);
+  const linkMap = matchLinksToText(
+    formGroups.length > 0
+      ? [...reordered, ...formGroups.flatMap((group) => group.blocks.flatMap((block) => block.items))]
+      : reordered,
+    allLinks,
+  );
+
+  const ctx: RenderContext = { linkMap, hyphenVocab: buildHyphenVocabulary(reordered) };
 
   // Post-process: detect tables and code blocks
-  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap);
+  const enrichedBlocks = detectTablesAndCode(blocks, trustedCodeFonts(codeFonts, blocks, fonts.styles), linkMap, fonts.bodyMonospace);
 
   options?.onProgress?.({
     stage: "assembling",
@@ -3653,10 +4775,10 @@ async function convertDocument(
   let pages: PageMarkdown[] | undefined;
   if (wantsPages) {
     // Render page by page, so the pages join to exactly `markdown`.
-    pages = pagesToMarkdown(enrichedBlocks, linkMap, selected);
+    pages = pagesToMarkdown(enrichedBlocks, ctx, selected);
     markdown = joinPages(pages, "none");
   } else {
-    markdown = normalizeMarkdownFragment(blocksToMarkdown(enrichedBlocks, linkMap));
+    markdown = normalizeMarkdownFragment(blocksToMarkdown(enrichedBlocks, ctx));
   }
 
   // Extract metadata if requested (yamlFrontMatter implies includeMetadata)
@@ -3696,10 +4818,10 @@ async function convertDocument(
   const wantsStructured =
     options?.outputFormat === "json" || options?.chunkBy !== undefined;
   const structured = wantsStructured
-    ? buildStructuredOutput(enrichedBlocks, linkMap)
+    ? buildStructuredOutput(enrichedBlocks, ctx)
     : undefined;
   const chunks = structured
-    ? buildChunks(enrichedBlocks, linkMap, structured, options)
+    ? buildChunks(enrichedBlocks, ctx, structured, options)
     : undefined;
 
   // A cancel that lands after the last PDF.js call still wins over the result.
@@ -3716,5 +4838,7 @@ async function convertDocument(
     structured,
     chunks,
     pages: options?.perPage ? pages : undefined,
+    // Only when some page is not plain text, so ordinary results do not grow.
+    pageStatus: pageStatus.some((p) => p.status !== "text") ? pageStatus : undefined,
   };
 }

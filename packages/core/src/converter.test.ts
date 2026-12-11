@@ -15,7 +15,7 @@ import {
   collapseLeaders,
   stripCellLeaders,
 } from "./detection.js";
-import { rejoinHyphenatedWords } from "./detection.js";
+import { bestRatio, scalingRatio } from "./testing/scaling.js";
 
 // Helper to create ExtractedItem-like objects for testing
 function makeItem(overrides: {
@@ -85,6 +85,15 @@ describe("isMonospace", () => {
 // cleanText
 // ---------------------------------------------------------------------------
 describe("cleanText", () => {
+  it("writes Kangxi radicals as ordinary Han characters and maps U+2ED4 (TX-10)", () => {
+    expect(cleanText("\u2F0A")).toBe("\u5165"); // Kangxi "enter" -> 入
+    expect(cleanText("\u2F64")).toBe("\u7528"); // Kangxi 用
+    expect(cleanText("\u2ED4")).toBe("\u95E8"); // simplified gate radical -> 门
+    expect(cleanText("\u2F00\u2FD5")).toBe("\u4E00\u9FA0"); // first and last Kangxi radicals
+    expect(cleanText("\u3220")).toBe("\u3220"); // a circled ideograph stays as the PDF has it
+    expect(cleanText("\uFF21\u2460")).toBe("\uFF21\u2460"); // fullwidth letters and circled numbers stay
+  });
+
   it("replaces common ligatures", () => {
     expect(cleanText("ﬁnd the ﬂow of ﬀects")).toBe("find the flow of ffects");
     expect(cleanText("oﬃce and aﬄuent")).toBe("office and affluent");
@@ -1097,46 +1106,6 @@ describe("isCodeBlock (enhanced)", () => {
 });
 
 // ---------------------------------------------------------------------------
-// rejoinHyphenatedWords
-// ---------------------------------------------------------------------------
-describe("rejoinHyphenatedWords", () => {
-  it("rejoins a word split across two lines", () => {
-    const input = "the repre-\nsentation of words";
-    expect(rejoinHyphenatedWords(input)).toBe("the representation\nof words");
-  });
-
-  it("preserves intentional hyphens mid-line", () => {
-    const input = "a well-known algorithm\nfor parsing";
-    expect(rejoinHyphenatedWords(input)).toBe("a well-known algorithm\nfor parsing");
-  });
-
-  it("does not rejoin when next line starts with uppercase", () => {
-    const input = "some text-\nAnd more text";
-    expect(rejoinHyphenatedWords(input)).toBe("some text-\nAnd more text");
-  });
-
-  it("does not modify lines inside code blocks", () => {
-    const input = "```\nsome-\ncode\n```";
-    expect(rejoinHyphenatedWords(input)).toBe("```\nsome-\ncode\n```");
-  });
-
-  it("handles multiple hyphenated words", () => {
-    const input = "the algo-\nrithm and repre-\nsentation";
-    expect(rejoinHyphenatedWords(input)).toBe("the algorithm\nand representation");
-  });
-
-  it("rejoins mid-line hyphen-space breaks from column merging", () => {
-    const input = "the repre- sentation of down- stream tasks";
-    expect(rejoinHyphenatedWords(input)).toBe("the representation of downstream tasks");
-  });
-
-  it("preserves intentional compound hyphens (no space)", () => {
-    const input = "a well-known state-of-the-art method";
-    expect(rejoinHyphenatedWords(input)).toBe("a well-known state-of-the-art method");
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Table detection guards (prose vs. real tables)
 // ---------------------------------------------------------------------------
 describe("detectTable cell cleanup", () => {
@@ -1555,21 +1524,24 @@ describe("table-of-contents leaders", () => {
   });
 
   it("parses a long leader run in linear time", () => {
-    const text = "Title " + ". ".repeat(100_000) + "zzz";
-    const start = performance.now();
-    expect(parseTocEntries(text)).toBeNull();
-    collapseLeaders(text);
-    stripCellLeaders(text);
-    // Long whitespace runs with no leader after them, and leaders between them.
-    for (const line of [" ".repeat(100_000) + "text", (" ".repeat(20_000) + ". . . . . . . . . x").repeat(5)]) {
-      collapseLeaders(line + " . . . . . . . . . end");
-      stripCellLeaders(line);
-      parseTocEntries(line);
-      tocToMarkdown(line);
-    }
-    // Many short leaders with no page numbers.
-    expect(parseTocEntries("word . . . . ".repeat(50_000) + "end")).toBeNull();
-    expect(performance.now() - start).toBeLessThan(1000);
+    // `n` is the size of the long runs; the other repeat counts scale with it (100,000 is the original size).
+    const work = (n: number) => {
+      const k = n / 100_000;
+      const text = "Title " + ". ".repeat(n) + "zzz";
+      expect(parseTocEntries(text)).toBeNull();
+      collapseLeaders(text);
+      stripCellLeaders(text);
+      // Long whitespace runs with no leader after them, and leaders between them.
+      for (const line of [" ".repeat(n) + "text", (" ".repeat(Math.round(20_000 * k)) + ". . . . . . . . . x").repeat(5)]) {
+        collapseLeaders(line + " . . . . . . . . . end");
+        stripCellLeaders(line);
+        parseTocEntries(line);
+        tocToMarkdown(line);
+      }
+      // Many short leaders with no page numbers.
+      expect(parseTocEntries("word . . . . ".repeat(Math.round(50_000 * k)) + "end")).toBeNull();
+    };
+    expect(bestRatio(() => scalingRatio(work, 100_000, 3))).toBeLessThan(8);
   });
 });
 
